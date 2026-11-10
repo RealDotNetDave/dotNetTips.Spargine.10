@@ -47,6 +47,8 @@ public static class JsonSerialization
 	/// </summary>
 	[UnconditionalSuppressMessage("Trimming", "IL2026",
 		Justification = "DefaultJsonTypeInfoResolver uses reflection to resolve type metadata at runtime. Callers are already annotated with RequiresUnreferencedCode where necessary.")]
+	[UnconditionalSuppressMessage("AOT", "IL3050",
+		Justification = "DefaultJsonTypeInfoResolver is only used by APIs that are annotated with RequiresDynamicCode.")]
 	static JsonSerialization()
 	{
 		_options.TypeInfoResolver = new DefaultJsonTypeInfoResolver();
@@ -60,7 +62,8 @@ public static class JsonSerialization
 	/// <param name="includeDateOnlyConverters">Whether DateOnly/TimeOnly converters should be added.</param>
 	/// <returns>A configured and read-only <see cref="JsonSerializerOptions"/> instance.</returns>
 	[Pure]
-	[UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "This helper intentionally uses DefaultJsonTypeInfoResolver to preserve the same reflection-based default behavior as the existing JsonSerialization APIs.")]
+	[UnconditionalSuppressMessage("AOT", "IL3050", Justification = "The returned options are only used by reflection-based JSON APIs that are annotated with RequiresDynamicCode.")]
+	[UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "DefaultJsonTypeInfoResolver is reflection-based; this helper preserves the default behavior of the JsonSerialization APIs.")]
 	[Information(nameof(CreateDefaultOptions), "Copilot Agent", "07-09-2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static JsonSerializerOptions CreateDefaultOptions(bool writeIndented = false, bool includeDateOnlyConverters = false)
 	{
@@ -91,7 +94,8 @@ public static class JsonSerialization
 	/// <returns>An instance of <typeparamref name="TResult"/> deserialized from the JSON string.</returns>
 	/// <exception cref="InvalidOperationException">Failed to deserialize the JSON string to {typeof(TResult)}.</exception>
 	[Pure]
-	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
+	[RequiresUnreferencedCode("Uses reflection-based System.Text.Json serialization to resolve type metadata.")]
+	[RequiresDynamicCode("Reflection-based System.Text.Json serialization may require runtime code generation.")]
 	[Information(nameof(Deserialize), OptimizationStatus = OptimizationStatus.None, BenchmarkStatus = BenchmarkStatus.Completed, UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static TResult Deserialize<TResult>([DisallowNull][StringSyntax(StringSyntaxAttribute.Json)] string json, JsonSerializerOptions? options = null)
 	{
@@ -131,7 +135,8 @@ public static class JsonSerialization
 	/// <returns>An instance of <typeparamref name="TResult"/> deserialized from the JSON content in the file.</returns>
 	/// <exception cref="FileNotFoundException">Thrown if the specified file does not exist.</exception>
 	[Pure]
-	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
+	[RequiresUnreferencedCode("Uses reflection-based System.Text.Json serialization to resolve type metadata.")]
+	[RequiresDynamicCode("Reflection-based System.Text.Json serialization may require runtime code generation.")]
 	[Information(nameof(DeserializeFromFile),
 		UnitTestStatus = UnitTestStatus.Completed,
 		OptimizationStatus = OptimizationStatus.Completed,
@@ -187,7 +192,8 @@ public static class JsonSerialization
 	/// <exception cref="ArgumentOutOfRangeException">Thrown if the items in the json collection is less than count.</exception>
 	/// <exception cref="JsonException">Thrown if the JSON is invalid or cannot be deserialized to the specified type.</exception>
 	[Pure]
-	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
+	[RequiresUnreferencedCode("Uses reflection-based System.Text.Json serialization to resolve type metadata.")]
+	[RequiresDynamicCode("Reflection-based System.Text.Json serialization may require runtime code generation.")]
 	[Information(nameof(LoadCollectionFromJson), OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static T[] LoadCollectionFromJson<T>([DisallowNull][StringSyntax(StringSyntaxAttribute.Json)] string json, int count)
 	{
@@ -229,7 +235,8 @@ public static class JsonSerialization
 	/// <exception cref="ArgumentOutOfRangeException">Thrown if the items in the json collection is less than count.</exception>
 	/// <exception cref="JsonException">Thrown if the JSON is invalid or cannot be deserialized to the specified type.</exception>
 	[Pure]
-	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
+	[RequiresUnreferencedCode("Uses reflection-based System.Text.Json serialization to resolve type metadata.")]
+	[RequiresDynamicCode("Reflection-based System.Text.Json serialization may require runtime code generation.")]
 	[Information(nameof(LoadCollectionFromJson), OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static T[] LoadCollectionFromJson<T>([DisallowNull] FileInfo file, int count)
 	{
@@ -353,7 +360,8 @@ public static class JsonSerialization
 	/// <remarks>This method uses the configured JsonSerializerOptions for serialization.
 	/// It ensures that the serialized string is in a format that can be easily deserialized back into an object.</remarks>
 	[Pure]
-	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
+	[RequiresUnreferencedCode("Uses reflection-based System.Text.Json serialization to resolve type metadata.")]
+	[RequiresDynamicCode("Reflection-based System.Text.Json serialization may require runtime code generation.")]
 	[Information(nameof(Serialize), author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static string Serialize([DisallowNull] object obj)
 	{
@@ -370,7 +378,8 @@ public static class JsonSerialization
 	/// <returns>A JSON string representation of the object.</returns>
 	/// <exception cref="ArgumentNullException">Thrown if the input object is null.</exception>
 	[Pure]
-	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
+	[RequiresUnreferencedCode("Uses reflection-based System.Text.Json serialization to resolve type metadata.")]
+	[RequiresDynamicCode("Reflection-based System.Text.Json serialization may require runtime code generation.")]
 	[Information(nameof(Serialize), OptimizationStatus = OptimizationStatus.None, BenchmarkStatus = BenchmarkStatus.Completed, UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static string Serialize([DisallowNull] object obj, JsonSerializerOptions? options = null)
 	{
@@ -440,7 +449,8 @@ public static class JsonSerialization
 	/// This method ensures that all directories and subdirectories in the specified path are created unless they already exist before writing the JSON content.
 	/// Utilizes the configured <see cref="JsonSerializerOptions"/> for serialization.
 	/// </remarks>
-	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
+	[RequiresUnreferencedCode("Uses reflection-based System.Text.Json serialization to resolve type metadata.")]
+	[RequiresDynamicCode("Reflection-based System.Text.Json serialization may require runtime code generation.")]
 	[Information(nameof(SerializeToFile),
 		UnitTestStatus = UnitTestStatus.Completed,
 		OptimizationStatus = OptimizationStatus.Completed,

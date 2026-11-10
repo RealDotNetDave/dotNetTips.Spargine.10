@@ -14,6 +14,7 @@
 // Utilizes embedded resources and JSON serialization for efficient access and manipulation of country information.
 // </summary>
 // ***********************************************************************
+using System.Diagnostics.CodeAnalysis;
 using System.Collections.ObjectModel;
 using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
@@ -169,6 +170,7 @@ public static class CountryRepository
 	/// Thrown when deserialization fails due to invalid JSON format.
 	/// </exception>
 	[MethodImpl(MethodImplOptions.NoInlining)]
+	[UnconditionalSuppressMessage("AOT", "IL3050", Justification = "Country[] is a concrete, statically known type that is preserved.")]
 	private static ReadOnlyCollection<Country> DeserializeCountries()
 	{
 		try

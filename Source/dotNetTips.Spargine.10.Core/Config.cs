@@ -131,6 +131,7 @@ public class Config<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.P
 	/// <exception cref="UnauthorizedAccessException">Thrown if the process does not have permission to read the configuration file.</exception>
 	/// <exception cref="IOException">Thrown if an I/O error occurs while reading the configuration file.</exception>
 	[RequiresUnreferencedCode("XML serialization uses reflection and may require members that are removed by trimming.")]
+	[RequiresDynamicCode("XmlSerializer relies on dynamic code generation.")]
 	[Information(nameof(Load), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public virtual bool Load()
 	{
@@ -157,6 +158,7 @@ public class Config<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.P
 	/// <exception cref="IOException">Thrown if an I/O error occurs while deleting the existing file or writing the new configuration file.</exception>
 	/// <exception cref="InvalidOperationException">Thrown if the configuration object cannot be serialized to XML.</exception>
 	[RequiresUnreferencedCode("XML serialization uses reflection and may require members that are removed by trimming.")]
+	[RequiresDynamicCode("XmlSerializer relies on dynamic code generation.")]
 	[Information(nameof(Save), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public virtual bool Save()
 	{

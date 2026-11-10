@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 09-15-2017
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 05-21-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-10-2026
 // ***********************************************************************
 // <copyright file="EnumExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter - dotNetTips.com
@@ -176,6 +176,7 @@ public static class EnumExtensions
 		/// </summary>
 		/// <returns>A collection of individual flag values that are set.</returns>
 		/// <exception cref="ArgumentException">Thrown if the enum type is not decorated with <see cref="FlagsAttribute"/>.</exception>
+		[RequiresDynamicCode("Uses Enum.GetValues(Type), which may require runtime code generation.")]
 		[RequiresUnreferencedCode("Uses runtime enum metadata and attribute discovery. Use a generic enum overload in trimmed apps.")]
 		[Information(nameof(GetSetFlags), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 		public ReadOnlyCollection<Enum> GetSetFlags()
@@ -235,6 +236,7 @@ public static class EnumExtensions
 		/// Gets the next enum value in sequence, or the first value if at the end.
 		/// </summary>
 		/// <returns>The next enum value.</returns>
+		[RequiresDynamicCode("Uses Enum.GetValues(Type), which may require runtime code generation.")]
 		[RequiresUnreferencedCode("Uses runtime enum metadata. Use a generic enum overload in trimmed apps.")]
 		[Information(nameof(Next), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 		public Enum Next()
@@ -251,6 +253,7 @@ public static class EnumExtensions
 		/// Gets the previous enum value in sequence, or the last value if at the beginning.
 		/// </summary>
 		/// <returns>The previous enum value.</returns>
+		[RequiresDynamicCode("Uses Enum.GetValues(Type), which may require runtime code generation.")]
 		[RequiresUnreferencedCode("Uses runtime enum metadata. Use a generic enum overload in trimmed apps.")]
 		[Information(nameof(Previous), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 		public Enum Previous()
@@ -269,6 +272,7 @@ public static class EnumExtensions
 		/// The description is obtained from the enum member's name itself.
 		/// </summary>
 		/// <returns>A <see cref="ReadOnlyCollection{T}" /> where T is a tuple of string and int, representing the description and value of each enum member.</returns>
+		[RequiresDynamicCode("Uses Enum.GetValues(Type), which may require runtime code generation.")]
 		[RequiresUnreferencedCode("Uses runtime enum metadata. Use a generic enum overload in trimmed apps.")]
 		[Information(nameof(GetItems), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public ReadOnlyCollection<(string Description, int Value)> GetItems()

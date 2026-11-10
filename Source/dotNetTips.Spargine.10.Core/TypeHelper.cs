@@ -89,7 +89,6 @@ public static class TypeHelper
 	/// </summary>
 	private static readonly ConcurrentDictionary<(Type, Type), bool> _implementsInterfaceCache = new();
 	private static readonly ConcurrentDictionary<Type, bool> _isBuiltInTypeCache = new();
-	private static readonly ConcurrentDictionary<(Type Type, bool FullName, bool IncludeGenericParameterNames, bool IncludeGenericParameters, char NestedTypeDelimiter), string> _typeDisplayNameCache = new();
 
 	/// <summary>
 	/// Static primitive types used for the <see cref="BuiltInTypeNames"/> cache initialization.
@@ -106,6 +105,7 @@ public static class TypeHelper
 	/// </summary>
 	private static readonly ObjectPool<StringBuilder> _stringBuilderPool =
 	new DefaultObjectPoolProvider().CreateStringBuilderPool();
+	private static readonly ConcurrentDictionary<(Type Type, bool FullName, bool IncludeGenericParameterNames, bool IncludeGenericParameters, char NestedTypeDelimiter), string> _typeDisplayNameCache = new();
 
 	/// <summary>
 	/// A read-only collection of built-in .NET types. This collection is used internally to check if a type is a built-in .NET type.
@@ -133,7 +133,7 @@ public static class TypeHelper
 	}
 
 	/// <summary>
-	/// Dynamically lists all built-in .NET types.
+	/// Dynamically lists
 	/// </summary>
 	/// <returns>A dictionary of built-in .NET types and their string representations.</returns>
 	/// <remarks>
@@ -330,15 +330,16 @@ public static class TypeHelper
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="json"/> is null or empty.</exception>
 	/// <exception cref="JsonException">Thrown if the JSON is invalid or the deserialization fails.</exception>
 	[return: NotNull]
-	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
-	[Information(nameof(FromJson), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
+	[RequiresUnreferencedCode("Deserializes JSON via JsonSerializer.Deserialize<T>(string), which uses reflection-based metadata.")]
+	[RequiresDynamicCode("Deserializes JSON via JsonSerializer.Deserialize<T>(string), which may generate code at runtime.")]
+	[Information(nameof(FromJson), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 	public static T FromJson<T>([DisallowNull][StringSyntax(StringSyntaxAttribute.Json)] string json) where T : class
 	{
 		return JsonSerializer.Deserialize<T>(json)!;
 	}
 
 	/// <summary>
-	/// Deserializes a JSON string into an instance of type <typeparamref name="T"/> using the provided <see cref="JsonTypeInfo{T}"/>.
+	/// Deserializes a JSON string into an instance of type <typeparamref name="T"/> using
 	/// </summary>
 	/// <typeparam name="T">The type of the object to deserialize to. Must be a reference type.</typeparam>
 	/// <param name="json">The JSON string to deserialize. Must not be <c>null</c> or empty.</param>
@@ -367,8 +368,9 @@ public static class TypeHelper
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="file"/> is null.</exception>
 	/// <exception cref="JsonException">Thrown if the JSON is invalid or the deserialization fails.</exception>
 	[return: NotNull]
-	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
-	[Information(nameof(FromJsonFile), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
+	[RequiresUnreferencedCode("Deserializes JSON via JsonSerializer.Deserialize<T>(string), which uses reflection-based metadata.")]
+	[RequiresDynamicCode("Deserializes JSON via JsonSerializer.Deserialize<T>(string), which may generate code at runtime.")]
+	[Information(nameof(FromJsonFile), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 	public static T FromJsonFile<T>([DisallowNull] FileInfo file)
 		where T : class
 	{
@@ -2049,4 +2051,5 @@ public static class TypeHelper
 		formatted = value is string s ? s : value.ToString();
 		return true;
 	}
+
 }

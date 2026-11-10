@@ -236,6 +236,7 @@ public static class HttpRequestExtensions
 	/// <returns><see langword="true"/> if the body was successfully deserialized into a non-null instance of <typeparamref name="T"/>; otherwise, <see langword="false"/>.</returns>
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="request"/> is null.</exception>
 	/// <remarks>Original code by Jerry Nixon. For trim-safe deserialization, use the <see cref="JsonTypeInfo{T}"/> overload.</remarks>
+	[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
 	[RequiresUnreferencedCode("JSON deserialization might require types that cannot be statically analyzed. Use the JsonTypeInfo<T> overload in trimmed apps.")]
 	[Information(nameof(TryGetBody), "David McCarter", "11/07/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static bool TryGetBody<T>([DisallowNull] this HttpRequest request, out T? value)

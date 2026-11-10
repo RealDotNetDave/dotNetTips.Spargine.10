@@ -41,6 +41,7 @@ public static class EfCoreModelBuilderExtensions
 	/// <param name="modelBuilder">The EF Core model builder.</param>
 	/// <returns>The same <see cref="ModelBuilder"/> instance for fluent chaining.</returns>
 	/// <exception cref="ArgumentNullException">Thrown when <paramref name="modelBuilder"/> is <see langword="null"/>.</exception>
+	[RequiresDynamicCode("Uses Type.MakeGenericType, which may require runtime code generation.")]
 	[Information(nameof(RegisterEnumAsStringConverters), "Copilot Agent", "07-08-2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static ModelBuilder RegisterEnumAsStringConverters([DisallowNull] this ModelBuilder modelBuilder)
 	{

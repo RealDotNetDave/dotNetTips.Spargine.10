@@ -129,7 +129,9 @@ public static class HttpResponseHeaderExtensions
 	public static string? GetHeaderValue([DisallowNull] this HttpResponseHeaders headers, [DisallowNull] string headerName)
 	{
 		headers = headers.ArgumentNotNull();
-		headerName = headerName.ArgumentNotNullOrEmpty();
+
+		//TODO: ADD NULLORWHITESPACE TO VALIDATION
+		ArgumentException.ThrowIfNullOrWhiteSpace(headerName);
 
 		return headers.ArgumentNotNull().TryGetValues(headerName, out var values)
 			? values.FirstOrDefault()

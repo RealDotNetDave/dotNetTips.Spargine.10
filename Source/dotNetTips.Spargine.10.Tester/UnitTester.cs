@@ -258,6 +258,7 @@ public abstract class UnitTester(string? outputDirectory = null)
 	/// <returns>The full path of the saved JSON file.</returns>
 	/// <exception cref="ArgumentNullException">Thrown when <paramref name="input"/> is null.</exception>
 	[DebuggerStepThrough]
+	[UnconditionalSuppressMessage("AOT", "IL3050", Justification = "Test-only helper; types serialized are preserved by the test project.")]
 	[Information(nameof(SaveAsJsonToFile), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	public string SaveAsJsonToFile<T>([NotNull] T input, [CallerMemberName] string methodName = ControlChars.EmptyString)
 	{

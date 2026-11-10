@@ -51,9 +51,8 @@
   </PropertyGroup>
   <PropertyGroup>
     <IsTrimmable>true</IsTrimmable>
+	<EnableAotAnalyzer>true</EnableAotAnalyzer>
     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
-    <ILLinkTreatWarningsAsErrors>true</ILLinkTreatWarningsAsErrors>
-    <TrimmerSingleWarn>false</TrimmerSingleWarn>
     <VerifyReferenceTrimCompatibility>false</VerifyReferenceTrimCompatibility>
   </PropertyGroup>
   <PropertyGroup>

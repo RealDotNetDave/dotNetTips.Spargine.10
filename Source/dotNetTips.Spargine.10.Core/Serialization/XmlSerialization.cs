@@ -62,6 +62,7 @@ public static class XmlSerialization
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[RequiresUnreferencedCode("Uses XmlSerializer which requires unreferenced code for type metadata.")]
+	[RequiresDynamicCode("XmlSerializer relies on dynamic code generation.")]
 	[Information(nameof(Deserialize), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static TResult Deserialize<TResult>([DisallowNull][StringSyntax(StringSyntaxAttribute.Xml)] string xml)
 		where TResult : new()
@@ -91,6 +92,7 @@ public static class XmlSerialization
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[RequiresUnreferencedCode("Uses XmlSerializer which requires unreferenced code for type metadata.")]
+	[RequiresDynamicCode("XmlSerializer relies on dynamic code generation.")]
 	[Information(nameof(DeserializeFromFile),
 		UnitTestStatus = UnitTestStatus.Completed,
 		OptimizationStatus = OptimizationStatus.Completed,
@@ -126,6 +128,7 @@ public static class XmlSerialization
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[RequiresUnreferencedCode("Uses XmlSerializer which requires unreferenced code for type metadata.")]
+	[RequiresDynamicCode("XmlSerializer relies on dynamic code generation.")]
 	[Information(nameof(Serialize),
 		UnitTestStatus = UnitTestStatus.Completed,
 		OptimizationStatus = OptimizationStatus.Completed,
@@ -154,6 +157,7 @@ public static class XmlSerialization
 	/// <exception cref="ArgumentNullException">Thrown if any parameter is null.</exception>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[RequiresUnreferencedCode("Uses XmlSerializer which requires unreferenced code for type metadata.")]
+	[RequiresDynamicCode("XmlSerializer relies on dynamic code generation.")]
 	[Information(nameof(SerializeToFile),
 		UnitTestStatus = UnitTestStatus.Completed,
 		OptimizationStatus = OptimizationStatus.Completed,
@@ -224,6 +228,7 @@ public static class XmlSerialization
 	/// <param name="type">The type to obtain a serializer for.</param>
 	/// <returns>A cached <see cref="XmlSerializer"/> instance.</returns>
 	[RequiresUnreferencedCode("Uses XmlSerializer which requires unreferenced code for type metadata.")]
+	[RequiresDynamicCode("XmlSerializer relies on dynamic code generation.")]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static XmlSerializer GetSerializer([DisallowNull] Type type)
 	{

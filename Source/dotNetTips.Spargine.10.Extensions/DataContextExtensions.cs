@@ -164,6 +164,7 @@ public static class DataContextExtensions
 	/// <param name="context">The context.</param>
 	/// <returns>ReadOnlyCollection&lt;Tuple&lt;T, T&gt;&gt;.</returns>
 	/// <exception cref="ArgumentNullException">context</exception>
+	[RequiresDynamicCode("Uses the dynamic feature, which requires runtime code generation.")]
 	[Pure]
 	[return: NotNull]
 	[RequiresUnreferencedCode(

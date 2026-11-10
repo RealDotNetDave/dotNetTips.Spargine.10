@@ -51,6 +51,12 @@
     <Version>2026.10.10.2</Version>
   </PropertyGroup>
   <PropertyGroup>
+	<IsTrimmable>true</IsTrimmable>
+	<EnableAotAnalyzer>true</EnableAotAnalyzer>
+	<EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
+	<VerifyReferenceTrimCompatibility>false</VerifyReferenceTrimCompatibility>
+  </PropertyGroup>
+  <PropertyGroup>
     <NuGetAudit>true</NuGetAudit>
     <NuGetAuditMode>all</NuGetAuditMode>
     <NuGetAuditLevel>low</NuGetAuditLevel>

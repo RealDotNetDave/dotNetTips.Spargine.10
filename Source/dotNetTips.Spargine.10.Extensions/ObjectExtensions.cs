@@ -4,7 +4,7 @@
 // Created          : 09-15-2017
 //
 // Last Modified By : David McCarter
-// Last Modified On : 10-01-2026
+// Last Modified On : 11-10-2026
 // ***********************************************************************
 // <copyright file="ObjectExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter - dotNetTips.com
@@ -118,6 +118,7 @@ public static class ObjectExtensions
 	/// <param name="json">The JSON string to deserialize.</param>
 	/// <returns>An instance of <typeparamref name="TResult" /> deserialized from the JSON string.</returns>
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="json" /> is null or empty.</exception>
+	[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
@@ -135,6 +136,7 @@ public static class ObjectExtensions
 	/// <param name="options">The <see cref="JsonSerializerOptions"/> to use for deserialization. If null, the default options are used.</param>
 	/// <returns>An instance of <typeparamref name="TResult" /> deserialized from the JSON string.</returns>
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="json" /> is null or empty.</exception>
+	[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
@@ -916,6 +918,7 @@ public static class ObjectExtensions
 		/// <item><description><b>Throughput:</b> Sequential scan optimization improves write performance.</description></item>
 		/// </list>
 		/// </remarks>
+		[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
 		[Information(nameof(ToJsonFile), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
@@ -1363,6 +1366,7 @@ public static class ObjectExtensions
 		/// </summary>
 		/// <param name="options">The <see cref="JsonSerializerOptions"/> to use for serialization.</param>
 		/// <returns>The JSON string representation of the object.</returns>
+		[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
 		[Pure]
 		[return: NotNull]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1379,6 +1383,7 @@ public static class ObjectExtensions
 		/// Serializes an object into its JSON string representation.
 		/// </summary>
 		/// <returns>The JSON string representation of the object.</returns>
+		[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
 		[Pure]
 		[return: NotNull]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1427,6 +1432,7 @@ public static class ObjectExtensions
 		/// <typeparam name="T">The type of the object.</typeparam>
 		/// <param name="options">The <see cref="JsonSerializerOptions"/> to use for serialization and deserialization.</param>
 		/// <returns>A deep clone of the object.</returns>
+		[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
 		[Pure]
 		[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1445,6 +1451,7 @@ public static class ObjectExtensions
 		/// </summary>
 		/// <typeparam name="T">The type of the object.</typeparam>
 		/// <returns>A deep clone of the object.</returns>
+		[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
@@ -1576,6 +1583,7 @@ public static class ObjectExtensions
 		/// Generates a SHA-256 hash of the object’s serialized JSON.
 		/// </summary>
 		/// <returns>The SHA-256 hash string of the object.</returns>
+		[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
 		[Pure]
 		[return: NotNull]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]

@@ -41,6 +41,7 @@ public static class WebClientExtensions
 	/// <returns>An instance of type <typeparamref name="T"/> populated with data from the JSON string; otherwise, null if the JSON data is empty.</returns>
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is null.</exception>
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="url"/> is null.</exception>
+	[RequiresDynamicCode("Uses DataContractJsonSerializer, which may require runtime code generation.")]
 	[Obsolete("The WebClient class is considered obsolete. Consider using HttpClient for modern applications. This type will be removed in a future version.", true)]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
