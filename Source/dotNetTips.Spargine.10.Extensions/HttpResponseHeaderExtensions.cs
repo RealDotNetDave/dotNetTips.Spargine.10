@@ -38,6 +38,7 @@ namespace DotNetTips.Spargine.Extensions;
 [Information(nameof(HttpResponseHeaderExtensions), author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "ADD URL")]
 public static class HttpResponseHeaderExtensions
 {
+	private const string RequestId = "X-Request-UUID";
 
 	/// <summary>
 	/// The HTTP response header names, indexed by the <see cref="HttpResponseHeader"/> enumeration value.
@@ -91,7 +92,7 @@ public static class HttpResponseHeaderExtensions
 
 		var id = Ulid.NewUlid().ToString();
 
-		headers.Add("X-Request-UUID", id);
+		headers.Add(RequestId, id);
 
 		return id;
 	}
@@ -127,7 +128,8 @@ public static class HttpResponseHeaderExtensions
 	[Information(nameof(GetHeaderValue), author: "David McCarter", createdOn: "4/13/2026", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static string? GetHeaderValue([DisallowNull] this HttpResponseHeaders headers, [DisallowNull] string headerName)
 	{
-		ArgumentException.ThrowIfNullOrWhiteSpace(headerName);
+		headers = headers.ArgumentNotNull();
+		headerName = headerName.ArgumentNotNullOrEmpty();
 
 		return headers.ArgumentNotNull().TryGetValues(headerName, out var values)
 			? values.FirstOrDefault()
@@ -165,7 +167,7 @@ public static class HttpResponseHeaderExtensions
 	{
 		headers = headers.ArgumentNotNull();
 
-		return headers.TryGetValues("X-Request-UUID", out var values) ? values.FirstOrDefault() ?? string.Empty : string.Empty;
+		return headers.TryGetValues(RequestId, out var values) ? values.FirstOrDefault() ?? string.Empty : string.Empty;
 	}
 
 	/// <summary>
@@ -182,7 +184,8 @@ public static class HttpResponseHeaderExtensions
 	[Information(nameof(HasHeader), author: "David McCarter", createdOn: "4/13/2026", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static bool HasHeader([DisallowNull] this HttpResponseHeaders headers, [DisallowNull] string headerName)
 	{
-		ArgumentException.ThrowIfNullOrWhiteSpace(headerName);
+		headers = headers.ArgumentNotNull();
+		headerName = headerName.ArgumentNotNullOrEmpty();
 
 		return headers.ArgumentNotNull().Contains(headerName);
 	}
@@ -219,10 +222,12 @@ public static class HttpResponseHeaderExtensions
 		{
 			var remaining = retryAfter.Date.Value - DateTimeOffset.UtcNow;
 			delay = remaining > TimeSpan.Zero ? remaining : TimeSpan.Zero;
+
 			return true;
 		}
 
 		delay = TimeSpan.Zero;
+
 		return false;
 	}
 
