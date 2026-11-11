@@ -4,7 +4,7 @@
 // Created          : 07-11-2022
 //
 // Last Modified By : David McCarter
-// Last Modified On : 09-28-2026
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="HttpEventListener.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -49,6 +49,7 @@ namespace DotNetTips.Spargine.Core.Network;
 [Information(nameof(HttpEventListener), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "https://bit.ly/SpargineLogHttpTraffic")]
 public sealed class HttpEventListener(ILogger logger) : EventListener
 {
+	private const string SystemNetHttp = "System.Net.Http";
 
 	/// <summary>
 	/// Called for all existing event sources when the event listener is created and when a new event source is attached to the listener.
@@ -63,7 +64,7 @@ public sealed class HttpEventListener(ILogger logger) : EventListener
 
 		switch (eventSource.Name)
 		{
-			case "System.Net.Http":
+			case SystemNetHttp:
 				this.EnableEvents(eventSource, EventLevel.Informational, EventKeywords.All);
 				break;
 
@@ -89,10 +90,11 @@ public sealed class HttpEventListener(ILogger logger) : EventListener
 	{
 		eventData = eventData.ArgumentNotNull();
 
-		if (eventData.EventSource.Name != "System.Net.Http")
+		if (!string.Equals(eventData.EventSource.Name, SystemNetHttp, StringComparison.Ordinal))
 		{
 			return;
 		}
+
 
 		if (string.Equals(eventData.EventName, "RequestStart", StringComparison.Ordinal))
 		{
