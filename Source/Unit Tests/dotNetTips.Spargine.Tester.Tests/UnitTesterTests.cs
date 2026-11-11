@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 01-05-2021
 //
-// Last Modified By : David McCarter
-// Last Modified On : 04-08-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="UnitTesterTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -64,6 +64,49 @@ public class UnitTesterTests : UnitTester
 
 		// Assert
 		Assert.AreEqual(0, result);
+	}
+
+	[OSCondition(OperatingSystems.Windows)]
+	[TestMethod]
+	public void CleanupOutputDirectory_LockedFile_SkipsFile()
+	{
+		// Arrange
+		var filePath = Path.Combine(this.OutputDirectory, "locked.txt");
+		using var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.ReadWrite, FileShare.None);
+
+		// Act
+		var result = this.CleanupOutputDirectory();
+
+		// Assert
+		Assert.AreEqual(0, result);
+		Assert.IsTrue(File.Exists(filePath));
+	}
+
+	[OSCondition(OperatingSystems.Windows)]
+	[TestMethod]
+	public void CleanupOutputDirectory_ReadOnlyFile_SkipsFile()
+	{
+		// Arrange
+		var filePath = Path.Combine(this.OutputDirectory, "readonly.txt");
+		File.WriteAllText(filePath, "content");
+		File.SetAttributes(filePath, FileAttributes.ReadOnly);
+
+		try
+		{
+			// Act
+			var result = this.CleanupOutputDirectory();
+
+			// Assert
+			Assert.AreEqual(0, result);
+			Assert.IsTrue(File.Exists(filePath));
+		}
+		finally
+		{
+			if (File.Exists(filePath))
+			{
+				File.SetAttributes(filePath, FileAttributes.Normal);
+			}
+		}
 	}
 
 	[TestMethod]
@@ -204,6 +247,16 @@ public class UnitTesterTests : UnitTester
 	}
 
 	[TestMethod]
+	public void PrintToDebug_EmptyMethodName_DoesNotThrow()
+	{
+		// Arrange
+		var content = RandomData.GenerateWord(20);
+
+		// Act
+		this.PrintToDebug(content, string.Empty);
+	}
+
+	[TestMethod]
 	public void PrintToDebug_NullInput_DoesNotThrow()
 	{
 		// Act — null input returns without writing
@@ -218,6 +271,16 @@ public class UnitTesterTests : UnitTester
 
 		// Act
 		this.PrintToDebug(content, "TestMethod");
+	}
+
+	[TestMethod]
+	public void PrintToDebugCollection_EmptyMethodName_DoesNotThrow()
+	{
+		// Arrange
+		IEnumerable<Person> collection = RandomData.GeneratePersonRefCollection(3);
+
+		// Act
+		this.PrintToDebug(collection, p => true, string.Empty);
 	}
 
 	// ──────────────────────────────────────────────
@@ -254,6 +317,16 @@ public class UnitTesterTests : UnitTester
 
 		// Act
 		this.PrintToDebug(collection, p => true, "TestMethod");
+	}
+
+	[TestMethod]
+	public void PrintToDebugObject_EmptyMethodName_DoesNotThrow()
+	{
+		// Arrange
+		var person = RandomData.GeneratePersonRefCollection(1).First();
+
+		// Act
+		this.PrintToDebug(person, p => true, string.Empty);
 	}
 
 	// ──────────────────────────────────────────────
@@ -418,6 +491,22 @@ public class UnitTesterTests : UnitTester
 	}
 
 	[TestMethod]
+	public void SaveToFile_EmptyMethodName_CreatesFileWithRandomName()
+	{
+		// Arrange
+		var content = RandomData.GenerateWord(50);
+
+		// Act
+		var filePath = this.SaveToFile(content, string.Empty);
+
+		// Assert
+		Assert.IsTrue(File.Exists(filePath));
+		Assert.StartsWith(this.OutputDirectory, filePath);
+		Assert.EndsWith(".txt", filePath);
+		Assert.AreEqual(content, File.ReadAllText(filePath));
+	}
+
+	[TestMethod]
 	public void SaveToFile_NullInput_ReturnsEmptyString()
 	{
 		// Act
@@ -456,6 +545,22 @@ public class UnitTesterTests : UnitTester
 	}
 
 	[TestMethod]
+	public async Task SaveToFileAsync_EmptyMethodName_CreatesFileWithRandomName()
+	{
+		// Arrange
+		var content = RandomData.GenerateWord(50);
+
+		// Act
+		var filePath = await this.SaveToFileAsync(content, string.Empty);
+
+		// Assert
+		Assert.IsTrue(File.Exists(filePath));
+		Assert.StartsWith(this.OutputDirectory, filePath);
+		Assert.EndsWith(".txt", filePath);
+		Assert.AreEqual(content, await File.ReadAllTextAsync(filePath));
+	}
+
+	[TestMethod]
 	public async Task SaveToFileAsync_NullInput_ReturnsEmptyString()
 	{
 		// Act
@@ -477,6 +582,21 @@ public class UnitTesterTests : UnitTester
 		// Assert
 		Assert.IsTrue(File.Exists(filePath));
 		Assert.AreEqual(content, await File.ReadAllTextAsync(filePath));
+	}
+
+	[TestMethod]
+	public async Task SaveToFileAsyncCollection_NonCollectionEnumerable_CreatesFile()
+	{
+		// Arrange
+		var collection = CreateNonCollectionPeople(3);
+
+		// Act
+		var filePath = await this.SaveToFileAsync(collection, p => true, "TestMethod");
+
+		// Assert
+		Assert.IsTrue(File.Exists(filePath));
+		var lines = await File.ReadAllLinesAsync(filePath);
+		Assert.HasCount(3, lines);
 	}
 
 	// ──────────────────────────────────────────────
@@ -516,6 +636,23 @@ public class UnitTesterTests : UnitTester
 
 		// Assert
 		Assert.IsTrue(File.Exists(filePath));
+		var lines = await File.ReadAllLinesAsync(filePath);
+		Assert.HasCount(3, lines);
+	}
+
+	[TestMethod]
+	public async Task SaveToFileAsyncCollectionWithDirectory_NonCollectionEnumerable_CreatesFile()
+	{
+		// Arrange
+		var collection = CreateNonCollectionPeople(3);
+		var tempDir = new DirectoryInfo(this.OutputDirectory);
+
+		// Act
+		var filePath = await this.SaveToFileAsync(collection, p => true, tempDir, "TestMethod");
+
+		// Assert
+		Assert.IsTrue(File.Exists(filePath));
+		Assert.StartsWith(tempDir.FullName, filePath);
 		var lines = await File.ReadAllLinesAsync(filePath);
 		Assert.HasCount(3, lines);
 	}
@@ -631,6 +768,21 @@ public class UnitTesterTests : UnitTester
 		Assert.IsFalse(string.IsNullOrEmpty(content));
 	}
 
+	[TestMethod]
+	public void SaveToFileCollection_NonCollectionEnumerable_CreatesFile()
+	{
+		// Arrange
+		var collection = CreateNonCollectionPeople(3);
+
+		// Act
+		var filePath = this.SaveToFile(collection, p => true, "TestMethod");
+
+		// Assert
+		Assert.IsTrue(File.Exists(filePath));
+		var lines = File.ReadAllLines(filePath);
+		Assert.HasCount(3, lines);
+	}
+
 	// ──────────────────────────────────────────────
 	// SaveToFile<T>(IEnumerable<T>, selector, string)
 	// ──────────────────────────────────────────────
@@ -668,6 +820,23 @@ public class UnitTesterTests : UnitTester
 
 		// Assert
 		Assert.IsTrue(File.Exists(filePath));
+		var lines = File.ReadAllLines(filePath);
+		Assert.HasCount(3, lines);
+	}
+
+	[TestMethod]
+	public void SaveToFileCollectionWithDirectory_NonCollectionEnumerable_CreatesFile()
+	{
+		// Arrange
+		var collection = CreateNonCollectionPeople(3);
+		var tempDir = new DirectoryInfo(this.OutputDirectory);
+
+		// Act
+		var filePath = this.SaveToFile(collection, p => true, tempDir, "TestMethod");
+
+		// Assert
+		Assert.IsTrue(File.Exists(filePath));
+		Assert.StartsWith(tempDir.FullName, filePath);
 		var lines = File.ReadAllLines(filePath);
 		Assert.HasCount(3, lines);
 	}
@@ -902,6 +1071,9 @@ public class UnitTesterTests : UnitTester
 		Assert.StartsWith(tempDir.FullName, savedFilePath);
 		Assert.AreEqual(content, File.ReadAllText(savedFilePath));
 	}
+
+	private static IEnumerable<Person> CreateNonCollectionPeople(int count) =>
+		RandomData.GeneratePersonRefCollection(count).Where(static person => person is not null);
 
 	private static string CreateTempDirectory()
 	{
