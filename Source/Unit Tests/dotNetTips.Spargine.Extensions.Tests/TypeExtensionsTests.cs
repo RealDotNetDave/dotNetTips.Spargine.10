@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="TypeExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -170,13 +170,13 @@ public class TypeExtensionsTests
 	[TestMethod]
 	public void GetGenericArgumentsTest()
 	{
-		var result1 = typeof(List<string>).GetGenericArguments();
+		var result1 = TypeExtensions.GetGenericArguments(typeof(List<string>));
 
 		Assert.IsNotNull(result1);
 		Assert.AreEqual(1, result1.Length);
 		Assert.AreEqual(typeof(string), result1[0]);
 
-		var result2 = typeof(string).GetGenericArguments();
+		var result2 = TypeExtensions.GetGenericArguments(typeof(string));
 
 		Assert.IsNotNull(result2);
 		Assert.AreEqual(0, result2.Length);
@@ -323,11 +323,11 @@ public class TypeExtensionsTests
 	[TestMethod]
 	public void IsAssignableToTest()
 	{
-		var result1 = typeof(string).IsAssignableTo(typeof(object));
+		var result1 = TypeExtensions.IsAssignableTo(typeof(string), typeof(object));
 
 		Assert.IsTrue(result1);
 
-		var result2 = typeof(object).IsAssignableTo(typeof(string));
+		var result2 = TypeExtensions.IsAssignableTo(typeof(object), typeof(string));
 
 		Assert.IsFalse(result2);
 	}

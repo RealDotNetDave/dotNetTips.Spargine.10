@@ -4,7 +4,7 @@
 // Created          : 05-11-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 10-03-2026
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="StringBuilderExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -72,69 +72,6 @@ public static class StringBuilderExtensions
 				_ = sb.Append(value, lastSpecialIndex, value.Length - lastSpecialIndex);
 				break;
 			}
-		}
-	}
-
-	/// <summary>
-	/// Core loop that iterates <paramref name="values"/>, invokes <paramref name="action"/> for
-	/// each element, appends <paramref name="separator"/> after each, then trims the trailing separator.
-	/// </summary>
-	/// <typeparam name="T">Element type.</typeparam>
-	/// <param name="sb">The target <c>StringBuilder</c>.</param>
-	/// <param name="values">The sequence of values to append.</param>
-	/// <param name="separator">The separator to append between values.</param>
-	/// <param name="action">The action to invoke for each value.</param>
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-#pragma warning disable IDE0051 // Remove unused private members - called from C# 14 extension block methods
-	private static void AppendSeparatedValues<T>(StringBuilder sb, IEnumerable<T> values, string separator, Action<T> action)
-#pragma warning restore IDE0051
-	{
-		var appended = false;
-
-		foreach (var value in values)
-		{
-			action(value);
-			_ = sb.Append(separator);
-			appended = true;
-		}
-
-		if (appended)
-		{
-			sb.Length -= separator.Length;
-		}
-	}
-
-	/// <summary>
-	/// Core loop that iterates <paramref name="values"/>, invokes <paramref name="action"/> for
-	/// each element together with <paramref name="param1"/> and <paramref name="param2"/>, appends
-	/// <paramref name="separator"/> after each, then trims the trailing separator.
-	/// </summary>
-	/// <typeparam name="T">Element type.</typeparam>
-	/// <typeparam name="TParam1">Type of the first additional parameter.</typeparam>
-	/// <typeparam name="TParam2">Type of the second additional parameter.</typeparam>
-	/// <param name="sb">The target <c>StringBuilder</c>.</param>
-	/// <param name="values">The sequence of values to append.</param>
-	/// <param name="separator">The separator to append between values.</param>
-	/// <param name="param1">The first additional parameter passed to <paramref name="action"/>.</param>
-	/// <param name="param2">The second additional parameter passed to <paramref name="action"/>.</param>
-	/// <param name="action">The action to invoke for each value and the additional parameters.</param>
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-#pragma warning disable IDE0051 // Remove unused private members - called from C# 14 extension block methods
-	private static void AppendSeparatedValues<T, TParam1, TParam2>(StringBuilder sb, IEnumerable<T> values, string separator, TParam1 param1, TParam2 param2, Action<StringBuilder, T, TParam1, TParam2> action)
-#pragma warning restore IDE0051
-	{
-		var appended = false;
-
-		foreach (var value in values)
-		{
-			action(sb, value, param1, param2);
-			_ = sb.Append(separator);
-			appended = true;
-		}
-
-		if (appended)
-		{
-			sb.Length -= separator.Length;
 		}
 	}
 

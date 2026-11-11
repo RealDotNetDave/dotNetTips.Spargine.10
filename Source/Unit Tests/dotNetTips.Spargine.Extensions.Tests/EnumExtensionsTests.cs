@@ -4,7 +4,7 @@
 // Created          : 12-17-2020
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 04-05-2026
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="EnumExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -12,11 +12,10 @@
 // <summary></summary>
 // ***********************************************************************
 using System;
+using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.Serialization;
-using System.Threading.Tasks;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -29,7 +28,7 @@ public class EnumExtensionsTests
 
 	private enum TestDisplayEnum
 	{
-		[System.ComponentModel.DataAnnotations.Display(Name = "First Option")]
+		[Display(Name = "First Option")]
 		FirstOption = 1,
 		SecondOption = 2
 	}
@@ -52,12 +51,30 @@ public class EnumExtensionsTests
 	}
 
 	[TestMethod]
+	public void FlagCount_WithAllFlags_ReturnsThree()
+	{
+		var value = TestFlagsEnum.All;
+		var count = value.FlagCount;
+
+		Assert.AreEqual(3, count);
+	}
+
+	[TestMethod]
 	public void FlagCount_WithFlagsEnum_ReturnsCorrectCount()
 	{
 		var value = TestFlagsEnum.Read | TestFlagsEnum.Write;
 		var count = value.FlagCount;
 
 		Assert.AreEqual(2, count);
+	}
+
+	[TestMethod]
+	public void FlagCount_WithNoneFlag_ReturnsZero()
+	{
+		var value = TestFlagsEnum.None;
+		var count = value.FlagCount;
+
+		Assert.AreEqual(0, count);
 	}
 
 	[TestMethod]
@@ -79,21 +96,12 @@ public class EnumExtensionsTests
 	}
 
 	[TestMethod]
-	public void FlagCount_WithNoneFlag_ReturnsZero()
+	public void GetAttribute_UndefinedEnumValue_ReturnsNull()
 	{
-		var value = TestFlagsEnum.None;
-		var count = value.FlagCount;
+		var value = (TestEnum)99;
+		var attribute = value.GetAttribute<EnumMemberAttribute>();
 
-		Assert.AreEqual(0, count);
-	}
-
-	[TestMethod]
-	public void FlagCount_WithAllFlags_ReturnsThree()
-	{
-		var value = TestFlagsEnum.All;
-		var count = value.FlagCount;
-
-		Assert.AreEqual(3, count);
+		Assert.IsNull(attribute);
 	}
 
 	[TestMethod]
@@ -113,6 +121,24 @@ public class EnumExtensionsTests
 		var attribute = value.GetAttribute<EnumMemberAttribute>();
 
 		Assert.IsNull(attribute);
+	}
+
+	[TestMethod]
+	public void GetDescription_NonGenericEnum_ReturnsAttributeValue()
+	{
+		Enum value = TestEnum.WithDescription;
+		var description = value.GetDescription();
+
+		Assert.AreEqual("Custom Description", description);
+	}
+
+	[TestMethod]
+	public void GetDescription_NonGenericEnumWithoutAttribute_ReturnsName()
+	{
+		Enum value = TestEnum.WithoutDescription;
+		var description = value.GetDescription();
+
+		Assert.AreEqual("WithoutDescription", description);
 	}
 
 	[TestMethod]
@@ -162,6 +188,17 @@ public class EnumExtensionsTests
 	}
 
 	[TestMethod]
+	public void GetItems_NonGenericEnum_ReturnsAllEnumValues()
+	{
+		Enum value = TestEnum.WithDescription;
+		var items = value.GetItems();
+
+		Assert.HasCount(2, items);
+		Assert.AreEqual(("WithDescription", 0), items[0]);
+		Assert.AreEqual(("WithoutDescription", 1), items[1]);
+	}
+
+	[TestMethod]
 	public void GetItems_ReturnsAllEnumValues()
 	{
 		var items = TestEnum.WithDescription.GetItems();
@@ -200,20 +237,20 @@ public class EnumExtensionsTests
 	}
 
 	[TestMethod]
-	public void GetSetFlags_WithNonFlagsEnum_ThrowsArgumentException()
-	{
-		var value = TestEnum.WithDescription;
-
-		Assert.ThrowsExactly<ArgumentException>(() => value.GetSetFlags());
-	}
-
-	[TestMethod]
 	public void GetSetFlags_WithNoneFlag_ReturnsEmptyCollection()
 	{
 		var value = TestFlagsEnum.None;
 		var flags = value.GetSetFlags();
 
 		Assert.IsEmpty(flags);
+	}
+
+	[TestMethod]
+	public void GetSetFlags_WithNonFlagsEnum_ThrowsArgumentException()
+	{
+		var value = TestEnum.WithDescription;
+
+		Assert.ThrowsExactly<ArgumentException>(() => value.GetSetFlags());
 	}
 
 	[TestMethod]
@@ -245,6 +282,15 @@ public class EnumExtensionsTests
 	}
 
 	[TestMethod]
+	public void Next_UndefinedValue_ReturnsFirstEnumValue()
+	{
+		Enum value = (TestEnum)99;
+		var next = value.Next();
+
+		Assert.AreEqual(TestEnum.WithDescription, next);
+	}
+
+	[TestMethod]
 	public void ParseTest_True()
 	{
 		var result = "Canceled".Parse<TaskStatus>();
@@ -270,6 +316,15 @@ public class EnumExtensionsTests
 		var previous = value.Previous();
 
 		Assert.AreEqual(TestEnum.WithDescription, previous);
+	}
+
+	[TestMethod]
+	public void Previous_UndefinedValue_ReturnsLastEnumValue()
+	{
+		Enum value = (TestEnum)99;
+		var previous = value.Previous();
+
+		Assert.AreEqual(TestEnum.WithoutDescription, previous);
 	}
 
 	[TestMethod]

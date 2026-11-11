@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="StringBuilderExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -13,6 +13,7 @@
 // ***********************************************************************
 
 using System;
+using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
@@ -76,6 +77,14 @@ public sealed class StringBuilderExtensionsTests
 		var expectedSuffix = includeComma ? ControlChars.DefaultSeparator : string.Empty;
 
 		Assert.AreEqual($"{key}={expectedValue}{expectedSuffix}", result);
+	}
+
+	[TestMethod]
+	public void AppendKeyValueEmptyKey_ThrowsArgumentNullException()
+	{
+		var sb = new StringBuilder();
+
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => sb.AppendKeyValue(string.Empty, "TestValue"));
 	}
 
 	[TestMethod]
@@ -192,6 +201,17 @@ public sealed class StringBuilderExtensionsTests
 	}
 
 	[TestMethod]
+	public void AppendValues_ReadOnlyCollectionEmpty_LeavesBuilderUnchanged()
+	{
+		var sb = new StringBuilder();
+		var values = new ReadOnlyCollection<string>(Array.Empty<string>());
+
+		sb.AppendValues(", ", values);
+
+		Assert.AreEqual(0, sb.Length);
+	}
+
+	[TestMethod]
 	public void AppendValuesEmptyCollectionStringTest()
 	{
 		var sb = new StringBuilder();
@@ -211,6 +231,48 @@ public sealed class StringBuilderExtensionsTests
 		sb.AppendValues(", ", emptyValues, (value) => sb.Append(value));
 
 		Assert.AreEqual(0, sb.Length, "StringBuilder should remain empty for an empty collection.");
+	}
+
+	[TestMethod]
+	public void AppendValuesGenericEmptyNonCollectionEnumerable_LeavesBuilderUnchanged()
+	{
+		var sb = new StringBuilder();
+
+		sb.AppendValues(", ", GetValues(), value => sb.Append(value));
+
+		Assert.AreEqual(0, sb.Length);
+
+		static IEnumerable<int> GetValues()
+		{
+			yield break;
+		}
+	}
+
+	[TestMethod]
+	public void AppendValuesGenericNonCollectionEnumerable_AppendsJoinedValues()
+	{
+		var sb = new StringBuilder();
+
+		sb.AppendValues(", ", GetValues(), value => sb.Append(value));
+
+		Assert.AreEqual("1, 2", sb.ToString());
+
+		static IEnumerable<int> GetValues()
+		{
+			yield return 1;
+			yield return 2;
+		}
+	}
+
+	[TestMethod]
+	public void AppendValuesGenericNonEmptyCollection_AppendsJoinedValues()
+	{
+		var sb = new StringBuilder();
+		var values = new List<int> { 1, 2 };
+
+		sb.AppendValues(", ", values, value => sb.Append(value));
+
+		Assert.AreEqual("1, 2", sb.ToString());
 	}
 
 	[TestMethod]
@@ -260,6 +322,17 @@ public sealed class StringBuilderExtensionsTests
 	}
 
 	[TestMethod]
+	public void AppendValuesNonCollectionEnumerable_AppendsJoinedValues()
+	{
+		var sb = new StringBuilder();
+		var values = Enumerable.Range(1, 2).Select(static value => value.ToString());
+
+		sb.AppendValues(", ", values);
+
+		Assert.AreEqual("1, 2", sb.ToString());
+	}
+
+	[TestMethod]
 	public void AppendValuesNullValuesStringTest()
 	{
 		var sb = new StringBuilder();
@@ -292,6 +365,48 @@ public sealed class StringBuilderExtensionsTests
 		});
 
 		Assert.AreEqual(0, sb.Length, "StringBuilder should remain empty for an empty collection.");
+	}
+
+	[TestMethod]
+	public void AppendValuesWithParamEmptyNonCollectionEnumerable_LeavesBuilderUnchanged()
+	{
+		var sb = new StringBuilder();
+
+		sb.AppendValues(", ", GetValues(), "format", (value, format) => sb.Append(value));
+
+		Assert.AreEqual(0, sb.Length);
+
+		static IEnumerable<int> GetValues()
+		{
+			yield break;
+		}
+	}
+
+	[TestMethod]
+	public void AppendValuesWithParamNonCollectionEnumerable_AppendsJoinedValues()
+	{
+		var sb = new StringBuilder();
+
+		sb.AppendValues(", ", GetValues(), "format", (value, format) => sb.Append(value));
+
+		Assert.AreEqual("1, 2", sb.ToString());
+
+		static IEnumerable<int> GetValues()
+		{
+			yield return 1;
+			yield return 2;
+		}
+	}
+
+	[TestMethod]
+	public void AppendValuesWithParamNonEmptyCollection_AppendsJoinedValues()
+	{
+		var sb = new StringBuilder();
+		var values = new List<int> { 1, 2 };
+
+		sb.AppendValues(", ", values, "format", (value, format) => sb.Append(value));
+
+		Assert.AreEqual("1, 2", sb.ToString());
 	}
 
 	[TestMethod]
@@ -374,6 +489,21 @@ public sealed class StringBuilderExtensionsTests
 	}
 
 	[TestMethod]
+	public void AppendValuesWithTwoParamsEmptyNonCollectionEnumerable_LeavesBuilderUnchanged()
+	{
+		var sb = new StringBuilder();
+
+		sb.AppendValues(", ", GetValues(), "param1", "param2", (builder, value, param1, param2) => builder.Append(value));
+
+		Assert.AreEqual(0, sb.Length);
+
+		static IEnumerable<int> GetValues()
+		{
+			yield break;
+		}
+	}
+
+	[TestMethod]
 	public void AppendValuesWithTwoParamsEmptyValuesTest()
 	{
 		var sb = new StringBuilder();
@@ -396,6 +526,33 @@ public sealed class StringBuilderExtensionsTests
 		});
 
 		Assert.AreEqual(0, pool.Length, "StringBuilder should remain empty for an empty input collection in the pool instance.");
+	}
+
+	[TestMethod]
+	public void AppendValuesWithTwoParamsNonCollectionEnumerable_AppendsJoinedValues()
+	{
+		var sb = new StringBuilder();
+
+		sb.AppendValues(", ", GetValues(), "param1", "param2", (builder, value, param1, param2) => builder.Append(value));
+
+		Assert.AreEqual("1, 2", sb.ToString());
+
+		static IEnumerable<int> GetValues()
+		{
+			yield return 1;
+			yield return 2;
+		}
+	}
+
+	[TestMethod]
+	public void AppendValuesWithTwoParamsNonEmptyCollection_AppendsJoinedValues()
+	{
+		var sb = new StringBuilder();
+		var values = new List<int> { 1, 2 };
+
+		sb.AppendValues(", ", values, "param1", "param2", (builder, value, param1, param2) => builder.Append(value));
+
+		Assert.AreEqual("1, 2", sb.ToString());
 	}
 
 	[TestMethod]
