@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 04-05-2026
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 04-27-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="DataContextExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -13,17 +13,11 @@
 // ***********************************************************************
 
 using System;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq.Expressions;
-using System.Threading;
-using System.Threading.Tasks;
 using LinqToDB;
-using LinqToDB.Async;
 using LinqToDB.DataProvider.SQLite;
 using LinqToDB.Mapping;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -63,6 +57,26 @@ public class DataContextExtensionsTests
 	}
 
 	[TestMethod]
+	public async Task DeleteCollectionAsync_NonCollectionEnumerable_ReturnsDeletedCount()
+	{
+		// Arrange
+		using var context = CreateContextWithTable<TestDbEntity>();
+		var entities = new[]
+		{
+			new TestDbEntity { Id = 1, Name = "First" },
+			new TestDbEntity { Id = 2, Name = "Second" }
+		};
+		_ = await context.InsertCollectionAsync(entities).ConfigureAwait(false);
+
+		// Act
+		var result = await context.DeleteCollectionAsync(EnumerateEntities(entities)).ConfigureAwait(false);
+
+		// Assert
+		Assert.AreEqual(2, result);
+		Assert.AreEqual(0, await context.GetRecordCountAsync<TestDbEntity>().ConfigureAwait(false));
+	}
+
+	[TestMethod]
 	public async Task DeleteCollectionAsync_NullContext_ThrowsArgumentNullException()
 	{
 		// Arrange
@@ -84,6 +98,54 @@ public class DataContextExtensionsTests
 		// Act & Assert
 		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
 			() => context.DeleteCollectionAsync(entities)).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	public async Task DeleteCollectionAsync_ValidEntities_ReturnsDeletedCount()
+	{
+		// Arrange
+		using var context = CreateContextWithTable<TestDbEntity>();
+		var entity = new TestDbEntity { Id = 1, Name = "ToDelete" };
+		_ = await context.InsertAsync(entity).ConfigureAwait(false);
+
+		// Act
+		var result = await context.DeleteCollectionAsync(new[] { entity }).ConfigureAwait(false);
+
+		// Assert
+		Assert.AreEqual(1, result);
+	}
+
+	[TestMethod]
+	public async Task ExecuteInTransactionAsync_ActionExecutesSuccessfully_CommitsTransaction()
+	{
+		// Arrange
+		using var context = CreateContextWithTable<TestDbEntity>();
+
+		// Act
+		await context.ExecuteInTransactionAsync(async (ctx, ct) =>
+		{
+			_ = await ctx.InsertAsync(new TestDbEntity { Id = 1, Name = "Committed" }, token: ct).ConfigureAwait(false);
+		}).ConfigureAwait(false);
+
+		// Assert
+		Assert.AreEqual(1, await context.GetRecordCountAsync<TestDbEntity>().ConfigureAwait(false));
+	}
+
+	[TestMethod]
+	public async Task ExecuteInTransactionAsync_ActionThrows_RollsBackTransaction()
+	{
+		// Arrange
+		using var context = CreateContextWithTable<TestDbEntity>();
+
+		// Act & Assert
+		_ = await Assert.ThrowsExactlyAsync<InvalidOperationException>(
+			async () => await context.ExecuteInTransactionAsync(async (ctx, ct) =>
+			{
+				_ = await ctx.InsertAsync(new TestDbEntity { Id = 1, Name = "RolledBack" }, token: ct).ConfigureAwait(false);
+				throw new InvalidOperationException("test error");
+			}).ConfigureAwait(false)).ConfigureAwait(false);
+
+		Assert.AreEqual(0, await context.GetRecordCountAsync<TestDbEntity>().ConfigureAwait(false));
 	}
 
 	[TestMethod]
@@ -111,6 +173,19 @@ public class DataContextExtensionsTests
 	}
 
 	[TestMethod]
+	public async Task GetRecordCountAsync_EmptyTable_ReturnsZero()
+	{
+		// Arrange
+		using var context = CreateContextWithTable<TestDbEntity>();
+
+		// Act
+		var result = await context.GetRecordCountAsync<TestDbEntity>().ConfigureAwait(false);
+
+		// Assert
+		Assert.AreEqual(0, result);
+	}
+
+	[TestMethod]
 	public async Task GetRecordCountAsync_NullContext_ThrowsArgumentNullException()
 	{
 		// Arrange
@@ -119,6 +194,21 @@ public class DataContextExtensionsTests
 		// Act & Assert
 		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
 			() => context.GetRecordCountAsync<object>()).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	public async Task GetRecordCountAsync_WithRecords_ReturnsCorrectCount()
+	{
+		// Arrange
+		using var context = CreateContextWithTable<TestDbEntity>();
+		_ = await context.InsertAsync(new TestDbEntity { Id = 1, Name = "A" }).ConfigureAwait(false);
+		_ = await context.InsertAsync(new TestDbEntity { Id = 2, Name = "B" }).ConfigureAwait(false);
+
+		// Act
+		var result = await context.GetRecordCountAsync<TestDbEntity>().ConfigureAwait(false);
+
+		// Assert
+		Assert.AreEqual(2, result);
 	}
 
 	[TestMethod]
@@ -143,227 +233,6 @@ public class DataContextExtensionsTests
 		// Act & Assert
 		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
 			() => context.GetRecordCountAsync(predicate)).ConfigureAwait(false);
-	}
-
-	[TestMethod]
-	public void GetTrackedObjects_NullContext_ThrowsArgumentNullException()
-	{
-		// Arrange
-		DataContext context = null;
-
-		// Act & Assert
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => context.GetTrackedObjects<object>());
-	}
-
-	[TestMethod]
-	public async Task HasRecordsAsync_NullContext_ThrowsArgumentNullException()
-	{
-		// Arrange
-		DataContext context = null;
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
-			() => context.HasRecordsAsync<object>()).ConfigureAwait(false);
-	}
-
-	[TestMethod]
-	public async Task HasRecordsAsyncWithPredicate_NullContext_ThrowsArgumentNullException()
-	{
-		// Arrange
-		DataContext context = null;
-		Expression<Func<object, bool>> predicate = _ => true;
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
-			() => context.HasRecordsAsync(predicate)).ConfigureAwait(false);
-	}
-
-	[TestMethod]
-	public async Task HasRecordsAsyncWithPredicate_NullPredicate_ThrowsArgumentNullException()
-	{
-		// Arrange
-		using var context = CreateTestContext();
-		Expression<Func<object, bool>> predicate = null;
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
-			() => context.HasRecordsAsync(predicate)).ConfigureAwait(false);
-	}
-
-	[TestMethod]
-	public async Task InsertCollectionAsync_CancellationRequested_ThrowsOperationCanceledException()
-	{
-		// Arrange
-		using var context = CreateTestContext();
-		var entities = new[] { new object() };
-		using var cts = new CancellationTokenSource();
-		cts.Cancel();
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<OperationCanceledException>(
-			() => context.InsertCollectionAsync(entities, cts.Token)).ConfigureAwait(false);
-	}
-
-	[TestMethod]
-	public async Task InsertCollectionAsync_EmptyCollection_ReturnsZero()
-	{
-		// Arrange
-		using var context = CreateTestContext();
-		var entities = Array.Empty<object>();
-
-		// Act
-		var result = await context.InsertCollectionAsync(entities).ConfigureAwait(false);
-
-		// Assert
-		Assert.AreEqual(0, result);
-	}
-
-	[TestMethod]
-	public async Task InsertCollectionAsync_NullContext_ThrowsArgumentNullException()
-	{
-		// Arrange
-		DataContext context = null;
-		var entities = new[] { new object() };
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
-			() => context.InsertCollectionAsync(entities)).ConfigureAwait(false);
-	}
-
-	[TestMethod]
-	public async Task InsertCollectionAsync_NullEntities_ThrowsArgumentNullException()
-	{
-		// Arrange
-		using var context = CreateTestContext();
-		IEnumerable<object> entities = null;
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
-			() => context.InsertCollectionAsync(entities)).ConfigureAwait(false);
-	}
-
-	[TestMethod]
-	public async Task UpsertCollectionAsync_CancellationRequested_ThrowsOperationCanceledException()
-	{
-		// Arrange
-		using var context = CreateTestContext();
-		var entities = new[] { new object() };
-		using var cts = new CancellationTokenSource();
-		cts.Cancel();
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<OperationCanceledException>(
-			() => context.UpsertCollectionAsync(entities, cts.Token)).ConfigureAwait(false);
-	}
-
-	[TestMethod]
-	public async Task UpsertCollectionAsync_EmptyCollection_ReturnsZero()
-	{
-		// Arrange
-		using var context = CreateTestContext();
-		var entities = Array.Empty<object>();
-
-		// Act
-		var result = await context.UpsertCollectionAsync(entities).ConfigureAwait(false);
-
-		// Assert
-		Assert.AreEqual(0, result);
-	}
-
-	[TestMethod]
-	public async Task UpsertCollectionAsync_NullContext_ThrowsArgumentNullException()
-	{
-		// Arrange
-		DataContext context = null;
-		var entities = new[] { new object() };
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
-			() => context.UpsertCollectionAsync(entities)).ConfigureAwait(false);
-	}
-
-	[TestMethod]
-	public async Task UpsertCollectionAsync_NullEntities_ThrowsArgumentNullException()
-	{
-		// Arrange
-		using var context = CreateTestContext();
-		IEnumerable<object> entities = null;
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
-			() => context.UpsertCollectionAsync(entities)).ConfigureAwait(false);
-	}
-
-	[TestMethod]
-	public async Task DeleteCollectionAsync_ValidEntities_ReturnsDeletedCount()
-	{
-		// Arrange
-		using var context = CreateContextWithTable<TestDbEntity>();
-		var entity = new TestDbEntity { Id = 1, Name = "ToDelete" };
-		_ = await context.InsertAsync(entity).ConfigureAwait(false);
-
-		// Act
-		var result = await context.DeleteCollectionAsync(new[] { entity }).ConfigureAwait(false);
-
-		// Assert
-		Assert.AreEqual(1, result);
-	}
-
-	[TestMethod]
-	public async Task ExecuteInTransactionAsync_ActionExecutesSuccessfully_DoesNotThrow()
-	{
-		// Arrange
-		using var context = CreateTestContext();
-		var executed = false;
-
-		// Act
-		await context.ExecuteInTransactionAsync(async (ctx, ct) =>
-		{
-			executed = true;
-			await Task.CompletedTask.ConfigureAwait(false);
-		}).ConfigureAwait(false);
-
-		// Assert
-		Assert.IsTrue(executed);
-	}
-
-	[TestMethod]
-	public async Task ExecuteInTransactionAsync_ActionThrows_RethrowsException()
-	{
-		// Arrange
-		using var context = CreateTestContext();
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<InvalidOperationException>(
-			() => context.ExecuteInTransactionAsync((ctx, ct) => throw new InvalidOperationException("test error"))).ConfigureAwait(false);
-	}
-
-	[TestMethod]
-	public async Task GetRecordCountAsync_EmptyTable_ReturnsZero()
-	{
-		// Arrange
-		using var context = CreateContextWithTable<TestDbEntity>();
-
-		// Act
-		var result = await context.GetRecordCountAsync<TestDbEntity>().ConfigureAwait(false);
-
-		// Assert
-		Assert.AreEqual(0, result);
-	}
-
-	[TestMethod]
-	public async Task GetRecordCountAsync_WithRecords_ReturnsCorrectCount()
-	{
-		// Arrange
-		using var context = CreateContextWithTable<TestDbEntity>();
-		_ = await context.InsertAsync(new TestDbEntity { Id = 1, Name = "A" }).ConfigureAwait(false);
-		_ = await context.InsertAsync(new TestDbEntity { Id = 2, Name = "B" }).ConfigureAwait(false);
-
-		// Act
-		var result = await context.GetRecordCountAsync<TestDbEntity>().ConfigureAwait(false);
-
-		// Assert
-		Assert.AreEqual(2, result);
 	}
 
 	[TestMethod]
@@ -396,6 +265,45 @@ public class DataContextExtensionsTests
 	}
 
 	[TestMethod]
+	public void GetTrackedObjects_DisposedContext_ReturnsEmptyCollection()
+	{
+		// Arrange
+		var context = CreateTestContext();
+		context.Dispose();
+
+		// Act
+		var result = context.GetTrackedObjects<object>();
+
+		// Assert
+		Assert.IsNotNull(result);
+		Assert.AreEqual(0, result.Count);
+	}
+
+	[TestMethod]
+	public void GetTrackedObjects_NullContext_ThrowsArgumentNullException()
+	{
+		// Arrange
+		DataContext context = null;
+
+		// Act & Assert
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => context.GetTrackedObjects<object>());
+	}
+
+	[TestMethod]
+	public void GetTrackedObjects_UnchangedContext_ReturnsEmptyCollection()
+	{
+		// Arrange
+		using var context = CreateTestContext();
+
+		// Act
+		var result = context.GetTrackedObjects<object>();
+
+		// Assert
+		Assert.IsNotNull(result);
+		Assert.AreEqual(0, result.Count);
+	}
+
+	[TestMethod]
 	public async Task HasRecordsAsync_EmptyTable_ReturnsFalse()
 	{
 		// Arrange
@@ -406,6 +314,17 @@ public class DataContextExtensionsTests
 
 		// Assert
 		Assert.IsFalse(result);
+	}
+
+	[TestMethod]
+	public async Task HasRecordsAsync_NullContext_ThrowsArgumentNullException()
+	{
+		// Arrange
+		DataContext context = null;
+
+		// Act & Assert
+		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
+			() => context.HasRecordsAsync<object>()).ConfigureAwait(false);
 	}
 
 	[TestMethod]
@@ -420,6 +339,30 @@ public class DataContextExtensionsTests
 
 		// Assert
 		Assert.IsTrue(result);
+	}
+
+	[TestMethod]
+	public async Task HasRecordsAsyncWithPredicate_NullContext_ThrowsArgumentNullException()
+	{
+		// Arrange
+		DataContext context = null;
+		Expression<Func<object, bool>> predicate = _ => true;
+
+		// Act & Assert
+		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
+			() => context.HasRecordsAsync(predicate)).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	public async Task HasRecordsAsyncWithPredicate_NullPredicate_ThrowsArgumentNullException()
+	{
+		// Arrange
+		using var context = CreateTestContext();
+		Expression<Func<object, bool>> predicate = null;
+
+		// Act & Assert
+		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
+			() => context.HasRecordsAsync(predicate)).ConfigureAwait(false);
 	}
 
 	[TestMethod]
@@ -451,6 +394,77 @@ public class DataContextExtensionsTests
 	}
 
 	[TestMethod]
+	public async Task InsertCollectionAsync_CancellationRequested_ThrowsOperationCanceledException()
+	{
+		// Arrange
+		using var context = CreateTestContext();
+		var entities = new[] { new object() };
+		using var cts = new CancellationTokenSource();
+		cts.Cancel();
+
+		// Act & Assert
+		_ = await Assert.ThrowsExactlyAsync<OperationCanceledException>(
+			() => context.InsertCollectionAsync(entities, cts.Token)).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	public async Task InsertCollectionAsync_EmptyCollection_ReturnsZero()
+	{
+		// Arrange
+		using var context = CreateTestContext();
+		var entities = Array.Empty<object>();
+
+		// Act
+		var result = await context.InsertCollectionAsync(entities).ConfigureAwait(false);
+
+		// Assert
+		Assert.AreEqual(0, result);
+	}
+
+	[TestMethod]
+	public async Task InsertCollectionAsync_NonCollectionEnumerable_ReturnsInsertedCount()
+	{
+		// Arrange
+		using var context = CreateContextWithTable<TestDbEntity>();
+		var entities = new[]
+		{
+			new TestDbEntity { Id = 1, Name = "First" },
+			new TestDbEntity { Id = 2, Name = "Second" }
+		};
+
+		// Act
+		var result = await context.InsertCollectionAsync(EnumerateEntities(entities)).ConfigureAwait(false);
+
+		// Assert
+		Assert.AreEqual(2, result);
+		Assert.AreEqual(2, await context.GetRecordCountAsync<TestDbEntity>().ConfigureAwait(false));
+	}
+
+	[TestMethod]
+	public async Task InsertCollectionAsync_NullContext_ThrowsArgumentNullException()
+	{
+		// Arrange
+		DataContext context = null;
+		var entities = new[] { new object() };
+
+		// Act & Assert
+		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
+			() => context.InsertCollectionAsync(entities)).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	public async Task InsertCollectionAsync_NullEntities_ThrowsArgumentNullException()
+	{
+		// Arrange
+		using var context = CreateTestContext();
+		IEnumerable<object> entities = null;
+
+		// Act & Assert
+		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
+			() => context.InsertCollectionAsync(entities)).ConfigureAwait(false);
+	}
+
+	[TestMethod]
 	public async Task InsertCollectionAsync_ValidEntities_ReturnsInsertedCount()
 	{
 		// Arrange
@@ -466,6 +480,77 @@ public class DataContextExtensionsTests
 
 		// Assert
 		Assert.AreEqual(2, result);
+	}
+
+	[TestMethod]
+	public async Task UpsertCollectionAsync_CancellationRequested_ThrowsOperationCanceledException()
+	{
+		// Arrange
+		using var context = CreateTestContext();
+		var entities = new[] { new object() };
+		using var cts = new CancellationTokenSource();
+		cts.Cancel();
+
+		// Act & Assert
+		_ = await Assert.ThrowsExactlyAsync<OperationCanceledException>(
+			() => context.UpsertCollectionAsync(entities, cts.Token)).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	public async Task UpsertCollectionAsync_EmptyCollection_ReturnsZero()
+	{
+		// Arrange
+		using var context = CreateTestContext();
+		var entities = Array.Empty<object>();
+
+		// Act
+		var result = await context.UpsertCollectionAsync(entities).ConfigureAwait(false);
+
+		// Assert
+		Assert.AreEqual(0, result);
+	}
+
+	[TestMethod]
+	public async Task UpsertCollectionAsync_NonCollectionEnumerable_ReturnsUpsertedCount()
+	{
+		// Arrange
+		using var context = CreateContextWithTable<TestDbEntity>();
+		var entities = new[]
+		{
+			new TestDbEntity { Id = 1, Name = "First" },
+			new TestDbEntity { Id = 2, Name = "Second" }
+		};
+
+		// Act
+		var result = await context.UpsertCollectionAsync(EnumerateEntities(entities)).ConfigureAwait(false);
+
+		// Assert
+		Assert.AreEqual(2, result);
+		Assert.AreEqual(2, await context.GetRecordCountAsync<TestDbEntity>().ConfigureAwait(false));
+	}
+
+	[TestMethod]
+	public async Task UpsertCollectionAsync_NullContext_ThrowsArgumentNullException()
+	{
+		// Arrange
+		DataContext context = null;
+		var entities = new[] { new object() };
+
+		// Act & Assert
+		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
+			() => context.UpsertCollectionAsync(entities)).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	public async Task UpsertCollectionAsync_NullEntities_ThrowsArgumentNullException()
+	{
+		// Arrange
+		using var context = CreateTestContext();
+		IEnumerable<object> entities = null;
+
+		// Act & Assert
+		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(
+			() => context.UpsertCollectionAsync(entities)).ConfigureAwait(false);
 	}
 
 	[TestMethod]
@@ -486,8 +571,6 @@ public class DataContextExtensionsTests
 		Assert.AreEqual(2, result);
 	}
 
-	private static DataContext CreateTestContext() => new(new DataOptions().UseSQLite("Data Source=:memory:", SQLiteProvider.Microsoft));
-
 	private static DataContext CreateContextWithTable<T>() where T : class
 	{
 		// Use a unique file-based SQLite DB so all DataContext connections share the same schema.
@@ -498,18 +581,30 @@ public class DataContextExtensionsTests
 		return ctx;
 	}
 
+	private static DataContext CreateTestContext() => new(new DataOptions().UseSQLite("Data Source=:memory:", SQLiteProvider.Microsoft));
+
+	private static IEnumerable<T> EnumerateEntities<T>(IEnumerable<T> entities)
+	{
+		foreach (var entity in entities)
+		{
+			yield return entity;
+		}
+	}
+
 	private sealed class TempFileDataContext : DataContext
 	{
 		private readonly string _dbPath;
 
-		public TempFileDataContext(DataOptions options, string dbPath) : base(options) => _dbPath = dbPath;
+		public TempFileDataContext(DataOptions options, string dbPath) : base(options) => this._dbPath = dbPath;
 
 		protected override void Dispose(bool disposing)
 		{
 			base.Dispose(disposing);
-			if (disposing && File.Exists(_dbPath))
+			if (disposing && File.Exists(this._dbPath))
 			{
-				try { File.Delete(_dbPath); } catch { /* ignore cleanup errors */ }
+				try
+				{ File.Delete(this._dbPath); }
+				catch { /* ignore cleanup errors */ }
 			}
 		}
 	}

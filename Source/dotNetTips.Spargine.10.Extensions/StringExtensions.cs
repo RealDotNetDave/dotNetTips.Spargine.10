@@ -815,7 +815,7 @@ public static class StringExtensions
 			return false;
 		}
 
-		// SUGGESTIONS FROM COPILOT SLOWER
+		// SUGGESTION FROM COPILOT SLOWER
 		// Compute trimmed length without allocating a new string
 		return ComputeTrimmedLength(input.AsSpan()) == length;
 	}
@@ -914,7 +914,7 @@ public static class StringExtensions
 			return false;
 		}
 
-		// SUGGESTIONS FROM COPILOT SLOWER
+		// SUGGESTION FROM COPILOT SLOWER
 		foreach (var inputItem in input)
 		{
 			if (!inputItem.IsAsciiWhitespace)
@@ -1422,7 +1422,7 @@ public static class StringExtensions
 	[Information(nameof(StartsWithOrdinal), author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static bool StartsWithOrdinal([DisallowNull] this string input, string inputToCompare)
 	{
-		// SUGGESTIONS FROM COPILOT SLOWER
+		// SUGGESTION FROM COPILOT SLOWER
 		return input?.StartsWith(inputToCompare, StringComparison.Ordinal) ?? false;
 	}
 

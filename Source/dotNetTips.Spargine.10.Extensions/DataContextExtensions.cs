@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 10-08-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 10-02-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="DataContextExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -44,7 +44,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// Note: <c>GetTrackedObjects</c> uses reflection to access internal LinqToDB fields and may be subject
 /// to change in future versions of the library.
 /// </remarks>
-[Information(Status = Status.Available)]
+[Information(Status = Status.NeedsDocumentation)]
 public static class DataContextExtensions
 {
 	/// <summary>
@@ -163,13 +163,13 @@ public static class DataContextExtensions
 	/// <typeparam name="T">Generic type parameter.</typeparam>
 	/// <param name="context">The context.</param>
 	/// <returns>ReadOnlyCollection&lt;Tuple&lt;T, T&gt;&gt;.</returns>
+	/// <remarks>Returns an empty collection when tracking has not been initialized for the context.</remarks>
 	/// <exception cref="ArgumentNullException">context</exception>
 	[RequiresDynamicCode("Uses the dynamic feature, which requires runtime code generation.")]
 	[Pure]
 	[return: NotNull]
-	[RequiresUnreferencedCode(
-	"Uses reflection to access non-public LinqToDB DataContext tracking fields. This is not reliable in trimmed apps and may break across LinqToDB versions.")]
-	[Information(nameof(GetTrackedObjects), author: "David McCarter", createdOn: "10/8/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[RequiresUnreferencedCode("Uses reflection to access non-public LinqToDB DataContext tracking fields. This is not reliable in trimmed apps and may break across LinqToDB versions.")]
+	[Information(nameof(GetTrackedObjects), author: "David McCarter", createdOn: "10/8/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 	public static ReadOnlyCollection<Tuple<T, T>> GetTrackedObjects<T>([DisallowNull] this DataContext context)
 	{
 		context = context.ArgumentNotNull();
@@ -181,9 +181,20 @@ public static class DataContextExtensions
 		const BindingFlags Bindings = BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.GetField;
 
 		var services = dcType.GetField("services", Bindings)?.GetValue(context);
+		if (services is null)
+		{
+			return result.AsReadOnly();
+		}
+
 #pragma warning disable IL2070 // GetType() returns Type without DynamicallyAccessedMembers — method marked RequiresUnreferencedCode
-		var tracker = services!.GetType().GetField("tracker", Bindings)?.GetValue(services);
-		var trackerItems = (IDictionary)tracker?.GetType().GetField("items", Bindings)?.GetValue(tracker)!;
+		var tracker = services.GetType().GetField("tracker", Bindings)?.GetValue(services);
+
+		if (tracker is null)
+		{
+			return result.AsReadOnly();
+		}
+
+		var trackerItems = (IDictionary)tracker.GetType().GetField("items", Bindings)?.GetValue(tracker)!;
 #pragma warning restore IL2070
 
 		// iterate through each update in context, adding only those that are of type T to the method's result variable

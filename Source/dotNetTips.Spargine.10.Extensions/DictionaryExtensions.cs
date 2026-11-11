@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-21-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 10-02-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="DictionaryExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -255,7 +255,7 @@ public static class DictionaryExtensions
 	[Pure]
 	[return: NotNull]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(GetOrAdd), author: "Copilot Agent", createdOn: "07-08-2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+	[Information(nameof(GetOrAdd), author: "Copilot Agent", createdOn: "07-08-2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 	public static TValue GetOrAdd<TKey, TValue>([DisallowNull] this IDictionary<TKey, TValue> collection, [DisallowNull] TKey key, [DisallowNull] Func<TKey, TValue> valueFactory)
 	where TKey : notnull
 	where TValue : notnull
@@ -266,14 +266,13 @@ public static class DictionaryExtensions
 
 		if (collection is Dictionary<TKey, TValue> dictionary)
 		{
-			ref var entry = ref CollectionsMarshal.GetValueRefOrAddDefault(dictionary, key, out var exists);
-			if (exists)
+			if (dictionary.TryGetValue(key, out var dictionaryValue))
 			{
-				return entry!;
+				return dictionaryValue;
 			}
 
 			var createdValue = valueFactory(key).ArgumentNotNull();
-			entry = createdValue;
+			dictionary.Add(key, createdValue);
 			return createdValue;
 		}
 

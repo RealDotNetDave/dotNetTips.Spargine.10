@@ -4,7 +4,7 @@
 // Created          : 12-17-2020
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 04-05-2026
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="DateTimeExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -13,6 +13,7 @@
 // ***********************************************************************
 using System;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Devices;
 
@@ -47,6 +48,18 @@ public class DateTimeExtensionsTests
 		var result = value.Clamp(minimum, maximum);
 
 		Assert.AreEqual(minimum, result);
+	}
+
+	[TestMethod]
+	public void DateTimeClamp_ValueWithinRange_ReturnsValue()
+	{
+		var value = new DateTime(2026, 1, 15);
+		var minimum = new DateTime(2026, 1, 1);
+		var maximum = new DateTime(2026, 1, 31);
+
+		var result = value.Clamp(minimum, maximum);
+
+		Assert.AreEqual(value, result);
 	}
 
 	[TestMethod]
@@ -368,6 +381,16 @@ public class DateTimeExtensionsTests
 	}
 
 	[TestMethod]
+	public void GetLastDayOfWeek_InputDayAfterTarget_ReturnsPreviousOccurrence()
+	{
+		var monday = new DateTimeOffset(2024, 1, 8, 0, 0, 0, TimeSpan.Zero);
+
+		var result = monday.GetLastDayOfWeek(DayOfWeek.Friday);
+
+		Assert.AreEqual(new DateTimeOffset(2024, 1, 5, 0, 0, 0, TimeSpan.Zero), result);
+	}
+
+	[TestMethod]
 	public void GetLastDayOfWeek_InputDayLessThanOrEqualTarget_Works()
 	{
 		// Monday (DayOfWeek=1) looking for Friday (DayOfWeek=5): input <= target, hits else branch
@@ -402,6 +425,16 @@ public class DateTimeExtensionsTests
 	}
 
 	[TestMethod]
+	public void GetNextDayOfWeek_InputMatchesTarget_ReturnsNextWeek()
+	{
+		var monday = new DateTimeOffset(2024, 1, 8, 0, 0, 0, TimeSpan.Zero);
+
+		var result = monday.GetNextDayOfWeek(DayOfWeek.Monday);
+
+		Assert.AreEqual(new DateTimeOffset(2024, 1, 15, 0, 0, 0, TimeSpan.Zero), result);
+	}
+
+	[TestMethod]
 	public void GetNextDayOfWeekTest()
 	{
 		var dateTime = DateTimeOffset.Parse("1/1/2020");
@@ -410,6 +443,7 @@ public class DateTimeExtensionsTests
 
 		Assert.AreEqual(DayOfWeek.Tuesday, result.DayOfWeek);
 	}
+
 	[TestMethod]
 	public void GetWeekOfTheYear_DateOnly_CoversAllWeeks()
 	{
@@ -531,6 +565,33 @@ public class DateTimeExtensionsTests
 	}
 
 	[TestMethod]
+	public void Intersects_DateTimeRangeBeforeOtherRange_ReturnsFalse()
+	{
+		var start = new DateTime(2026, 1, 10);
+		var end = new DateTime(2026, 1, 20);
+		var offsetStart = new DateTimeOffset(2026, 1, 10, 0, 0, 0, TimeSpan.Zero);
+		var offsetEnd = new DateTimeOffset(2026, 1, 20, 0, 0, 0, TimeSpan.Zero);
+
+		var result = start.Intersects(end, new DateTime(2026, 1, 1), new DateTime(2026, 1, 9));
+		var offsetResult = offsetStart.Intersects(offsetEnd, new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero), new DateTimeOffset(2026, 1, 9, 0, 0, 0, TimeSpan.Zero));
+
+		Assert.IsFalse(result);
+		Assert.IsFalse(offsetResult);
+	}
+
+	[TestMethod]
+	public void IsInRange_AboveUpperBound_ReturnsFalse()
+	{
+		var dateTime = new DateTime(2026, 1, 2);
+		var dateTimeOffset = new DateTimeOffset(2026, 1, 2, 0, 0, 0, TimeSpan.Zero);
+		var timeSpan = TimeSpan.FromHours(2);
+
+		Assert.IsFalse(dateTime.IsInRange(new DateTime(2026, 1, 1), new DateTime(2026, 1, 1)));
+		Assert.IsFalse(dateTimeOffset.IsInRange(DateTimeOffset.MinValue, new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero)));
+		Assert.IsFalse(timeSpan.IsInRange(TimeSpan.Zero, TimeSpan.FromHours(1)));
+	}
+
+	[TestMethod]
 	public void IsInRange_DateTime_OutOfRange_ReturnsFalse()
 	{
 		var now = Clock.LocalTime;
@@ -639,6 +700,17 @@ public class DateTimeExtensionsTests
 		var result = input.RoundToNearestMultiple(TimeSpan.FromMinutes(15));
 
 		Assert.AreEqual(new DateTime(2026, 1, 1, 10, 0, 0, DateTimeKind.Utc), result);
+	}
+
+	[TestMethod]
+	public void RoundToNearestMultiple_Midpoint_RoundsUpAndPreservesKind()
+	{
+		var input = new DateTime(2026, 1, 1, 10, 7, 30, DateTimeKind.Utc);
+
+		var result = input.RoundToNearestMultiple(TimeSpan.FromMinutes(15));
+
+		Assert.AreEqual(new DateTime(2026, 1, 1, 10, 15, 0, DateTimeKind.Utc), result);
+		Assert.AreEqual(DateTimeKind.Utc, result.Kind);
 	}
 
 	[TestMethod]
@@ -877,6 +949,17 @@ public class DateTimeExtensionsTests
 	}
 
 	[TestMethod]
+	public void ToFriendlyDateString_DateTime_ExactlySixDaysAgo_ReturnsLongDate()
+	{
+		var input = DateTime.Today.AddDays(-6).AddHours(15);
+
+		var result = input.ToFriendlyDateString();
+		var expectedDate = input.ToString(CultureInfo.CurrentCulture.DateTimeFormat.LongDatePattern, CultureInfo.CurrentCulture);
+
+		Assert.StartsWith(expectedDate, result);
+	}
+
+	[TestMethod]
 	public void ToFriendlyDateString_DateTime_OlderThanSixDays_ReturnsLongDate()
 	{
 		var oldDate = DateTime.Today.AddDays(-10).AddHours(15);
@@ -937,17 +1020,24 @@ public class DateTimeExtensionsTests
 	}
 
 	[TestMethod]
-	public void ToFriendlyDateString_DateTimeOffset_ExactlySixDaysAgo_ReturnsDayName()
+	public void ToFriendlyDateString_DateTimeOffset_ExactlyFiveDaysAgo_ReturnsDayName()
 	{
-		// Arrange - Exactly 6 days ago (boundary condition)
 		var input = new DateTimeOffset(DateTime.Today.AddDays(-5).AddHours(12));
 
-		// Act
 		var result = input.ToFriendlyDateString();
 
-		// Assert
-		Assert.IsNotNull(result);
-		Assert.IsTrue(result.Contains("@"));
+		Assert.StartsWith(input.ToString("dddd", CultureInfo.CurrentCulture), result);
+	}
+
+	[TestMethod]
+	public void ToFriendlyDateString_DateTimeOffset_ExactlySixDaysAgo_ReturnsLongDate()
+	{
+		var input = new DateTimeOffset(DateTime.Today.AddDays(-6).AddHours(12));
+
+		var result = input.ToFriendlyDateString();
+		var expectedDate = input.ToString(CultureInfo.CurrentCulture.DateTimeFormat.LongDatePattern, CultureInfo.CurrentCulture);
+
+		Assert.StartsWith(expectedDate, result);
 	}
 
 	[TestMethod]

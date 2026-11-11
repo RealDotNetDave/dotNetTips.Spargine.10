@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 10-02-2026
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -38,8 +38,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// are optimized for performance where applicable.
 /// </remarks>
 [Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineArrayExtensions")]
-public static class
-	ArrayExtensions
+public static class ArrayExtensions
 {
 	/// <summary>
 	/// Provides extension methods for <see cref="byte"/> arrays.

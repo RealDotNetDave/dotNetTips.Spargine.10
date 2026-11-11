@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 10-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="EnumerableExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -35,6 +35,17 @@ namespace DotNetTips.Spargine.Extensions.Tests;
 public class EnumerableExtensionsTests
 {
 	private const int Count = 1024;
+
+	[TestMethod]
+	public void AddDistinct_DeferredItems_CombinesUniqueValues()
+	{
+		var collection = new List<int> { 1, 2 };
+		IEnumerable<int> items = Enumerable.Range(2, 2).Where(static value => true);
+
+		var result = collection.AddDistinct(items);
+
+		CollectionAssert.AreEquivalent(new[] { 1, 2, 3 }, result.ToArray());
+	}
 
 	[TestMethod]
 	public void AddDistinct_EmptyItems_ReturnsOriginal()
@@ -335,6 +346,16 @@ public class EnumerableExtensionsTests
 	}
 
 	[TestMethod]
+	public void AddLast_DeferredSequence_AppendsItem()
+	{
+		IEnumerable<int> numbers = Enumerable.Range(1, 3).Where(static value => true);
+
+		var result = numbers.AddLast(4).ToArray();
+
+		CollectionAssert.AreEqual(new[] { 1, 2, 3, 4 }, result);
+	}
+
+	[TestMethod]
 	public void ContainsAny_AllItemsMatch_ReturnsTrue()
 	{
 		// Arrange
@@ -501,6 +522,15 @@ public class EnumerableExtensionsTests
 	}
 
 	[TestMethod]
+	public void ContainsAny_NonCollectionEnumerable_MatchExists_ReturnsTrue()
+	{
+		IEnumerable<int> collection = Enumerable.Range(1, 5).Where(static value => true);
+		var items = new ReadOnlyCollection<int>([0, 5]);
+
+		Assert.IsTrue(collection.ContainsAny(items));
+	}
+
+	[TestMethod]
 	public void ContainsAny_NullCollection_ReturnsFalse()
 	{
 		// Arrange
@@ -632,6 +662,16 @@ public class EnumerableExtensionsTests
 		var peopleCount = await people.CountAsync(CancellationToken.None);
 
 		Assert.AreEqual(Count, peopleCount);
+	}
+
+	[TestMethod]
+	public async Task CountAsync_DeferredEnumerable_ReturnsCount()
+	{
+		IEnumerable<int> numbers = Enumerable.Range(1, Count).Where(static value => true);
+
+		var result = await numbers.CountAsync().ConfigureAwait(false);
+
+		Assert.AreEqual(Count, result);
 	}
 
 	[TestMethod]
@@ -1123,6 +1163,16 @@ public class EnumerableExtensionsTests
 	}
 
 	[TestMethod]
+	public void FastDistinct_HashSetWithoutComparer_ReturnsSameInstance()
+	{
+		var source = new HashSet<int> { 1, 2, 3 };
+
+		var result = source.FastDistinct();
+
+		Assert.AreSame(source, result);
+	}
+
+	[TestMethod]
 	public void FastDistinct_NoDuplicates_WithComparer_ReturnsAll()
 	{
 		var uniqueNumbers = new List<int> { 1, 2, 3, 4, 5 }.AsEnumerable();
@@ -1243,6 +1293,16 @@ public class EnumerableExtensionsTests
 
 		// Assert - all unique, so count equals 300
 		Assert.HasCount(300, result);
+	}
+
+	[TestMethod]
+	public void FastDistinct_ValueType_UnknownCount_ReturnsDistinctValues()
+	{
+		IEnumerable<int> source = Enumerable.Range(1, 4).Where(static value => true);
+
+		var result = source.FastDistinct().ToArray();
+
+		CollectionAssert.AreEquivalent(new[] { 1, 2, 3, 4 }, result);
 	}
 
 	[TestMethod]
@@ -3416,6 +3476,15 @@ public class EnumerableExtensionsTests
 	}
 
 	[TestMethod]
+	public void IndexOf_NonListEnumerable_FindsAndMissesItem()
+	{
+		IEnumerable<int> numbers = Enumerable.Range(1, 5).Where(static value => true);
+
+		Assert.AreEqual(2, numbers.IndexOf(3));
+		Assert.AreEqual(-1, numbers.IndexOf(10));
+	}
+
+	[TestMethod]
 	public void IndexOf_WithComparer_CaseInsensitiveStringSearch()
 	{
 		var names = new List<string> { "Alice", "Bob", "Charlie" }.AsEnumerable();
@@ -4178,6 +4247,14 @@ public class EnumerableExtensionsTests
 	}
 
 	[TestMethod]
+	public void IsNullOrEmpty_NullCollection_ReturnsTrue()
+	{
+		IEnumerable<int>? collection = null;
+
+		Assert.IsTrue(collection!.IsNullOrEmpty());
+	}
+
+	[TestMethod]
 	public void IsNullOrEmptyTest()
 	{
 		var people = RandomData.GeneratePersonRefCollection(Count).AsEnumerable();
@@ -4189,6 +4266,14 @@ public class EnumerableExtensionsTests
 		result = people.Take(0).IsNullOrEmpty();
 
 		Assert.IsTrue(result);
+	}
+
+	[TestMethod]
+	public void Join_EmptyCollection_ReturnsEmptyString()
+	{
+		IEnumerable<int> collection = Array.Empty<int>();
+
+		Assert.AreEqual(string.Empty, collection.Join());
 	}
 
 	[TestMethod]
@@ -5347,6 +5432,17 @@ public class EnumerableExtensionsTests
 	}
 
 	[TestMethod]
+	public void ToCollection_WithHashSet_UsesICollectionPath()
+	{
+		IEnumerable<int> source = new HashSet<int> { 10, 20, 30 };
+
+		var result = source.ToCollection();
+
+		Assert.HasCount(3, result);
+		Assert.IsTrue(result.Contains(20));
+	}
+
+	[TestMethod]
 	public void ToCollection_WithICollection_PreSizesAndCopies()
 	{
 		// Arrange - Queue<T> is ICollection<T> but not IList<T>
@@ -5637,6 +5733,14 @@ public class EnumerableExtensionsTests
 	}
 
 	[TestMethod]
+	public void ToImmutableArray_EmptyCollection_ReturnsEmptyArray()
+	{
+		IEnumerable<int> collection = Array.Empty<int>();
+
+		Assert.IsEmpty(collection.ToImmutableArray());
+	}
+
+	[TestMethod]
 	public void ToImmutableArrayTest()
 	{
 		var people = RandomData.GeneratePersonRefCollection(Count).AsEnumerable();
@@ -5677,22 +5781,21 @@ public class EnumerableExtensionsTests
 	[TestMethod]
 	public async Task ToListAsync_WithList_ReturnsSameList()
 	{
-		var people = RandomData.GeneratePersonRefCollection(Count);
+		IEnumerable<Person> people = RandomData.GeneratePersonRefCollection(Count).ToList();
 
 		var result = await people.ToListAsync().ConfigureAwait(false);
 
-		Assert.IsNotNull(result);
-		Assert.AreEqual(people.Count, result.Count);
+		Assert.AreSame(people, result);
 	}
 
 	[TestMethod]
 	public async Task ToListAsyncTest()
 	{
-		var people = RandomData.GeneratePersonRefCollection(Count).AsEnumerable();
+		IEnumerable<int> numbers = Enumerable.Range(1, Count).Where(static value => true);
 
-		var result = await people.ToListAsync().ConfigureAwait(false);
+		var result = await numbers.ToListAsync().ConfigureAwait(false);
 
-		Assert.IsNotNull(result);
+		CollectionAssert.AreEqual(Enumerable.Range(1, Count).ToArray(), result);
 	}
 
 	[TestMethod]
@@ -5721,6 +5824,17 @@ public class EnumerableExtensionsTests
 
 		// Assert
 		Assert.HasCount(5, result);
+	}
+
+	[TestMethod]
+	public void ToReadOnlyCollection_WithHashSet_UsesICollectionPath()
+	{
+		IEnumerable<int> source = new HashSet<int> { 10, 20, 30 };
+
+		var result = source.ToReadOnlyCollection();
+
+		Assert.HasCount(3, result);
+		Assert.IsTrue(result.Contains(20));
 	}
 
 	[TestMethod]

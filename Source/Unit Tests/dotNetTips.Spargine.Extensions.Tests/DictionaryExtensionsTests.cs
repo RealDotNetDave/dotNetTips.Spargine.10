@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-11-2026
 // ***********************************************************************
 // <copyright file="DictionaryExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -12,6 +12,7 @@
 // <summary></summary>
 // ***********************************************************************
 using System;
+using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -403,6 +404,22 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
+	public void GetOrAdd_WithNonDictionaryCollection_ReturnsExistingOrAddsValue()
+	{
+		// Arrange
+		IDictionary<string, int> dictionary = new SortedDictionary<string, int> { ["existing"] = 1 };
+
+		// Act
+		var existingValue = dictionary.GetOrAdd("existing", 2);
+		var addedValue = dictionary.GetOrAdd("new", 3);
+
+		// Assert
+		Assert.AreEqual(1, existingValue);
+		Assert.AreEqual(3, addedValue);
+		Assert.AreEqual(3, dictionary["new"]);
+	}
+
+	[TestMethod]
 	public void GetOrAdd_WithNullCollection_ThrowsArgumentNullException()
 	{
 		// Arrange
@@ -423,6 +440,17 @@ public class DictionaryExtensionsTests
 
 		// Act & Assert
 		_ = Assert.ThrowsExactly<ArgumentNullException>(() => dictionary.GetOrAdd(person.Id, nullPerson));
+	}
+
+	[TestMethod]
+	public void GetOrAddFactory_NullFactoryResult_ThrowsArgumentNullException()
+	{
+		// Arrange
+		var dictionary = new Dictionary<string, string>();
+
+		// Act & Assert
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => dictionary.GetOrAdd("key", static _ => default!));
+		Assert.IsEmpty(dictionary);
 	}
 
 	[TestMethod]
@@ -450,6 +478,32 @@ public class DictionaryExtensionsTests
 
 		Assert.AreEqual(456, result);
 		Assert.AreEqual(456, dictionary["key1"]);
+	}
+
+	[TestMethod]
+	public void GetOrAddFactory_WithNonDictionaryCollection_UsesFactoryOnlyForMissingKey()
+	{
+		// Arrange
+		IDictionary<string, int> dictionary = new SortedDictionary<string, int> { ["existing"] = 1 };
+		var factoryCalls = 0;
+
+		// Act
+		var existingValue = dictionary.GetOrAdd("existing", _ =>
+		{
+			factoryCalls++;
+			return 2;
+		});
+		var addedValue = dictionary.GetOrAdd("new", _ =>
+		{
+			factoryCalls++;
+			return 3;
+		});
+
+		// Assert
+		Assert.AreEqual(1, existingValue);
+		Assert.AreEqual(3, addedValue);
+		Assert.AreEqual(1, factoryCalls);
+		Assert.AreEqual(3, dictionary["new"]);
 	}
 
 	[TestMethod]
@@ -544,6 +598,22 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
+	public void ToConcurrentDictionary_WithCustomComparer_UsesComparer()
+	{
+		// Arrange
+		IDictionary<string, int> dictionary = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+		{
+			["key"] = 1
+		};
+
+		// Act
+		var result = dictionary.ToConcurrentDictionary(StringComparer.OrdinalIgnoreCase);
+
+		// Assert
+		Assert.AreEqual(1, result["KEY"]);
+	}
+
+	[TestMethod]
 	public void ToConcurrentDictionary_WithEmptyDictionary_ReturnsEmptyConcurrentDictionary()
 	{
 		// Arrange
@@ -590,6 +660,19 @@ public class DictionaryExtensionsTests
 		}
 
 		Assert.IsNotNull(dic.ToDelimitedString(','));
+	}
+
+	[TestMethod]
+	public void ToFrozen_WithCustomComparer_UsesComparer()
+	{
+		// Arrange
+		IDictionary<string, int> dictionary = new Dictionary<string, int> { ["key"] = 1 };
+
+		// Act
+		var result = dictionary.ToFrozen(StringComparer.OrdinalIgnoreCase);
+
+		// Assert
+		Assert.AreEqual(1, result["KEY"]);
 	}
 
 	[TestMethod]
@@ -644,6 +727,19 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
+	public void ToImmutable_WithCustomComparer_UsesComparer()
+	{
+		// Arrange
+		IDictionary<string, int> dictionary = new Dictionary<string, int> { ["key"] = 1 };
+
+		// Act
+		var result = dictionary.ToImmutable(StringComparer.OrdinalIgnoreCase);
+
+		// Assert
+		Assert.AreEqual(1, result["KEY"]);
+	}
+
+	[TestMethod]
 	public void ToImmutable_WithEmptyDictionary_ReturnsEmptyImmutableDictionary()
 	{
 		// Arrange
@@ -691,6 +787,24 @@ public class DictionaryExtensionsTests
 		var result = people.ToImmutable();
 
 		Assert.IsNotEmpty(result);
+	}
+
+	[TestMethod]
+	public void ToImmutableSorted_WithCustomComparer_UsesComparer()
+	{
+		// Arrange
+		IDictionary<string, int> dictionary = new Dictionary<string, int>
+		{
+			["b"] = 2,
+			["a"] = 1
+		};
+		var comparer = Comparer<string>.Create(static (left, right) => string.Compare(right, left, StringComparison.Ordinal));
+
+		// Act
+		var result = dictionary.ToImmutableSorted(comparer);
+
+		// Assert
+		CollectionAssert.AreEqual(new[] { "b", "a" }, result.Keys.ToArray());
 	}
 
 	[TestMethod]
@@ -1113,11 +1227,45 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
+	public void TryGetValueOrDefault_WithMissingKeyAndNoDefault_ReturnsDefaultValue()
+	{
+		var dictionary = new Dictionary<string, int> { ["key1"] = 10 };
+
+		var result = dictionary.TryGetValueOrDefault("key2");
+
+		Assert.AreEqual(default, result);
+	}
+
+	[TestMethod]
 	public void TryGetValueOrDefault_WithNullDictionary_ThrowsArgumentNullException()
 	{
 		IDictionary<string, int> dictionary = null;
 
 		_ = Assert.ThrowsExactly<ArgumentNullException>(() => dictionary.TryGetValueOrDefault("key1", 0));
+	}
+
+	[TestMethod]
+	public void TryGetValueOrDefault_WithNullKey_ThrowsArgumentNullException()
+	{
+		var dictionary = new Dictionary<string, int>();
+
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => dictionary.TryGetValueOrDefault(default!));
+	}
+
+	[TestMethod]
+	public void TryRemoveAndReturn_WithConcurrentDictionary_RemovesAndReturnsValue()
+	{
+		// Arrange
+		IDictionary<string, int> dictionary = new ConcurrentDictionary<string, int>();
+		dictionary.Add("key1", 42);
+
+		// Act
+		var removed = dictionary.TryRemoveAndReturn("key1", out var value);
+
+		// Assert
+		Assert.IsTrue(removed);
+		Assert.AreEqual(42, value);
+		Assert.IsFalse(dictionary.ContainsKey("key1"));
 	}
 
 	[TestMethod]
@@ -1145,11 +1293,46 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
+	public void TryRemoveAndReturn_WithNonDictionaryCollection_RemovesAndReturnsValue()
+	{
+		// Arrange
+		IDictionary<string, int> dictionary = new SortedDictionary<string, int> { ["key1"] = 42 };
+
+		// Act
+		var removed = dictionary.TryRemoveAndReturn("key1", out var value);
+
+		// Assert
+		Assert.IsTrue(removed);
+		Assert.AreEqual(42, value);
+		Assert.IsFalse(dictionary.ContainsKey("key1"));
+	}
+
+	[TestMethod]
+	public void TryRemoveAndReturn_WithNonDictionaryCollectionAndMissingKey_ReturnsFalse()
+	{
+		IDictionary<string, int> dictionary = new SortedDictionary<string, int> { ["key1"] = 42 };
+
+		var removed = dictionary.TryRemoveAndReturn("key2", out var value);
+
+		Assert.IsFalse(removed);
+		Assert.AreEqual(default, value);
+		Assert.IsTrue(dictionary.ContainsKey("key1"));
+	}
+
+	[TestMethod]
 	public void TryRemoveAndReturn_WithNullDictionary_ThrowsArgumentNullException()
 	{
 		IDictionary<string, int> dictionary = null;
 
 		_ = Assert.ThrowsExactly<ArgumentNullException>(() => dictionary.TryRemoveAndReturn("key1", out _));
+	}
+
+	[TestMethod]
+	public void TryRemoveAndReturn_WithNullKey_ThrowsArgumentNullException()
+	{
+		IDictionary<string, int> dictionary = new Dictionary<string, int>();
+
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => dictionary.TryRemoveAndReturn(default!, out _));
 	}
 
 	[TestMethod]
