@@ -11,19 +11,19 @@
 
   <ItemGroup>
     <PackageReference Update="Microsoft.NET.Test.Sdk">
-      <VersionOverride>18.11.0</VersionOverride>
+      <VersionOverride>18.12.0</VersionOverride>
     </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Update="MSTest.TestAdapter">
-      <VersionOverride>4.5.2</VersionOverride>
+      <VersionOverride>4.5.3</VersionOverride>
     </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Update="MSTest.TestFramework">
-      <VersionOverride>4.5.2</VersionOverride>
+      <VersionOverride>4.5.3</VersionOverride>
     </PackageReference>
   </ItemGroup>
 
