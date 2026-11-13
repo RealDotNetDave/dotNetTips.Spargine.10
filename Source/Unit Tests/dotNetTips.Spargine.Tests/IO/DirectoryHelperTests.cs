@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 06-28-2022
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-13-2026
 // ***********************************************************************
 // <copyright file="DirectoryHelperTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) dotNetTips.com - David McCarter. All rights reserved.
@@ -494,6 +494,61 @@ public class DirectoryHelperTests
 
 		Assert.IsNotNull(result);
 		Assert.IsNotEmpty(result);
+	}
+
+	[SupportedOSPlatform("windows")]
+	[TestMethod]
+	public void IsFileOrFolderWhenPathDoesNotExistReturnsFailure()
+	{
+		var missingPath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+
+		var result = DirectoryHelper.IsFileOrFolder(missingPath);
+
+		Assert.IsFalse(result.isFolder);
+		Assert.IsFalse(result.success);
+	}
+
+	[SupportedOSPlatform("windows")]
+	[TestMethod]
+	public void IsFileOrFolderWhenPathIsAFileReturnsFileAndSuccess()
+	{
+		var directoryPath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+		var filePath = Path.Combine(directoryPath, "test.txt");
+		_ = Directory.CreateDirectory(directoryPath);
+
+		try
+		{
+			File.WriteAllText(filePath, "content");
+
+			var result = DirectoryHelper.IsFileOrFolder(filePath);
+
+			Assert.IsFalse(result.isFolder);
+			Assert.IsTrue(result.success);
+		}
+		finally
+		{
+			Directory.Delete(directoryPath, true);
+		}
+	}
+
+	[SupportedOSPlatform("windows")]
+	[TestMethod]
+	public void IsFileOrFolderWhenPathIsAFolderReturnsFolderAndSuccess()
+	{
+		var directoryPath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+		_ = Directory.CreateDirectory(directoryPath);
+
+		try
+		{
+			var result = DirectoryHelper.IsFileOrFolder(directoryPath);
+
+			Assert.IsTrue(result.isFolder);
+			Assert.IsTrue(result.success);
+		}
+		finally
+		{
+			Directory.Delete(directoryPath, true);
+		}
 	}
 
 	[TestMethod]
@@ -2160,6 +2215,29 @@ public class DirectoryHelperTests
 		DirectoryHelper.SetFileAttributesToNormal(nonExistentDir);
 
 		Assert.IsFalse(Directory.Exists(nonExistentPath), "Non-existent directory should remain non-existent.");
+	}
+
+	[SupportedOSPlatform("windows")]
+	[TestMethod]
+	public void SetFileAttributesToNormalReadOnlyDirectoryRemovesReadOnlyAttribute()
+	{
+		var directoryPath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+		var directory = Directory.CreateDirectory(directoryPath);
+
+		try
+		{
+			directory.Attributes |= FileAttributes.ReadOnly;
+
+			DirectoryHelper.SetFileAttributesToNormal(directory);
+
+			directory.Refresh();
+			Assert.IsFalse(directory.Attributes.HasFlag(FileAttributes.ReadOnly));
+		}
+		finally
+		{
+			DirectoryHelper.SetFileAttributesToNormal(directory);
+			directory.Delete(true);
+		}
 	}
 
 	[SupportedOSPlatform("windows")]

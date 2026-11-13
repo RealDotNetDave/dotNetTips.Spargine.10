@@ -24,6 +24,9 @@ mono_crash.*
 x64/
 x86/
 [Ww][Ii][Nn]32/
+# Keep source files needed by Live Unit Testing.
+!/Source/dotNetTips.Spargine.10/Win32/
+!/Source/dotNetTips.Spargine.10/Win32/**
 [Aa][Rr][Mm]/
 [Aa][Rr][Mm]64/
 bld/

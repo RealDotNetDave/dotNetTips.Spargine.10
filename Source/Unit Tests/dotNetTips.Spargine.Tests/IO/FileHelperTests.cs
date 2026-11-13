@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 06-28-2022
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-13-2026
 // ***********************************************************************
 // <copyright file="FileHelperTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) dotNetTips.com - David McCarter. All rights reserved.
@@ -17,8 +17,12 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.IO.Compression;
 using System.Linq;
+using System.Net;
+using System.Net.Sockets;
 using System.Runtime.Versioning;
 using System.Security.AccessControl;
+using System.Security.Principal;
+using System.Text;
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Devices;
 using DotNetTips.Spargine.Extensions;
@@ -214,6 +218,31 @@ public class FileHelperTests
 		{
 			File.Delete(filePath1);
 			File.Delete(filePath2);
+		}
+	}
+
+	[SupportedOSPlatform("windows")]
+	[TestMethod]
+	public void CheckPermissionDeniedReadPermissionReturnsFalse()
+	{
+		var filePath = RandomData.GenerateTempFile(FileLength);
+		var file = new FileInfo(filePath);
+
+		try
+		{
+			using var identity = WindowsIdentity.GetCurrent();
+			var userSid = identity.User;
+			Assert.IsNotNull(userSid);
+
+			var accessControl = FileSystemAclExtensions.GetAccessControl(file);
+			accessControl.AddAccessRule(new FileSystemAccessRule(userSid, FileSystemRights.Read, AccessControlType.Deny));
+			FileSystemAclExtensions.SetAccessControl(file, accessControl);
+
+			Assert.IsFalse(FileHelper.CheckPermission(file, FileSystemRights.Read));
+		}
+		finally
+		{
+			file.Delete();
 		}
 	}
 
@@ -740,6 +769,43 @@ public class FileHelperTests
 	}
 
 	[TestMethod]
+	public async Task DownloadFileFromWebAndUnzipAsyncCanceledThrowsOperationCanceledException()
+	{
+		var destinationPath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+		using var cancellation = new CancellationTokenSource();
+		cancellation.Cancel();
+
+		await Assert.ThrowsAsync<OperationCanceledException>(
+			() => FileHelper.DownloadFileFromWebAndUnzipAsync(new Uri("http://127.0.0.1/archive.zip"), new DirectoryInfo(destinationPath), cancellation.Token));
+
+		Assert.IsFalse(Directory.Exists(destinationPath));
+	}
+
+	[TestMethod]
+	public async Task DownloadFileFromWebAndUnzipAsyncFailedDownloadThrowsIOException()
+	{
+		var remoteUri = new Uri("ftp://127.0.0.1/archive.zip");
+		var destinationPath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+		var destination = new DirectoryInfo(destinationPath);
+
+		try
+		{
+			var exception = await Assert.ThrowsExactlyAsync<IOException>(
+				() => FileHelper.DownloadFileFromWebAndUnzipAsync(remoteUri, destination));
+
+			Assert.IsInstanceOfType<NotSupportedException>(exception.InnerException);
+			Assert.IsFalse(Directory.Exists(destinationPath));
+		}
+		finally
+		{
+			if (Directory.Exists(destinationPath))
+			{
+				Directory.Delete(destinationPath, true);
+			}
+		}
+	}
+
+	[TestMethod]
 	public async Task DownloadFileFromWebAndUnzipAsyncNullDestinationTest()
 	{
 		var remoteUri = new Uri("https://example.com/test.zip");
@@ -761,6 +827,72 @@ public class FileHelperTests
 			if (destination.Exists)
 			{
 				destination.Delete(true);
+			}
+		}
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(1)]
+	[DataRow(4)]
+	public async Task DownloadFileFromWebAndUnzipAsyncSuccessfulDownloadExtractsArchive(int failedAttempts)
+	{
+		const string expectedContent = "Archive content";
+		using var archiveBuffer = new MemoryStream();
+		using (var archive = new ZipArchive(archiveBuffer, ZipArchiveMode.Create, leaveOpen: true))
+		{
+			var entry = archive.CreateEntry("nested/content.txt");
+			using var writer = new StreamWriter(entry.Open());
+			writer.Write(expectedContent);
+		}
+
+		var archiveBytes = archiveBuffer.ToArray();
+		var destinationPath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+		using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+		using var listener = new TcpListener(IPAddress.Loopback, 0);
+		listener.Start();
+		var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+
+		async Task ServeAsync()
+		{
+			var requestCount = failedAttempts + 1;
+			for (var requestIndex = 0; requestIndex < requestCount; requestIndex++)
+			{
+				using var client = await listener.AcceptTcpClientAsync(cancellation.Token);
+				using var stream = client.GetStream();
+				using var reader = new StreamReader(stream, Encoding.ASCII, leaveOpen: true);
+				while (!string.IsNullOrEmpty(await reader.ReadLineAsync(cancellation.Token)))
+				{
+				}
+
+				var shouldFail = requestIndex < failedAttempts;
+				var status = shouldFail ? "503 Service Unavailable" : "200 OK";
+				var length = shouldFail ? 0 : archiveBytes.Length;
+				var headers = Encoding.ASCII.GetBytes($"HTTP/1.1 {status}\r\nContent-Length: {length}\r\nConnection: close\r\n\r\n");
+				await stream.WriteAsync(headers, cancellation.Token);
+				if (!shouldFail)
+				{
+					await stream.WriteAsync(archiveBytes, cancellation.Token);
+				}
+			}
+		}
+
+		var server = ServeAsync();
+		try
+		{
+			await FileHelper.DownloadFileFromWebAndUnzipAsync(new Uri($"http://127.0.0.1:{port}/archive.zip"), new DirectoryInfo(destinationPath), cancellation.Token);
+			await server;
+
+			Assert.AreEqual(expectedContent, await File.ReadAllTextAsync(Path.Combine(destinationPath, "nested", "content.txt"), cancellation.Token));
+			Assert.IsFalse(File.Exists(Path.Combine(destinationPath, "archive.zip")));
+		}
+		finally
+		{
+			cancellation.Cancel();
+			listener.Stop();
+			if (Directory.Exists(destinationPath))
+			{
+				Directory.Delete(destinationPath, true);
 			}
 		}
 	}
@@ -805,6 +937,27 @@ public class FileHelperTests
 
 			// Second call — must also throw ArgumentNullException, NOT ObjectDisposedException.
 			await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => FileHelper.DownloadFileFromWebAsync(null, destination));
+		}
+		finally
+		{
+			if (destination.Exists)
+			{
+				destination.Delete(true);
+			}
+		}
+	}
+
+	[TestMethod]
+	public async Task DownloadFileFromWebAsync_RootUriUsesHostAsFileName()
+	{
+		var destination = new DirectoryInfo(Path.Combine(Path.GetTempPath(), nameof(this.DownloadFileFromWebAsync_RootUriUsesHostAsFileName)));
+
+		try
+		{
+			var result = await FileHelper.DownloadFileFromWebAsync(new Uri("http://127.0.0.1:1/"), destination);
+
+			Assert.IsNotNull(result);
+			Assert.IsFalse(result.Status == ResultStatus.Succeeded);
 		}
 		finally
 		{
@@ -1111,6 +1264,35 @@ public class FileHelperTests
 			if (destinationFile.Directory.Exists)
 			{
 				destinationFile.Directory.Delete(true);
+			}
+		}
+	}
+
+	[SupportedOSPlatform("windows")]
+	[TestMethod]
+	public void MoveFileLockedSourceExhaustsRetriesAndReturnsFalse()
+	{
+		var sourceFile = new FileInfo(RandomData.GenerateTempFile(FileLength));
+		var destinationDirectory = new DirectoryInfo(Path.Combine(Path.GetTempPath(), nameof(this.MoveFileLockedSourceExhaustsRetriesAndReturnsFalse)));
+		var destinationFile = new FileInfo(Path.Combine(destinationDirectory.FullName, Path.GetRandomFileName()));
+
+		try
+		{
+			using (sourceFile.Open(FileMode.Open, FileAccess.Read, FileShare.None))
+			{
+				var result = FileHelper.MoveFile(sourceFile, destinationFile, retryCount: 3);
+
+				Assert.IsFalse(result);
+				Assert.IsTrue(sourceFile.Exists);
+				Assert.IsFalse(destinationFile.Exists);
+			}
+		}
+		finally
+		{
+			sourceFile.Delete();
+			if (destinationDirectory.Exists)
+			{
+				destinationDirectory.Delete(true);
 			}
 		}
 	}
@@ -1830,6 +2012,42 @@ public class FileHelperTests
 
 			Assert.IsTrue(File.Exists(Path.Combine(destinationDir, "testfile.txt")));
 			Assert.AreEqual("Hello, World!", File.ReadAllText(Path.Combine(destinationDir, "testfile.txt")));
+		}
+		finally
+		{
+			if (Directory.Exists(tempDir))
+			{
+				Directory.Delete(tempDir, true);
+			}
+		}
+	}
+
+	[TestMethod]
+	public async Task UnZipAsyncTraversalEntryThrowsAndWritesNothingOutsideDestination()
+	{
+		var tempDir = Path.Combine(Path.GetTempPath(), nameof(this.UnZipAsyncTraversalEntryThrowsAndWritesNothingOutsideDestination));
+		var zipFilePath = Path.Combine(tempDir, "traversal.zip");
+		var destinationPath = Path.Combine(tempDir, "destination");
+		var outsideFilePath = Path.Combine(tempDir, "outside.txt");
+
+		try
+		{
+			Directory.CreateDirectory(tempDir);
+
+			using (var zipStream = new FileStream(zipFilePath, FileMode.Create))
+			{
+				using (var archive = new ZipArchive(zipStream, ZipArchiveMode.Create))
+				{
+					var entry = archive.CreateEntry("../outside.txt");
+					using var writer = new StreamWriter(entry.Open());
+					writer.Write("must not be extracted");
+				}
+			}
+
+			await Assert.ThrowsExactlyAsync<InvalidOperationException>(
+				() => FileHelper.UnZipAsync(new FileInfo(zipFilePath), new DirectoryInfo(destinationPath)));
+
+			Assert.IsFalse(File.Exists(outsideFilePath));
 		}
 		finally
 		{

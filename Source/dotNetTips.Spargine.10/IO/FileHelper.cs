@@ -3,20 +3,19 @@
 // Author           : David McCarter
 // Created          : 03-02-2021
 //
-// Last Modified By : David McCarter
-// Last Modified On : 08-14-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-13-2026
 // ***********************************************************************
 // <copyright file="FileHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
-// <summary>Common methods for working with files.</summary>
+// <summary>Common methods for working with files, including retry-aware downloads and archive extraction.</summary>
 // ***********************************************************************
 using System.Buffers;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
 using System.IO.Compression;
-using System.Net;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
@@ -367,8 +366,8 @@ public static class FileHelper
 	/// <param name="cancellationToken">A <see cref="CancellationToken"/> to observe while waiting for the task to complete.</param>
 	/// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="remoteUri"/> or <paramref name="destination"/> is null.</exception>
-	/// <exception cref="WebException">Thrown if an error occurs during the download.</exception>
-	/// <exception cref="IOException">Thrown if an error occurs while unzipping the file.</exception>
+	/// <exception cref="IOException">Thrown if the download fails after all attempts or an error occurs while unzipping the file.</exception>
+	/// <exception cref="OperationCanceledException">Thrown if the operation is canceled.</exception>
 	/// <example>
 	/// Here is how you can use the <see cref="DownloadFileFromWebAndUnzipAsync"/> method:
 	/// <code>
@@ -383,11 +382,26 @@ public static class FileHelper
 		_ = destination.ArgumentNotNull().CheckExists();
 		remoteUri = remoteUri.ArgumentNotNull();
 
-		var tempDownloadPath = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}{Path.GetExtension(remoteUri.ToString())}");
+		var tempDirectory = Directory.CreateTempSubdirectory();
+		var tempDownloadPath = Path.Combine(tempDirectory.FullName, Path.GetRandomFileName());
 
-		_ = await DownloadFileFromWebAsync(remoteUri, destination, cancellationToken).ConfigureAwait(false);
+		try
+		{
+			var result = await DownloadFileForExtractionAsync(remoteUri, tempDownloadPath, cancellationToken).ConfigureAwait(false);
 
-		await UnZipAsync(new FileInfo(tempDownloadPath), destination, true, cancellationToken).ConfigureAwait(false);
+			cancellationToken.ThrowIfCancellationRequested();
+
+			if (result.Status != ResultStatus.Succeeded)
+			{
+				ExceptionThrower.ThrowIOException(result.GetErrorMessages(), result.Errors[0]);
+			}
+
+			await UnZipAsync(new FileInfo(tempDownloadPath), destination, true, cancellationToken).ConfigureAwait(false);
+		}
+		finally
+		{
+			tempDirectory.Delete(true);
+		}
 	}
 
 	/// <summary>
@@ -396,10 +410,9 @@ public static class FileHelper
 	/// <param name="remoteUri">The <see cref="Uri"/> of the remote file to download. Must not be null.</param>
 	/// <param name="destination">The <see cref="DirectoryInfo"/> representing the destination directory where the downloaded file will be saved. Must not be null.</param>
 	/// <param name="cancellationToken">A <see cref="CancellationToken"/> to observe while waiting for the task to complete.</param>
-	/// <returns>A SimpleResult{int} representing the asynchronous download operation.</returns>
+	/// <returns>A result containing the number of attempts and errors from failed attempts, including unsuccessful HTTP responses.</returns>
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="remoteUri"/> or <paramref name="destination"/> is null.</exception>
-	/// <exception cref="WebException">Thrown if an error occurs during the download.</exception>
-	/// <exception cref="IOException">Thrown if an error occurs while saving the file.</exception>
+	/// <exception cref="DotNetTips.Spargine.Core.DirectoryNotFoundException">Thrown if the destination directory cannot be created.</exception>
 	/// <example>
 	/// Here is how you can use the <see cref="DownloadFileFromWebAsync"/> method:
 	/// <code>
@@ -408,7 +421,7 @@ public static class FileHelper
 	/// await FileHelper.DownloadFileFromWebAsync(remoteFileUrl, destinationDir);
 	/// </code>
 	/// </example>
-	[Information(nameof(DownloadFileFromWebAsync), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+	[Information(nameof(DownloadFileFromWebAsync), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 	public static Task<SimpleResult<int>> DownloadFileFromWebAsync([DisallowNull] Uri remoteUri, [DisallowNull] DirectoryInfo destination, CancellationToken cancellationToken = default)
 	{
 		remoteUri = remoteUri.ArgumentNotNull();
@@ -725,6 +738,36 @@ public static class FileHelper
 	}
 
 	/// <summary>
+	/// Downloads an archive with retries and reports whether the download completed.
+	/// </summary>
+	/// <param name="remoteUri">The remote URI to download.</param>
+	/// <param name="destinationFilePath">The full destination file path.</param>
+	/// <param name="cancellationToken">The cancellation token.</param>
+	/// <returns>A successful result when a download completes; otherwise, a failed result containing the retry errors.</returns>
+	private static async Task<SimpleResult<bool>> DownloadFileForExtractionAsync(Uri remoteUri, string destinationFilePath, CancellationToken cancellationToken)
+	{
+		var completed = false;
+		var retryResult = await ExecutionHelper.ProgressiveRetryAsync(async () =>
+		{
+			await DownloadFileToPathAsync(remoteUri, destinationFilePath, cancellationToken).ConfigureAwait(false);
+			completed = true;
+		}, retryCount: 5, retryWaitMilliseconds: 50, cancellationToken: cancellationToken).ConfigureAwait(false);
+
+		if (completed)
+		{
+			return SimpleResult.FromValue(true);
+		}
+
+		var result = new SimpleResult<bool>();
+		foreach (var error in retryResult.Errors)
+		{
+			result.AddException(error);
+		}
+
+		return result;
+	}
+
+	/// <summary>
 	/// Downloads a remote file to a local destination path using streamed I/O.
 	/// </summary>
 	/// <param name="remoteUri">The remote URI to download.</param>
@@ -734,6 +777,7 @@ public static class FileHelper
 	{
 		// ResponseHeadersRead starts streaming immediately instead of buffering the entire response body
 		using var response = await _httpClient.GetAsync(remoteUri, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+		_ = response.EnsureSuccessStatusCode();
 		using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
 		using var localStream = new FileStream(destinationFilePath, FileMode.Create, FileAccess.Write, FileShare.None, bufferSize: 81920, FileOptions.Asynchronous | FileOptions.SequentialScan);
 
