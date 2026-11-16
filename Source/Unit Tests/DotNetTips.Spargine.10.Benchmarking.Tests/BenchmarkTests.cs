@@ -4,7 +4,7 @@
 // Created          : 09-08-2026
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 09-28-2026
+// Last Modified On : 11-16-2026
 // ***********************************************************************
 // <copyright file="BenchmarkTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -19,6 +19,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Loggers;
+using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Tester;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
 using ValuePerson = DotNetTips.Spargine.Tester.Models.ValueTypes.Person;
@@ -33,20 +34,20 @@ public sealed class BenchmarkTests
 	private const int FixtureSeed = 42;
 
 	[TestMethod]
-	public async Task CleanupAsyncReturnsCompletedTask()
-	{
-		var task = new TestBenchmark().CleanupAsync();
-		await task.ConfigureAwait(false);
-		Assert.IsTrue(task.IsCompletedSuccessfully);
-	}
-
-	[TestMethod]
 	public async Task CleanupAsyncCallsCleanupOnce()
 	{
 		var cleanupCount = 0;
 		var benchmark = new LifecycleBenchmark { CleanupAction = () => cleanupCount++ };
 		await benchmark.CleanupAsync().ConfigureAwait(false);
 		Assert.AreEqual(1, cleanupCount);
+	}
+
+	[TestMethod]
+	public async Task CleanupAsyncReturnsCompletedTask()
+	{
+		var task = new TestBenchmark().CleanupAsync();
+		await task.ConfigureAwait(false);
+		Assert.IsTrue(task.IsCompletedSuccessfully);
 	}
 
 	[TestMethod]
@@ -140,18 +141,18 @@ public sealed class BenchmarkTests
 	}
 
 	[TestMethod]
+	public void ConsumeCollectionNullThrowsArgumentNullException()
+	{
+		var exception = Assert.ThrowsExactly<ArgumentNullException>(() => new TestBenchmark().ConsumeCollection<string>(null!));
+		Assert.AreEqual("collection: ", exception.ParamName);
+	}
+
+	[TestMethod]
 	public void ConsumeCollectionReadsEveryItem()
 	{
 		var values = new TrackingList<int>([1, 2, 3]);
 		new TestBenchmark().ConsumeCollection(values);
 		Assert.AreEqual(3, values.ReadCount);
-	}
-
-	[TestMethod]
-	public void ConsumeCollectionNullThrowsArgumentNullException()
-	{
-		var exception = Assert.ThrowsExactly<ArgumentNullException>(() => new TestBenchmark().ConsumeCollection<string>(null!));
-		Assert.AreEqual("collection: ", exception.ParamName);
 	}
 
 	[TestMethod]
@@ -252,15 +253,6 @@ public sealed class BenchmarkTests
 		var result = (first.Exists, second.Exists, first.FullName == second.FullName);
 		benchmark.GlobalCleanup();
 		Assert.AreEqual((true, true, false), result);
-	}
-
-	[TestMethod]
-	public void GlobalCleanupRemovesTrackedTemporaryDirectories()
-	{
-		var benchmark = new TestBenchmark();
-		var directory = benchmark.CreateTemporaryDirectory();
-		benchmark.GlobalCleanup();
-		Assert.IsFalse(Directory.Exists(directory.FullName));
 	}
 
 	[TestMethod]
@@ -488,45 +480,20 @@ public sealed class BenchmarkTests
 	}
 
 	[TestMethod]
+	public void GlobalCleanupRemovesTrackedTemporaryDirectories()
+	{
+		var benchmark = new TestBenchmark();
+		var directory = benchmark.CreateTemporaryDirectory();
+		benchmark.GlobalCleanup();
+		Assert.IsFalse(Directory.Exists(directory.FullName));
+	}
+
+	[TestMethod]
 	public void LaunchDebuggerPropertyRoundTrips()
 	{
 		var benchmark = new TestBenchmark();
 		benchmark.LaunchDebugger = true;
 		Assert.IsTrue(benchmark.LaunchDebugger);
-	}
-
-	[TestMethod]
-	public void ProtectedLoggingHelpersCanBeInvoked()
-	{
-		var errorMessage = RandomData.GenerateWord(8);
-		var infoMessage = RandomData.GenerateWord(8);
-		var warningMessage = RandomData.GenerateWord(8);
-		var message = RandomData.GenerateWord(8);
-		TestBenchmark.ExposeLogError(errorMessage);
-		TestBenchmark.ExposeLogInfo(infoMessage);
-		TestBenchmark.ExposeLogWarning(warningMessage);
-		TestBenchmark.ExposeLogMessage(LogKind.Info, message);
-	}
-
-	[TestMethod]
-	public void MeasureActionExecutesActionAndReturnsNonNegativeElapsed()
-	{
-		var invoked = false;
-		var elapsed = TestBenchmark.ExposeMeasureAction(() => invoked = true, "UnitTest");
-		Assert.AreEqual((true, true), (invoked, elapsed >= TimeSpan.Zero));
-	}
-
-	[TestMethod]
-	public void MeasureActionNullActionThrowsArgumentNullException()
-	{
-		var exception = Assert.ThrowsExactly<ArgumentNullException>(() => TestBenchmark.ExposeMeasureAction(null!));
-		Assert.AreEqual("action: ", exception.ParamName);
-	}
-
-	[TestMethod]
-	public void MeasureActionPropagatesExceptionFromAction()
-	{
-		_ = Assert.ThrowsExactly<InvalidOperationException>(() => TestBenchmark.ExposeMeasureAction(() => throw new InvalidOperationException()));
 	}
 
 	[TestMethod]
@@ -558,6 +525,40 @@ public sealed class BenchmarkTests
 	}
 
 	[TestMethod]
+	public void MeasureActionExecutesActionAndReturnsNonNegativeElapsed()
+	{
+		var invoked = false;
+		var elapsed = TestBenchmark.ExposeMeasureAction(() => invoked = true, "UnitTest");
+		Assert.AreEqual((true, true), (invoked, elapsed >= TimeSpan.Zero));
+	}
+
+	[TestMethod]
+	public void MeasureActionNullActionThrowsArgumentNullException()
+	{
+		var exception = Assert.ThrowsExactly<ArgumentNullException>(() => TestBenchmark.ExposeMeasureAction(null!));
+		Assert.AreEqual("action: ", exception.ParamName);
+	}
+
+	[TestMethod]
+	public void MeasureActionPropagatesExceptionFromAction()
+	{
+		_ = Assert.ThrowsExactly<InvalidOperationException>(() => TestBenchmark.ExposeMeasureAction(() => throw new InvalidOperationException()));
+	}
+
+	[TestMethod]
+	public void ProtectedLoggingHelpersCanBeInvoked()
+	{
+		var errorMessage = RandomData.GenerateWord(8);
+		var infoMessage = RandomData.GenerateWord(8);
+		var warningMessage = RandomData.GenerateWord(8);
+		var message = RandomData.GenerateWord(8);
+		TestBenchmark.ExposeLogError(errorMessage);
+		TestBenchmark.ExposeLogInfo(infoMessage);
+		TestBenchmark.ExposeLogWarning(warningMessage);
+		TestBenchmark.ExposeLogMessage(LogKind.Info, message);
+	}
+
+	[TestMethod]
 	public async Task SetupAsyncInitializesPublicDataProperties()
 	{
 		var benchmark = new TestBenchmark();
@@ -583,8 +584,8 @@ public sealed class BenchmarkTests
 		Assert.AreNotEqual(default, benchmark.PersonVal01);
 		Assert.AreNotEqual(default, benchmark.PersonVal02);
 		Assert.AreNotEqual(Guid.Empty, benchmark.TestGuid);
-		Assert.IsTrue(benchmark.StringToTrim.StartsWith(' '));
-		Assert.IsTrue(benchmark.StringToTrim.EndsWith(' '));
+		Assert.IsTrue(benchmark.StringToTrim.StartsWith(ControlChars.Space.ToString(), StringComparison.Ordinal));
+		Assert.IsTrue(benchmark.StringToTrim.EndsWith(ControlChars.Space.ToString(), StringComparison.Ordinal));
 		_ = benchmark.TestBoolean;
 		Assert.IsTrue(benchmark.TestCompanyName.Length > 0);
 		Assert.IsTrue(benchmark.TestCurrencyAmount >= decimal.Zero);
@@ -699,37 +700,6 @@ public sealed class BenchmarkTests
 		}
 	}
 
-	private sealed class TrackingDictionary : Dictionary<int, string>, IEnumerable<KeyValuePair<int, string>>
-	{
-		public int EnumeratedCount { get; private set; }
-
-		IEnumerator<KeyValuePair<int, string>> IEnumerable<KeyValuePair<int, string>>.GetEnumerator()
-		{
-			foreach (var pair in (Dictionary<int, string>)this)
-			{
-				this.EnumeratedCount++;
-				yield return pair;
-			}
-		}
-	}
-
-	private sealed class TrackingList<T>(T[] values) : IReadOnlyList<T>
-	{
-		public int Count => values.Length;
-		public int ReadCount { get; private set; }
-		public T this[int index]
-		{
-			get
-			{
-				this.ReadCount++;
-				return values[index];
-			}
-		}
-
-		public IEnumerator<T> GetEnumerator() => ((IEnumerable<T>)values).GetEnumerator();
-		System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => values.GetEnumerator();
-	}
-
 	private sealed class TestBenchmark : Benchmark
 	{
 		public static string ExposeFailedText() => FailedText;
@@ -768,5 +738,38 @@ public sealed class BenchmarkTests
 				this.Disposed = true;
 			}
 		}
+	}
+
+	private sealed class TrackingDictionary : Dictionary<int, string>, IEnumerable<KeyValuePair<int, string>>
+	{
+		public int EnumeratedCount { get; private set; }
+
+		IEnumerator<KeyValuePair<int, string>> IEnumerable<KeyValuePair<int, string>>.GetEnumerator()
+		{
+			foreach (var pair in (Dictionary<int, string>)this)
+			{
+				this.EnumeratedCount++;
+				yield return pair;
+			}
+		}
+	}
+
+	private sealed class TrackingList<T>(T[] values) : IReadOnlyList<T>
+	{
+		public int Count => values.Length;
+		public int ReadCount { get; private set; }
+
+		public T this[int index]
+		{
+			get
+			{
+				this.ReadCount++;
+				return values[index];
+			}
+		}
+
+		System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => values.GetEnumerator();
+
+		public IEnumerator<T> GetEnumerator() => ((IEnumerable<T>)values).GetEnumerator();
 	}
 }
