@@ -16,7 +16,7 @@
     <RootNamespace>$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
     <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
     <RunAnalyzersDuringLiveAnalysis>false</RunAnalyzersDuringLiveAnalysis>
-    <TargetFramework>net10.0-windows</TargetFramework>
+	<TargetFrameworks>net10.0-windows;net11.0-windows</TargetFrameworks>
     <Version>2026.10.4.17</Version>
   </PropertyGroup>
   <ItemGroup>

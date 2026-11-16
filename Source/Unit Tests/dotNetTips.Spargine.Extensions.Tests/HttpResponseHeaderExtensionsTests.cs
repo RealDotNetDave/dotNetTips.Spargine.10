@@ -4,7 +4,7 @@
 // Created          : 04-06-2026
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 04-13-2026
+// Last Modified On : 11-16-2026
 // ***********************************************************************
 // <copyright file="HttpResponseHeaderExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -15,10 +15,8 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
-using System.Net.Http;
 using System.Net.Http.Headers;
 using DotNetTips.Spargine.Tester;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -662,13 +660,26 @@ public class HttpResponseHeaderExtensionsTests
 	}
 
 	[TestMethod]
-	public void HasHeader_EmptyHeaderName_ThrowsArgumentException()
+	[DataRow("  ")]
+	[DataRow("\t")]
+	public void HasHeader_EmptyHeaderName_ThrowsArgumentException(string headerName)
 	{
 		// Arrange
 		using var response = new HttpResponseMessage(HttpStatusCode.OK);
 
 		// Act & Assert
-		_ = Assert.ThrowsExactly<ArgumentException>(() => response.Headers.HasHeader("  "));
+		var exception = Assert.ThrowsExactly<ArgumentException>(() => response.Headers.HasHeader(headerName));
+		Assert.AreEqual("headerName", exception.ParamName);
+	}
+
+	[TestMethod]
+	public void HasHeader_EmptyString_ThrowsArgumentNullException()
+	{
+		using var response = new HttpResponseMessage(HttpStatusCode.OK);
+
+		var exception = Assert.ThrowsExactly<ArgumentNullException>(() => response.Headers.HasHeader(string.Empty));
+
+		Assert.AreEqual("headerName", exception.ParamName);
 	}
 
 	[TestMethod]
@@ -720,6 +731,17 @@ public class HttpResponseHeaderExtensionsTests
 
 		// Act & Assert
 		_ = Assert.ThrowsExactly<ArgumentNullException>(() => headers.HasHeader("X-Custom"));
+	}
+
+	[TestMethod]
+	public void HasHeader_PaddedExistingHeader_ReturnsTrue()
+	{
+		using var response = new HttpResponseMessage(HttpStatusCode.OK);
+		response.Headers.Add("X-Present", "value");
+
+		var result = response.Headers.HasHeader("  X-Present  ");
+
+		Assert.IsTrue(result);
 	}
 
 	[TestMethod]

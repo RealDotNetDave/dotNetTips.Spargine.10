@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 07-17-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-16-2026
 // ***********************************************************************
 // <copyright file="HttpResponseHeaderExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -179,8 +179,8 @@ public static class HttpResponseHeaderExtensions
 	/// <param name="headers">The <see cref="HttpResponseHeaders"/> to check.</param>
 	/// <param name="headerName">The name of the header to look for.</param>
 	/// <returns><see langword="true"/> if the header exists; otherwise, <see langword="false"/>.</returns>
-	/// <exception cref="ArgumentNullException">Thrown if <paramref name="headers"/> is null.</exception>
-	/// <exception cref="ArgumentException">Thrown if <paramref name="headerName"/> is null or whitespace.</exception>
+	/// <exception cref="ArgumentNullException">Thrown if <paramref name="headers"/> or <paramref name="headerName"/> is null, or if <paramref name="headerName"/> is empty.</exception>
+	/// <exception cref="ArgumentException">Thrown if <paramref name="headerName"/> contains only whitespace.</exception>
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(HasHeader), author: "David McCarter", createdOn: "4/13/2026", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
@@ -189,7 +189,12 @@ public static class HttpResponseHeaderExtensions
 		headers = headers.ArgumentNotNull();
 		headerName = headerName.ArgumentNotNullOrEmpty();
 
-		return headers.ArgumentNotNull().Contains(headerName);
+		if (headerName.Length == 0)
+		{
+			ExceptionThrower.ThrowArgumentException(null, nameof(headerName));
+		}
+
+		return headers.Contains(headerName);
 	}
 
 	/// <summary>

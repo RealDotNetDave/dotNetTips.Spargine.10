@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-21-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-11-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-16-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -340,8 +340,8 @@ public static class ArrayExtensions
 		/// comparison. <see cref="MethodImplOptions.NoInlining"/> and <see cref="MethodImplOptions.NoOptimization"/>
 		/// are applied to prevent JIT inlining of this method at call sites.
 		/// <para><b>⚠ This method is NOT suitable for timing-sensitive security comparisons</b> (e.g., HMAC
-		/// validation, token equality). Use <see cref="CryptographicOperations.FixedTimeEquals"/> for
-		/// <c>byte[]</c> inputs that require constant-time comparison.</para>
+		/// validation, token equality). Use
+		/// <see cref="CryptographicOperations.FixedTimeEquals(System.ReadOnlySpan{System.Byte}, System.ReadOnlySpan{System.Byte})"/> for <c>byte[]</c> inputs that require constant-time comparison.</para>
 		/// </remarks>
 		/// <exception cref="ArgumentNullException">Thrown when the source array is null.</exception>
 		/// <example>

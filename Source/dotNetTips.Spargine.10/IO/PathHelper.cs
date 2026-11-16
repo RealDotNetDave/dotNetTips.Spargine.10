@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 03-02-2021
 //
-// Last Modified By : David McCarter
-// Last Modified On : 07-16-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-16-2026
 // ***********************************************************************
 // <copyright file="PathHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -194,12 +194,12 @@ public static class PathHelper
 	/// </code>
 	/// </example>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+	[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 	public static string EnsureTrailingSlash([DisallowNull] string path)
 	{
 		path = path.ArgumentNotNullOrEmpty();
 
-		if (!path.EndsWith(Path.DirectorySeparatorChar))
+		if (path[^1] != Path.DirectorySeparatorChar)
 		{
 			path += Path.DirectorySeparatorChar;
 		}
