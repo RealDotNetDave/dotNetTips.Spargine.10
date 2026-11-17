@@ -16,6 +16,7 @@
 // ***********************************************************************
 
 using System.Runtime.CompilerServices;
+
 using DotNetTips.Spargine.Core;
 
 namespace DotNetTips.Spargine.Tester.Models.ValueTypes.Comparers;

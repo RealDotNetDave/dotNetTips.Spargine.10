@@ -15,6 +15,7 @@
 // </summary>
 // ***********************************************************************
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Tester.Models.Common;
 using DotNetTips.Spargine.Tester.Models.RefTypes;

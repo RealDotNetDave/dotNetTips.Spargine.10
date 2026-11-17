@@ -4,7 +4,7 @@
 // Created          : 12-17-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 10-03-2026
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="NumericExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -25,8 +25,10 @@ using System.Diagnostics.Contracts;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions.Properties;
+
 using Microsoft.Extensions.ObjectPool;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -328,6 +330,7 @@ public static class NumericExtensions
 			{
 				if (sb.Length > 0)
 				{ _ = sb.Append(ControlChars.Space); }
+
 				_ = sb.Append(timeSpan.Minutes).Append(timeSpan.Minutes == 1 ? " minute" : " minutes");
 			}
 
@@ -335,6 +338,7 @@ public static class NumericExtensions
 			{
 				if (sb.Length > 0)
 				{ _ = sb.Append(ControlChars.Space); }
+
 				_ = sb.Append(timeSpan.Seconds).Append(timeSpan.Seconds == 1 ? " second" : " seconds");
 			}
 

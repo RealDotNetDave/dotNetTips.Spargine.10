@@ -4,7 +4,7 @@
 // Created          : 08-04-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 09-02-2026
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="ThreadPoolHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -13,6 +13,7 @@
 // ***********************************************************************
 using System;
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core.Properties;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -107,7 +108,7 @@ public static class ThreadPoolHelper
 
 		if (operations.Count == 0)
 		{
-			return Array.Empty<TResult>();
+			return [];
 		}
 
 		var operationArray = new Func<CancellationToken, TResult>[operations.Count];
@@ -212,7 +213,7 @@ public static class ThreadPoolHelper
 
 		if (operations.Count == 0)
 		{
-			return Array.Empty<TResult>();
+			return [];
 		}
 
 		var operationArray = new Func<CancellationToken, TResult>[operations.Count];

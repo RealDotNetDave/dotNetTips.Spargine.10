@@ -12,6 +12,7 @@
 // <summary>Custom exception type for invalid argument value.</summary>
 // ***********************************************************************
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core.Properties;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)

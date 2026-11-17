@@ -16,6 +16,7 @@
 // </summary>
 // ***********************************************************************
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Diagnostics;
 using DotNetTips.Spargine.Extensions;

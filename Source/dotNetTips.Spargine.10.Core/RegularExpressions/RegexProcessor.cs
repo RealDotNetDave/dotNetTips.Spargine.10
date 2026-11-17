@@ -20,6 +20,7 @@
 
 using System.Text;
 using System.Text.RegularExpressions;
+
 using Microsoft.Extensions.ObjectPool;
 
 namespace DotNetTips.Spargine.Core.RegularExpressions;

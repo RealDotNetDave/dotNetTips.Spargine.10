@@ -16,6 +16,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Runtime.Versioning;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
 

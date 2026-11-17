@@ -66,7 +66,7 @@ public sealed class DistinctConcurrentBag<T> : ICollection<T>
 	public DistinctConcurrentBag([NotNull] IEqualityComparer<T> comparer)
 	{
 		this._comparer = comparer.ArgumentNotNull();
-		this._uniqueItems = new ConcurrentHashSet<T>(this._comparer);
+		this._uniqueItems = [with(this._comparer)];
 	}
 
 	/// <summary>

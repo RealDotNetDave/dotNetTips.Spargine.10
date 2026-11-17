@@ -18,6 +18,7 @@
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Tester.Data.Models;
 

@@ -13,6 +13,7 @@
 // ***********************************************************************
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Devices;
 

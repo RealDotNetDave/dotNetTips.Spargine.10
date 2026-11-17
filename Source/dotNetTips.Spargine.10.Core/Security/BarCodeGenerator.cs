@@ -89,7 +89,7 @@ public static class BarcodeGenerator
 	[Information(nameof(ValidateHmacBarcode), "David McCarter", "04/01/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static bool ValidateHmacBarcode(string barcode, IReadOnlyDictionary<string, byte[]> keysByKid, out Dictionary<string, string> fields, int macLenBytes = DefaultMacLenBytes, TimeSpan? maxSkew = null, TimeSpan? pastExpiryGrace = null)
 	{
-		fields = new(StringComparer.OrdinalIgnoreCase);
+		fields = [with(StringComparer.OrdinalIgnoreCase)];
 
 		if (!ValidateBarcodeInputs(barcode, keysByKid, macLenBytes))
 		{
@@ -212,12 +212,7 @@ public static class BarcodeGenerator
 	/// </summary>
 	private static bool ValidateBarcodeInputs(string? barcode, IReadOnlyDictionary<string, byte[]>? keysByKid, int macLenBytes)
 	{
-		if (string.IsNullOrEmpty(barcode))
-		{
-			return false;
-		}
-
-		return keysByKid is null || keysByKid.Count == 0 ? false : macLenBytes.CheckIsInRange(1, 32);
+		return string.IsNullOrEmpty(barcode) ? false : keysByKid is null || keysByKid.Count == 0 ? false : macLenBytes.CheckIsInRange(1, 32);
 	}
 
 	/// <summary>

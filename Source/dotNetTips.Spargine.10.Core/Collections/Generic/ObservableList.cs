@@ -64,7 +64,7 @@ public class ObservableList<T> : ISet<T>, IReadOnlyCollection<T>, INotifyCollect
 	[Information(UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public ObservableList(IEqualityComparer<T> comparer)
 	{
-		this._set = new HashSet<T>(comparer);
+		this._set = [with(comparer)];
 	}
 
 	/// <summary>

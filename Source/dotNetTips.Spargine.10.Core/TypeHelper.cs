@@ -31,7 +31,9 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
+
 using DotNetTips.Spargine.Core.Cache;
+
 using Microsoft.Extensions.ObjectPool;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -273,7 +275,7 @@ public static class TypeHelper
 
 		var assemblyCollection = currentDomain.GetAssemblies();
 
-		List<Type> types = new(capacity: 16);
+		List<Type> types = [with(capacity: 16)];
 
 		foreach (var assembly in assemblyCollection)
 		{
@@ -1596,12 +1598,9 @@ public static class TypeHelper
 	[Information(nameof(IsBuiltinType), author: "David McCarter", createdOn: "11/6/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static bool IsBuiltinType(in Type type)
 	{
-		if (type is null)
-		{
-			return false;
-		}
-
-		return _isBuiltInTypeCache.GetOrAdd(type, static currentType =>
+		return type is null
+			? false
+			: _isBuiltInTypeCache.GetOrAdd(type, static currentType =>
 		{
 			if (_cachedBuiltInTypes is null)
 			{

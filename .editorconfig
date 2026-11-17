@@ -1,7 +1,9 @@
 ####################################################################################################
 # dotNetDave's (David McCarter) Editor Config - dotNetTips.com
 # Updates to this file are posted quarterly at: https://bit.ly/EditorConfig5
-# Updated August 1, 2026
+# Updated November 17, 2026
+# Microsoft analyzer additions checked against SDK 11.0.100 and current rule catalogs.
+# Optional tuning examples and availability-dependent rules are commented below.
 # Code performance book is available at: https://bit.ly/CodePerf5
 # Coding standards book is available at: https://bit.ly/CodingStandards20th
 ####################################################################################################
@@ -34,10 +36,10 @@ dotnet_property_generation_behavior = prefer_throwing_properties
 # Symbol search
 dotnet_search_reference_assemblies = true
 
-# Nullability settings
-dotnet_build_property.Nullable = enable
+# Nullable compilation is configured in the project or Directory.Build.props:
+# <Nullable>enable</Nullable>
 
-# Enable or disable the analyzers
+# Default severity for enabled analyzers
 dotnet_analyzer_diagnostic.severity = warning
 
 # Visual Studio XML Project Files
@@ -320,21 +322,139 @@ dotnet_diagnostic.IDE2000.severity = silent
 # Code Quality Settings
 ####################################################################################################
 
-dotnet_code_quality.enable_nullable_reference_types = true
-dotnet_code_quality.enableNETAnalyzers = true
-dotnet_code_quality.interpolated_string_composite_format = true
-dotnet_code_quality.prefer_auto_properties = false
-dotnet_code_quality.prefer_const = true
-dotnet_code_quality.prefer_inferred_anonymous_type_member_names = true
-dotnet_code_quality.prefer_inferred_tuple_names = true
-dotnet_code_quality.prefer_readonly = true
-dotnet_code_quality.require_accessibility_modifiers = true
-dotnet_code_quality.require_explicit_type_arguments = true
-dotnet_code_quality.require_explicit_visibility = true
-dotnet_code_quality.require_variable_declaration_for_explicit_type = false
+# Analyzer activation belongs in the project or Directory.Build.props:
+# <EnableNETAnalyzers>true</EnableNETAnalyzers>
+# <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+# Set AnalysisLevel in MSBuild to select the intended analyzer version/mode.
+# Style preferences are configured by the dotnet_style_* and csharp_style_* keys below.
+
 dotnet_code_quality_unused_parameters = all:warning
-dotnet_enable_roslyn_analyzers = true
 dotnet_remove_unnecessary_suppression_exclusions = none
+
+# Optional CA behavior settings (reference examples; disabled)
+# Uncomment only the settings you intend to customize. Values below are examples;
+# some defaults vary by rule. Replace angle-bracket placeholders before enabling.
+# Prefer rule-specific keys when possible, for example:
+# dotnet_code_quality.CA1873.max_log_level = information
+# dotnet_code_quality.CA1062.null_check_validation_methods = YourValidationMethod
+# https://learn.microsoft.com/dotnet/fundamentals/code-analysis/code-quality-rule-options
+
+# Required modifiers for analyzed APIs
+# dotnet_code_quality.required_modifiers = static
+
+# Async void methods
+# dotnet_code_quality.exclude_async_void_methods = true
+
+# Enable platform compatibility analyzer for TFMs <= net5.0
+# dotnet_code_quality.enable_platform_analyzer_on_pre_net5_target = false
+
+# Analyzed output kinds
+# dotnet_code_quality.output_kind = ConsoleApplication, DynamicallyLinkedLibrary
+
+# Single letter type parameters
+# dotnet_code_quality.exclude_single_letter_type_parameters = false
+
+# Configure sufficient IterationCount when using weak KDF algorithm
+# dotnet_code_quality.sufficient_IterationCount_for_weak_KDF_algorithm = 100000
+
+# Exclude extension method 'this' parameter
+# dotnet_code_quality.exclude_extension_method_this_parameter = false
+
+# Null check validation methods
+# dotnet_code_quality.null_check_validation_methods = <method names separated by |>
+
+# Additional string formatting methods
+# dotnet_code_quality.additional_string_formatting_methods = <method names separated by |>
+
+# try determine additional string formatting methods automatically
+# dotnet_code_quality.try_determine_additional_string_formatting_methods_automatically = false
+
+# Excluded symbol names
+# dotnet_code_quality.excluded_symbol_names = <symbol documentation IDs separated by |>
+
+# Excluded type names with derived types
+# dotnet_code_quality.excluded_type_names_with_derived_types = <type names separated by |>
+
+# Disallowed symbol names
+# dotnet_code_quality.disallowed_symbol_names = <symbol documentation IDs separated by |>
+
+# Unsafe DllImportSearchPath bits when using DefaultDllImportSearchPaths attribute
+# dotnet_code_quality.unsafe_DllImportSearchPath_bits = 770
+
+# Exclude ASP.NET Core MVC ControllerBase when considering CSRF
+# dotnet_code_quality.exclude_aspnet_core_mvc_controllerbase = true
+
+# Do not prefix enum values with type name
+# dotnet_code_quality.enum_values_prefix_trigger = Heuristic
+
+# Additional required suffixes
+# dotnet_code_quality.additional_required_suffixes = <type name->suffix pairs separated by |>
+
+# Exclude indirect base types
+# dotnet_code_quality.exclude_indirect_base_types = true
+
+# Additional required generic interfaces
+# dotnet_code_quality.additional_required_generic_interfaces = <interface->generic interface pairs separated by |>
+
+# Inheritance excluded type or namespace names
+# dotnet_code_quality.additional_inheritance_excluded_symbol_names = <type or namespace IDs separated by |>
+
+# Analyzed symbol kinds
+# dotnet_code_quality.analyzed_symbol_kinds = Namespace, NamedType, Method, Property, Event, Parameter
+
+# Additional use results methods
+# dotnet_code_quality.additional_use_results_methods = <method names separated by |>
+
+# Allowed suffixes
+# dotnet_code_quality.allowed_suffixes = <suffixes separated by |>
+
+# Exclude structs
+# dotnet_code_quality.exclude_structs = false
+
+# Exclude FirstOrDefault and LastOrDefault methods
+# dotnet_code_quality.exclude_ordefault_methods = false
+
+# Enumeration methods
+# dotnet_code_quality.enumeration_methods = <fully qualified method names separated by |>
+
+# Linq Chain methods
+# dotnet_code_quality.linq_chain_methods = <fully qualified method names separated by |>
+
+# Assume method enumerates parameters
+# dotnet_code_quality.assume_method_enumerates_parameters = false
+
+# Additional enum `None` names
+# dotnet_code_quality.additional_enum_none_names = <enum zero-value names separated by |>
+
+# Proceed with analysis even if InternalsVisibleTo is present
+# dotnet_code_quality.ignore_internalsvisibleto = false
+
+# Maximum log level for expensive call analysis
+# dotnet_code_quality.max_log_level = information
+
+# Interprocedural analysis Kind
+# dotnet_code_quality.interprocedural_analysis_kind = ContextSensitive
+
+# Maximum method call chain length to analyze for interprocedural dataflow analysis
+# dotnet_code_quality.max_interprocedural_method_call_chain = 3
+
+# Maximum lambda or local function call chain length to analyze for interprocedural dataflow analysis
+# dotnet_code_quality.max_interprocedural_lambda_or_local_function_call_chain = 3
+
+# Dispose analysis kind for IDisposable rules
+# dotnet_code_quality.dispose_analysis_kind = NonExceptionPaths
+
+# Configure dispose ownership transfer for arguments passed to constructor invocation
+# dotnet_code_quality.dispose_ownership_transfer_at_constructor = false
+
+# Configure dispose ownership transfer for disposable objects passed as arguments to method calls
+# dotnet_code_quality.dispose_ownership_transfer_at_method_call = false
+
+# Configure execution of Copy analysis (tracks value and reference copies)
+# dotnet_code_quality.copy_analysis = true
+
+# Points to analysis kind for DFA rules based on PointsToAnalysis
+# dotnet_code_quality.points_to_analysis_kind = Complete
 
 # RS0016: Add public types and members to the declared API
 dotnet_public_api_analyzer.require_api_files = true
@@ -362,7 +482,7 @@ csharp_style_unused_value_assignment_preference = discard_variable:suggestion
 csharp_style_unused_value_expression_statement_preference = discard_variable:suggestion
 
 # Set the C# language version
-csharp_language_version = latest
+# Set <LangVersion>latest</LangVersion> in MSBuild if a language-version override is needed.
 
 # Prefer "var" everywhere (Implicit and explicit types)
 csharp_style_var_elsewhere = true:warning
@@ -381,11 +501,7 @@ dotnet_style_require_accessibility_modifiers = always:warning
 # Code-block preferences
 csharp_prefer_braces = true: error
 csharp_prefer_simple_using_statement = false:silent
-csharp_prefer_system_threading_lock = true
 dotnet_style_prefer_collection_expression = true:suggestion
-
-# Enable foreach explicit cast preference
-dotnet_style_prefer_foreach_explicit_cast_in_source = when_strongly_typed:warning
 
 # Prefer System.Threading.Lock
 csharp_prefer_system_threading_lock = true:warning
@@ -489,6 +605,16 @@ csharp_indent_switch_labels = true
 # Namespace options
 csharp_style_namespace_declarations = file_scoped:warning
 
+# Additional C# style preferences
+# IDE0350
+csharp_style_prefer_implicitly_typed_lambda_expression = true
+
+# IDE0360
+csharp_style_prefer_simple_property_accessors = true
+
+# IDE0410
+csharp_style_prefer_labeled_jump_statements = true
+
 ####################################################################################################
 # Visual Basic Specific Settings
 ####################################################################################################
@@ -498,6 +624,13 @@ csharp_style_namespace_declarations = file_scoped:warning
 visual_basic_preferred_modifier_order = Partial, Default, Private, Protected, Public, Friend, NotOverridable, Overridable, MustOverride, Overloads, Overrides, MustInherit, NotInheritable, Static, Shared, Shadows, ReadOnly, WriteOnly, Dim, Const, WithEvents, Widening, Narrowing, Custom, Async:warning
 visual_basic_style_prefer_simplified_object_creation = all : suggestion
 visual_basic_style_prefer_isnot_expression = true : suggestion
+
+# Unused-value preferences for Visual Basic
+# IDE0059; VB only
+visual_basic_style_unused_value_assignment_preference = unused_local_variable
+
+# IDE0058; VB only
+visual_basic_style_unused_value_expression_statement_preference = unused_local_variable
 
 ####################################################################################################
 # .NET Style Preferences
@@ -536,6 +669,28 @@ dotnet_prefer_system_hash_code = true
 dotnet_style_coalesce_expression = true:warning
 dotnet_style_null_propagation = true:warning
 dotnet_style_prefer_is_null_check_over_reference_equality_method = true:warning
+
+# Additional .NET style and import preferences
+# IDE0130
+dotnet_style_namespace_match_folder = true
+
+# IDE0221
+dotnet_style_prefer_non_hidden_explicit_cast_in_source = true
+
+# IDE2000
+dotnet_style_allow_multiple_blank_lines_experimental = false
+
+# IDE2001
+dotnet_style_allow_statement_immediately_after_block_experimental = false
+
+# Organize imports; preference choice
+dotnet_sort_system_directives_first = true
+
+# Organize imports; preference choice
+dotnet_separate_import_directive_groups = true
+
+# IDE0073; unset means no required header
+file_header_template = unset
 
 [*.g.cs]
 # Missing XML comment for publicly visible type or member 'Type_or_Member'
@@ -805,7 +960,7 @@ dotnet_diagnostic.CA1421.severity = warning
 dotnet_diagnostic.CA1422.severity = warning
 
 ####################################################################################################
-# Maintainability Rules (CA1501-CA1516)
+# Maintainability Rules (CA1501-CA1517)
 # Maintainability rules support library and application maintenance
 # Examples in Rock Your Code: Coding Standards for Microsoft .NET
 # Part of dotNetDave's Editor Config Suite
@@ -860,6 +1015,12 @@ dotnet_diagnostic.CA1514.severity = warning
 # Consider making public types internal
 # Examples in Rock Your Code: Coding Standards for Microsoft .NET
 dotnet_diagnostic.CA1515.severity = suggestion
+
+# Replace architecture-specific intrinsics with portable equivalents
+dotnet_diagnostic.CA1516.severity = warning
+
+# Use read-only span/memory parameters when the method does not mutate them
+dotnet_diagnostic.CA1517.severity = warning
 
 ####################################################################################################
 # Naming Rules (CA1700-CA1727 and IDE0130)
@@ -938,7 +1099,7 @@ dotnet_diagnostic.CA1725.severity = warning
 dotnet_diagnostic.CA1727.severity = error
 
 ####################################################################################################
-# Performance Rules (CA1802-CA1877)
+# Performance Rules (CA1802-CA1878)
 # Performance rules support high-performance libraries and applications
 # Examples in Rock Your Code: Code Performance in Microsoft .NET
 # Part of dotNetDave's Editor Config Suite
@@ -1182,22 +1343,31 @@ dotnet_diagnostic.CA1871.severity = warning
 # Examples in Rock Your Code: Code Performance in Microsoft .NET
 dotnet_diagnostic.CA1872.severity = error
 
-# CA1873: Use 'Convert.ToHexString' and 'Convert.ToHexStringLower'
+# CA1873: Avoid potentially expensive logging arguments
 # Examples in Rock Your Code: Code Performance in Microsoft .NET
 dotnet_diagnostic.CA1873.severity = error
 
-# CA1874: Prefer static HashData method over ComputeHash *
+# CA1874: Use Regex.IsMatch when only match success is needed
 dotnet_diagnostic.CA1874.severity = error
 
 # CA1875: Use 'Regex.Count'
 # Examples in Rock Your Code: Code Performance in Microsoft .NET
 dotnet_diagnostic.CA1875.severity = warning
 
+# Detect direct AsParallel() use in a foreach loop that still iterates serially
+dotnet_diagnostic.CA1876.severity = warning
+
 # CA1877: Use 'Path.Combine' or 'Path.Join' overloads
 dotnet_diagnostic.CA1877.severity = warning
 
+# Availability-dependent rule: Microsoft Learn documents CA1878 for .NET 11,
+# but it is absent from the checked SDK 11.0.100 source inventory.
+# Prefer ReadOnlySpan properties over eligible static readonly array fields.
+# Uncomment after confirming support in your SDK/NetAnalyzers version.
+# dotnet_diagnostic.CA1878.severity = warning
+
 ####################################################################################################
-# Reliability Rules (CA2000-CA2024)
+# Reliability Rules (CA2000-CA2028)
 # Reliability rules support library and application reliability
 # Examples in Rock Your Code: Code Performance in Microsoft .NET
 # Part of dotNetDave's Editor Config Suite
@@ -1264,6 +1434,20 @@ dotnet_diagnostic.CA2023.severity = warning
 
 # Do not use StreamReader.EndOfStream in async methods
 dotnet_diagnostic.CA2024.severity = warning
+
+# Ensure asynchronous work finishes before its disposable inputs are disposed
+dotnet_diagnostic.CA2025.severity = error
+
+# Parse a JsonElement directly instead of extracting JsonDocument.RootElement
+dotnet_diagnostic.CA2026.severity = warning
+
+# Cancel a timeout delay after WhenAny finishes, or use Task.WaitAsync
+dotnet_diagnostic.CA2027.severity = warning
+
+# Upstream rule; support was not verified in SDK 11.0.100.
+# Avoid a redundant Regex.IsMatch before Regex.Match with the same arguments.
+# Uncomment after confirming support in your SDK/NetAnalyzers version.
+# dotnet_diagnostic.CA2028.severity = warning
 
 ####################################################################################################
 # Security Rules (CA2100, CA2109, CA2119, CA2153, CA2300-CA5405, SEC001)
@@ -1584,7 +1768,7 @@ dotnet_diagnostic.IL3003.severity = error
 dotnet_diagnostic.IL3005.severity = error
 
 ####################################################################################################
-# Style Rules (IDE0001-IDE0380)
+# Style Rules (IDE0001-IDE3000)
 # Style rules support consistent code style in your codebase
 # Examples in Rock Your Code: Coding Standards for Microsoft .NET
 # Part of dotNetDave's Editor Config Suite
@@ -1854,7 +2038,7 @@ dotnet_diagnostic.IDE0090.severity = suggestion
 dotnet_diagnostic.IDE0100.severity = silent
 
 # Use conditional delegate call
-dotnet_diagnostic.IDE0105.severity = warning
+dotnet_diagnostic.IDE1005.severity = warning
 
 # Remove unnecessary discard
 # Examples in Rock Your Code: Coding Standards for Microsoft .NET
@@ -1901,6 +2085,9 @@ dotnet_diagnostic.IDE0211.severity = suggestion
 # Add explicit cast in foreach loop
 # Examples in Rock Your Code: Coding Standards for Microsoft .NET
 dotnet_diagnostic.IDE0220.severity = error
+
+# Expose otherwise hidden explicit conversions in source
+dotnet_diagnostic.IDE0221.severity = warning
 
 # Use UTF-8 string literal
 dotnet_diagnostic.IDE0230.severity = warning
@@ -1975,6 +2162,15 @@ dotnet_diagnostic.IDE0380.severity = warning
 # Remove unnecessary suppression (null-forgiving operator)
 dotnet_diagnostic.IDE0370.severity = warning
 
+# Remove unnecessary async from ordinary methods, local functions and lambdas without await
+dotnet_diagnostic.IDE0390.severity = warning
+
+# Review unnecessary async on interface implementations and overrides without await
+dotnet_diagnostic.IDE0391.severity = warning
+
+# Use the supported labeled break/continue syntax for applicable nested-loop patterns
+dotnet_diagnostic.IDE0410.severity = warning
+
 # Naming rule violation
 dotnet_diagnostic.IDE1006.severity = silent
 
@@ -1995,6 +2191,10 @@ dotnet_diagnostic.IDE2005.severity = warning
 
 # Blank line not allowed after arrow expression clause token
 dotnet_diagnostic.IDE2006.severity = warning
+
+# Optional Copilot implementation suggestion; available only in the IDE.
+# Disabled explicitly; set to suggestion if this experience is desired.
+dotnet_diagnostic.IDE3000.severity = none
 
 ####################################################################################################
 # C# Style Rules - var preferences
@@ -2167,6 +2367,9 @@ dotnet_diagnostic.CA2261.severity = warning
 
 # Set 'MaxResponseHeadersLength' properly
 dotnet_diagnostic.CA2262.severity = warning
+
+# Choose a generic overload when its type is known at compile time
+dotnet_diagnostic.CA2263.severity = warning
 
 # Do not pass a non-nullable value to 'ArgumentNullException.ThrowIfNull'
 dotnet_diagnostic.CA2264.severity = warning
@@ -2519,6 +2722,9 @@ dotnet_diagnostic.VSTHRD113.severity = error
 # Avoid returning a null Task
 dotnet_diagnostic.VSTHRD114.severity = error
 
+# Avoid an explicit null SynchronizationContext in JoinableTaskContext construction
+dotnet_diagnostic.VSTHRD115.severity = warning
+
 # Use "Async" suffix for async methods
 # Examples in Rock Your Code: Coding Standards for Microsoft .NET
 dotnet_diagnostic.VSTHRD200.severity = error
@@ -2715,8 +2921,200 @@ dotnet_diagnostic.MSTEST0040.severity = warning
 # Use 'ConditionBaseAttribute' on test classes
 dotnet_diagnostic.MSTEST0041.severity = warning
 
+# Additional MSTest analyzers (MSTEST0042-MSTEST0088)
+# Package-version requirements are noted below; unsupported IDs have no effect.
+# MSTEST0047 is a suppressor, not a configurable severity rule.
+
+# Repeated DataRow input
+# Requires MSTest.Analyzers 3.9.0 or later.
+dotnet_diagnostic.MSTEST0042.severity = warning
+
+# Retry attribute applied to a test method
+# Requires MSTest.Analyzers 3.9.0 or later.
+dotnet_diagnostic.MSTEST0043.severity = warning
+
+# Prefer TestMethod to DataTestMethod
+# Requires MSTest.Analyzers 3.10.0 or later.
+dotnet_diagnostic.MSTEST0044.severity = warning
+
+# Use cancellation-aware timeouts
+# Requires MSTest.Analyzers 3.10.0 or later.
+dotnet_diagnostic.MSTEST0045.severity = warning
+
+# Replace StringAssert assertions
+# Requires MSTest.Analyzers 3.10.0 or later.
+dotnet_diagnostic.MSTEST0046.severity = warning
+
+# Validate TestContext property usage
+# Requires MSTest.Analyzers 3.10.0 or later.
+dotnet_diagnostic.MSTEST0048.severity = warning
+
+# Pass the test cancellation token onward
+# Requires MSTest.Analyzers 3.10.0 or later.
+dotnet_diagnostic.MSTEST0049.severity = warning
+
+# Check global fixture declarations
+# Requires MSTest.Analyzers 3.10.0 or later.
+dotnet_diagnostic.MSTEST0050.severity = warning
+
+# Limit Throws assertions to the intended operation
+# Requires MSTest.Analyzers 3.11.0 or later.
+dotnet_diagnostic.MSTEST0051.severity = warning
+
+# Omit a redundant DynamicData source-type argument
+# Requires MSTest.Analyzers 3.11.0 or later.
+dotnet_diagnostic.MSTEST0052.severity = warning
+
+# Replace formatting arguments in assertions
+# Requires MSTest.Analyzers 3.11.0 or later.
+dotnet_diagnostic.MSTEST0053.severity = warning
+
+# Use the CancellationToken property
+# Requires MSTest.Analyzers 3.11.0 or later.
+dotnet_diagnostic.MSTEST0054.severity = warning
+
+# Use the result returned by a string operation
+# Requires MSTest.Analyzers 3.11.0 or later.
+dotnet_diagnostic.MSTEST0055.severity = warning
+
+# Set a derived TestMethod attribute display name properly
+# Requires MSTest.Analyzers 4.0.0 or later.
+dotnet_diagnostic.MSTEST0056.severity = warning
+
+# Preserve source information in a derived TestMethod attribute
+# Requires MSTest.Analyzers 4.0.0 or later.
+dotnet_diagnostic.MSTEST0057.severity = warning
+
+# Move assertions out of catch handlers
+# Requires MSTest.Analyzers 4.1.0 or later.
+dotnet_diagnostic.MSTEST0058.severity = warning
+
+# Validate Parallelize attribute arguments
+# Requires MSTest.Analyzers 4.1.0 or later.
+dotnet_diagnostic.MSTEST0059.severity = warning
+
+# Detect repeated test-method attributes
+# Requires MSTest.Analyzers 4.1.0 or later.
+dotnet_diagnostic.MSTEST0060.severity = warning
+
+# Use OSCondition for operating-system checks
+# Requires MSTest.Analyzers 4.1.0 or later.
+dotnet_diagnostic.MSTEST0061.severity = warning
+
+# Avoid ref/out parameters on test methods
+# Requires MSTest.Analyzers 4.1.0 or later.
+dotnet_diagnostic.MSTEST0062.severity = warning
+
+# Check test-class constructor signatures
+# Requires MSTest.Analyzers 4.1.0 or later.
+dotnet_diagnostic.MSTEST0063.severity = warning
+
+# Use asynchronous assertions for asynchronous operations
+# Requires MSTest.Analyzers 4.3.0 or later.
+dotnet_diagnostic.MSTEST0064.severity = warning
+
+# Use collection-aware equality assertions
+# Requires MSTest.Analyzers 4.3.0 or later.
+dotnet_diagnostic.MSTEST0065.severity = warning
+
+# Explain why a test is ignored
+# Requires MSTest.Analyzers 4.3.0 or later.
+dotnet_diagnostic.MSTEST0066.severity = warning
+
+# Avoid blocking waits in test code
+# Requires MSTest.Analyzers 4.3.0 or later.
+dotnet_diagnostic.MSTEST0067.severity = warning
+
+# Replace CollectionAssert assertions
+# Requires MSTest.Analyzers 4.3.0 or later.
+dotnet_diagnostic.MSTEST0068.severity = warning
+
+# Do not rely on inherited TestClass metadata with source generation
+# Requires MSTest.Analyzers 4.3.0 or later.
+dotnet_diagnostic.MSTEST0069.severity = warning
+
+# Validate MemberCondition arguments
+# Requires MSTest.Analyzers 4.3.0 or later.
+dotnet_diagnostic.MSTEST0070.severity = warning
+
+# Avoid a display name that simply repeats the method name
+# Requires MSTest.Analyzers 4.3.0 or later.
+dotnet_diagnostic.MSTEST0071.severity = warning
+
+# Avoid AssemblyFixtureProvider with ahead-of-time compilation
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0072.severity = warning
+
+# Use a constant resource-lock identifier
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0073.severity = warning
+
+# Protect tests that alter process-global state
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0074.severity = warning
+
+# Avoid changing the process working directory during parallel tests
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0075.severity = warning
+
+# Avoid process-wide culture changes during parallel tests
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0076.severity = warning
+
+# Isolate filesystem paths used by parallel tests
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0077.severity = warning
+
+# Validate DependsOn references
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0078.severity = warning
+
+# Use ArchitectureCondition for architecture-specific tests
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0079.severity = warning
+
+# Use CICondition for CI-specific tests
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0080.severity = warning
+
+# Validate the filter type supplied to TestFilterProvider
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0081.severity = warning
+
+# Avoid mixing lifecycle/test inheritance across MSTest versions
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0082.severity = warning
+
+# Use ExecutableCondition before launching an optional executable
+# Requires MSTest.Analyzers 4.4.0 or later.
+dotnet_diagnostic.MSTEST0083.severity = warning
+
+# Keep OSCondition and platform-support annotations consistent
+# Requires MSTest.Analyzers 4.5.0 or later.
+dotnet_diagnostic.MSTEST0084.severity = warning
+
+# Do not put TestClass on an abstract class
+# Requires MSTest.Analyzers 4.5.0 or later.
+dotnet_diagnostic.MSTEST0085.severity = warning
+
+# Remove a redundant test-method annotation
+# Requires MSTest.Analyzers 4.5.0 or later.
+dotnet_diagnostic.MSTEST0086.severity = warning
+
+# Keep DataRow display names distinct
+# Requires MSTest.Analyzers 4.5.0 or later.
+dotnet_diagnostic.MSTEST0087.severity = warning
+
+# Use a build mode compatible with MSTest host class injection
+# Requires MSTest.Analyzers 4.5.0 or later.
+dotnet_diagnostic.MSTEST0088.severity = error
+
+# Optional: enable parallel-safety checks when parallelization is configured
+# externally (for example in .runsettings). Requires a supporting MSTest version.
+# mstest_parallel_safety_mode = always
+
 ####################################################################################################
-# Obsolete API Rules (SYSLIB)
+# Obsolete API Rules (SYSLIB, EXTOBS)
 # Rules for obsolete .NET APIs and platform-specific warnings
 # Part of dotNetDave's Editor Config Suite
 ####################################################################################################
@@ -2906,12 +3304,39 @@ dotnet_diagnostic.SYSLIB0060.severity = error
 # System.Linq.Queryable.MaxBy and System.Linq.Queryable.MinBy taking an IComparer<TSource> are obsolete
 dotnet_diagnostic.SYSLIB0061.severity = error
 
+# XsltSettings.EnableScript is obsolete
+dotnet_diagnostic.SYSLIB0062.severity = error
+
+# The NamedPipeClientStream constructor isConnected argument has no effect
+dotnet_diagnostic.SYSLIB0063.severity = error
+
+# Replace legacy RSA provider Boolean padding arguments with explicit padding choices
+dotnet_diagnostic.SYSLIB0064.severity = error
+
+# Replace mutation of AsnEncodedData.RawData with supported construction/copy APIs
+dotnet_diagnostic.SYSLIB0065.severity = error
+
+# Use IAsyncStartupValidator for new startup-validator implementations
+dotnet_diagnostic.SYSLIB0066.severity = error
+
+# Replace the obsolete resource-monitor abstraction with its observable instruments
+dotnet_diagnostic.EXTOBS0001.severity = warning
+
+# Use the renamed application-log enrichment extension methods
+dotnet_diagnostic.EXTOBS0002.severity = warning
+
+# HybridCacheOptions.DisableCompression has no effect in the default implementation
+dotnet_diagnostic.EXTOBS0003.severity = warning
+
 ####################################################################################################
 # Source Generator Diagnostics (SYSLIB1xxx)
 ####################################################################################################
 
 # Logging method names can't start with an underscore
 dotnet_diagnostic.SYSLIB1001.severity = error
+
+# Source-generator diagnostic availability depends on the generator version.
+# Reserved IDs are intentionally omitted; hard errors cannot always be downgraded.
 
 # Don't include log level parameters as templates in the logging message
 dotnet_diagnostic.SYSLIB1002.severity = error
@@ -2976,6 +3401,24 @@ dotnet_diagnostic.SYSLIB1022.severity = error
 # Generating more than six arguments is not supported
 dotnet_diagnostic.SYSLIB1023.severity = error
 
+# Unsupported out modifier on a logging parameter
+dotnet_diagnostic.SYSLIB1024.severity = error
+
+# Repeated logging event names within a class
+dotnet_diagnostic.SYSLIB1025.severity = error
+
+# Language version unsupported by the logging generator
+dotnet_diagnostic.SYSLIB1026.severity = error
+
+# A field hides the primary-constructor ILogger parameter
+dotnet_diagnostic.SYSLIB1027.severity = error
+
+# Unsupported params/scoped modifier on a logging parameter
+dotnet_diagnostic.SYSLIB1028.severity = error
+
+# A logging parameter is a ref struct
+dotnet_diagnostic.SYSLIB1029.severity = error
+
 # System.Text.Json source generator did not generate output for type
 dotnet_diagnostic.SYSLIB1030.severity = error
 
@@ -3002,6 +3445,9 @@ dotnet_diagnostic.SYSLIB1037.severity = error
 
 # System.Text.Json source generator encountered a property annotated with [JsonInclude] but with inaccessible accessors
 dotnet_diagnostic.SYSLIB1038.severity = error
+
+# Serialization-only JSON generation conflicts with polymorphic metadata
+dotnet_diagnostic.SYSLIB1039.severity = error
 
 # Invalid GeneratedRegexAttribute usage
 dotnet_diagnostic.SYSLIB1040.severity = error
@@ -3132,6 +3578,81 @@ dotnet_diagnostic.SYSLIB1202.severity = error
 # A type has no fields or properties to validate
 dotnet_diagnostic.SYSLIB1203.severity = error
 
+# The validator type lacks its required interface
+dotnet_diagnostic.SYSLIB1204.severity = error
+
+# A Validate implementation already exists
+dotnet_diagnostic.SYSLIB1205.severity = error
+
+# A private member cannot be validated
+dotnet_diagnostic.SYSLIB1206.severity = error
+
+# An enumerable-validation target is not enumerable
+dotnet_diagnostic.SYSLIB1207.severity = error
+
+# A nested validator lacks a parameterless constructor
+dotnet_diagnostic.SYSLIB1208.severity = error
+
+# A static type cannot be an options validator
+dotnet_diagnostic.SYSLIB1209.severity = error
+
+# The nested validator type is null
+dotnet_diagnostic.SYSLIB1210.severity = error
+
+# The validation model has a circular type relationship
+dotnet_diagnostic.SYSLIB1211.severity = error
+
+# Consider nested-object validation on the member
+dotnet_diagnostic.SYSLIB1212.severity = error
+
+# Consider element validation on the member
+dotnet_diagnostic.SYSLIB1213.severity = error
+
+# A static/constant member cannot be validated
+dotnet_diagnostic.SYSLIB1214.severity = error
+
+# The generated validator cannot access the validation attribute
+dotnet_diagnostic.SYSLIB1215.severity = error
+
+# Language version unsupported by the options validator generator
+dotnet_diagnostic.SYSLIB1216.severity = error
+
+# The validation attribute is incompatible with the member type
+dotnet_diagnostic.SYSLIB1217.severity = error
+
+# A ValidateAsync implementation already exists
+dotnet_diagnostic.SYSLIB1219.severity = error
+
+# Invalid JSON converter type
+dotnet_diagnostic.SYSLIB1220.severity = error
+
+# Language version unsupported by the JSON generator
+dotnet_diagnostic.SYSLIB1221.severity = error
+
+# The selected JSON constructor is inaccessible
+dotnet_diagnostic.SYSLIB1222.severity = error
+
+# A derived JsonConverterAttribute is unsupported
+dotnet_diagnostic.SYSLIB1223.severity = error
+
+# JsonSerializable is applied outside a JsonSerializerContext-derived class
+dotnet_diagnostic.SYSLIB1224.severity = error
+
+# A serialized shape contains a ref-like member or parameter
+dotnet_diagnostic.SYSLIB1225.severity = error
+
+# A type-level JsonIgnore uses an invalid condition
+dotnet_diagnostic.SYSLIB1226.severity = error
+
+# Union alternatives cannot be distinguished by JSON value kind
+dotnet_diagnostic.SYSLIB1227.severity = error
+
+# The annotated type is not a supported C# union shape
+dotnet_diagnostic.SYSLIB1228.severity = error
+
+# An open generic polymorphic subtype cannot be resolved
+dotnet_diagnostic.SYSLIB1229.severity = error
+
 # Deriving from a GeneratedComInterface-attributed interface defined in another assembly is not supported
 dotnet_diagnostic.SYSLIB1230.severity = error
 
@@ -3139,8 +3660,26 @@ dotnet_diagnostic.SYSLIB1230.severity = error
 # Other Platform Diagnostics
 ####################################################################################################
 
-# SVE is a preview feature can be used by enabling EnablePreviewFeatures flag
+# Experimental API diagnostic IDs can become inactive when APIs stabilize.
+# These entries also document the policy for projects targeting older frameworks.
+
+# Experimental tensor APIs
+dotnet_diagnostic.SYSLIB5001.severity = error
+
+# Experimental alternate SystemColors values
+dotnet_diagnostic.SYSLIB5002.severity = error
+
+# Scalable Vector Extension APIs are experimental in applicable target versions
 dotnet_diagnostic.SYSLIB5003.severity = error
+
+# Experimental X86Base division/remainder intrinsics
+dotnet_diagnostic.SYSLIB5004.severity = error
+
+# Experimental NRBF-reading APIs
+dotnet_diagnostic.SYSLIB5005.severity = error
+
+# Experimental post-quantum cryptography APIs
+dotnet_diagnostic.SYSLIB5006.severity = error
 
 # CS9035 - should be warning or error
 dotnet_diagnostic.CS9035.severity = none

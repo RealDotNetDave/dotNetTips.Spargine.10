@@ -19,11 +19,13 @@ using System.Runtime.CompilerServices;
 using System.Runtime.Versioning;
 using System.ServiceProcess;
 using System.Text;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Devices;
 using DotNetTips.Spargine.Core.Logging;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Properties;
+
 using Microsoft.Extensions.Logging;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)

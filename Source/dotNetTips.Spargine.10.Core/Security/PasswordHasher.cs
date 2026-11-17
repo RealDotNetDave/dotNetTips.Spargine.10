@@ -17,7 +17,9 @@ using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
 using System.Security.Cryptography;
 using System.Text;
+
 using Konscious.Security.Cryptography;
+
 using Org.BouncyCastle.Crypto.Digests;
 
 //`![](6219C891F6330C65927FA249E739AC1F.png;https://www.spargine.net )

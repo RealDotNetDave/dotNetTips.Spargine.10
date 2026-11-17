@@ -14,12 +14,13 @@
 // Utilizes embedded resources and JSON serialization for efficient access and manipulation of country information.
 // </summary>
 // ***********************************************************************
-using System.Diagnostics.CodeAnalysis;
 using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Tester.Data.Converters;
 using DotNetTips.Spargine.Tester.Data.Models;

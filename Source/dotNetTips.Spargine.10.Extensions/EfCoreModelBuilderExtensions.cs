@@ -12,7 +12,9 @@
 // <summary>Extension methods for EF Core ModelBuilder value-converter registrations.</summary>
 // ***********************************************************************
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 

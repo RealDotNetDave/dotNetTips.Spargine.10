@@ -22,6 +22,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Diagnostics;
 using DotNetTips.Spargine.Extensions;

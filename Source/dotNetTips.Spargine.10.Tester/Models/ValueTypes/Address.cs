@@ -22,6 +22,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester.Models.Common;
@@ -113,7 +114,10 @@ public struct Address : IAddress<Address>
 	[Information(nameof(Address1), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Address1
 	{
-		readonly get { return this._address1; }
+		readonly get
+		{
+			return this._address1;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;
@@ -151,7 +155,10 @@ public struct Address : IAddress<Address>
 	[Information(nameof(Address2), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Address2
 	{
-		readonly get { return this._address2; }
+		readonly get
+		{
+			return this._address2;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;
@@ -188,7 +195,10 @@ public struct Address : IAddress<Address>
 	[Information(nameof(City), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string City
 	{
-		readonly get { return this._city; }
+		readonly get
+		{
+			return this._city;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;
@@ -225,7 +235,10 @@ public struct Address : IAddress<Address>
 	[Information(nameof(Country), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Country
 	{
-		readonly get { return this._country; }
+		readonly get
+		{
+			return this._country;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;
@@ -263,7 +276,10 @@ public struct Address : IAddress<Address>
 	[Information(nameof(CountyProvince), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string CountyProvince
 	{
-		readonly get { return this._countyProvince; }
+		readonly get
+		{
+			return this._countyProvince;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;
@@ -302,7 +318,10 @@ public struct Address : IAddress<Address>
 	[Information(nameof(Id), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Id
 	{
-		readonly get { return this._id; }
+		readonly get
+		{
+			return this._id;
+		}
 		init
 		{
 			if (value.HasValue(10, 50) is false)
@@ -333,7 +352,10 @@ public struct Address : IAddress<Address>
 	[Information(nameof(Phone), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Phone
 	{
-		readonly get { return this._phone; }
+		readonly get
+		{
+			return this._phone;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;
@@ -370,7 +392,10 @@ public struct Address : IAddress<Address>
 	[Information(nameof(PostalCode), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string PostalCode
 	{
-		readonly get { return this._postalCode; }
+		readonly get
+		{
+			return this._postalCode;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;
@@ -408,7 +433,10 @@ public struct Address : IAddress<Address>
 	[Information(nameof(State), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string State
 	{
-		readonly get { return this._state; }
+		readonly get
+		{
+			return this._state;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;

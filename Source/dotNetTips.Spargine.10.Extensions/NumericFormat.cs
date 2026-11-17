@@ -12,6 +12,7 @@
 // <summary>Class that provides common formats for numbers.</summary>
 // ***********************************************************************
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)

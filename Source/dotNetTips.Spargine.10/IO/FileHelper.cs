@@ -21,6 +21,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security.AccessControl;
 using System.Security.Principal;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Properties;
@@ -412,7 +413,7 @@ public static class FileHelper
 	/// <param name="cancellationToken">A <see cref="CancellationToken"/> to observe while waiting for the task to complete.</param>
 	/// <returns>A result containing the number of attempts and errors from failed attempts, including unsuccessful HTTP responses.</returns>
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="remoteUri"/> or <paramref name="destination"/> is null.</exception>
-	/// <exception cref="DotNetTips.Spargine.Core.DirectoryNotFoundException">Thrown if the destination directory cannot be created.</exception>
+	/// <exception cref="Core.DirectoryNotFoundException">Thrown if the destination directory cannot be created.</exception>
 	/// <example>
 	/// Here is how you can use the <see cref="DownloadFileFromWebAsync"/> method:
 	/// <code>

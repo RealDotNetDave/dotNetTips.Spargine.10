@@ -22,7 +22,9 @@ using System.Data;
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
 using System.Text;
+
 using DotNetTips.Spargine.Core;
+
 using Microsoft.Extensions.ObjectPool;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -114,44 +116,6 @@ public static class DataReaderExtensions
 		return convertedRows.AsReadOnly();
 	}
 
-	private static void AppendEscapedCsvField(StringBuilder sb, string value, [ConstantExpected] char delimiter)
-	{
-		var requiresQuotes = false;
-
-		for (var charIndex = 0; charIndex < value.Length; charIndex++)
-		{
-			var currentChar = value[charIndex];
-			if (currentChar is '"' || currentChar == delimiter)
-			{
-				requiresQuotes = true;
-				break;
-			}
-		}
-
-		if (!requiresQuotes)
-		{
-			_ = sb.Append(value);
-			return;
-		}
-
-		_ = sb.Append('"');
-
-		for (var charIndex = 0; charIndex < value.Length; charIndex++)
-		{
-			var currentChar = value[charIndex];
-			if (currentChar == '"')
-			{
-				_ = sb.Append("\"\"");
-			}
-			else
-			{
-				_ = sb.Append(currentChar);
-			}
-		}
-
-		_ = sb.Append('"');
-	}
-
 	/// <summary>
 	/// Adds the header row to the CSV output if specified.
 	/// </summary>
@@ -187,5 +151,37 @@ public static class DataReaderExtensions
 				_stringBuilderPool.Return(sb.Clear());
 			}
 		}
+	}
+
+	private static void AppendEscapedCsvField(StringBuilder sb, string value, [ConstantExpected] char delimiter)
+	{
+		var requiresQuotes = false;
+
+		for (var charIndex = 0; charIndex < value.Length; charIndex++)
+		{
+			var currentChar = value[charIndex];
+			if (currentChar is '"' || currentChar == delimiter)
+			{
+				requiresQuotes = true;
+				break;
+			}
+		}
+
+		if (!requiresQuotes)
+		{
+			_ = sb.Append(value);
+			return;
+		}
+
+		_ = sb.Append('"');
+
+		for (var charIndex = 0; charIndex < value.Length; charIndex++)
+		{
+			var currentChar = value[charIndex];
+
+			_ = currentChar == '"' ? sb.Append("\"\"") : sb.Append(currentChar);
+		}
+
+		_ = sb.Append('"');
 	}
 }

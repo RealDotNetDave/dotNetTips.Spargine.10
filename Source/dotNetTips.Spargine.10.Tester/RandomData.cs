@@ -24,6 +24,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester.Data;
@@ -31,8 +32,10 @@ using DotNetTips.Spargine.Tester.Data.Models;
 using DotNetTips.Spargine.Tester.Models.Common;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
 using DotNetTips.Spargine.Tester.Properties;
+
 using Microsoft.Extensions.ObjectPool;
 using Microsoft.VisualBasic;
+
 using Address = DotNetTips.Spargine.Tester.Models.RefTypes.Address;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -2025,7 +2028,7 @@ public static class RandomData
 
 		var person = new PersonRecord()
 		{
-			Addresses = new Collection<AddressRecord>([.. GenerateAddressCollection<AddressRecord>(personData.Country, addressCount, addressLength, countyProvinceLength)]),
+			Addresses = [with([.. GenerateAddressCollection<AddressRecord>(personData.Country, addressCount, addressLength, countyProvinceLength)])],
 			BornOn = personData.BornOn,
 			CellPhone = personData.CellPhone,
 			Email = personData.Email,

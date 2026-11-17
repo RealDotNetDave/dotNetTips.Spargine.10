@@ -19,6 +19,7 @@
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Collections.Generic.Concurrent;
 

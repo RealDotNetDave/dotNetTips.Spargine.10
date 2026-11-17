@@ -26,6 +26,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester.Models.Common;
@@ -120,7 +121,10 @@ public sealed record PersonRecord : IPerson<PersonRecord, AddressRecord>
 	[Information(nameof(AddressesSerialization), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public Collection<AddressRecord> AddressesSerialization
 	{
-		get { return new Collection<AddressRecord>([.. this._addresses]); }
+		get
+		{
+			return [with([.. this._addresses])];
+		}
 	}
 
 	/// <summary>

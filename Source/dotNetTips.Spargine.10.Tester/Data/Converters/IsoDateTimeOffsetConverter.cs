@@ -19,6 +19,7 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Tester.Properties;
 
@@ -55,7 +56,10 @@ internal sealed class IsoDateTimeOffsetConverter : JsonConverter<DateTimeOffset>
 	/// <value>The culture information to use. If not set, the current culture is used.</value>
 	public CultureInfo Culture
 	{
-		get => field ?? CultureInfo.CurrentCulture;
+		get
+		{
+			return field ?? CultureInfo.CurrentCulture;
+		}
 		set;
 	}
 
@@ -65,8 +69,14 @@ internal sealed class IsoDateTimeOffsetConverter : JsonConverter<DateTimeOffset>
 	/// <value>The date and time format string. If not set, an empty string is returned, indicating the default format should be used.</value>
 	public string? DateTimeFormat
 	{
-		get => this._dateTimeFormat ?? string.Empty;
-		set => this._dateTimeFormat = string.IsNullOrEmpty(value) ? null : value;
+		get
+		{
+			return this._dateTimeFormat ?? string.Empty;
+		}
+		set
+		{
+			this._dateTimeFormat = string.IsNullOrEmpty(value) ? null : value;
+		}
 	}
 
 	/// <summary>

@@ -4,7 +4,7 @@
 // Created          : 07-09-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 10-02-2026
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="Validator.Argument.Extensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -18,6 +18,7 @@
 // ***********************************************************************
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
+
 using DotNetTips.Spargine.Core.Properties;
 
 namespace DotNetTips.Spargine.Core;
@@ -119,6 +120,7 @@ public static partial class Validator
 			{
 				ExceptionThrower.ThrowInvalidValueException(CreateExceptionMessage(errorMessage, Resources.ErrorCollectionIsNullOrHasNoItems), source);
 			}
+
 			_ = paramName;
 
 			return source;

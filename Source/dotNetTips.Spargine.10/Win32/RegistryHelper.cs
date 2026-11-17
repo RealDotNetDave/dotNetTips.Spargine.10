@@ -12,6 +12,7 @@
 // <summary>Helper methods for working with the Windows Registry.</summary>
 // ***********************************************************************
 using System.Runtime.Versioning;
+
 using Microsoft.Win32;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)

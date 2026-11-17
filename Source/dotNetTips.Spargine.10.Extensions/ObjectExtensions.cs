@@ -35,9 +35,12 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Serialization;
+
 using MessagePack;
+
 using Microsoft.Extensions.ObjectPool;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)

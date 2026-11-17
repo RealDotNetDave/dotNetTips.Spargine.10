@@ -20,8 +20,10 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Runtime.Loader;
+
 using DotNetTips.Spargine.Core.Properties;
 using DotNetTips.Spargine.Core.RegularExpressions;
+
 using Microsoft.Extensions.Caching.Memory;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)

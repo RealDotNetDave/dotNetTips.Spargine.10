@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 10-03-2026
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="EnumerableExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -36,10 +36,13 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
+
 using Microsoft.Extensions.ObjectPool;
 using Microsoft.VisualBasic;
+
 using ControlChars = DotNetTips.Spargine.Core.ControlChars;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -399,7 +402,7 @@ public static class EnumerableExtensions
 				if (currentPage.Count == pageSize)
 				{
 					yield return currentPage;
-					currentPage = new List<T>(pageSize);
+					currentPage = [with(pageSize)];
 				}
 			}
 
@@ -501,6 +504,7 @@ public static class EnumerableExtensions
 				{
 					return position;
 				}
+
 				position++;
 			}
 
@@ -919,7 +923,7 @@ public static class EnumerableExtensions
 		[Information(nameof(ToBlockingCollection), "David McCarter", "4/13/2021", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public BlockingCollection<T> ToBlockingCollection()
 		{
-			return new BlockingCollection<T>(new ConcurrentQueue<T>(collection));
+			return [with(new ConcurrentQueue<T>(collection))];
 		}
 
 		/// <summary>
@@ -968,22 +972,22 @@ public static class EnumerableExtensions
 		{
 			if (collection is List<T> list)
 			{
-				return new Collection<T>(list);
+				return [with(list)];
 			}
 
 			if (collection is IList<T> iList)
 			{
-				return new Collection<T>([.. iList]);
+				return [with([.. iList])];
 			}
 
 			if (collection is ICollection<T> col)
 			{
 				var sized = new List<T>(col.Count);
 				sized.AddRange(col);
-				return new Collection<T>(sized);
+				return [with(sized)];
 			}
 
-			return new Collection<T>([.. collection]);
+			return [with([.. collection])];
 		}
 
 		/// <summary>
@@ -1120,22 +1124,11 @@ public static class EnumerableExtensions
 		public Task<List<T>> ToListAsync(CancellationToken cancellationToken = default)
 		{
 
-			if (cancellationToken.IsCancellationRequested)
-			{
-				return Task.FromCanceled<List<T>>(cancellationToken);
-			}
-
-			if (collection is List<T> list)
-			{
-				return Task.FromResult(list);
-			}
-
-			if (collection is ICollection<T> col)
-			{
-				return Task.FromResult(new List<T>(col));
-			}
-
-			return Task.FromResult<List<T>>([.. collection]);
+			return cancellationToken.IsCancellationRequested
+				? Task.FromCanceled<List<T>>(cancellationToken)
+				: collection is List<T> list
+				? Task.FromResult(list)
+				: collection is ICollection<T> col ? Task.FromResult(new List<T>(col)) : Task.FromResult<List<T>>([.. collection]);
 		}
 
 		/// <summary>
@@ -1399,12 +1392,9 @@ public static class EnumerableExtensions
 		{
 			collection = collection.ArgumentNotNull();
 
-			if (cancellationToken.IsCancellationRequested)
-			{
-				return Task.FromCanceled<int>(cancellationToken);
-			}
-
-			return collection is ICollection<T> col ? Task.FromResult(col.Count) : Task.FromResult(collection.Count());
+			return cancellationToken.IsCancellationRequested
+				? Task.FromCanceled<int>(cancellationToken)
+				: collection is ICollection<T> col ? Task.FromResult(col.Count) : Task.FromResult(collection.Count());
 		}
 
 		/// <summary>
@@ -1739,7 +1729,7 @@ public static class EnumerableExtensions
 		public Collection<T> ToUniqueCollection([AllowNull] IEqualityComparer<T>? comparer = null)
 		{
 			// SUGGESTION FROM COPILOT SLOWER
-			return new Collection<T>(new HashSet<T>(collection, comparer).ToList());
+			return [with(new HashSet<T>(collection, comparer).ToList())];
 		}
 
 		/// <summary>

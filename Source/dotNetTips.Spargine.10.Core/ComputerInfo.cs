@@ -21,7 +21,9 @@ using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 using System.Text;
 using System.Text.Json;
+
 using DotNetTips.Spargine.Core.Devices;
+
 using static System.Environment;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -81,7 +83,13 @@ public sealed class ComputerInfo
 	/// </summary>
 	[DataMember]
 	[Information(nameof(CurrentManagedThreadId), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-	public int CurrentManagedThreadId { get => Thread.CurrentThread.ManagedThreadId; }
+	public int CurrentManagedThreadId
+	{
+		get
+		{
+			return Thread.CurrentThread.ManagedThreadId;
+		}
+	}
 
 	/// <summary>
 	/// Gets the current stack trace information.

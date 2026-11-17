@@ -4,7 +4,7 @@
 // Created          : 05-21-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 05-27-2026
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="CollectionExtensionsHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -17,6 +17,7 @@
 // ***********************************************************************
 
 using System.Runtime.CompilerServices;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions.Properties;
 
@@ -46,6 +47,7 @@ internal static class CollectionExtensionsHelper
 			col.Add(item);
 			added = true;
 		}
+
 		return added;
 	}
 
@@ -68,6 +70,7 @@ internal static class CollectionExtensionsHelper
 				if (existingSet.Add(item))
 				{ added = true; }
 			}
+
 			return added;
 		}
 
@@ -82,6 +85,7 @@ internal static class CollectionExtensionsHelper
 				added2 = true;
 			}
 		}
+
 		return added2;
 	}
 
@@ -132,6 +136,7 @@ internal static class CollectionExtensionsHelper
 				return existing;
 			}
 		}
+
 		return default;
 	}
 

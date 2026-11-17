@@ -4,7 +4,7 @@
 // Created          : 07-11-2022
 //
 // Last Modified By : David McCarter
-// Last Modified On : 09-28-2026
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="HttpEventListenerAsyncLocal.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -19,8 +19,10 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Tracing;
 using System.Runtime.CompilerServices;
+
 using DotNetTips.Spargine.Core.Logging;
 using DotNetTips.Spargine.Core.Properties;
+
 using Microsoft.Extensions.Logging;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -102,6 +104,7 @@ public sealed class HttpEventListenerAsyncLocal(ILogger logger) : EventListener
 				{
 					this.LogMessage($"HTTP Request: {currentRequest.Url} executed in {currentRequest.ExecutionTime.ElapsedMilliseconds:F1}ms");
 				}
+
 				break;
 
 			case "RequestFailed":

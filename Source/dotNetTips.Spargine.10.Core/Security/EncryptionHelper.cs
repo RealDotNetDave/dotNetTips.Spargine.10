@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 07-19-2021
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 05-03-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="EncryptionHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -22,6 +22,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
 using System.Text;
+
 using DotNetTips.Spargine.Core.Properties;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -248,6 +249,7 @@ public static class EncryptionHelper
 			{
 				CryptographicOperations.ZeroMemory(inputBuffer.AsSpan(0, bytesWritten));
 			}
+
 			_byteArrayPool.Return(inputBuffer, clearArray: true);
 
 			if (plaintextBuffer != null)

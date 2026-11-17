@@ -28,7 +28,9 @@ using System.Reflection;
 using System.Resources;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
+
 using DotNetTips.Spargine.Core.Properties;
+
 using static DotNetTips.Spargine.Core.SourceGenerators;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)

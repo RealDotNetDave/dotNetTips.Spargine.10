@@ -27,6 +27,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester.Models.Common;
@@ -136,7 +137,7 @@ public sealed class Person : IPerson<Person, Address>
 	{
 		get
 		{
-			return new Collection<Address>([.. this._addresses]);
+			return [with([.. this._addresses])];
 		}
 	}
 

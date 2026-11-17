@@ -26,6 +26,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
 using System.Globalization;
 using System.Runtime.CompilerServices;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions.Properties;
 

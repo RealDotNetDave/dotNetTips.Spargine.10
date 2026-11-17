@@ -18,9 +18,10 @@
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
-using DotNetTips.Spargine.Core;
+
 using DotNetTips.Spargine.Core.Logging;
 using DotNetTips.Spargine.Core.Properties;
+
 using Microsoft.Extensions.Logging;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -60,6 +61,53 @@ public sealed class HttpHandlerDiagnosticListener(ILogger logger) : IObserver<Ke
 	/// This delegate is initialized by the <see cref="CreateGetResponse"/> method, which uses reflection to access the private "ActivityStopData" type within the System.Net.Http assembly.
 	/// </summary>
 	private static readonly Func<object, HttpResponseMessage> _responseAccessor = CreateGetResponse();
+
+	/// <summary>
+	/// Notifies the observer that the provider has finished sending push-based notifications.
+	/// This method is not supported in this context and will always throw a <see cref="NotSupportedException"/>.
+	/// </summary>
+	/// <exception cref="NotSupportedException">Always thrown to indicate that this operation is not supported.</exception>
+	public void OnCompleted() => throw new NotSupportedException();
+
+	/// <summary>
+	/// Notifies the observer that the provider has experienced an error condition.
+	/// This method is intentionally not supported in this context and will always throw a <see cref="NotSupportedException"/>.
+	/// </summary>
+	/// <param name="error">An object that provides additional information about the error.</param>
+	/// <exception cref="NotSupportedException">Always thrown to indicate that this operation is not supported in this context.</exception>
+	public void OnError(Exception error) => throw new NotSupportedException();
+
+	/// <summary>
+	/// Provides the observer with new data. This method is called whenever a diagnostic event related to HTTP activities is emitted.
+	/// It processes the event data, extracting and logging relevant information such as HTTP request start and stop details.
+	/// </summary>
+	/// <param name="value">The current notification information, containing the event key and its payload.</param>
+	/// <exception cref="ArgumentNullException">Thrown if <paramref name="value"/> is null, ensuring that event processing does not proceed with null event data.</exception>
+	public void OnNext([DisallowNull] KeyValuePair<string, object> value)
+	{
+		value = value.ArgumentNotNull();
+
+		switch (value.Key)
+		{
+			case "System.Net.Http.HttpRequestOut.Start":
+			case "System.Net.Http.HttpRequest.Start":
+				this.LogRequestStart(value.Value);
+				break;
+
+			case "System.Net.Http.HttpRequestOut.Stop":
+			case "System.Net.Http.HttpRequest.Stop":
+				this.LogRequestStop(value.Value);
+				break;
+
+			case "System.Net.Http.Exception":
+				this.LogMessage($"HTTP Diagnostic: {value.Key}");
+				break;
+
+			default:
+				this.LogMessage($"HTTP Diagnostic Unhandled Event: Name={value.Key}, PayloadType={value.Value.GetType().FullName}");
+				break;
+		}
+	}
 
 	/// <summary>
 	/// Creates a delegate that extracts the <see cref="HttpRequestMessage"/> from the diagnostic event's payload.
@@ -116,53 +164,6 @@ public sealed class HttpHandlerDiagnosticListener(ILogger logger) : IObserver<Ke
 		Debug.WriteLine("TEST:" + message);
 
 		Trace.WriteLine(message);
-	}
-
-	/// <summary>
-	/// Notifies the observer that the provider has finished sending push-based notifications.
-	/// This method is not supported in this context and will always throw a <see cref="NotSupportedException"/>.
-	/// </summary>
-	/// <exception cref="NotSupportedException">Always thrown to indicate that this operation is not supported.</exception>
-	public void OnCompleted() => throw new NotSupportedException();
-
-	/// <summary>
-	/// Notifies the observer that the provider has experienced an error condition.
-	/// This method is intentionally not supported in this context and will always throw a <see cref="NotSupportedException"/>.
-	/// </summary>
-	/// <param name="error">An object that provides additional information about the error.</param>
-	/// <exception cref="NotSupportedException">Always thrown to indicate that this operation is not supported in this context.</exception>
-	public void OnError(Exception error) => throw new NotSupportedException();
-
-	/// <summary>
-	/// Provides the observer with new data. This method is called whenever a diagnostic event related to HTTP activities is emitted.
-	/// It processes the event data, extracting and logging relevant information such as HTTP request start and stop details.
-	/// </summary>
-	/// <param name="value">The current notification information, containing the event key and its payload.</param>
-	/// <exception cref="ArgumentNullException">Thrown if <paramref name="value"/> is null, ensuring that event processing does not proceed with null event data.</exception>
-	public void OnNext([DisallowNull] KeyValuePair<string, object> value)
-	{
-		value = value.ArgumentNotNull();
-
-		switch (value.Key)
-		{
-			case "System.Net.Http.HttpRequestOut.Start":
-			case "System.Net.Http.HttpRequest.Start":
-				this.LogRequestStart(value.Value);
-				break;
-
-			case "System.Net.Http.HttpRequestOut.Stop":
-			case "System.Net.Http.HttpRequest.Stop":
-				this.LogRequestStop(value.Value);
-				break;
-
-			case "System.Net.Http.Exception":
-				this.LogMessage($"HTTP Diagnostic: {value.Key}");
-				break;
-
-			default:
-				this.LogMessage($"HTTP Diagnostic Unhandled Event: Name={value.Key}, PayloadType={value.Value.GetType().FullName}");
-				break;
-		}
 	}
 
 	private void LogRequestStart(object payload)

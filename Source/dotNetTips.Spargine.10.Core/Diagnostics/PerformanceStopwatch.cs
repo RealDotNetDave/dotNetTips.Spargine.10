@@ -24,8 +24,10 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
+
 using DotNetTips.Spargine.Core.Logging;
 using DotNetTips.Spargine.Core.Properties;
+
 using Microsoft.ApplicationInsights;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.ObjectPool;

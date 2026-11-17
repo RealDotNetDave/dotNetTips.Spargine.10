@@ -12,6 +12,7 @@
 // <summary>Provides a comparer for Person that orders by Id, then by LastName.</summary>
 // ***********************************************************************
 using System.Runtime.CompilerServices;
+
 using DotNetTips.Spargine.Core;
 
 namespace DotNetTips.Spargine.Tester.Models.RefTypes.Comparers;

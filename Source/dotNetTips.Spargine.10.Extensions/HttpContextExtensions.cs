@@ -20,7 +20,9 @@ using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 using System.Security.Claims;
+
 using DotNetTips.Spargine.Core;
+
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Primitives;
 

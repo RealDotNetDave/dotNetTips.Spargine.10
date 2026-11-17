@@ -4,7 +4,7 @@
 // Created          : 02-07-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 02-16-2026
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="ServiceProxy.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -19,6 +19,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.ServiceModel;
 using System.ServiceModel.Description;
+
 using DotNetTips.Spargine.Core.Properties;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -196,6 +197,7 @@ public abstract class ServiceProxy<T>([NotNull] ServiceEndpoint serviceEndpoint)
 			{
 				return;
 			}
+
 			(this._channelFactory as IDisposable)?.Dispose();
 
 			this._channelFactory = new ChannelFactory<T>(this._serviceEndpoint);

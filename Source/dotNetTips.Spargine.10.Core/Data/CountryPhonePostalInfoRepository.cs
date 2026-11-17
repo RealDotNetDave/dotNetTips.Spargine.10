@@ -4,7 +4,7 @@
 // Created          : 09-01-2025
 //
 // Last Modified By : David McCarter
-// Last Modified On : 05-12-2026
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="CountryPhonePostalInfoRepository.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -23,6 +23,7 @@ using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+
 using DotNetTips.Spargine.Core.Data.Models;
 using DotNetTips.Spargine.Core.Properties;
 using DotNetTips.Spargine.Core.RegularExpressions;
@@ -230,6 +231,7 @@ public static class CountryPhonePostalInfoRepository
 						number = number[strippedCode.Length..];
 						break;
 					}
+
 					start = charIndex + 1;
 				}
 			}

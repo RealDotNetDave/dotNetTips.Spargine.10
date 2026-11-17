@@ -24,6 +24,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester.Models.Common;
@@ -122,7 +123,10 @@ public struct Person() : IPerson<Person, Address>
 	[Information(nameof(AddressesSerialization), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public readonly Collection<Address> AddressesSerialization
 	{
-		get { return new Collection<Address>([.. this._addresses]); }
+		get
+		{
+			return [with([.. this._addresses])];
+		}
 	}
 
 	/// <summary>
@@ -138,7 +142,10 @@ public struct Person() : IPerson<Person, Address>
 	[Information(nameof(BornOn), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public DateTimeOffset? BornOn
 	{
-		readonly get { return this._bornOn; }
+		readonly get
+		{
+			return this._bornOn;
+		}
 		set
 		{
 			if (this._bornOn == value)
@@ -172,7 +179,10 @@ public struct Person() : IPerson<Person, Address>
 	[Information(nameof(CellPhone), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string CellPhone
 	{
-		readonly get { return this._cellPhone; }
+		readonly get
+		{
+			return this._cellPhone;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;
@@ -212,7 +222,10 @@ public struct Person() : IPerson<Person, Address>
 	[Information(nameof(Email), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Email
 	{
-		readonly get { return this._email; }
+		readonly get
+		{
+			return this._email;
+		}
 		init
 		{
 			if (value is null)
@@ -247,7 +260,10 @@ public struct Person() : IPerson<Person, Address>
 	[Information(nameof(FirstName), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string FirstName
 	{
-		readonly get { return this._firstName; }
+		readonly get
+		{
+			return this._firstName;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;
@@ -285,7 +301,10 @@ public struct Person() : IPerson<Person, Address>
 	[Information(nameof(Id), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Id
 	{
-		readonly get { return this._id; }
+		readonly get
+		{
+			return this._id;
+		}
 		init
 		{
 			if (value.HasValue(10, 50) is false)
@@ -315,7 +334,10 @@ public struct Person() : IPerson<Person, Address>
 	[Information(nameof(LastName), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string LastName
 	{
-		readonly get { return this._lastName; }
+		readonly get
+		{
+			return this._lastName;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;
@@ -351,7 +373,10 @@ public struct Person() : IPerson<Person, Address>
 	[Information(nameof(Phone), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Phone
 	{
-		readonly get { return this._phone; }
+		readonly get
+		{
+			return this._phone;
+		}
 		set
 		{
 			var safeValue = value ?? string.Empty;

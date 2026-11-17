@@ -18,7 +18,9 @@
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
+
 using DotNetTips.Spargine.Core.Logging;
+
 using Microsoft.Extensions.Logging;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -92,32 +94,6 @@ public sealed class HttpRequestsObserver(ILogger logger) : IDisposable, IObserve
 	}
 
 	/// <summary>
-	/// Logs a message to the configured logger and writes the message to the system diagnostic trace.
-	/// </summary>
-	/// <param name="message">The message to log.</param>
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private void LogMessage(string message)
-	{
-		logger?.LogInformationMessage(message);
-
-		Debug.WriteLine("TEST:" + message);
-
-		Trace.WriteLine(message);
-	}
-
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private void LogNotification(string? details = null, [CallerMemberName] string? memberName = null)
-	{
-		if (string.IsNullOrEmpty(details))
-		{
-			this.LogMessage(memberName ?? ControlChars.EmptyString);
-			return;
-		}
-
-		this.LogMessage(string.Concat(memberName ?? ControlChars.EmptyString, details));
-	}
-
-	/// <summary>
 	/// Notifies the observer that the provider has finished sending push-based notifications.
 	/// </summary>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -156,5 +132,31 @@ public sealed class HttpRequestsObserver(ILogger logger) : IDisposable, IObserve
 				this.LogMessage($"HTTP Diagnostic Listener Unhandled: {value.Name}");
 				break;
 		}
+	}
+
+	/// <summary>
+	/// Logs a message to the configured logger and writes the message to the system diagnostic trace.
+	/// </summary>
+	/// <param name="message">The message to log.</param>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private void LogMessage(string message)
+	{
+		logger?.LogInformationMessage(message);
+
+		Debug.WriteLine("TEST:" + message);
+
+		Trace.WriteLine(message);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private void LogNotification(string? details = null, [CallerMemberName] string? memberName = null)
+	{
+		if (string.IsNullOrEmpty(details))
+		{
+			this.LogMessage(memberName ?? ControlChars.EmptyString);
+			return;
+		}
+
+		this.LogMessage(string.Concat(memberName ?? ControlChars.EmptyString, details));
 	}
 }

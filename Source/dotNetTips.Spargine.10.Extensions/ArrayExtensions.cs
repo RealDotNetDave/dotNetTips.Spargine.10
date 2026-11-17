@@ -23,6 +23,7 @@ using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
+
 using DotNetTips.Spargine.Core;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -341,7 +342,7 @@ public static class ArrayExtensions
 		/// are applied to prevent JIT inlining of this method at call sites.
 		/// <para><b>⚠ This method is NOT suitable for timing-sensitive security comparisons</b> (e.g., HMAC
 		/// validation, token equality). Use
-		/// <see cref="CryptographicOperations.FixedTimeEquals(System.ReadOnlySpan{System.Byte}, System.ReadOnlySpan{System.Byte})"/> for <c>byte[]</c> inputs that require constant-time comparison.</para>
+		/// <see cref="CryptographicOperations.FixedTimeEquals(ReadOnlySpan{byte}, ReadOnlySpan{byte})"/> for <c>byte[]</c> inputs that require constant-time comparison.</para>
 		/// </remarks>
 		/// <exception cref="ArgumentNullException">Thrown when the source array is null.</exception>
 		/// <example>
@@ -359,12 +360,9 @@ public static class ArrayExtensions
 		[Information(nameof(AreEqual), author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public bool AreEqual([AllowNull] in T[] arrayToCheck)
 		{
-			if (array is null || arrayToCheck is null)
-			{
-				return false;
-			}
-
-			return ReferenceEquals(array, arrayToCheck) ? true : ((ReadOnlySpan<T>)array).SequenceEqual(arrayToCheck);
+			return array is null || arrayToCheck is null
+				? false
+				: ReferenceEquals(array, arrayToCheck) ? true : ((ReadOnlySpan<T>)array).SequenceEqual(arrayToCheck);
 		}
 
 		/// <summary>
