@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 02-16-2022
 //
-// Last Modified By : David McCarter
-// Last Modified On : 07-15-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="Validator.Argument.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -911,6 +911,40 @@ public static partial class Validator
 		var isValid = string.IsNullOrEmpty(input) is false;
 
 		if (isValid is false && string.IsNullOrEmpty(defaultValue) is false)
+		{
+			input = defaultValue;
+		}
+		else if (isValid is false)
+		{
+			ExceptionThrower.ThrowArgumentNullException(CreateExceptionMessage(errorMessage, Resources.ErrorStringIsNullOrEmpty), paramName);
+		}
+
+		return trim ? input.Trim() : input;
+	}
+
+	/// <summary>
+	/// Validates that the provided string is not null, empty, or whitespace. Optionally trims the string before returning it.
+	/// </summary>
+	/// <param name="input">The string to validate.</param>
+	/// <param name="trim">Indicates whether to trim the string before returning it. The default is <see langword="true" />.</param>
+	/// <param name="defaultValue">The non-whitespace value to use if <paramref name="input" /> is null, empty, or whitespace.</param>
+	/// <param name="errorMessage">The error message to use if validation fails. If not provided, a default message is used.</param>
+	/// <param name="paramName">The name of the parameter being validated. This is automatically provided and typically does not need to be specified manually.</param>
+	/// <returns>The input string, or the default value when the input is null, empty, or whitespace, optionally trimmed.</returns>
+	/// <exception cref="ArgumentNullException">Thrown when the input is null, empty, or whitespace and no non-whitespace default value is provided.</exception>
+	/// <example>
+	/// <code>
+	/// string name = Validator.ArgumentNotNullOrWhiteSpace(" John Doe ", trim: true);
+	/// </code>
+	/// </example>
+	[return: NotNull]
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(ArgumentNotNullOrWhiteSpace), "David McCarter", "6/26/2017", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
+	public static string ArgumentNotNullOrWhiteSpace([DisallowNull] this string input, bool trim = true, [AllowNull] string? defaultValue = null, string errorMessage = ControlChars.EmptyString, [CallerArgumentExpression(nameof(input))] string paramName = ControlChars.EmptyString)
+	{
+		var isValid = string.IsNullOrWhiteSpace(input) is false;
+
+		if (isValid is false && string.IsNullOrWhiteSpace(defaultValue) is false)
 		{
 			input = defaultValue;
 		}

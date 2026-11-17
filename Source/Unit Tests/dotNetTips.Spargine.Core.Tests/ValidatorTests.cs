@@ -4,7 +4,7 @@
 // Created          : 11-28-2020
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 04-03-2026
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="ValidatorTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -15,16 +15,13 @@
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace DotNetTips.Spargine.Core.Tests;
 
@@ -2483,6 +2480,111 @@ public partial class ValidatorTests
 		{
 			Assert.Fail();
 		}
+	}
+
+	[TestMethod]
+	public void ArgumentNotNullOrWhiteSpace_DefaultTrimming_ReturnsTrimmedInput()
+	{
+		var expected = RandomData.GenerateWord(20);
+		var input = $"\t{expected}\r\n";
+
+		var result = input.ArgumentNotNullOrWhiteSpace();
+
+		Assert.AreEqual(expected, result);
+	}
+
+	[TestMethod]
+	public void ArgumentNotNullOrWhiteSpace_InvalidInputWithCustomMessageAndParameter_UsesCustomDetails()
+	{
+		var errorMessage = RandomData.GenerateWord(30);
+		var paramName = RandomData.GenerateWord(10);
+
+		var exception = Assert.ThrowsExactly<ArgumentNullException>(() =>
+			ControlChars.EmptyString.ArgumentNotNullOrWhiteSpace(errorMessage: errorMessage, paramName: paramName));
+
+		Assert.AreEqual(paramName, exception.ParamName);
+		Assert.Contains(errorMessage, exception.Message);
+	}
+
+	[TestMethod]
+	[DataRow(null, true)]
+	[DataRow(null, false)]
+	[DataRow(ControlChars.EmptyString, true)]
+	[DataRow(ControlChars.EmptyString, false)]
+	[DataRow("   ", true)]
+	[DataRow("   ", false)]
+	[DataRow("\t\r\n", true)]
+	[DataRow("\t\r\n", false)]
+	[DataRow("\u00A0\u2003", true)]
+	[DataRow("\u00A0\u2003", false)]
+	public void ArgumentNotNullOrWhiteSpace_InvalidInputWithDefault_ReturnsOptionallyTrimmedDefault(string input, bool trim)
+	{
+		var word = RandomData.GenerateWord(20);
+		var defaultValue = $"\t{word}\r\n";
+		var expected = trim ? word : defaultValue;
+
+		var result = input.ArgumentNotNullOrWhiteSpace(trim: trim, defaultValue: defaultValue);
+
+		Assert.AreEqual(expected, result);
+	}
+
+	[TestMethod]
+	public void ArgumentNotNullOrWhiteSpace_InvalidInputWithDefaultTrimming_ReturnsTrimmedDefault()
+	{
+		var expected = RandomData.GenerateWord(20);
+		var defaultValue = $"\t{expected}\r\n";
+
+		var result = ControlChars.EmptyString.ArgumentNotNullOrWhiteSpace(defaultValue: defaultValue);
+
+		Assert.AreEqual(expected, result);
+	}
+
+	[TestMethod]
+	[DataRow(null, null)]
+	[DataRow(null, ControlChars.EmptyString)]
+	[DataRow(null, "   ")]
+	[DataRow(null, "\t\r\n")]
+	[DataRow(ControlChars.EmptyString, null)]
+	[DataRow(ControlChars.EmptyString, ControlChars.EmptyString)]
+	[DataRow(ControlChars.EmptyString, "   ")]
+	[DataRow(ControlChars.EmptyString, "\t\r\n")]
+	[DataRow("   ", null)]
+	[DataRow("   ", ControlChars.EmptyString)]
+	[DataRow("   ", "   ")]
+	[DataRow("   ", "\t\r\n")]
+	[DataRow("\t\r\n", null)]
+	[DataRow("\u00A0\u2003", null)]
+	public void ArgumentNotNullOrWhiteSpace_InvalidInputWithoutValidDefault_ThrowsArgumentNullException(string input, string? defaultValue)
+	{
+		var exception = Assert.ThrowsExactly<ArgumentNullException>(() => input.ArgumentNotNullOrWhiteSpace(defaultValue: defaultValue));
+
+		Assert.AreEqual(nameof(input), exception.ParamName);
+	}
+
+	[TestMethod]
+	public void ArgumentNotNullOrWhiteSpace_ValidInputWithDefault_ReturnsInput()
+	{
+		var input = RandomData.GenerateWord(20);
+		var defaultValue = $"{input}{ControlChars.Space}{input}";
+
+		var result = input.ArgumentNotNullOrWhiteSpace(defaultValue: defaultValue);
+
+		Assert.AreSame(input, result);
+	}
+
+	[TestMethod]
+	[DataRow(true)]
+	[DataRow(false)]
+	public void ArgumentNotNullOrWhiteSpace_ValidInputWithPadding_ReturnsOptionallyTrimmedInput(bool trim)
+	{
+		var word = RandomData.GenerateWord(20);
+		var content = $"{word}{ControlChars.Space}{word}";
+		var input = $"\t\u00A0{content}\u2003\r\n";
+		var expected = trim ? content : input;
+
+		var result = input.ArgumentNotNullOrWhiteSpace(trim: trim);
+
+		Assert.AreEqual(expected, result);
 	}
 
 	[TestMethod]

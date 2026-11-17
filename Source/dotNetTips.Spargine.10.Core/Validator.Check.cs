@@ -3,20 +3,22 @@
 // Author           : David McCarter
 // Created          : 06-26-2017
 //
-// Last Modified By : David McCarter
-// Last Modified On : 01-29-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="Validator.Check.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
 // <summary>
 // Methods that facilitate the validation of arguments and values,
+// including checks for null, empty, or whitespace strings,
 // ensuring simplicity and accuracy. When invalid data is encountered,
 // an Exception will be thrown, providing an appropriate error message,
 // either custom or default.
 // </summary>
 // ***********************************************************************
 using System.Diagnostics.CodeAnalysis;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 using DotNetTips.Spargine.Core.Properties;
 
@@ -426,6 +428,30 @@ public static partial class Validator
 		if (isValid is false && throwException)
 		{
 			ExceptionThrower.ThrowArgumentNullException(CreateExceptionMessage(errorMessage, Resources.StringIsNullOrEmpty));
+		}
+
+		return isValid;
+	}
+
+	/// <summary>
+	/// Checks whether the specified string is not null, empty, or composed entirely of whitespace characters.
+	/// </summary>
+	/// <param name="input">The string to check. A null value is permitted and fails validation.</param>
+	/// <param name="throwException">If <see langword="true" />, throws an exception when validation fails. The default is <see langword="false" />.</param>
+	/// <param name="errorMessage">The error message to use if an exception is thrown. If not provided, a default message is used.</param>
+	/// <returns><see langword="true" /> if the string contains a non-whitespace character; otherwise, <see langword="false" />.</returns>
+	/// <exception cref="ArgumentNullException">Thrown when <paramref name="throwException" /> is <see langword="true" /> and <paramref name="input" /> is null, empty, or whitespace.</exception>
+	/// <remarks>The string is checked using <see cref="string.IsNullOrWhiteSpace(string)" /> and is not trimmed or modified.</remarks>
+	[Pure]
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(CheckIsNotNullOrWhiteSpace), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
+	public static bool CheckIsNotNullOrWhiteSpace([AllowNull] this string? input, in bool throwException = false, string errorMessage = ControlChars.EmptyString)
+	{
+		var isValid = string.IsNullOrWhiteSpace(input) is false;
+
+		if (isValid is false && throwException)
+		{
+			ExceptionThrower.ThrowArgumentNullException(CreateExceptionMessage(errorMessage, Resources.StringIsNullOrEmpty), nameof(input));
 		}
 
 		return isValid;

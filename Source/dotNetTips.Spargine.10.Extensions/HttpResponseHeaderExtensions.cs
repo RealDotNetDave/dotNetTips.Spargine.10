@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 07-17-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 11-16-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="HttpResponseHeaderExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -128,10 +128,7 @@ public static class HttpResponseHeaderExtensions
 	[Information(nameof(GetHeaderValue), author: "David McCarter", createdOn: "4/13/2026", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static string? GetHeaderValue([DisallowNull] this HttpResponseHeaders headers, [DisallowNull] string headerName)
 	{
-		headers = headers.ArgumentNotNull();
-
-		//TODO: ADD NULLORWHITESPACE TO VALIDATION
-		ArgumentException.ThrowIfNullOrWhiteSpace(headerName);
+		headerName = headerName.ArgumentNotNullOrWhiteSpace();
 
 		return headers.ArgumentNotNull().TryGetValues(headerName, out var values)
 			? values.FirstOrDefault()

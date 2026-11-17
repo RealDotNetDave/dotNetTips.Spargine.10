@@ -3,23 +3,22 @@
 // Author           : David McCarter
 // Created          : 04-13-2022
 //
-// Last Modified By : David McCarter
-// Last Modified On : 12-18-2025
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-17-2026
 // ***********************************************************************
 // <copyright file="ValidatorCheckTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) dotNetTips.com - David McCarter. All rights reserved.
 // </copyright>
-// <summary></summary>
+// <summary>
+// Unit tests for Validator checks, including null, empty, and whitespace string validation.
+// </summary>
 // ***********************************************************************
 using System;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.Linq;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -205,6 +204,87 @@ public class ValidatorCheckTests
 
 		// Test Exception
 		_ = Assert.ThrowsExactly<InvalidOperationException>(() => Guid.Empty.CheckIsNotEmpty(true));
+	}
+
+	[TestMethod]
+	[DataRow(null)]
+	[DataRow(ControlChars.EmptyString)]
+	[DataRow("   ")]
+	[DataRow("\t\r\n")]
+	[DataRow("\u00A0\u2003")]
+	public void CheckIsNotNullOrWhiteSpace_InvalidInput_ReturnsFalse(string? input)
+	{
+		var result = input.CheckIsNotNullOrWhiteSpace();
+
+		Assert.IsFalse(result);
+	}
+
+	[TestMethod]
+	[DataRow(null)]
+	[DataRow(ControlChars.EmptyString)]
+	[DataRow("   ")]
+	[DataRow("\t\r\n")]
+	[DataRow("\u00A0\u2003")]
+	public void CheckIsNotNullOrWhiteSpace_InvalidInputWithCustomMessage_UsesCustomMessage(string? input)
+	{
+		var errorMessage = RandomData.GenerateWord(30);
+
+		var exception = Assert.ThrowsExactly<ArgumentNullException>(() =>
+			input.CheckIsNotNullOrWhiteSpace(throwException: true, errorMessage: errorMessage));
+
+		Assert.AreEqual(nameof(input), exception.ParamName);
+		Assert.Contains(errorMessage, exception.Message);
+	}
+
+	[TestMethod]
+	[DataRow(null)]
+	[DataRow(ControlChars.EmptyString)]
+	[DataRow("   ")]
+	[DataRow("\t\r\n")]
+	[DataRow("\u00A0\u2003")]
+	public void CheckIsNotNullOrWhiteSpace_InvalidInputWithExceptionsDisabled_ReturnsFalse(string? input)
+	{
+		var result = input.CheckIsNotNullOrWhiteSpace(throwException: false);
+
+		Assert.IsFalse(result);
+	}
+
+	[TestMethod]
+	[DataRow(null)]
+	[DataRow(ControlChars.EmptyString)]
+	[DataRow("   ")]
+	[DataRow("\t\r\n")]
+	[DataRow("\u00A0\u2003")]
+	public void CheckIsNotNullOrWhiteSpace_InvalidInputWithExceptionsEnabled_ThrowsArgumentNullException(string? input)
+	{
+		var exception = Assert.ThrowsExactly<ArgumentNullException>(() => input.CheckIsNotNullOrWhiteSpace(throwException: true));
+
+		Assert.AreEqual(nameof(input), exception.ParamName);
+	}
+
+	[TestMethod]
+	[DataRow(true)]
+	[DataRow(false)]
+	public void CheckIsNotNullOrWhiteSpace_ValidInput_ReturnsTrue(bool throwException)
+	{
+		var input = RandomData.GenerateWord(20);
+
+		var result = input.CheckIsNotNullOrWhiteSpace(throwException: throwException);
+
+		Assert.IsTrue(result);
+	}
+
+	[TestMethod]
+	[DataRow(true)]
+	[DataRow(false)]
+	public void CheckIsNotNullOrWhiteSpace_ValidInputWithWhitespace_ReturnsTrue(bool throwException)
+	{
+		var word = RandomData.GenerateWord(20);
+		var input = $"\t\u00A0{word}{ControlChars.Space}{word}\u2003\r\n";
+
+		var result = input.CheckIsNotNullOrWhiteSpace(throwException: throwException);
+
+		Assert.IsTrue(result);
 	}
 
 	[TestMethod]
