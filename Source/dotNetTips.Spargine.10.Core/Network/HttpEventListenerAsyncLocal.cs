@@ -4,7 +4,7 @@
 // Created          : 07-11-2022
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-17-2026
+// Last Modified On : 11-18-2026
 // ***********************************************************************
 // <copyright file="HttpEventListenerAsyncLocal.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -146,6 +146,7 @@ public sealed class HttpEventListenerAsyncLocal(ILogger logger) : EventListener
 		if (eventData.Payload is null || eventData.Payload.Count < 4)
 		{
 			this.LogMessage(Resources.EventDataPayloadIsNullOrDoesNotContainTheExpectedNumberOfElements);
+
 			return;
 		}
 

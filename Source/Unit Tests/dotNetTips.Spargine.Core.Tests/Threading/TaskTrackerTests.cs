@@ -4,7 +4,7 @@
 // Created          : 09-24-2026
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 09-30-2026
+// Last Modified On : 11-18-2026
 // ***********************************************************************
 // <copyright file="TaskTrackerTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -13,6 +13,8 @@
 // ***********************************************************************
 using System;
 using System.Diagnostics.CodeAnalysis;
+
+using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Threading;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -70,6 +72,7 @@ public sealed class TaskTrackerTests
 		var taskCompletionSource = new TaskCompletionSource<int>();
 		var task = taskCompletionSource.Task;
 
+		Assert.AreSame(Singleton<TaskTracker>.Instance, TaskTrackerFacade.Instance);
 		Assert.AreSame(TaskTrackerFacade.Instance, TaskTrackerFacade.Instance);
 		var registrationKey = TaskTrackerFacade.Register(task);
 		Assert.AreNotEqual(default(Ulid), registrationKey);
@@ -99,28 +102,6 @@ public sealed class TaskTrackerTests
 		TaskTrackerFacade.Register(Task.Run(async () => { await Task.Delay(20).ConfigureAwait(false); }));
 		var ok = await TaskTrackerFacade.WaitForCompletionAsync(TimeSpan.FromSeconds(1)).ConfigureAwait(false);
 		Assert.IsTrue(ok);
-	}
-
-	[TestMethod]
-	public async Task RegisterWithTracker_TaskFaults_ForwardsExceptionToCallback()
-	{
-		using ITaskTracker tracker = new TaskTracker();
-
-		var invoked = new TaskCompletionSource<Exception>();
-
-		var task = Task.Run(async () =>
-		{
-			await Task.Delay(10).ConfigureAwait(false);
-			throw new InvalidOperationException("boom2");
-		});
-
-		var registrationKey = task.RegisterWithTracker(tracker, ex => invoked.TrySetResult(ex));
-		Assert.AreNotEqual(default(Ulid), registrationKey);
-
-		var completed = await Task.WhenAny(invoked.Task, Task.Delay(1000)).ConfigureAwait(false);
-
-		Assert.AreEqual(invoked.Task, completed);
-		Assert.IsInstanceOfType(invoked.Task.Result, typeof(AggregateException));
 	}
 
 	[TestMethod]
@@ -233,6 +214,28 @@ public sealed class TaskTrackerTests
 		await Task.Delay(50).ConfigureAwait(false);
 
 		Assert.AreEqual(0, tracker.GetPendingCount());
+	}
+
+	[TestMethod]
+	public async Task RegisterWithTracker_TaskFaults_ForwardsExceptionToCallback()
+	{
+		using ITaskTracker tracker = new TaskTracker();
+
+		var invoked = new TaskCompletionSource<Exception>();
+
+		var task = Task.Run(async () =>
+		{
+			await Task.Delay(10).ConfigureAwait(false);
+			throw new InvalidOperationException("boom2");
+		});
+
+		var registrationKey = task.RegisterWithTracker(tracker, ex => invoked.TrySetResult(ex));
+		Assert.AreNotEqual(default(Ulid), registrationKey);
+
+		var completed = await Task.WhenAny(invoked.Task, Task.Delay(1000)).ConfigureAwait(false);
+
+		Assert.AreEqual(invoked.Task, completed);
+		Assert.IsInstanceOfType(invoked.Task.Result, typeof(AggregateException));
 	}
 
 	[TestMethod]

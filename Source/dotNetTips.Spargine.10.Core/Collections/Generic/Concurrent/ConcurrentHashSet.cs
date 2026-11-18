@@ -1133,40 +1133,6 @@ public sealed class ConcurrentHashSet<T> : IReadOnlyCollection<T>, ICollection<T
 	}
 
 	/// <summary>
-	/// Searches the linked list at the given bucket position and removes the node that matches <paramref name="item"/>.
-	/// Uses a ref-slot pointer to eliminate the need for a separate "previous node" variable and the
-	/// branch that distinguishes head removal from mid-chain removal.
-	/// </summary>
-	/// <param name="tables">The current tables snapshot (caller must hold <c>tables._locks[lockNo]</c>).</param>
-	/// <param name="item">The item to remove.</param>
-	/// <param name="hashCode">The pre-computed hash code of <paramref name="item"/>.</param>
-	/// <param name="bucketNo">The index of the target bucket.</param>
-	/// <param name="lockNo">The index of the lock guarding the bucket.</param>
-	/// <returns><c>true</c> if the node was found and removed; otherwise <c>false</c>.</returns>
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(RemoveNodeFromBucket), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
-	private bool RemoveNodeFromBucket(Tables tables, T item, int hashCode, int bucketNo, int lockNo)
-	{
-		ref var slot = ref tables._buckets[bucketNo];
-		var current = slot;
-
-		while (current is not null)
-		{
-			if (this.NodeMatches(current, item, hashCode))
-			{
-				Volatile.Write(ref slot, current._next);
-				tables._countPerLock[lockNo]--;
-				return true;
-			}
-
-			slot = ref current._next;
-			current = current._next;
-		}
-
-		return false;
-	}
-
-	/// <summary>
 	/// Computes the approximate total size of the table and doubles the budget if the table is underutilized.
 	/// </summary>
 	/// <param name="tables">The current tables snapshot.</param>

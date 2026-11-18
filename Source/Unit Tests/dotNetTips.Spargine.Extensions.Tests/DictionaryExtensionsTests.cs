@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 11-11-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-18-2026
 // ***********************************************************************
 // <copyright file="DictionaryExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -16,6 +16,7 @@ using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+
 using DotNetTips.Spargine.Tester;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
 
@@ -81,12 +82,12 @@ public class DictionaryExtensionsTests
 	public void AddIfNotExists_WithNullDictionary_ThrowsArgumentNullException()
 	{
 		// Arrange
-		Dictionary<string, int> dictionary = null;
+		Dictionary<string, int>? dictionary = null;
 		var key = "key1";
 		var value = 42;
 
 		// Act & Assert
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => dictionary.AddIfNotExists(key, value));
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => dictionary?.AddIfNotExists(key, value));
 	}
 
 	[TestMethod]
@@ -304,7 +305,6 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
-	[TestCategory("Extensions")]
 	public void GenerateHashCodeWithComparer_CollectionWithNullItems_SkipsNullItems()
 	{
 		// Arrange
@@ -321,7 +321,6 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
-	[TestCategory("Extensions")]
 	public void GenerateHashCodeWithComparer_CustomComparer_ReturnsConsistentHashCode()
 	{
 		// Arrange
@@ -338,7 +337,6 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
-	[TestCategory("Extensions")]
 	public void GenerateHashCodeWithComparer_DifferentComparers_ProducesDifferentHashCodes()
 	{
 		// Arrange
@@ -356,7 +354,6 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
-	[TestCategory("Extensions")]
 	public void GenerateHashCodeWithComparer_EmptyCollection_ReturnsInitialHashValue()
 	{
 		// Arrange
@@ -371,7 +368,6 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
-	[TestCategory("Extensions")]
 	public void GenerateHashCodeWithComparer_IntegerCollection_ReturnsHashCode()
 	{
 		// Arrange
@@ -388,7 +384,6 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
-	[TestCategory("Extensions")]
 	public void GenerateHashCodeWithComparer_ValidCollection_ReturnsHashCode()
 	{
 		// Arrange

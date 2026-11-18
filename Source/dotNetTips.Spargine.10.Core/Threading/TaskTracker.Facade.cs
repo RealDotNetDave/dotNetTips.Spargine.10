@@ -3,8 +3,8 @@
 // Author           : Copilot Agent
 // Created          : 09-24-2026
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-30-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-18-2026
 // ***********************************************************************
 // <copyright file="TaskTracker.Facade.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -24,8 +24,6 @@ namespace DotNetTips.Spargine.Core.Threading;
 [Information(nameof(TaskTrackerFacade), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "ADD URL")]
 public static class TaskTrackerFacade
 {
-	private static readonly Lazy<ITaskTracker> _default = new(() => new TaskTracker());
-
 	/// <inheritdoc cref="ITaskTracker.HasPendingTasks"/>
 	[Information(nameof(HasPendingTasks), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
 	public static bool HasPendingTasks => Instance.HasPendingTasks;
@@ -34,7 +32,7 @@ public static class TaskTrackerFacade
 	/// Gets the default shared <see cref="ITaskTracker"/> instance.
 	/// </summary>
 	[Information(nameof(Instance), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
-	public static ITaskTracker Instance => _default.Value;
+	public static ITaskTracker Instance => Singleton<TaskTracker>.Instance;
 
 	/// <inheritdoc cref="ITaskTracker.GetPendingCount"/>
 	[Information(nameof(GetPendingCount), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
