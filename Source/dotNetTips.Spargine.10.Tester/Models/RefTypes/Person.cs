@@ -4,7 +4,7 @@
 // Created          : 05-01-2025
 //
 // Last Modified By : David McCarter
-// Last Modified On : 07-16-2026
+// Last Modified On : 11-18-2026
 // ***********************************************************************
 // <copyright file="Person.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -167,8 +167,7 @@ public sealed class Person : IPerson<Person, Address>
 
 			if (value > DateTimeOffset.UtcNow)
 			{
-				ExceptionThrower.ThrowArgumentOutOfRangeException(
-					Resources.ErrorMessageBornOnCannotBeInTheFuture, nameof(this.BornOn));
+				ExceptionThrower.ThrowArgumentOutOfRangeException(Resources.ErrorMessageBornOnCannotBeInTheFuture, nameof(this.BornOn));
 			}
 
 			this._bornOn = value;
@@ -204,8 +203,7 @@ public sealed class Person : IPerson<Person, Address>
 
 			if (safeValue.HasValue(0, 50) is false)
 			{
-				ExceptionThrower.ThrowArgumentOutOfRangeException(
-					Resources.ErrorMessagePhoneNumberIsLimitedToCharacters, nameof(this.CellPhone));
+				ExceptionThrower.ThrowArgumentOutOfRangeException(Resources.ErrorMessagePhoneNumberIsLimitedToCharacters, nameof(this.CellPhone));
 			}
 
 			this._cellPhone = safeValue;
@@ -243,8 +241,7 @@ public sealed class Person : IPerson<Person, Address>
 
 			if (value.HasValue(10, 75) is false)
 			{
-				ExceptionThrower.ThrowArgumentOutOfRangeException(
-					Resources.ErrorMessageEmailLengthIsLimitedToCharacters, nameof(this.Email));
+				ExceptionThrower.ThrowArgumentOutOfRangeException(Resources.ErrorMessageEmailLengthIsLimitedToCharacters, nameof(this.Email));
 			}
 
 			this._email = value;
@@ -281,8 +278,7 @@ public sealed class Person : IPerson<Person, Address>
 
 			if (safeValue.HasValue(0, 50) is false)
 			{
-				ExceptionThrower.ThrowArgumentOutOfRangeException(
-					Resources.ErrorFirstNameLengthIsLimitedToCharacters, nameof(this.FirstName));
+				ExceptionThrower.ThrowArgumentOutOfRangeException(Resources.ErrorFirstNameLengthIsLimitedToCharacters, nameof(this.FirstName));
 			}
 
 			this._firstName = safeValue;
@@ -313,8 +309,7 @@ public sealed class Person : IPerson<Person, Address>
 		{
 			if (value.HasValue(10, 50) is false)
 			{
-				ExceptionThrower.ThrowArgumentOutOfRangeException(
-					Resources.ErrorIdLengthIsLimitedToCharacters, nameof(this.Id));
+				ExceptionThrower.ThrowArgumentOutOfRangeException(Resources.ErrorIdLengthIsLimitedToCharacters, nameof(this.Id));
 			}
 
 			this._id = value;
@@ -351,8 +346,7 @@ public sealed class Person : IPerson<Person, Address>
 
 			if (safeValue.HasValue(0, 50) is false)
 			{
-				ExceptionThrower.ThrowArgumentOutOfRangeException(
-					Resources.ErrorLastNameLengthIsLimitedToCharacters, nameof(this.LastName));
+				ExceptionThrower.ThrowArgumentOutOfRangeException(Resources.ErrorLastNameLengthIsLimitedToCharacters, nameof(this.LastName));
 			}
 
 			this._lastName = safeValue;
@@ -388,8 +382,7 @@ public sealed class Person : IPerson<Person, Address>
 
 			if (safeValue.HasValue(0, 50) is false)
 			{
-				ExceptionThrower.ThrowArgumentOutOfRangeException(
-					Resources.ErrorMessagePhoneNumberIsLimitedToCharacters, nameof(this.Phone));
+				ExceptionThrower.ThrowArgumentOutOfRangeException(Resources.ErrorMessagePhoneNumberIsLimitedToCharacters, nameof(this.Phone));
 			}
 
 			this._phone = safeValue;
