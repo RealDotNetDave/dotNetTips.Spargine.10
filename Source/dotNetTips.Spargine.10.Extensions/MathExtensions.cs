@@ -4,7 +4,7 @@
 // Created          : 09-15-2017
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-09-2026
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="MathExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter - dotNetTips.com
@@ -60,7 +60,7 @@ public static class MathExtensions
 	/// <exception cref="ArgumentNullException">values is empty.</exception>
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(Average), "David McCarter", "11/09/2026", "11/09/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, Status = Status.New)]
+	[Information(nameof(Average), "David McCarter", "11/09/2026", "11/09/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, Status = Status.Available)]
 	public static T Average<T>(this ReadOnlySpan<T> values) where T : INumber<T>
 	{
 		values = values.ArgumentNotEmpty();
@@ -134,7 +134,7 @@ public static class MathExtensions
 	/// <exception cref="ArgumentNullException">values is empty.</exception>
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(FindMax), "David McCarter", "11/09/2026", "11/09/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, Status = Status.New)]
+	[Information(nameof(FindMax), "David McCarter", "11/09/2026", "11/09/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, Status = Status.Available)]
 	public static T FindMax<T>(this ReadOnlySpan<T> values) where T : INumber<T>
 	{
 		values = values.ArgumentNotEmpty();
@@ -159,7 +159,7 @@ public static class MathExtensions
 	/// <exception cref="ArgumentNullException">values is empty.</exception>
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(FindMin), "David McCarter", "11/09/2026", "11/09/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, Status = Status.New)]
+	[Information(nameof(FindMin), "David McCarter", "11/09/2026", "11/09/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, Status = Status.Available)]
 	public static T FindMin<T>(this ReadOnlySpan<T> values) where T : INumber<T>
 	{
 		values = values.ArgumentNotEmpty();
@@ -224,7 +224,7 @@ public static class MathExtensions
 	/// <exception cref="ArgumentNullException">values is empty.</exception>
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(MinMax), "David McCarter", "11/09/2026", "11/09/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, Status = Status.New)]
+	[Information(nameof(MinMax), "David McCarter", "11/09/2026", "11/09/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, Status = Status.Available)]
 	public static (T Min, T Max) MinMax<T>(this ReadOnlySpan<T> values) where T : INumber<T>
 	{
 		values = values.ArgumentNotEmpty();
@@ -380,7 +380,7 @@ public static class MathExtensions
 	/// <remarks>The sum is computed in <typeparamref name="T"/>, so narrow integer types can overflow.</remarks>
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(Sum), "David McCarter", "11/09/2026", "11/09/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, Status = Status.New)]
+	[Information(nameof(Sum), "David McCarter", "11/09/2026", "11/09/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, Status = Status.Available)]
 	public static T Sum<T>(this ReadOnlySpan<T> values) where T : IAdditionOperators<T, T, T>, IAdditiveIdentity<T, T>
 	{
 		var sum = T.AdditiveIdentity;

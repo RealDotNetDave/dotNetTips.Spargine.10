@@ -3,8 +3,8 @@
 // Author           : Copilot Agent
 // Created          : 09-24-2026
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 11-18-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="TaskTracker.Facade.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -25,32 +25,32 @@ namespace DotNetTips.Spargine.Core.Threading;
 public static class TaskTrackerFacade
 {
 	/// <inheritdoc cref="ITaskTracker.HasPendingTasks"/>
-	[Information(nameof(HasPendingTasks), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
+	[Information(nameof(HasPendingTasks), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	public static bool HasPendingTasks => Instance.HasPendingTasks;
 
 	/// <summary>
 	/// Gets the default shared <see cref="ITaskTracker"/> instance.
 	/// </summary>
-	[Information(nameof(Instance), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
+	[Information(nameof(Instance), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	public static ITaskTracker Instance => Singleton<TaskTracker>.Instance;
 
 	/// <inheritdoc cref="ITaskTracker.GetPendingCount"/>
-	[Information(nameof(GetPendingCount), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
+	[Information(nameof(GetPendingCount), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	public static int GetPendingCount() => Instance.GetPendingCount();
 
 	/// <inheritdoc cref="ITaskTracker.Register(Task, Action{Exception}?)"/>
-	[Information(nameof(Register), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
+	[Information(nameof(Register), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	public static Ulid Register([DisallowNull] Task task, Action<Exception>? onException = null) => Instance.Register(task, onException);
 
 	/// <inheritdoc cref="ITaskTracker.Unregister(Task)"/>
-	[Information(nameof(Unregister), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
+	[Information(nameof(Unregister), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	public static void Unregister([DisallowNull] Task task) => Instance.Unregister(task);
 
 	/// <inheritdoc cref="ITaskTracker.Unregister(Ulid)"/>
-	[Information(nameof(Unregister), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
+	[Information(nameof(Unregister), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	public static bool Unregister(Ulid key) => Instance.Unregister(key);
 
 	/// <inheritdoc cref="ITaskTracker.WaitForCompletionAsync(TimeSpan?, CancellationToken)"/>
-	[Information(nameof(WaitForCompletionAsync), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
+	[Information(nameof(WaitForCompletionAsync), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	public static Task<bool> WaitForCompletionAsync(TimeSpan? timeout = null, CancellationToken cancellationToken = default) => Instance.WaitForCompletionAsync(timeout, cancellationToken);
 }

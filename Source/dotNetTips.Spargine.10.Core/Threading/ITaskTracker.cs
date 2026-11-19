@@ -4,7 +4,7 @@
 // Created          : 09-24-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 09-30-2026
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="ITaskTracker.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -32,14 +32,14 @@ public interface ITaskTracker : IDisposable
 	/// <summary>
 	/// Returns <c>true</c> when there are any pending tracked tasks.
 	/// </summary>
-	[Information(nameof(HasPendingTasks), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
+	[Information(nameof(HasPendingTasks), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public bool HasPendingTasks { get; }
 
 	/// <summary>
 	/// Gets the current count of tracked, not-yet-completed tasks. This is a point-in-time snapshot.
 	/// </summary>
 	/// <returns>The number of pending tracked tasks.</returns>
-	[Information(nameof(GetPendingCount), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
+	[Information(nameof(GetPendingCount), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public int GetPendingCount();
 
 	/// <summary>
@@ -50,14 +50,14 @@ public interface ITaskTracker : IDisposable
 	/// <param name="task">The <see cref="Task"/> to track. Cannot be null.</param>
 	/// <param name="onException">Optional callback to receive exceptions from a faulted task.</param>
 	/// <returns>A unique <see cref="Ulid"/> key representing this registration.</returns>
-	[Information(nameof(Register), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
+	[Information(nameof(Register), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public Ulid Register([DisallowNull] Task task, Action<Exception>? onException = null);
 
 	/// <summary>
 	/// Unregisters a previously registered task. Safe to call if the task is not tracked.
 	/// </summary>
 	/// <param name="task">The <see cref="Task"/> to remove from tracking. Cannot be null.</param>
-	[Information(nameof(Unregister), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
+	[Information(nameof(Unregister), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public void Unregister([DisallowNull] Task task);
 
 	/// <summary>
@@ -65,7 +65,7 @@ public interface ITaskTracker : IDisposable
 	/// </summary>
 	/// <param name="key">The registration key returned by <see cref="Register(Task, Action{Exception}?)"/>.</param>
 	/// <returns><see langword="true"/> if a tracked task was removed; otherwise, <see langword="false"/>.</returns>
-	[Information(nameof(Unregister), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
+	[Information(nameof(Unregister), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public bool Unregister(Ulid key);
 
 	/// <summary>
@@ -74,6 +74,6 @@ public interface ITaskTracker : IDisposable
 	/// <param name="timeout">The timeout to wait for; if null the implementation default is used.</param>
 	/// <param name="cancellationToken">A <see cref="CancellationToken"/> to cancel the wait.</param>
 	/// <returns>True if all tracked tasks completed before the timeout; otherwise false.</returns>
-	[Information(nameof(WaitForCompletionAsync), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
+	[Information(nameof(WaitForCompletionAsync), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public Task<bool> WaitForCompletionAsync(TimeSpan? timeout = null, CancellationToken cancellationToken = default);
 }

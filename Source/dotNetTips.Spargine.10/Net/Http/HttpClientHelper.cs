@@ -4,7 +4,7 @@
 // Created          : 01-11-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 08-06-2026
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="HttpClientHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -73,7 +73,7 @@ public static class HttpClientHelper
 	/// The configuration options. When <c>null</c>, a default <see cref="HttpClientOptions"/> instance is used.
 	/// </param>
 	/// <returns>A fully configured <see cref="HttpClient"/> instance backed by a <see cref="SocketsHttpHandler"/>.</returns>
-	[Information(nameof(CreateOptimizedHttpClient), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.New)]
+	[Information(nameof(CreateOptimizedHttpClient), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static HttpClient CreateOptimizedHttpClient(HttpClientOptions? options = null)
 	{
 		options ??= _defaultHttpClientOptions;
