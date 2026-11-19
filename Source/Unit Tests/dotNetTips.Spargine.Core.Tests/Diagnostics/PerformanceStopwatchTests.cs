@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 01-18-2023
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="PerformanceStopwatchTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -13,8 +13,10 @@
 // ***********************************************************************
 using System;
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core.Devices;
 using DotNetTips.Spargine.Core.Diagnostics;
+
 using Microsoft.ApplicationInsights;
 using Microsoft.ApplicationInsights.Extensibility;
 using Microsoft.Extensions.Logging;
@@ -26,7 +28,7 @@ namespace DotNetTips.Spargine.Core.Tests.Diagnostics;
 
 [ExcludeFromCodeCoverage]
 [TestClass]
-public class PerformanceStopwatchTests
+public sealed class PerformanceStopwatchTests
 {
 
 
@@ -45,7 +47,7 @@ public class PerformanceStopwatchTests
 	{
 		var psw = PerformanceStopwatch.StartNew(nameof(this.AddDiagnosticEntry_WithNullMessage_ThrowsArgumentNullException));
 
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => psw.AddDiagnosticEntry(null));
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => psw.AddDiagnosticEntry(null!));
 	}
 
 	[TestMethod]
@@ -348,11 +350,19 @@ public class PerformanceStopwatchTests
 	}
 
 	[TestMethod]
+	public void LogMessage_WithEmptyMessage_ThrowsArgumentNullException()
+	{
+		var psw = PerformanceStopwatch.StartNew(nameof(this.LogMessage_WithEmptyMessage_ThrowsArgumentNullException));
+
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => psw.LogMessage(this._logger, string.Empty));
+	}
+
+	[TestMethod]
 	public void LogMessage_WithNullLogger_ThrowsArgumentNullException()
 	{
 		var psw = PerformanceStopwatch.StartNew(nameof(this.LogMessage_WithNullLogger_ThrowsArgumentNullException));
 
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => psw.LogMessage(null, "Test message"));
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => psw.LogMessage(null!, "Test message"));
 	}
 
 	[TestMethod]
@@ -360,7 +370,7 @@ public class PerformanceStopwatchTests
 	{
 		var psw = PerformanceStopwatch.StartNew(nameof(this.LogMessage_WithNullMessage_ThrowsArgumentNullException));
 
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => psw.LogMessage(this._logger, null));
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => psw.LogMessage(this._logger, null!));
 	}
 
 	[TestMethod]
@@ -431,6 +441,35 @@ public class PerformanceStopwatchTests
 		var psw = PerformanceStopwatch.StartNew(string.Empty);
 
 		Assert.AreEqual(string.Empty, psw.Title);
+	}
+
+	[TestMethod]
+	public void StartNewWithTelemetry_WithConfiguration_StartsAndConfiguresStopwatch()
+	{
+		using var configuration = new TelemetryConfiguration
+		{
+			ConnectionString = "InstrumentationKey=00000000-0000-0000-0000-000000000000;IngestionEndpoint=https://dc.services.visualstudio.com/"
+		};
+		var telemetryClient = new TelemetryClient(configuration);
+		var threshold = TimeSpan.FromSeconds(5);
+
+		var psw = PerformanceStopwatch.StartNewWithTelemetry(
+			telemetryClient,
+			"TestOperation",
+			threshold,
+			"Test message",
+			new Dictionary<string, string> { ["Key"] = "Value" });
+
+		Assert.IsTrue(psw.IsRunning);
+		Assert.AreEqual(threshold, psw.AlertThreshold);
+		Assert.AreEqual("Test message", psw.Title);
+		Assert.AreSame(psw, psw.WithTelemetry(telemetryClient, "TestOperation"));
+	}
+
+	[TestMethod]
+	public void StartNewWithTelemetry_WithNullTelemetry_ThrowsArgumentNullException()
+	{
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => PerformanceStopwatch.StartNewWithTelemetry(null!, "TestOperation"));
 	}
 
 	[TestMethod]
@@ -536,6 +575,42 @@ public class PerformanceStopwatchTests
 	}
 
 	[TestMethod]
+	public void StopReset_WithNullLogger_ReturnsElapsedTime()
+	{
+		var psw = PerformanceStopwatch.StartNew(nameof(this.StopReset_WithNullLogger_ReturnsElapsedTime));
+
+		Thread.Sleep(25);
+
+		var elapsed = psw.StopReset(null!, "Test message");
+
+		Assert.IsGreaterThanOrEqualTo(25, elapsed.TotalMilliseconds);
+		Assert.IsFalse(psw.IsRunning);
+	}
+
+	[TestMethod]
+	public void StopReset_WithTelemetryAndExceededThreshold_TracksTelemetryAndRaisesEvent()
+	{
+		using var configuration = new TelemetryConfiguration
+		{
+			ConnectionString = "InstrumentationKey=00000000-0000-0000-0000-000000000000;IngestionEndpoint=https://dc.services.visualstudio.com/"
+		};
+		var telemetryClient = new TelemetryClient(configuration);
+		var psw = PerformanceStopwatch.StartNewWithTelemetry(
+			telemetryClient,
+			"TestOperation",
+			TimeSpan.Zero,
+			"Test message");
+		var thresholdRaised = false;
+		psw.ThresholdExceeded += (sender, args) => thresholdRaised = true;
+
+		Thread.Sleep(25);
+		_ = psw.StopReset();
+
+		Assert.IsTrue(thresholdRaised);
+		Assert.IsFalse(psw.IsRunning);
+	}
+
+	[TestMethod]
 	public void StopResetLogTest()
 	{
 		var psw = PerformanceStopwatch.StartNew(nameof(this.StopResetLogTest));
@@ -587,6 +662,42 @@ public class PerformanceStopwatchTests
 		_ = psw.StopRestart();
 
 		Assert.IsTrue(eventTriggered);
+	}
+
+	[TestMethod]
+	public void StopRestart_WithNullLogger_ReturnsElapsedTimeAndRestarts()
+	{
+		var psw = PerformanceStopwatch.StartNew(nameof(this.StopRestart_WithNullLogger_ReturnsElapsedTimeAndRestarts));
+
+		Thread.Sleep(25);
+
+		var elapsed = psw.StopRestart(null!, "Test message");
+
+		Assert.IsGreaterThanOrEqualTo(25, elapsed.TotalMilliseconds);
+		Assert.IsTrue(psw.IsRunning);
+	}
+
+	[TestMethod]
+	public void StopRestart_WithTelemetryAndExceededThreshold_TracksTelemetryAndRaisesEvent()
+	{
+		using var configuration = new TelemetryConfiguration
+		{
+			ConnectionString = "InstrumentationKey=00000000-0000-0000-0000-000000000000;IngestionEndpoint=https://dc.services.visualstudio.com/"
+		};
+		var telemetryClient = new TelemetryClient(configuration);
+		var psw = PerformanceStopwatch.StartNewWithTelemetry(
+			telemetryClient,
+			"TestOperation",
+			TimeSpan.Zero,
+			"Test message");
+		var thresholdRaised = false;
+		psw.ThresholdExceeded += (sender, args) => thresholdRaised = true;
+
+		Thread.Sleep(25);
+		_ = psw.StopRestart();
+
+		Assert.IsTrue(thresholdRaised);
+		Assert.IsTrue(psw.IsRunning);
 	}
 
 
@@ -648,7 +759,7 @@ public class PerformanceStopwatchTests
 	{
 		var psw = PerformanceStopwatch.StartNew(nameof(this.TrackTelemetry_WithNullTelemetry_ThrowsArgumentNullException));
 
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => psw.TrackTelemetry(null, "TestOperation"));
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => psw.TrackTelemetry(null!, "TestOperation"));
 	}
 
 	[TestMethod]
@@ -679,6 +790,24 @@ public class PerformanceStopwatchTests
 	}
 
 	[TestMethod]
+	public void TrackTelemetry_WithWhitespaceMessage_DoesNotAddMessageProperty()
+	{
+		var psw = PerformanceStopwatch.StartNew(nameof(this.TrackTelemetry_WithWhitespaceMessage_DoesNotAddMessageProperty));
+		using var configuration = new TelemetryConfiguration
+		{
+			ConnectionString = "InstrumentationKey=00000000-0000-0000-0000-000000000000;IngestionEndpoint=https://dc.services.visualstudio.com/"
+		};
+		var telemetryClient = new TelemetryClient(configuration);
+		var properties = new Dictionary<string, string>();
+
+		psw.TrackTelemetry(telemetryClient, "TestOperation", "   ", properties);
+
+		Assert.IsFalse(properties.ContainsKey("Message"));
+		Assert.IsTrue(properties.ContainsKey("Title"));
+		Assert.IsTrue(properties.ContainsKey("ElapsedMs"));
+	}
+
+	[TestMethod]
 	public void TrackTelemetryTest()
 	{
 		var psw = PerformanceStopwatch.StartNew(nameof(this.TrackTelemetryTest));
@@ -702,7 +831,7 @@ public class PerformanceStopwatchTests
 	{
 		var psw = PerformanceStopwatch.StartNew(nameof(this.WithTelemetry_WithNullTelemetry_ThrowsArgumentNullException));
 
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => psw.WithTelemetry(null, "TestOperation"));
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => psw.WithTelemetry(null!, "TestOperation"));
 	}
 
 	[TestMethod]

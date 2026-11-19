@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-11-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 05-12-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="PerformanceStopwatch.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -2751,9 +2751,8 @@ public sealed class PerformanceStopwatch : Stopwatch
 		var result = this.Elapsed;
 		this.StopCompleted?.Invoke(this, new ElapsedEventArgs(result));
 		this.ResetCompleted?.Invoke(this, new ElapsedEventArgs(result));
-		this.Reset();
 
-		if (this.IsThresholdExceeded)
+		if (this.AlertThreshold.HasValue && result > this.AlertThreshold.Value)
 		{
 			this.ThresholdExceeded?.Invoke(this, new ElapsedEventArgs(result));
 		}
@@ -2762,6 +2761,8 @@ public sealed class PerformanceStopwatch : Stopwatch
 		{
 			this.TrackTelemetry(this._telemetry, this._operationName, this._telemetryMessage ?? string.Empty, this._telemetryProperties);
 		}
+
+		this.Reset();
 
 		return result;
 	}
@@ -2815,9 +2816,8 @@ public sealed class PerformanceStopwatch : Stopwatch
 	{
 		var result = this.Elapsed;
 		this.StopCompleted?.Invoke(this, new ElapsedEventArgs(result));
-		this.Restart();
 
-		if (this.IsThresholdExceeded)
+		if (this.AlertThreshold.HasValue && result > this.AlertThreshold.Value)
 		{
 			this.ThresholdExceeded?.Invoke(this, new ElapsedEventArgs(result));
 		}
@@ -2826,6 +2826,8 @@ public sealed class PerformanceStopwatch : Stopwatch
 		{
 			this.TrackTelemetry(this._telemetry, this._operationName, this._telemetryMessage ?? string.Empty, this._telemetryProperties);
 		}
+
+		this.Restart();
 
 		return result;
 	}

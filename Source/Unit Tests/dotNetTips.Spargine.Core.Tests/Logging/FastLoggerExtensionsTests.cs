@@ -4,7 +4,7 @@
 // Created          : 05-01-2025
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 04-01-2026
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="FastLoggerExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -15,10 +15,11 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+
 using DotNetTips.Spargine.Core.Logging;
+
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -26,9 +27,14 @@ namespace DotNetTips.Spargine.Core.Tests.Logging;
 
 [ExcludeFromCodeCoverage]
 [TestClass]
-public class FastLoggerExtensionsTests
+public sealed class FastLoggerExtensionsTests
 {
 	private ILogger _logger;
+
+	public FastLoggerExtensionsTests()
+	{
+		this._logger = new NullLogger<FastLoggerExtensionsTests>();
+	}
 
 	[TestMethod]
 	public void LogCriticalMessage_ValidParameters_LogsMessage()
@@ -42,22 +48,6 @@ public class FastLoggerExtensionsTests
 
 		// Assert
 		// No exception means the test passes
-	}
-
-	[TestMethod]
-	public void LogCriticalMessage_WithMockLogger_LogsAtCriticalLevel()
-	{
-		// Arrange
-		var logger = new MockLogger();
-		var message = "Critical error occurred.";
-		var exception = new Exception("Critical exception");
-
-		// Act
-		logger.LogCriticalMessage(message, exception);
-
-		// Assert
-		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Critical), "Should log at Critical level.");
-		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
 	}
 
 	[TestMethod]
@@ -77,6 +67,22 @@ public class FastLoggerExtensionsTests
 	}
 
 	[TestMethod]
+	public void LogCriticalMessage_WithMockLogger_LogsAtCriticalLevel()
+	{
+		// Arrange
+		var logger = new MockLogger();
+		var message = "Critical error occurred.";
+		var exception = new Exception("Critical exception");
+
+		// Act
+		logger.LogCriticalMessage(message, exception);
+
+		// Assert
+		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Critical), "Should log at Critical level.");
+		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
+	}
+
+	[TestMethod]
 	public void LogDebugMessage_ValidParameters_LogsMessage()
 	{
 		// Arrange
@@ -87,21 +93,6 @@ public class FastLoggerExtensionsTests
 
 		// Assert
 		// No exception means the test passes
-	}
-
-	[TestMethod]
-	public void LogDebugMessage_WithMockLogger_LogsAtDebugLevel()
-	{
-		// Arrange
-		var logger = new MockLogger();
-		var message = "Debugging information.";
-
-		// Act
-		logger.LogDebugMessage(message);
-
-		// Assert
-		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Debug), "Should log at Debug level.");
-		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
 	}
 
 	[TestMethod]
@@ -120,6 +111,21 @@ public class FastLoggerExtensionsTests
 	}
 
 	[TestMethod]
+	public void LogDebugMessage_WithMockLogger_LogsAtDebugLevel()
+	{
+		// Arrange
+		var logger = new MockLogger();
+		var message = "Debugging information.";
+
+		// Act
+		logger.LogDebugMessage(message);
+
+		// Assert
+		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Debug), "Should log at Debug level.");
+		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
+	}
+
+	[TestMethod]
 	public void LogErrorMessage_ValidParameters_LogsMessage()
 	{
 		// Arrange
@@ -130,21 +136,6 @@ public class FastLoggerExtensionsTests
 
 		// Assert
 		// No exception means the test passes
-	}
-
-	[TestMethod]
-	public void LogErrorMessage_WithMockLogger_LogsAtErrorLevel()
-	{
-		// Arrange
-		var logger = new MockLogger();
-		var message = "An error occurred.";
-
-		// Act
-		logger.LogErrorMessage(message);
-
-		// Assert
-		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Error), "Should log at Error level.");
-		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
 	}
 
 	[TestMethod]
@@ -163,6 +154,21 @@ public class FastLoggerExtensionsTests
 	}
 
 	[TestMethod]
+	public void LogErrorMessage_WithMockLogger_LogsAtErrorLevel()
+	{
+		// Arrange
+		var logger = new MockLogger();
+		var message = "An error occurred.";
+
+		// Act
+		logger.LogErrorMessage(message);
+
+		// Assert
+		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Error), "Should log at Error level.");
+		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
+	}
+
+	[TestMethod]
 	public void LogExceptionMessage_ValidParameters_LogsMessage()
 	{
 		// Arrange
@@ -174,22 +180,6 @@ public class FastLoggerExtensionsTests
 
 		// Assert
 		// No exception means the test passes
-	}
-
-	[TestMethod]
-	public void LogExceptionMessage_WithMockLogger_LogsAtErrorLevel()
-	{
-		// Arrange
-		var logger = new MockLogger();
-		var message = "Exception occurred.";
-		var exception = new Exception("Exception details");
-
-		// Act
-		logger.LogExceptionMessage(message, exception);
-
-		// Assert
-		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Error), "Should log at Error level.");
-		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
 	}
 
 	[TestMethod]
@@ -209,6 +199,22 @@ public class FastLoggerExtensionsTests
 	}
 
 	[TestMethod]
+	public void LogExceptionMessage_WithMockLogger_LogsAtErrorLevel()
+	{
+		// Arrange
+		var logger = new MockLogger();
+		var message = "Exception occurred.";
+		var exception = new Exception("Exception details");
+
+		// Act
+		logger.LogExceptionMessage(message, exception);
+
+		// Assert
+		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Error), "Should log at Error level.");
+		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
+	}
+
+	[TestMethod]
 	public void LogInformationMessage_ValidParameters_LogsMessage()
 	{
 		// Arrange
@@ -219,21 +225,6 @@ public class FastLoggerExtensionsTests
 
 		// Assert
 		// No exception means the test passes
-	}
-
-	[TestMethod]
-	public void LogInformationMessage_WithMockLogger_LogsAtInformationLevel()
-	{
-		// Arrange
-		var logger = new MockLogger();
-		var message = "Information message.";
-
-		// Act
-		logger.LogInformationMessage(message);
-
-		// Assert
-		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Information), "Should log at Information level.");
-		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
 	}
 
 	[TestMethod]
@@ -252,6 +243,41 @@ public class FastLoggerExtensionsTests
 	}
 
 	[TestMethod]
+	public void LogInformationMessage_WithMockLogger_LogsAtInformationLevel()
+	{
+		// Arrange
+		var logger = new MockLogger();
+		var message = "Information message.";
+
+		// Act
+		logger.LogInformationMessage(message);
+
+		// Assert
+		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Information), "Should log at Information level.");
+		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
+	}
+
+	[TestMethod]
+	public void LogMethods_WithDisabledLogger_DoNotLogMessages()
+	{
+		var logger = new DisabledMockLogger();
+		var exception = new InvalidOperationException("Test exception");
+
+		logger.LogCriticalMessage("message", exception);
+		logger.LogDebugMessage("message");
+		logger.LogErrorMessage("message");
+		logger.LogExceptionMessage("message", exception);
+		logger.LogInformationMessage("message");
+		logger.LogStoredProcedureError("sp_Test", exception);
+		logger.LogStoredProcedureNoRecordsFound("sp_Test");
+		logger.LogTraceMessage("message");
+		logger.LogWarningMessage("message");
+
+		Assert.IsEmpty(logger.LoggedLevels);
+		Assert.IsEmpty(logger.LoggedMessages);
+	}
+
+	[TestMethod]
 	public void LogStoredProcedureError_ValidParameters_LogsMessage()
 	{
 		// Arrange
@@ -263,22 +289,6 @@ public class FastLoggerExtensionsTests
 
 		// Assert
 		// No exception means the test passes
-	}
-
-	[TestMethod]
-	public void LogStoredProcedureError_WithMockLogger_LogsAtErrorLevel()
-	{
-		// Arrange
-		var logger = new MockLogger();
-		var storedProcedure = "sp_GetData";
-		var exception = new Exception("Stored procedure exception");
-
-		// Act
-		logger.LogStoredProcedureError(storedProcedure, exception);
-
-		// Assert
-		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Error), "Should log at Error level.");
-		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(storedProcedure)), "Should contain the stored procedure name.");
 	}
 
 	[TestMethod]
@@ -298,6 +308,22 @@ public class FastLoggerExtensionsTests
 	}
 
 	[TestMethod]
+	public void LogStoredProcedureError_WithMockLogger_LogsAtErrorLevel()
+	{
+		// Arrange
+		var logger = new MockLogger();
+		var storedProcedure = "sp_GetData";
+		var exception = new Exception("Stored procedure exception");
+
+		// Act
+		logger.LogStoredProcedureError(storedProcedure, exception);
+
+		// Assert
+		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Error), "Should log at Error level.");
+		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(storedProcedure)), "Should contain the stored procedure name.");
+	}
+
+	[TestMethod]
 	public void LogStoredProcedureNoRecordsFound_ValidParameters_LogsMessage()
 	{
 		// Arrange
@@ -308,21 +334,6 @@ public class FastLoggerExtensionsTests
 
 		// Assert
 		// No exception means the test passes
-	}
-
-	[TestMethod]
-	public void LogStoredProcedureNoRecordsFound_WithMockLogger_LogsAtErrorLevel()
-	{
-		// Arrange
-		var logger = new MockLogger();
-		var storedProcedure = "sp_GetData";
-
-		// Act
-		logger.LogStoredProcedureNoRecordsFound(storedProcedure);
-
-		// Assert
-		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Error), "Should log at Error level.");
-		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(storedProcedure)), "Should contain the stored procedure name.");
 	}
 
 	[TestMethod]
@@ -341,6 +352,21 @@ public class FastLoggerExtensionsTests
 	}
 
 	[TestMethod]
+	public void LogStoredProcedureNoRecordsFound_WithMockLogger_LogsAtErrorLevel()
+	{
+		// Arrange
+		var logger = new MockLogger();
+		var storedProcedure = "sp_GetData";
+
+		// Act
+		logger.LogStoredProcedureNoRecordsFound(storedProcedure);
+
+		// Assert
+		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Error), "Should log at Error level.");
+		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(storedProcedure)), "Should contain the stored procedure name.");
+	}
+
+	[TestMethod]
 	public void LogTraceMessage_ValidParameters_LogsMessage()
 	{
 		// Arrange
@@ -351,21 +377,6 @@ public class FastLoggerExtensionsTests
 
 		// Assert
 		// No exception means the test passes
-	}
-
-	[TestMethod]
-	public void LogTraceMessage_WithMockLogger_LogsAtTraceLevel()
-	{
-		// Arrange
-		var logger = new MockLogger();
-		var message = "Trace message.";
-
-		// Act
-		logger.LogTraceMessage(message);
-
-		// Assert
-		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Trace), "Should log at Trace level.");
-		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
 	}
 
 	[TestMethod]
@@ -384,6 +395,21 @@ public class FastLoggerExtensionsTests
 	}
 
 	[TestMethod]
+	public void LogTraceMessage_WithMockLogger_LogsAtTraceLevel()
+	{
+		// Arrange
+		var logger = new MockLogger();
+		var message = "Trace message.";
+
+		// Act
+		logger.LogTraceMessage(message);
+
+		// Assert
+		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Trace), "Should log at Trace level.");
+		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
+	}
+
+	[TestMethod]
 	public void LogWarningMessage_ValidParameters_LogsMessage()
 	{
 		// Arrange
@@ -394,21 +420,6 @@ public class FastLoggerExtensionsTests
 
 		// Assert
 		// No exception means the test passes
-	}
-
-	[TestMethod]
-	public void LogWarningMessage_WithMockLogger_LogsAtWarningLevel()
-	{
-		// Arrange
-		var logger = new MockLogger();
-		var message = "Warning message.";
-
-		// Act
-		logger.LogWarningMessage(message);
-
-		// Assert
-		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Warning), "Should log at Warning level.");
-		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
 	}
 
 	[TestMethod]
@@ -426,8 +437,35 @@ public class FastLoggerExtensionsTests
 		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(customMethodName)), "Should contain the custom method name.");
 	}
 
-	public FastLoggerExtensionsTests()
+	[TestMethod]
+	public void LogWarningMessage_WithMockLogger_LogsAtWarningLevel()
 	{
-		this._logger = new NullLogger<FastLoggerExtensionsTests>();
+		// Arrange
+		var logger = new MockLogger();
+		var message = "Warning message.";
+
+		// Act
+		logger.LogWarningMessage(message);
+
+		// Assert
+		Assert.IsTrue(logger.LoggedLevels.Contains(LogLevel.Warning), "Should log at Warning level.");
+		Assert.IsTrue(logger.LoggedMessages.Any(m => m.Contains(message)), "Should contain the message.");
+	}
+
+	private sealed class DisabledMockLogger : ILogger
+	{
+		public List<LogLevel> LoggedLevels { get; } = [];
+
+		public List<string> LoggedMessages { get; } = [];
+
+		public IDisposable BeginScope<TState>(TState state) where TState : notnull => null!;
+
+		public bool IsEnabled(LogLevel logLevel) => false;
+
+		public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter)
+		{
+			this.LoggedLevels.Add(logLevel);
+			this.LoggedMessages.Add(formatter(state, exception));
+		}
 	}
 }
