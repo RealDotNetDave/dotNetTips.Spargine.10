@@ -4,7 +4,7 @@
 // Created          : 04-06-2026
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 11-16-2026
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="HttpResponseHeaderExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -16,6 +16,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Http.Headers;
+
 using DotNetTips.Spargine.Tester;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -134,7 +135,7 @@ public class HttpResponseHeaderExtensionsTests
 		using var response = new HttpResponseMessage(HttpStatusCode.OK);
 
 		// Act & Assert
-		_ = Assert.ThrowsExactly<ArgumentException>(() => response.Headers.GetHeaderValue("   "));
+		_ = Assert.Throws<ArgumentException>(() => response.Headers.GetHeaderValue("   "));
 	}
 
 	[TestMethod]

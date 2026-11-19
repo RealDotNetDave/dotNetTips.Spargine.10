@@ -4,7 +4,7 @@
 // Created          : 12-17-2020
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 11-11-2026
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="TypeExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -21,6 +21,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Xml.Serialization;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Cache;
 using DotNetTips.Spargine.Core.Logging;
@@ -291,7 +292,7 @@ public class TypeExtensionsTests
 
 		Assert.IsTrue(result1);
 
-		var result2 = typeof(Uri).HasParameterlessConstructor();
+		var result2 = typeof(FileStream).HasParameterlessConstructor();
 
 		Assert.IsFalse(result2);
 	}

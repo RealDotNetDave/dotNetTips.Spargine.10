@@ -4293,7 +4293,7 @@
 * **Description:** BytesToString
 * **Modified By:** David McCarter
 
-### System.String BytesToString(System.ReadOnlySpan`1[[System.Byte, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& bytes)
+### System.String BytesToString(System.ReadOnlySpan`1[[System.Byte, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& bytes)
 
 * **Status:** Available
 * **Optimization Status:** Completed
@@ -4403,7 +4403,7 @@
 * **Description:** Join
 * **Modified By:** David McCarter
 
-### System.String PerformAction(System.Action`1[[System.Text.StringBuilder, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& action)
+### System.String PerformAction(System.Action`1[[System.Text.StringBuilder, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& action)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -4414,7 +4414,7 @@
 * **Description:** PerformAction
 * **Modified By:** David McCarter
 
-### System.String PerformAction(System.Int32& capacity, System.Action`1[[System.Text.StringBuilder, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& action)
+### System.String PerformAction(System.Int32& capacity, System.Action`1[[System.Text.StringBuilder, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& action)
 
 * **Status:** Available
 * **Optimization Status:** Completed
@@ -4631,7 +4631,7 @@
 *****
 ## DotNetTips.Spargine.Core.LineSplitEntry
 
-### System.Void Deconstruct(System.ReadOnlySpan`1[[System.Char, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& line, System.ReadOnlySpan`1[[System.Char, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& separator)
+### System.Void Deconstruct(System.ReadOnlySpan`1[[System.Char, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& line, System.ReadOnlySpan`1[[System.Char, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& separator)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -5092,7 +5092,7 @@
 * **Description:** ChannelQueue
 * **Modified By:** David McCarter
 
-### DotNetTips.Spargine.Core.Queues.ChannelQueue<T> (System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& capacity, System.Nullable<System.TimeSpan> cancellationTimeout)
+### DotNetTips.Spargine.Core.Queues.ChannelQueue<T> (System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& capacity, System.Nullable<System.TimeSpan> cancellationTimeout)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -5544,7 +5544,7 @@
 * **Description:** BuildHmacBarcode
 * **Modified By:** David McCarter
 
-### System.Boolean ValidateHmacBarcode(System.String barcode, System.Collections.Generic.IReadOnlyDictionary<System.String, System.Byte[]> keysByKid, System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& fields, System.Int32 macLenBytes, System.Nullable<System.TimeSpan> maxSkew, System.Nullable<System.TimeSpan> pastExpiryGrace)
+### System.Boolean ValidateHmacBarcode(System.String barcode, System.Collections.Generic.IReadOnlyDictionary<System.String, System.Byte[]> keysByKid, System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& fields, System.Int32 macLenBytes, System.Nullable<System.TimeSpan> maxSkew, System.Nullable<System.TimeSpan> pastExpiryGrace)
 
 * **Status:** Available
 * **Optimization Status:** Completed
@@ -5993,7 +5993,7 @@
 * **Unit Test Status:** Completed
 * **Description:** Bind
 
-### System.Void Deconstruct(T& value, System.Collections.ObjectModel.ReadOnlyCollection`1[[System.Exception, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& errors)
+### System.Void Deconstruct(T& value, System.Collections.ObjectModel.ReadOnlyCollection`1[[System.Exception, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& errors)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -7203,7 +7203,7 @@
 * **Description:** ArgumentInRange
 * **Modified By:** David McCarter
 
-### System.DateTime ArgumentInRange(System.DateTime input, System.DateTime& min, System.DateTime& max, System.Nullable`1[[System.DateTime, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
+### System.DateTime ArgumentInRange(System.DateTime input, System.DateTime& min, System.DateTime& max, System.Nullable`1[[System.DateTime, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -7214,7 +7214,7 @@
 * **Description:** ArgumentInRange
 * **Modified By:** David McCarter
 
-### System.DateTimeOffset ArgumentInRange(System.DateTimeOffset input, System.DateTimeOffset& min, System.DateTimeOffset& max, System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
+### System.DateTimeOffset ArgumentInRange(System.DateTimeOffset input, System.DateTimeOffset& min, System.DateTimeOffset& max, System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -7225,7 +7225,7 @@
 * **Description:** ArgumentInRange
 * **Modified By:** David McCarter
 
-### System.Int32 ArgumentInRange(System.Int32 input, System.Int32 min, System.Int32 max, System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
+### System.Int32 ArgumentInRange(System.Int32 input, System.Int32 min, System.Int32 max, System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -7236,7 +7236,7 @@
 * **Description:** ArgumentInRange
 * **Modified By:** David McCarter
 
-### System.Double ArgumentInRange(System.Double input, System.Double& min, System.Double& max, System.Nullable`1[[System.Double, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
+### System.Double ArgumentInRange(System.Double input, System.Double& min, System.Double& max, System.Nullable`1[[System.Double, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -7247,7 +7247,7 @@
 * **Description:** ArgumentInRange
 * **Modified By:** David McCarter
 
-### System.Int64 ArgumentInRange(System.Int64 input, System.Int64& min, System.Int64& max, System.Nullable`1[[System.Int64, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
+### System.Int64 ArgumentInRange(System.Int64 input, System.Int64& min, System.Int64& max, System.Nullable`1[[System.Int64, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -7258,7 +7258,7 @@
 * **Description:** ArgumentInRange
 * **Modified By:** David McCarter
 
-### System.Decimal ArgumentInRange(System.Decimal input, System.Decimal& min, System.Decimal& max, System.Nullable`1[[System.Decimal, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
+### System.Decimal ArgumentInRange(System.Decimal input, System.Decimal& min, System.Decimal& max, System.Nullable`1[[System.Decimal, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -7269,7 +7269,7 @@
 * **Description:** ArgumentInRange
 * **Modified By:** David McCarter
 
-### System.DateOnly ArgumentInRange(System.DateOnly input, System.DateOnly& min, System.DateOnly& max, System.Nullable`1[[System.DateOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
+### System.DateOnly ArgumentInRange(System.DateOnly input, System.DateOnly& min, System.DateOnly& max, System.Nullable`1[[System.DateOnly, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -7280,7 +7280,7 @@
 * **Description:** ArgumentInRange
 * **Modified By:** David McCarter
 
-### System.TimeOnly ArgumentInRange(System.TimeOnly input, System.TimeOnly& min, System.TimeOnly& max, System.Nullable`1[[System.TimeOnly, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
+### System.TimeOnly ArgumentInRange(System.TimeOnly input, System.TimeOnly& min, System.TimeOnly& max, System.Nullable`1[[System.TimeOnly, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& defaultValue, System.String errorMessage, System.String paramName)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -7818,4 +7818,4 @@
 * **Modified By:** David McCarter
 
 *****
-**Generated by Spargine - dotNetTips.com on 11/19/2026 2:06:28 PM UTC**
+**Generated by Spargine - dotNetTips.com on 11/19/2026 2:53:02 PM UTC**

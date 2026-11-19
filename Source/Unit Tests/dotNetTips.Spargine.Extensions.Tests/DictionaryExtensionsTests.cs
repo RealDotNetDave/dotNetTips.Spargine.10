@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-18-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="DictionaryExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -87,7 +87,7 @@ public class DictionaryExtensionsTests
 		var value = 42;
 
 		// Act & Assert
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => dictionary?.AddIfNotExists(key, value));
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => DictionaryExtensions.AddIfNotExists(dictionary!, key, value));
 	}
 
 	[TestMethod]

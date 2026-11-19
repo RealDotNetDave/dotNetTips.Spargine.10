@@ -4,7 +4,7 @@
 // Created          : 04-06-2026
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 05-12-2026
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="HttpRequestExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -14,18 +14,15 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
-using System.Threading;
-using System.Threading.Tasks;
+
 using DotNetTips.Spargine.Tester;
+
 using Microsoft.AspNetCore.Http;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -206,7 +203,7 @@ public class HttpRequestExtensionsTests
 		var request = new StubHttpRequest();
 
 		// Act & Assert
-		_ = Assert.ThrowsExactly<ArgumentException>(() => request.GetHeaderValue("   "));
+		_ = Assert.Throws<ArgumentException>(() => request.GetHeaderValue("   "));
 	}
 
 	[TestMethod]

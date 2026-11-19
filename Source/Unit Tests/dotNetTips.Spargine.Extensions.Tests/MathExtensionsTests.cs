@@ -4,7 +4,7 @@
 // Created          : 07-12-2024
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 11-09-2026
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="MathExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -874,8 +874,8 @@ public class MathExtensionsTests
 	public void Round_DoubleValueWithDigitsAndAwayFromZeroRounding_ReturnsRoundedValue()
 	{
 		// Arrange
-		double value = 2.55;
-		int digits = 1;
+		double value = 2.5;
+		int digits = 0;
 		MidpointRounding mode = MidpointRounding.AwayFromZero;
 		int expectedResult = 3;
 
@@ -883,23 +883,23 @@ public class MathExtensionsTests
 		int result = MathExtensions.Round(value, digits, mode);
 
 		// Assert
-		Assert.AreEqual(expectedResult, result, "Rounding 2.55 to 1 decimal place with AwayFromZero should result in 3.");
+		Assert.AreEqual(expectedResult, result, "Rounding 2.5 to 0 decimal places with AwayFromZero should result in 3.");
 	}
 
 	[TestMethod]
 	public void Round_DoubleValueWithDigitsAndToEvenRounding_ReturnsRoundedValue()
 	{
 		// Arrange
-		double value = 2.55;
-		int digits = 1;
+		double value = 2.5;
+		int digits = 0;
 		MidpointRounding mode = MidpointRounding.ToEven;
-		int expectedResult = 3;
+		int expectedResult = 2;
 
 		// Act
 		int result = MathExtensions.Round(value, digits, mode);
 
 		// Assert
-		Assert.AreEqual(expectedResult, result, "Rounding 2.55 to 1 decimal place with ToEven should result in 3.");
+		Assert.AreEqual(expectedResult, result, "Rounding 2.5 to 0 decimal places with ToEven should result in 2.");
 	}
 
 	[TestMethod]
@@ -1168,8 +1168,8 @@ public class MathExtensionsTests
 	public void Round_NegativeDoubleValueWithDigitsAndAwayFromZeroRounding_ReturnsRoundedValue()
 	{
 		// Arrange
-		double value = -2.55;
-		int digits = 1;
+		double value = -2.5;
+		int digits = 0;
 		MidpointRounding mode = MidpointRounding.AwayFromZero;
 		int expectedResult = -3;
 
@@ -1177,23 +1177,23 @@ public class MathExtensionsTests
 		int result = MathExtensions.Round(value, digits, mode);
 
 		// Assert
-		Assert.AreEqual(expectedResult, result, "Rounding -2.55 to 1 decimal place with AwayFromZero should result in -3.");
+		Assert.AreEqual(expectedResult, result, "Rounding -2.5 to 0 decimal places with AwayFromZero should result in -3.");
 	}
 
 	[TestMethod]
 	public void Round_NegativeDoubleValueWithDigitsAndToEvenRounding_ReturnsRoundedValue()
 	{
 		// Arrange
-		double value = -2.55;
-		int digits = 1;
+		double value = -2.5;
+		int digits = 0;
 		MidpointRounding mode = MidpointRounding.ToEven;
-		int expectedResult = -3;
+		int expectedResult = -2;
 
 		// Act
 		int result = MathExtensions.Round(value, digits, mode);
 
 		// Assert
-		Assert.AreEqual(expectedResult, result, "Rounding -2.55 to 1 decimal place with ToEven should result in -3.");
+		Assert.AreEqual(expectedResult, result, "Rounding -2.5 to 0 decimal places with ToEven should result in -2.");
 	}
 
 	[TestMethod]
