@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 06-18-2022
 //
-// Last Modified By : David McCarter
-// Last Modified On : 08-06-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="NetworkHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -570,21 +570,21 @@ new DefaultObjectPoolProvider().CreateStringBuilderPool();
 	/// </remarks>
 	private static void AppendIPInterfaceStatistics(StringBuilder sb, string sectionTitle, IPInterfaceStatistics statistics)
 	{
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"{sectionTitle}:");
-
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Bytes Received: {statistics.BytesReceived:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Bytes Sent: {statistics.BytesSent:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Incoming Packets Discarded: {statistics.IncomingPacketsDiscarded:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Incoming Packets With Errors: {statistics.IncomingPacketsWithErrors:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Incoming Unknown Protocol Packets: {statistics.IncomingUnknownProtocolPackets:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Non-Unicast Packets Received: {statistics.NonUnicastPacketsReceived:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Non-Unicast Packets Sent: {statistics.NonUnicastPacketsSent:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Outgoing Packets Discarded: {statistics.OutgoingPacketsDiscarded:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Outgoing Packets With Errors: {statistics.OutgoingPacketsWithErrors:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Output Queue Length: {statistics.OutputQueueLength:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Unicast Packets Received: {statistics.UnicastPacketsReceived:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Unicast Packets Sent: {statistics.UnicastPacketsSent:N0}");
-		_ = sb.AppendLine();
+		AppendInterfaceStatistics(
+			sb,
+			sectionTitle,
+			statistics.BytesReceived,
+			statistics.BytesSent,
+			statistics.IncomingPacketsDiscarded,
+			statistics.IncomingPacketsWithErrors,
+			statistics.IncomingUnknownProtocolPackets,
+			statistics.NonUnicastPacketsReceived,
+			statistics.NonUnicastPacketsSent,
+			statistics.OutgoingPacketsDiscarded,
+			statistics.OutgoingPacketsWithErrors,
+			statistics.OutputQueueLength,
+			statistics.UnicastPacketsReceived,
+			statistics.UnicastPacketsSent);
 	}
 
 	/// <summary>
@@ -627,20 +627,70 @@ new DefaultObjectPoolProvider().CreateStringBuilderPool();
 	/// </remarks>
 	private static void AppendIPv4InterfaceStatistics(StringBuilder sb, string sectionTitle, IPv4InterfaceStatistics statistics)
 	{
+		AppendInterfaceStatistics(
+			sb,
+			sectionTitle,
+			statistics.BytesReceived,
+			statistics.BytesSent,
+			statistics.IncomingPacketsDiscarded,
+			statistics.IncomingPacketsWithErrors,
+			statistics.IncomingUnknownProtocolPackets,
+			statistics.NonUnicastPacketsReceived,
+			statistics.NonUnicastPacketsSent,
+			statistics.OutgoingPacketsDiscarded,
+			statistics.OutgoingPacketsWithErrors,
+			statistics.OutputQueueLength,
+			statistics.UnicastPacketsReceived,
+			statistics.UnicastPacketsSent);
+	}
+
+	/// <summary>
+	/// Appends shared network interface statistics to the provided <see cref="StringBuilder"/>.
+	/// </summary>
+	/// <param name="sb">The <see cref="StringBuilder"/> to append the formatted statistics to.</param>
+	/// <param name="sectionTitle">The title to display for the statistics section.</param>
+	/// <param name="bytesReceived">The number of bytes received.</param>
+	/// <param name="bytesSent">The number of bytes sent.</param>
+	/// <param name="incomingPacketsDiscarded">The number of incoming packets discarded.</param>
+	/// <param name="incomingPacketsWithErrors">The number of incoming packets with errors.</param>
+	/// <param name="incomingUnknownProtocolPackets">The number of incoming unknown protocol packets.</param>
+	/// <param name="nonUnicastPacketsReceived">The number of non-unicast packets received.</param>
+	/// <param name="nonUnicastPacketsSent">The number of non-unicast packets sent.</param>
+	/// <param name="outgoingPacketsDiscarded">The number of outgoing packets discarded.</param>
+	/// <param name="outgoingPacketsWithErrors">The number of outgoing packets with errors.</param>
+	/// <param name="outputQueueLength">The output queue length.</param>
+	/// <param name="unicastPacketsReceived">The number of unicast packets received.</param>
+	/// <param name="unicastPacketsSent">The number of unicast packets sent.</param>
+	private static void AppendInterfaceStatistics(
+		StringBuilder sb,
+		string sectionTitle,
+		long bytesReceived,
+		long bytesSent,
+		long incomingPacketsDiscarded,
+		long incomingPacketsWithErrors,
+		long incomingUnknownProtocolPackets,
+		long nonUnicastPacketsReceived,
+		long nonUnicastPacketsSent,
+		long outgoingPacketsDiscarded,
+		long outgoingPacketsWithErrors,
+		long outputQueueLength,
+		long unicastPacketsReceived,
+		long unicastPacketsSent)
+	{
 		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"{sectionTitle}:");
 
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Bytes Received: {statistics.BytesReceived:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Bytes Sent: {statistics.BytesSent:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Incoming Packets Discarded: {statistics.IncomingPacketsDiscarded:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Incoming Packets With Errors: {statistics.IncomingPacketsWithErrors:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Incoming Unknown Protocol Packets: {statistics.IncomingUnknownProtocolPackets:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Non-Unicast Packets Received: {statistics.NonUnicastPacketsReceived:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Non-Unicast Packets Sent: {statistics.NonUnicastPacketsSent:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Outgoing Packets Discarded: {statistics.OutgoingPacketsDiscarded:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Outgoing Packets With Errors: {statistics.OutgoingPacketsWithErrors:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Output Queue Length: {statistics.OutputQueueLength:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Unicast Packets Received: {statistics.UnicastPacketsReceived:N0}");
-		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Unicast Packets Sent: {statistics.UnicastPacketsSent:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Bytes Received: {bytesReceived:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Bytes Sent: {bytesSent:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Incoming Packets Discarded: {incomingPacketsDiscarded:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Incoming Packets With Errors: {incomingPacketsWithErrors:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Incoming Unknown Protocol Packets: {incomingUnknownProtocolPackets:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Non-Unicast Packets Received: {nonUnicastPacketsReceived:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Non-Unicast Packets Sent: {nonUnicastPacketsSent:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Outgoing Packets Discarded: {outgoingPacketsDiscarded:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Outgoing Packets With Errors: {outgoingPacketsWithErrors:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Output Queue Length: {outputQueueLength:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Unicast Packets Received: {unicastPacketsReceived:N0}");
+		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"  Unicast Packets Sent: {unicastPacketsSent:N0}");
 		_ = sb.AppendLine();
 	}
 

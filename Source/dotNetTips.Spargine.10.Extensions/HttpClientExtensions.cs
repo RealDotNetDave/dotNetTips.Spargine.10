@@ -4,7 +4,7 @@
 // Created          : 07-13-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 07-26-2026
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="HttpClientExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -83,38 +83,10 @@ public static class HttpClientExtensions
 	{
 		client = client.ArgumentNotNull();
 		url = url.ArgumentNotNull();
+		options = options.ArgumentNotNull();
 
-		try
-		{
-			using var requestMessage = new HttpRequestMessage(HttpMethod.Delete, url);
-			using var response = await client.SendAsync(requestMessage, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
-			_ = response.EnsureSuccessStatusCode();
-
-#pragma warning disable IDISP001
-			var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-#pragma warning restore IDISP001
-			return (await JsonSerializer.DeserializeAsync<TResponse>(stream, options, cancellationToken).ConfigureAwait(false))!;
-		}
-		catch (TaskCanceledException ex) when (cancellationToken.IsCancellationRequested)
-		{
-			ExceptionThrower.ThrowInvalidOperationException(message: string.Format(CultureInfo.CurrentCulture, _theOperationHasBeenCanceled), ex);
-			return default!;
-		}
-		catch (TaskCanceledException ex) when (ex.InnerException is TimeoutException)
-		{
-			ExceptionThrower.ThrowInvalidOperationException(message: string.Format(CultureInfo.CurrentCulture, _theOperationHasTimedOut), ex);
-			return default!;
-		}
-		catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
-		{
-			ExceptionThrower.ThrowInvalidOperationException(message: string.Format(CultureInfo.CurrentCulture, _resourceWasNotFound, url), ex);
-			return default!;
-		}
-		catch (HttpRequestException ex)
-		{
-			ExceptionThrower.ThrowInvalidOperationException(message: string.Format(CultureInfo.CurrentCulture, _resourceWasNotFound, url), ex);
-			return default!;
-		}
+		using var requestMessage = new HttpRequestMessage(HttpMethod.Delete, url);
+		return await SendAndDeserializeAsync<TResponse>(client, requestMessage, url, options, cancellationToken).ConfigureAwait(false);
 	}
 
 	/// <summary>
@@ -154,6 +126,7 @@ public static class HttpClientExtensions
 		try
 		{
 			using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+
 			_ = response.EnsureSuccessStatusCode();
 
 #pragma warning disable IDISP001
@@ -723,18 +696,36 @@ public static class HttpClientExtensions
 	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
 	private static async Task<TResponse> SendAndDeserializeAsync<TRequest, TResponse>(HttpClient client, HttpMethod method, Uri url, TRequest request, JsonSerializerOptions options, CancellationToken cancellationToken)
 	{
+		var jsonBytes = JsonSerializer.SerializeToUtf8Bytes(request, options);
+		using var content = new ByteArrayContent(jsonBytes);
+		content.Headers.ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" };
+
+		using var requestMessage = new HttpRequestMessage(method, url)
+		{
+			Content = content,
+		};
+
+		return await SendAndDeserializeAsync<TResponse>(client, requestMessage, url, options, cancellationToken).ConfigureAwait(false);
+	}
+
+	/// <summary>
+	/// Sends an HTTP request and deserializes the successful JSON response.
+	/// </summary>
+	/// <typeparam name="TResponse">The type to deserialize the JSON response into.</typeparam>
+	/// <param name="client">The HTTP client used to send the request.</param>
+	/// <param name="requestMessage">The HTTP request message to send.</param>
+	/// <param name="url">The request URL used in error messages.</param>
+	/// <param name="options">The JSON serializer options used for deserialization.</param>
+	/// <param name="cancellationToken">The cancellation token for the operation.</param>
+	/// <returns>The deserialized HTTP response.</returns>
+	[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
+	[RequiresUnreferencedCode("Uses reflection to deserialize the response type at runtime.")]
+	private static async Task<TResponse> SendAndDeserializeAsync<TResponse>(HttpClient client, HttpRequestMessage requestMessage, Uri url, JsonSerializerOptions options, CancellationToken cancellationToken)
+	{
 		try
 		{
-			var jsonBytes = JsonSerializer.SerializeToUtf8Bytes(request, options);
-			using var content = new ByteArrayContent(jsonBytes);
-			content.Headers.ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" };
-
-			using var requestMessage = new HttpRequestMessage(method, url)
-			{
-				Content = content,
-			};
-
 			using var response = await client.SendAsync(requestMessage, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+
 			_ = response.EnsureSuccessStatusCode();
 
 #pragma warning disable IDISP001

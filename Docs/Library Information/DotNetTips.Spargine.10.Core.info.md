@@ -1,4 +1,4 @@
-# DotNetTips.Spargine.10.Core - 2026.10.11.17
+# DotNetTips.Spargine.10.Core - 2026.10.11.19
 
 ## DotNetTips.Spargine.Core.ApiLibraries
 
@@ -6205,7 +6205,7 @@
 
 ### System.Int32 GetPendingCount()
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
@@ -6213,7 +6213,7 @@
 
 ### System.Boolean HasPendingTasks { get; set; }
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
@@ -6221,7 +6221,7 @@
 
 ### DotNetTips.Spargine.Core.Ulid Register(System.Threading.Tasks.Task task, System.Action<System.Exception> onException)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
@@ -6229,7 +6229,7 @@
 
 ### System.Void Unregister(System.Threading.Tasks.Task task)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
@@ -6237,7 +6237,7 @@
 
 ### System.Boolean Unregister(DotNetTips.Spargine.Core.Ulid key)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
@@ -6245,7 +6245,7 @@
 
 ### System.Threading.Tasks.Task<System.Boolean> WaitForCompletionAsync(System.Nullable<System.TimeSpan> timeout, System.Threading.CancellationToken cancellationToken)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
@@ -6256,7 +6256,7 @@
 
 ### System.Void Dispose()
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -6264,7 +6264,7 @@
 
 ### System.Int32 GetPendingCount()
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -6272,7 +6272,7 @@
 
 ### System.Boolean HasPendingTasks { get; set; }
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -6280,7 +6280,7 @@
 
 ### DotNetTips.Spargine.Core.Ulid Register(System.Threading.Tasks.Task task, System.Action<System.Exception> onException)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Optimize
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
@@ -6288,7 +6288,7 @@
 
 ### System.Void Unregister(System.Threading.Tasks.Task task)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Optimize
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
@@ -6296,7 +6296,7 @@
 
 ### System.Boolean Unregister(DotNetTips.Spargine.Core.Ulid key)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Optimize
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
@@ -6304,7 +6304,7 @@
 
 ### System.Threading.Tasks.Task<System.Boolean> WaitForCompletionAsync(System.Nullable<System.TimeSpan> timeout, System.Threading.CancellationToken cancellationToken)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Optimize
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
@@ -6315,7 +6315,7 @@
 
 ### DotNetTips.Spargine.Core.Ulid RegisterItemWithTracker(T item, System.Action<T> action, DotNetTips.Spargine.Core.Threading.ITaskTracker tracker, System.Action<System.Exception> onException)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Optimize
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
@@ -6323,7 +6323,7 @@
 
 ### DotNetTips.Spargine.Core.Ulid RegisterItemWithTrackerAsync(T item, System.Func<T, System.Threading.Tasks.Task> action, DotNetTips.Spargine.Core.Threading.ITaskTracker tracker, System.Action<System.Exception> onException)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Optimize
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
@@ -6331,7 +6331,7 @@
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<DotNetTips.Spargine.Core.Ulid> RegisterManyWithTracker(System.ReadOnlySpan<T> items, System.Action<T> action, DotNetTips.Spargine.Core.Threading.ITaskTracker tracker, System.Action<System.Exception> onException)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Optimize
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
@@ -6339,7 +6339,7 @@
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<DotNetTips.Spargine.Core.Ulid> RegisterManyWithTrackerAsync(System.ReadOnlySpan<T> items, System.Func<T, System.Threading.Tasks.Task> action, DotNetTips.Spargine.Core.Threading.ITaskTracker tracker, System.Action<System.Exception> onException)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Optimize
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
@@ -6347,7 +6347,7 @@
 
 ### DotNetTips.Spargine.Core.Ulid RegisterWithTracker(System.Threading.Tasks.Task task, DotNetTips.Spargine.Core.Threading.ITaskTracker tracker, System.Action<System.Exception> onException)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -6358,7 +6358,7 @@
 
 ### System.Int32 GetPendingCount()
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -6366,7 +6366,7 @@
 
 ### System.Boolean HasPendingTasks { get; set; }
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -6374,7 +6374,7 @@
 
 ### DotNetTips.Spargine.Core.Threading.ITaskTracker Instance { get; set; }
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -6382,7 +6382,7 @@
 
 ### DotNetTips.Spargine.Core.Ulid Register(System.Threading.Tasks.Task task, System.Action<System.Exception> onException)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -6390,7 +6390,7 @@
 
 ### System.Void Unregister(System.Threading.Tasks.Task task)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -6398,7 +6398,7 @@
 
 ### System.Boolean Unregister(DotNetTips.Spargine.Core.Ulid key)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -6406,7 +6406,7 @@
 
 ### System.Threading.Tasks.Task<System.Boolean> WaitForCompletionAsync(System.Nullable<System.TimeSpan> timeout, System.Threading.CancellationToken cancellationToken)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -7480,7 +7480,7 @@
 
 ### System.String ArgumentNotNullOrWhiteSpace(System.String input, System.Boolean trim, System.String defaultValue, System.String errorMessage, System.String paramName)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** None
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
@@ -7818,4 +7818,4 @@
 * **Modified By:** David McCarter
 
 *****
-**Generated by Spargine - dotNetTips.com on 11/19/2026 2:59:18 PM UTC**
+**Generated by Spargine - dotNetTips.com on 11/19/2026 3:56:47 PM UTC**
