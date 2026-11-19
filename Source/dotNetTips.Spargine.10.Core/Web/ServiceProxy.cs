@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 02-07-2021
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-17-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="ServiceProxy.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -193,7 +193,7 @@ public abstract class ServiceProxy<T>([NotNull] ServiceEndpoint serviceEndpoint)
 	{
 		lock (this._lock)
 		{
-			if (this.Channel is not null)
+			if (this._channel is not null)
 			{
 				return;
 			}

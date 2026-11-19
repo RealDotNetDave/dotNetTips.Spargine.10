@@ -5,7 +5,8 @@
   ],
   "incrementOnBuild": true,
   "incrementStrategy": "revision",
+  "masterProjectRelativePath": "source\\dotNetTips.Spargine.10.Core\\DotNetTips.Spargine.10.Core.csproj",
   "releaseBuildsOnly": false,
-  "syncMode": "autoIncrement",
-  "version": "2026.10.11.38"
+  "syncMode": "masterProject",
+  "version": "2026.10.11.17"
 }

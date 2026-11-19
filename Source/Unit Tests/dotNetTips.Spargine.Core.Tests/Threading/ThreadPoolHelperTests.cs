@@ -3,8 +3,8 @@
 // Author           : Copilot Agent
 // Created          : 08-04-2026
 //
-// Last Modified By : David McCarter
-// Last Modified On : 08-04-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 11-19-2026
 // ***********************************************************************
 // <copyright file="ThreadPoolHelperTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -13,6 +13,7 @@
 // ***********************************************************************
 using System;
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core.Threading;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -21,7 +22,7 @@ namespace DotNetTips.Spargine.Core.Tests;
 
 [ExcludeFromCodeCoverage]
 [TestClass]
-public class ThreadPoolHelperTests
+public sealed class ThreadPoolHelperTests
 {
 
 	[TestMethod]
@@ -57,6 +58,13 @@ public class ThreadPoolHelperTests
 	}
 
 	[TestMethod]
+	public async Task RunAsync_ActionOperationTimesOut_ThrowsTimeoutException()
+	{
+		await Assert.ThrowsExactlyAsync<TimeoutException>(() =>
+			ThreadPoolHelper.RunAsync(_ => Thread.Sleep(100), 1)).ConfigureAwait(false);
+	}
+
+	[TestMethod]
 	public async Task RunAsync_AsyncOperationIsNull_ThrowsArgumentNullException()
 	{
 		try
@@ -80,6 +88,24 @@ public class ThreadPoolHelperTests
 		}, 1_000).ConfigureAwait(false);
 
 		Assert.AreEqual(84, result);
+	}
+
+	[TestMethod]
+	public async Task RunAsync_AsyncOperationThrows_ReturnsFailureFromTask()
+	{
+		var exception = await Assert.ThrowsExactlyAsync<InvalidOperationException>(() =>
+			ThreadPoolHelper.RunAsync((Func<CancellationToken, Task<int>>)(_ => Task.FromException<int>(new InvalidOperationException("boom"))), 1_000)).ConfigureAwait(false);
+
+		Assert.AreEqual("boom", exception.Message);
+	}
+
+	[TestMethod]
+	public async Task RunAsync_BoundedConcurrencyAboveMaximum_ThrowsArgumentOutOfRangeException()
+	{
+		var exception = await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(() =>
+			ThreadPoolHelper.RunAsync(Array.Empty<Func<CancellationToken, int>>(), 1_025, 1_000)).ConfigureAwait(false);
+
+		Assert.AreEqual("maxDegreeOfParallelism", exception.ParamName);
 	}
 
 	[TestMethod]
@@ -115,6 +141,26 @@ public class ThreadPoolHelperTests
 	}
 
 	[TestMethod]
+	public async Task RunAsync_BoundedConcurrencyOperationsIsEmpty_ReturnsEmptyArray()
+	{
+		var result = await ThreadPoolHelper.RunAsync(
+			Array.Empty<Func<CancellationToken, int>>(),
+			2,
+			1_000).ConfigureAwait(false);
+
+		Assert.IsEmpty(result);
+	}
+
+	[TestMethod]
+	public async Task RunAsync_BoundedConcurrencyOperationsIsNull_ThrowsArgumentNullException()
+	{
+		var exception = await Assert.ThrowsExactlyAsync<ArgumentNullException>(() =>
+			ThreadPoolHelper.RunAsync((IReadOnlyCollection<Func<CancellationToken, int>>)null!, 2, 1_000)).ConfigureAwait(false);
+
+		Assert.StartsWith("operations", exception.ParamName);
+	}
+
+	[TestMethod]
 	public async Task RunAsync_CancellationTokenCanceledBeforeCall_ThrowsOperationCanceledException()
 	{
 		using var cancellationTokenSource = new CancellationTokenSource();
@@ -130,6 +176,15 @@ public class ThreadPoolHelperTests
 		{
 			Assert.AreEqual(cancellationTokenSource.Token, exception.CancellationToken);
 		}
+	}
+
+	[TestMethod]
+	public async Task RunAsync_MillisecondsTimeOutAboveMaximum_ThrowsArgumentOutOfRangeException()
+	{
+		var exception = await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(() =>
+			ThreadPoolHelper.RunAsync(_ => 42, 30_001)).ConfigureAwait(false);
+
+		Assert.AreEqual("millisecondsTimeOut", exception.ParamName);
 	}
 
 	[TestMethod]
@@ -225,6 +280,22 @@ public class ThreadPoolHelperTests
 	}
 
 	[TestMethod]
+	public async Task RunAsync_OperationsTimeout_ThrowsTimeoutException()
+	{
+		var operations = new Func<CancellationToken, int>[]
+		{
+			_ =>
+			{
+				Thread.Sleep(100);
+				return 42;
+			}
+		};
+
+		await Assert.ThrowsExactlyAsync<TimeoutException>(() =>
+			ThreadPoolHelper.RunAsync(operations, 1)).ConfigureAwait(false);
+	}
+
+	[TestMethod]
 	public async Task RunAsync_OperationThrowsOperationCanceledException_ThrowsOperationCanceledException()
 	{
 		using var cancellationTokenSource = new CancellationTokenSource();
@@ -241,6 +312,30 @@ public class ThreadPoolHelperTests
 	}
 
 	[TestMethod]
+	public async Task RunWhenAnyAsync_CancellationTokenCanceledBeforeCall_ThrowsOperationCanceledException()
+	{
+		using var cancellationTokenSource = new CancellationTokenSource();
+		cancellationTokenSource.Cancel();
+		var operations = new Func<CancellationToken, int>[] { _ => 42 };
+
+		var exception = await Assert.ThrowsExactlyAsync<OperationCanceledException>(() =>
+			ThreadPoolHelper.RunWhenAnyAsync(operations, 1_000, cancellationTokenSource.Token)).ConfigureAwait(false);
+
+		Assert.AreEqual(cancellationTokenSource.Token, exception.CancellationToken);
+	}
+
+	[TestMethod]
+	public async Task RunWhenAnyAsync_OperationIsNull_ThrowsArgumentNullException()
+	{
+		var operations = new Func<CancellationToken, int>[] { null! };
+
+		var exception = await Assert.ThrowsExactlyAsync<ArgumentNullException>(() =>
+			ThreadPoolHelper.RunWhenAnyAsync(operations, 1_000)).ConfigureAwait(false);
+
+		Assert.StartsWith("operation", exception.ParamName);
+	}
+
+	[TestMethod]
 	public async Task RunWhenAnyAsync_OperationsIsEmpty_ThrowsArgumentOutOfRangeException()
 	{
 		try
@@ -251,6 +346,15 @@ public class ThreadPoolHelperTests
 		catch (ArgumentOutOfRangeException)
 		{
 		}
+	}
+
+	[TestMethod]
+	public async Task RunWhenAnyAsync_OperationsIsNull_ThrowsArgumentNullException()
+	{
+		var exception = await Assert.ThrowsExactlyAsync<ArgumentNullException>(() =>
+			ThreadPoolHelper.RunWhenAnyAsync((IReadOnlyCollection<Func<CancellationToken, int>>)null!, 1_000)).ConfigureAwait(false);
+
+		Assert.StartsWith("operations", exception.ParamName);
 	}
 
 	[TestMethod]
@@ -266,6 +370,36 @@ public class ThreadPoolHelperTests
 		var result = await ThreadPoolHelper.RunWhenAnyAsync(operations, 1_000).ConfigureAwait(false);
 
 		CollectionAssert.Contains(new[] { 10, 20, 30 }, result);
+	}
+
+	[TestMethod]
+	public async Task TryRunAsync_CancellationRequested_ReturnsFailureResult()
+	{
+		using var cancellationTokenSource = new CancellationTokenSource();
+		cancellationTokenSource.Cancel();
+
+		var result = await ThreadPoolHelper.TryRunAsync(_ => 42, 1_000, cancellationTokenSource.Token).ConfigureAwait(false);
+
+		Assert.IsTrue(result.HasErrors);
+		Assert.IsInstanceOfType<OperationCanceledException>(Assert.ContainsSingle(result.Errors));
+	}
+
+	[TestMethod]
+	public async Task TryRunAsync_MillisecondsTimeOutAboveMaximum_ThrowsArgumentOutOfRangeException()
+	{
+		var exception = await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(() =>
+			ThreadPoolHelper.TryRunAsync(_ => 42, 30_001)).ConfigureAwait(false);
+
+		Assert.StartsWith("millisecondsTimeOut", exception.ParamName);
+	}
+
+	[TestMethod]
+	public async Task TryRunAsync_OperationIsNull_ThrowsArgumentNullException()
+	{
+		var exception = await Assert.ThrowsExactlyAsync<ArgumentNullException>(() =>
+			ThreadPoolHelper.TryRunAsync((Func<CancellationToken, int>)null!, 1_000)).ConfigureAwait(false);
+
+		Assert.StartsWith("operation", exception.ParamName);
 	}
 
 	[TestMethod]
