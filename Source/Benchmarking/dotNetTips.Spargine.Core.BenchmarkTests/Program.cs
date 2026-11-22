@@ -48,8 +48,9 @@ internal sealed class Program
 		//BenchmarkHelper.RunAllBenchmarks(config);
 
 		// Run Selected Tests
-		BenchmarkHelper.RunBenchmarks(config, true, typeof(ConcurrentHashSetMutatingCollectionBenchmark),
-			typeof(DistinctConcurrentBagMutatingBenchmark));
+		BenchmarkHelper.RunBenchmarks(config, true,
+			typeof(TypeHelperBenchmark)
+			);
 
 	}
 }

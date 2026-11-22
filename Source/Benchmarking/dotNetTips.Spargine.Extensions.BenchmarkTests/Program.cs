@@ -43,7 +43,7 @@ internal sealed class Program
 
 		// Temp tests
 		BenchmarkHelper.RunBenchmarks(config, true,
-typeof(MessagePackExtensionsBenchmark)
+typeof(ObjectExtensionsBenchmark)
 		);
 
 		// Group 1: A–D - 9:49 hours, 1,007 benchmarks
