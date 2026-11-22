@@ -488,3 +488,9 @@ MSBuild_Logs/
 # Files built by Visual Studio
 *_i.h
 
+/Docs/Benchmark Results/GetterBench.HashCodeBenchmarks-report-github.md
+/Docs/Benchmark Results/GetterBench.HashCodeBenchmarks-report.csv
+/Docs/Benchmark Results/GetterBench.HashCodeBenchmarks-report.html
+/Docs/Benchmark Results/GetterBench.PropertyValuesBenchmarks-report-github.md
+/Docs/Benchmark Results/GetterBench.PropertyValuesBenchmarks-report.csv
+/Docs/Benchmark Results/GetterBench.PropertyValuesBenchmarks-report.html
