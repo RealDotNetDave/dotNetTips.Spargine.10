@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -15,6 +15,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester;
@@ -303,6 +304,49 @@ public class ArrayExtensionsTests
 		Person[] array = null;
 
 		Assert.ThrowsExactly<ArgumentNullException>(() => array.FastClone());
+	}
+
+	[TestMethod]
+	public void FastConvertToBytes_EmptyArray_ReturnsEmptyArray()
+	{
+		// Arrange
+		int[] array = [];
+
+		// Act
+		var result = array.FastConvertToBytes();
+
+		// Assert
+		Assert.IsNotNull(result);
+		Assert.IsEmpty(result);
+	}
+
+	[TestMethod]
+	public void FastConvertToBytes_IntegerArray_ReturnsNativeEndianBytes()
+	{
+		// Arrange
+		int[] array = [1, -2];
+		var expected = new byte[array.Length * sizeof(int)];
+		Buffer.BlockCopy(array, 0, expected, 0, expected.Length);
+
+		// Act
+		var result = array.FastConvertToBytes();
+
+		// Assert
+		Assert.HasCount(expected.Length, result);
+		CollectionAssert.AreEqual(expected, result);
+	}
+
+	[TestMethod]
+	public void FastConvertToBytes_NullArray_ThrowsArgumentNullException()
+	{
+		// Arrange
+		int[] array = null;
+
+		// Act
+		var exception = Assert.ThrowsExactly<ArgumentNullException>(() => array.FastConvertToBytes());
+
+		// Assert
+		Assert.IsNotNull(exception);
 	}
 
 
