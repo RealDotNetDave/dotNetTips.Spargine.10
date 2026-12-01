@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 02-14-2018
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 06-14-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="ListExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -47,7 +47,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// <see cref="FrozenSet{T}"/>, <see cref="ImmutableArray{T}"/>,
 /// observable, concurrent, and read-only collection types.
 /// </remarks>
-[Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineListExtentions")]
+[Information(Status = Status.UpdateDocumentation, Documentation = "https://bit.ly/SpargineListExtentions")]
 public static class ListExtensions
 {
 	/// <summary>
@@ -730,20 +730,6 @@ public static class ListExtensions
 		/// Converts the list to an <see cref="ObservableList{T}"/>.
 		/// </summary>
 		/// <returns>An <see cref="ObservableList{T}"/> containing the elements of the list.</returns>
-		[Pure]
-		[return: NotNull]
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Obsolete("Use ToObservable() extension method instead. Method will be removed at the end of 2026.")]
-		[Information(nameof(ToObservableList), "David McCarter", "10/21/2021", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Obsolete)]
-		public ObservableList<T> ToObservableList()
-		{
-			return list.ToObservable();
-		}
-
-		/// <summary>
-		/// Converts the list to an <see cref="ObservableList{T}"/>.
-		/// </summary>
-		/// <returns>An <see cref="ObservableList{T}"/> containing the elements of the list.</returns>
 		/// <exception cref="ArgumentNullException">Thrown if list is null.</exception>
 		[Pure]
 		[return: NotNull]
@@ -752,20 +738,6 @@ public static class ListExtensions
 		public ObservableList<T> ToObservable()
 		{
 			return [.. list];
-		}
-
-		/// <summary>
-		/// Converts the list to an <see cref="IReadOnlyList{T}"/>.
-		/// </summary>
-		/// <returns>An <see cref="IReadOnlyList{T}"/> containing the elements of the list.</returns>
-		[Pure]
-		[return: NotNull]
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Obsolete("Use ToReadOnly() extension method instead. Method will be removed at the end of 2026.")]
-		[Information(nameof(ToReadOnlyList), "David McCarter", "4/10/2022", Status = Status.Available)]
-		public IReadOnlyList<T> ToReadOnlyList()
-		{
-			return list.ToReadOnly();
 		}
 
 		/// <summary>

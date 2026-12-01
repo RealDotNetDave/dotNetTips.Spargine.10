@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 11-19-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="DictionaryExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -671,22 +671,6 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
-	public void ToFrozenDictionary_Obsolete_ReturnsExpectedResult()
-	{
-		// Arrange
-		var people = RandomData.GeneratePersonRefCollection(Count).ToDictionary(p => p.Id);
-
-		// Act
-#pragma warning disable CS0618 // Type or member is obsolete
-		var result = people.ToFrozenDictionary();
-#pragma warning restore CS0618 // Type or member is obsolete
-
-		// Assert
-		Assert.IsNotEmpty(result);
-		Assert.HasCount(people.Count, result);
-	}
-
-	[TestMethod]
 	public void ToFrozenDictionaryTest()
 	{
 		var people = RandomData.GeneratePersonRefCollection(Count).ToDictionary(p => p.Id);
@@ -759,22 +743,6 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
-	public void ToImmutableDictionary_Obsolete_ReturnsExpectedResult()
-	{
-		// Arrange
-		var people = RandomData.GeneratePersonRefCollection(Count).ToDictionary(p => p.Id);
-
-		// Act
-#pragma warning disable CS0618 // Type or member is obsolete
-		var result = people.ToImmutableDictionary();
-#pragma warning restore CS0618 // Type or member is obsolete
-
-		// Assert
-		Assert.IsNotEmpty(result);
-		Assert.HasCount(people.Count, result);
-	}
-
-	[TestMethod]
 	public void ToImmutableDictionaryTest()
 	{
 		var people = RandomData.GeneratePersonRefCollection(Count).ToDictionary(p => p.Id);
@@ -800,22 +768,6 @@ public class DictionaryExtensionsTests
 
 		// Assert
 		CollectionAssert.AreEqual(new[] { "b", "a" }, result.Keys.ToArray());
-	}
-
-	[TestMethod]
-	public void ToImmutableSortedDictionary_Obsolete_ReturnsExpectedResult()
-	{
-		// Arrange
-		var people = RandomData.GeneratePersonRefCollection(Count).ToDictionary(p => p.Id);
-
-		// Act
-#pragma warning disable CS0618 // Type or member is obsolete
-		var result = people.ToImmutableSortedDictionary();
-#pragma warning restore CS0618 // Type or member is obsolete
-
-		// Assert
-		Assert.IsNotEmpty(result);
-		Assert.HasCount(people.Count, result);
 	}
 
 	[TestMethod]
@@ -938,22 +890,6 @@ public class DictionaryExtensionsTests
 	}
 
 	[TestMethod]
-	public void ToReadOnlyDictionary_Obsolete_ReturnsExpectedResult()
-	{
-		// Arrange
-		var people = RandomData.GeneratePersonRefCollection(Count).ToDictionary(p => p.Id);
-
-		// Act
-#pragma warning disable CS0618 // Type or member is obsolete
-		var result = people.ToReadOnlyDictionary();
-#pragma warning restore CS0618 // Type or member is obsolete
-
-		// Assert
-		Assert.IsNotNull(result);
-		Assert.AreEqual(Count, result.Count);
-	}
-
-	[TestMethod]
 	public void ToReadOnlyDictionaryTest()
 	{
 		var people = RandomData.GeneratePersonRefCollection(Count).ToDictionary(p => p.Id);
@@ -987,45 +923,6 @@ public class DictionaryExtensionsTests
 
 		// Act & Assert
 		_ = Assert.ThrowsExactly<ArgumentNullException>(() => dictionary.ToSorted());
-	}
-
-	[TestMethod]
-	public void ToSortedDictionary_Obsolete_ReturnsExpectedResult()
-	{
-		// Arrange
-		var people = RandomData.GeneratePersonRefCollection(Count).ToDictionary(p => p.Id);
-
-		// Act
-#pragma warning disable CS0618 // Type or member is obsolete
-		var result = people.ToSortedDictionary();
-#pragma warning restore CS0618 // Type or member is obsolete
-
-		// Assert
-		Assert.IsNotEmpty(result);
-		Assert.HasCount(people.Count, result);
-	}
-
-	[TestMethod]
-	public void ToSortedDictionary_Obsolete_WithComparer_ReturnsExpectedResult()
-	{
-		// Arrange
-		var dictionary = new Dictionary<string, int>
-	{
-		{ "b", 2 },
-		{ "a", 1 },
-		{ "c", 3 }
-	};
-		var comparer = Comparer<string>.Default;
-
-		// Act
-#pragma warning disable CS0618 // Type or member is obsolete
-		var result = dictionary.ToSortedDictionary(comparer);
-#pragma warning restore CS0618 // Type or member is obsolete
-
-		// Assert
-		Assert.IsNotNull(result);
-		Assert.HasCount(3, result);
-		CollectionAssert.AreEqual(new[] { "a", "b", "c" }, result.Keys.ToArray());
 	}
 
 	[TestMethod]

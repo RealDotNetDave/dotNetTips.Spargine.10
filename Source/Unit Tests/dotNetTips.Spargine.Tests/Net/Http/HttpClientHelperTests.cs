@@ -4,7 +4,7 @@
 // Created          : 06-24-2024
 //
 // Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="HttpClientHelperTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -14,6 +14,7 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Net.Http;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -108,68 +109,6 @@ public class HttpClientHelperTests
 
 		// Assert
 		Assert.AreEqual(TimeSpan.FromSeconds(30), client.Timeout);
-	}
-
-	[TestMethod]
-	public async Task GetHttpResponseAsync_InvalidUrl_ThrowsHttpRequestException()
-	{
-		// Arrange
-		var url = new Uri("https://thisurldoesnotexist123456789.com");
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<HttpRequestException>(async () =>
-		{
-#pragma warning disable CS0618 // Type or member is obsolete
-			await HttpClientHelper.GetHttpResponseAsync(url);
-#pragma warning restore CS0618 // Type or member is obsolete
-		});
-	}
-
-	[TestMethod]
-	public async Task GetHttpResponseAsync_NullUrl_ThrowsArgumentNullException()
-	{
-		// Arrange
-		Uri url = null;
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(async () =>
-		{
-#pragma warning disable CS0618 // Type or member is obsolete
-			await HttpClientHelper.GetHttpResponseAsync(url);
-#pragma warning restore CS0618 // Type or member is obsolete
-		});
-	}
-
-
-	[TestMethod]
-	public async Task GetStreamAsync_NullUrl_ThrowsArgumentNullException()
-	{
-		// Arrange
-		Uri url = null;
-
-		// Act & Assert
-		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(async () =>
-		{
-#pragma warning disable CS0618 // Type or member is obsolete
-			await HttpClientHelper.GetStreamAsync(url);
-#pragma warning restore CS0618 // Type or member is obsolete
-		});
-	}
-
-	[TestMethod]
-	public async Task GetStreamAsync_ValidUrl_ReturnsStream()
-	{
-		// Arrange
-		var url = new Uri("https://www.example.com/");
-
-		// Act
-#pragma warning disable CS0618 // Type or member is obsolete
-		using var stream = await HttpClientHelper.GetStreamAsync(url);
-#pragma warning restore CS0618 // Type or member is obsolete
-
-		// Assert
-		Assert.IsNotNull(stream);
-		Assert.IsTrue(stream.CanRead);
 	}
 
 }

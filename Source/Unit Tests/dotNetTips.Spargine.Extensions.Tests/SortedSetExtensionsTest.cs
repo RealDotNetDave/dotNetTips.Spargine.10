@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-23-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 04-14-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="SortedSetExtensionsTest.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -12,12 +12,11 @@
 // <summary></summary>
 // ***********************************************************************
 using System;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+
 using DotNetTips.Spargine.Tester;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -199,28 +198,4 @@ public class SortedSetExtensionsTest
 		Assert.IsNotNull(result);
 		Assert.AreEqual(Count, result.Count);
 	}
-
-	[TestMethod]
-	public void ToImmutableSortedSet_WithNullCollection_ThrowsArgumentNullException()
-	{
-		SortedSet<Person> collection = null;
-
-#pragma warning disable CS0618 // Type or member is obsolete
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => collection.ToImmutableSortedSet());
-#pragma warning restore CS0618 // Type or member is obsolete
-	}
-
-	[TestMethod]
-	public void ToImmutableSortedSet_WithValidCollection_ReturnsImmutableSortedSet()
-	{
-		var collection = new SortedSet<Person>(RandomData.GeneratePersonRefCollection(Count));
-
-#pragma warning disable CS0618 // Type or member is obsolete
-		var result = collection.ToImmutableSortedSet();
-#pragma warning restore CS0618 // Type or member is obsolete
-
-		Assert.IsNotNull(result);
-		Assert.AreEqual(Count, result.Count);
-	}
-
 }

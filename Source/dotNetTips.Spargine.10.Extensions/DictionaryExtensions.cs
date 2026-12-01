@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-21-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 11-11-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="DictionaryExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -47,7 +47,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// </list>
 /// Obsolete methods are retained with deprecation notices that redirect to their modern replacements.
 /// </summary>
-[Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineDictionaryExtensions")]
+[Information(Status = Status.UpdateDocumentation, Documentation = "https://bit.ly/SpargineDictionaryExtensions")]
 public static class DictionaryExtensions
 {
 	/// <summary>
@@ -379,23 +379,6 @@ public static class DictionaryExtensions
 	}
 
 	/// <summary>
-	/// Converts a <see cref="IDictionary{TKey, TValue}" /> to a <see cref="FrozenDictionary{TKey, TValue}" />.
-	/// </summary>
-	/// <typeparam name="TKey">The type of the keys in the dictionary.</typeparam>
-	/// <typeparam name="TValue">The type of the values in the dictionary.</typeparam>
-	/// <param name="list">The dictionary to convert.</param>
-	/// <returns>A <see cref="FrozenDictionary{TKey, TValue}"/> containing all key/value pairs from <paramref name="list"/>.</returns>
-	[Pure]
-	[return: NotNull]
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Obsolete("Use ToFrozen() instead. This method will be removed at the end of 2026.")]
-	[Information(nameof(ToFrozenDictionary), "David McCarter", "6/3/2024", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-	public static FrozenDictionary<TKey, TValue> ToFrozenDictionary<TKey, TValue>([DisallowNull] this IDictionary<TKey, TValue> list) where TKey : notnull
-	{
-		return list.ToFrozen();
-	}
-
-	/// <summary>
 	/// Converts an <see cref="IDictionary{TKey, TValue}"/> to an <see cref="ImmutableDictionary{TKey, TValue}"/>.
 	/// </summary>
 	/// <typeparam name="TKey">The type of the keys in the dictionary.</typeparam>
@@ -417,24 +400,6 @@ public static class DictionaryExtensions
 	}
 
 	/// <summary>
-	/// Converts an <see cref="IDictionary{TKey, TValue}" /> to an <see cref="ImmutableDictionary{TKey, TValue}" />.
-	/// Validates that <paramref name="collection" /> is not null.
-	/// </summary>
-	/// <typeparam name="TKey">The type of the keys in the dictionary.</typeparam>
-	/// <typeparam name="TValue">The type of the values in the dictionary.</typeparam>
-	/// <param name="collection">The dictionary to convert.</param>
-	/// <returns>An <see cref="ImmutableDictionary{TKey, TValue}"/> containing all key/value pairs from <paramref name="collection"/>.</returns>
-	[Pure]
-	[return: NotNull]
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Obsolete("Use ToImmutable() instead. This method will be removed at the end of 2026.")]
-	[Information(nameof(ToImmutableDictionary), "David McCarter", "11/21/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-	public static ImmutableDictionary<TKey, TValue> ToImmutableDictionary<TKey, TValue>([DisallowNull] this IDictionary<TKey, TValue> collection) where TKey : notnull
-	{
-		return [.. collection];
-	}
-
-	/// <summary>
 	/// Converts an <see cref="IDictionary{TKey, TValue}"/> to an <see cref="ImmutableSortedDictionary{TKey, TValue}"/>.
 	/// </summary>
 	/// <typeparam name="TKey">The type of the keys in the dictionary.</typeparam>
@@ -453,24 +418,6 @@ public static class DictionaryExtensions
 	public static ImmutableSortedDictionary<TKey, TValue> ToImmutableSorted<TKey, TValue>([DisallowNull] this IDictionary<TKey, TValue> collection, IComparer<TKey>? keyComparer = null) where TKey : notnull
 	{
 		return ImmutableSortedDictionary.CreateRange(keyComparer, null, collection.ArgumentNotNull());
-	}
-
-	/// <summary>
-	/// Converts <see cref="IDictionary{TKey, TValue}" /> to <see cref="ImmutableSortedDictionary{TKey, TValue}" />.
-	/// Validates that <paramref name="collection" /> is not null.
-	/// </summary>
-	/// <typeparam name="TKey">The type of the t keyFunction.</typeparam>
-	/// <typeparam name="TValue">The type of the t valueFunction.</typeparam>
-	/// <param name="collection">The values.</param>
-	/// <returns>ImmutableSortedDictionary&lt;TKey, TValue&gt;.</returns>
-	[Pure]
-	[return: NotNull]
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Obsolete("Use ToImmutableSorted() instead. This method will be removed at the end of 2026.")]
-	[Information(nameof(ToImmutableSortedDictionary), "David McCarter", "7/3/2024", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static ImmutableSortedDictionary<TKey, TValue> ToImmutableSortedDictionary<TKey, TValue>([DisallowNull] this IDictionary<TKey, TValue> collection) where TKey : notnull
-	{
-		return collection.ToImmutableSorted();
 	}
 
 	/// <summary>
@@ -533,152 +480,6 @@ public static class DictionaryExtensions
 	}
 
 	/// <summary>
-	/// Converts to a <see cref="IDictionary{TKey, TValue}" /> to a <see cref="ReadOnlyCollection{KeyValuePair}" />.
-	/// </summary>
-	/// <typeparam name="TKey">The type of the keyFunction.</typeparam>
-	/// <typeparam name="TValue">The type of the valueFunction.</typeparam>
-	/// <param name="dictionary">The dictionary.</param>
-	/// <returns>ReadOnlyCollection&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.</returns>
-	[Pure]
-	[return: NotNull]
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Obsolete("Use ToReadOnly() instead. Method will be removed at the end of 2026.")]
-	[Information(nameof(ToReadOnlyCollection), "David McCarter", "11/6/2023", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-	public static ReadOnlyDictionary<TKey, TValue> ToReadOnlyCollection<TKey, TValue>([DisallowNull] this IDictionary<TKey, TValue> dictionary) where TKey : notnull
-	{
-		return dictionary.ToReadOnly();
-	}
-
-	/// <summary>
-	/// Converts <see cref="IDictionary{TKey, TValue}" /> to <see cref="ReadOnlyDictionary{TKey, TValue}" />.
-	/// </summary>
-	/// <typeparam name="TKey">The type of the keys in the dictionary.</typeparam>
-	/// <typeparam name="TValue">The type of the values in the dictionary.</typeparam>
-	/// <param name="collection">The dictionary to convert. Must not be null.</param>
-	/// <returns>A <see cref="ReadOnlyDictionary{TKey, TValue}"/> that wraps the original dictionary.</returns>
-	/// <exception cref="ArgumentNullException">Thrown if <paramref name="collection"/> is null.</exception>
-	/// <remarks>
-	/// <para>
-	/// This method creates a read-only wrapper around an existing dictionary. The wrapper provides
-	/// a read-only view of the underlying dictionary - modifications to the source dictionary will
-	/// be visible through the read-only wrapper.
-	/// </para>
-	/// <para>
-	/// <b>Performance Characteristics:</b>
-	/// </para>
-	/// <list type="bullet">
-	/// <item>
-	/// <description>
-	/// <b>Wrapper pattern:</b> <see cref="ReadOnlyDictionary{TKey, TValue}"/> is a thin wrapper
-	/// that does not copy elements. It provides O(1) construction time regardless of dictionary size.
-	/// </description>
-	/// </item>
-	/// <item>
-	/// <description>
-	/// <b>No data duplication:</b> The wrapper references the original dictionary, so memory
-	/// usage is minimal (just the wrapper object overhead, ~24-32 bytes).
-	/// </description>
-	/// </item>
-	/// <item>
-	/// <description>
-	/// <b>Lookup performance:</b> All read operations (TryGetValue, ContainsKey, indexer) delegate
-	/// directly to the underlying dictionary with O(1) complexity.
-	/// </description>
-	/// </item>
-	/// <item>
-	/// <description>
-	/// <b>Live view:</b> Changes to the source dictionary are immediately visible through the
-	/// read-only wrapper. This is different from immutable collections which create independent copies.
-	/// </description>
-	/// </item>
-	/// </list>
-	/// <para>
-	/// <b>Comparison to Other Read-Only Collections:</b>
-	/// </para>
-	/// <list type="bullet">
-	/// <item>
-	/// <description>
-	/// <see cref="ReadOnlyDictionary{TKey, TValue}"/> - Mutable source, read-only wrapper (this method)
-	/// </description>
-	/// </item>
-	/// <item>
-	/// <description>
-	/// <see cref="IReadOnlyDictionary{TKey, TValue}"/> - Interface that provides read-only semantics
-	/// </description>
-	/// </item>
-	/// <item>
-	/// <description>
-	/// <see cref="FrozenDictionary{TKey, TValue}"/> - Immutable, optimized for fast lookups (50-80% faster)
-	/// </description>
-	/// </item>
-	/// <item>
-	/// <description>
-	/// <see cref="ImmutableDictionary{TKey, TValue}"/> - Fully immutable, copy-on-write semantics
-	/// </description>
-	/// </item>
-	/// </list>
-	/// <para>
-	/// <b>When to Use Each Collection Type:</b>
-	/// </para>
-	/// <list type="bullet">
-	/// <item>
-	/// <description>
-	/// <b>ReadOnlyDictionary:</b> When you need to expose a dictionary publicly but prevent modifications,
-	/// while keeping the source mutable internally.
-	/// </description>
-	/// </item>
-	/// <item>
-	/// <description>
-	/// <b>FrozenDictionary:</b> When the dictionary never changes after initialization and maximum
-	/// lookup performance is critical (use <see cref="ToFrozenDictionary{TKey, TValue}"/> instead).
-	/// </description>
-	/// </item>
-	/// <item>
-	/// <description>
-	/// <b>ImmutableDictionary:</b> When you need true immutability with structural sharing for
-	/// efficient updates (use <see cref="ToImmutableDictionary{TKey, TValue}"/> instead).
-	/// </description>
-	/// </item>
-	/// </list>
-	/// <para>
-	/// <b>Thread Safety:</b> <see cref="ReadOnlyDictionary{TKey, TValue}"/> itself is thread-safe
-	/// for read operations. However, if the underlying dictionary is modified concurrently, you must
-	/// provide external synchronization.
-	/// </para>
-	/// </remarks>
-	/// <example>
-	/// <code>
-	/// var mutableDict = new Dictionary&lt;string, int&gt;
-	/// {
-	///     ["one"] = 1,
-	///     ["two"] = 2
-	/// };
-	/// 
-	/// // ToUniqueCollection read-only wrapper
-	/// var readOnlyDict = mutableDict.ToReadOnlyDictionary();
-	/// 
-	/// // Reads work fine
-	/// var value = readOnlyDict["one"]; // value = 1
-	/// 
-	/// // Modifications throw NotSupportedException
-	/// // readOnlyDict["three"] = 3; // ❌ Throws at runtime
-	/// 
-	/// // Changes to source are visible
-	/// mutableDict["three"] = 3;
-	/// Console.WriteLine(readOnlyDict.Count); // Outputs: 3
-	/// </code>
-	/// </example>
-	[Pure]
-	[return: NotNull]
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Obsolete("Use ToReadOnly() instead. Method will be removed at the end of 2026.")]
-	[Information(nameof(ToReadOnlyDictionary), "David McCarter", "6/3/2024", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static ReadOnlyDictionary<TKey, TValue> ToReadOnlyDictionary<TKey, TValue>([DisallowNull] this IDictionary<TKey, TValue> collection) where TKey : notnull
-	{
-		return new(collection.ArgumentNotNull());
-	}
-
-	/// <summary>
 	/// Converts an <see cref="IDictionary{TKey, TValue}"/> to a <see cref="SortedDictionary{TKey, TValue}"/>.
 	/// </summary>
 	/// <typeparam name="TKey">The type of the keys in the dictionary.</typeparam>
@@ -709,41 +510,6 @@ public static class DictionaryExtensions
 	public static SortedDictionary<TKey, TValue> ToSorted<TKey, TValue>([DisallowNull] this IDictionary<TKey, TValue> collection, [DisallowNull] IComparer<TKey> comparer) where TKey : notnull
 	{
 		return new(collection.ArgumentNotNull(), comparer.ArgumentNotNull());
-	}
-
-	/// <summary>
-	/// Converts a <see cref="IDictionary{TKey, TValue}" /> to a <see cref="SortedDictionary{TKey, TValue}" />.
-	/// Validates that <paramref name="collection" /> is not null.
-	/// </summary>
-	/// <typeparam name="TKey">The type of the keys in the dictionary.</typeparam>
-	/// <typeparam name="TValue">The type of the values in the dictionary.</typeparam>
-	/// <param name="collection">The dictionary to convert.</param>
-	/// <returns>A <see cref="SortedDictionary{TKey, TValue}"/> containing the elements from <paramref name="collection"/> in sorted key order.</returns>
-	[Pure]
-	[return: NotNull]
-	[Obsolete("Use ToSorted() instead. This method will be removed at the end of 2026.")]
-	[Information(nameof(ToSortedDictionary), "David McCarter", "6/27/2022", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-	public static SortedDictionary<TKey, TValue> ToSortedDictionary<TKey, TValue>([DisallowNull] this IDictionary<TKey, TValue> collection) where TKey : notnull
-	{
-		return collection.ToSorted();
-	}
-
-	/// <summary>
-	/// Converts a <see cref="IDictionary{TKey, TValue}" /> to a <see cref="SortedDictionary{TKey, TValue}" /> using the specified comparer.
-	/// </summary>
-	/// <typeparam name="TKey">The type of the keys in the dictionary.</typeparam>
-	/// <typeparam name="TValue">The type of the values in the dictionary.</typeparam>
-	/// <param name="collection">The dictionary to convert.</param>
-	/// <param name="comparer">The comparer to use for sorting the keys.</param>
-	/// <returns>A <see cref="SortedDictionary{TKey, TValue}" /> containing the elements from the original dictionary, sorted according to the specified comparer.</returns>
-	/// <exception cref="ArgumentNullException">Thrown if <paramref name="collection"/> or <paramref name="comparer"/> is null.</exception>
-	[Pure]
-	[return: NotNull]
-	[Obsolete("Use ToSorted() instead. This method will be removed at the end of 2026.")]
-	[Information(nameof(ToSortedDictionary), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-	public static SortedDictionary<TKey, TValue> ToSortedDictionary<TKey, TValue>([DisallowNull] this IDictionary<TKey, TValue> collection, [DisallowNull] IComparer<TKey> comparer) where TKey : notnull
-	{
-		return collection.ToSorted(comparer);
 	}
 
 	/// <summary>

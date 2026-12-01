@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 11-11-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="EnumerableExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -19,6 +19,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.CompilerServices;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester;
@@ -4919,23 +4920,6 @@ public class EnumerableExtensionsTests
 		var result = people.PickRandom();
 
 		Assert.IsNotNull(result);
-	}
-
-	[TestMethod]
-	[Obsolete]
-	public void RemoveDuplicatesTest()
-	{
-		var people = RandomData.GeneratePersonRefCollection(Count);
-
-		var dups = people.Shuffle().Take(Count / 2).ToList();
-
-		foreach (var person in dups)
-		{
-			_ = people.AddLast(person);
-		}
-
-		var result = people.RemoveDuplicates();
-		Assert.HasCount(Count, result);
 	}
 
 	[TestMethod]

@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 05-21-2026
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="HashSetExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -73,25 +73,6 @@ public static class HashSetExtensions
 		}
 
 		/// <summary>
-		/// Converts a <see cref="HashSet{T}" /> to a <see cref="ConcurrentHashSet{T}" />.
-		/// This method ensures thread-safe operations on the hash set by creating a concurrent version of it.
-		/// </summary>
-		/// <returns>
-		/// A new instance of <see cref="ConcurrentHashSet{T}" /> containing all elements from the original hash set.
-		/// </returns>
-		/// <exception cref="ArgumentNullException">
-		/// Thrown if collection is null.
-		/// </exception>
-		[Pure]
-		[return: NotNull]
-		[Obsolete("Use ToConcurrent() instead. This method will be removed at the end of 2026.", false)]
-		[Information(nameof(ToConcurrentHashSet), "David McCarter", "12/3/2021", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-		public ConcurrentHashSet<T> ToConcurrentHashSet()
-		{
-			return collection.ToConcurrent();
-		}
-
-		/// <summary>
 		/// Converts a <see cref="HashSet{T}"/> to a <see cref="ConcurrentHashSet{T}"/> for thread-safe operations.
 		/// </summary>
 		/// <returns>
@@ -102,23 +83,6 @@ public static class HashSetExtensions
 		[return: NotNull]
 		[Information(nameof(ToConcurrent), "David McCarter", "1/28/2026", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public ConcurrentHashSet<T> ToConcurrent()
-		{
-			return [.. collection.ArgumentNotNull()];
-		}
-
-		/// <summary>
-		/// Converts a <see cref="HashSet{T}" /> to an <see cref="ImmutableHashSet{T}" />.
-		/// This method creates an immutable hash set containing all the elements of the original hash set,
-		/// providing a snapshot that cannot be modified.
-		/// </summary>
-		/// <returns>
-		/// An <see cref="ImmutableHashSet{T}" /> containing all elements from the original hash set.
-		/// </returns>
-		[Pure]
-		[return: NotNull]
-		[Obsolete("Use ToImmutable() instead. This method will be removed at the end of 2026.")]
-		[Information(nameof(ToImmutableHashSet), "David McCarter", "11/21/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-		public ImmutableHashSet<T> ToImmutableHashSet()
 		{
 			return [.. collection.ArgumentNotNull()];
 		}

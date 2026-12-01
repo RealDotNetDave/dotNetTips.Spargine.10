@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 01-16-2022
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 04-06-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="HashSetExtentionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) dotNetTips.com - David McCarter. All rights reserved.
@@ -12,13 +12,12 @@
 // <summary></summary>
 // ***********************************************************************
 using System;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -30,21 +29,6 @@ public class HashSetExtentionsTests
 {
 
 	private const int Count = 10;
-
-	[TestMethod]
-	public void AddIfTest()
-	{
-		var people = RandomData.GeneratePersonRefCollection(Count).ToHashSet();
-		var person = RandomData.GeneratePerson<Person>();
-
-		people.AddIf(person, true);
-
-		Assert.HasCount(Count + 1, people);
-
-		people.AddIf(person, false);
-
-		Assert.HasCount(Count + 1, people);
-	}
 
 	[TestMethod]
 	public void AddIf_NullCollection_ThrowsArgumentNullException()
@@ -64,19 +48,18 @@ public class HashSetExtentionsTests
 	}
 
 	[TestMethod]
-	public void ToConcurrentTest()
+	public void AddIfTest()
 	{
-		var people = RandomData.GeneratePersonRefCollection(Count).ToHashSet().ToConcurrent();
+		var people = RandomData.GeneratePersonRefCollection(Count).ToHashSet();
+		var person = RandomData.GeneratePerson<Person>();
 
-		Assert.HasCount(Count, people);
-	}
+		people.AddIf(person, true);
 
-	[TestMethod]
-	public void ToConcurrent_NullCollection_ThrowsArgumentNullException()
-	{
-		HashSet<Person> people = null;
+		Assert.HasCount(Count + 1, people);
 
-		Assert.ThrowsExactly<ArgumentNullException>(() => people.ToConcurrent());
+		people.AddIf(person, false);
+
+		Assert.HasCount(Count + 1, people);
 	}
 
 	[TestMethod]
@@ -90,24 +73,21 @@ public class HashSetExtentionsTests
 	}
 
 	[TestMethod]
-	public void ToConcurrentHashSetTest()
+	public void ToConcurrent_NullCollection_ThrowsArgumentNullException()
 	{
-#pragma warning disable CS0618 // Type or member is obsolete
-		var people = RandomData.GeneratePersonRefCollection(Count).ToHashSet().ToConcurrentHashSet();
-#pragma warning restore CS0618 // Type or member is obsolete
+		HashSet<Person> people = null;
+
+		Assert.ThrowsExactly<ArgumentNullException>(() => people.ToConcurrent());
+	}
+
+	[TestMethod]
+	public void ToConcurrentTest()
+	{
+		var people = RandomData.GeneratePersonRefCollection(Count).ToHashSet().ToConcurrent();
 
 		Assert.HasCount(Count, people);
 	}
 
-	[TestMethod]
-	public void ToConcurrentHashSet_NullCollection_ThrowsArgumentNullException()
-	{
-		HashSet<Person> people = null;
-
-#pragma warning disable CS0618 // Type or member is obsolete
-		Assert.ThrowsExactly<ArgumentNullException>(() => people.ToConcurrentHashSet());
-#pragma warning restore CS0618 // Type or member is obsolete
-	}
 
 	[TestMethod]
 	public void ToImmutable_DuplicateElements_ReturnsImmutableHashSetWithUniqueElements()
@@ -159,25 +139,20 @@ public class HashSetExtentionsTests
 	}
 
 	[TestMethod]
-	public void ToImmutableHashSetTest()
+	public void Upsert_NullCollection_ThrowsArgumentNullException()
 	{
-		var people = RandomData.GeneratePersonRefCollection(Count).ToHashSet();
+		HashSet<Person> people = null;
+		var person = RandomData.GeneratePerson<Person>();
 
-#pragma warning disable CS0618 // Type or member is obsolete
-		var result = people.ToImmutableHashSet();
-#pragma warning restore CS0618 // Type or member is obsolete
-
-		Assert.HasCount(Count, result);
+		Assert.ThrowsExactly<ArgumentNullException>(() => people.Upsert(person));
 	}
 
 	[TestMethod]
-	public void ToImmutableHashSet_NullCollection_ThrowsArgumentNullException()
+	public void Upsert_NullItem_ThrowsArgumentNullException()
 	{
-		HashSet<Person> people = null;
+		var people = RandomData.GeneratePersonRefCollection(Count).ToHashSet();
 
-#pragma warning disable CS0618 // Type or member is obsolete
-		Assert.ThrowsExactly<ArgumentNullException>(() => people.ToImmutableHashSet());
-#pragma warning restore CS0618 // Type or member is obsolete
+		Assert.ThrowsExactly<ArgumentNullException>(() => people.Upsert(null));
 	}
 
 	[TestMethod]
@@ -194,22 +169,5 @@ public class HashSetExtentionsTests
 		people.Upsert(personFromCollection);
 
 		Assert.HasCount(Count + 1, people);
-	}
-
-	[TestMethod]
-	public void Upsert_NullCollection_ThrowsArgumentNullException()
-	{
-		HashSet<Person> people = null;
-		var person = RandomData.GeneratePerson<Person>();
-
-		Assert.ThrowsExactly<ArgumentNullException>(() => people.Upsert(person));
-	}
-
-	[TestMethod]
-	public void Upsert_NullItem_ThrowsArgumentNullException()
-	{
-		var people = RandomData.GeneratePersonRefCollection(Count).ToHashSet();
-
-		Assert.ThrowsExactly<ArgumentNullException>(() => people.Upsert(null));
 	}
 }

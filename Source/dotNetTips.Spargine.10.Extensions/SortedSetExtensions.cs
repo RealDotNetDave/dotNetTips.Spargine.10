@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-21-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 05-21-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="SortedSetExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -86,26 +86,6 @@ public static class SortedSetExtensions
 			actionPredicate = actionPredicate.ArgumentNotNull();
 
 			return collection.Any(actionPredicate);
-		}
-
-		/// <summary>
-		/// Converts the set to an <c>ImmutableSortedSet{T}</c>.
-		/// </summary>
-		/// <returns>
-		/// An <c>ImmutableSortedSet{T}</c> containing all elements from the source set,
-		/// ordered by the same comparer as the original set.
-		/// </returns>
-		/// <remarks>
-		/// This method is obsolete. Use <c>ToImmutable</c> instead.
-		/// Subsequent modifications to the original set are not reflected in the result.
-		/// </remarks>
-		[Pure]
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Obsolete("Use ToImmutable() method instead. This method will be removed at the end of 2026.")]
-		[Information(nameof(ToImmutableSortedSet), "David McCarter", "11/21/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Obsolete)]
-		public ImmutableSortedSet<T> ToImmutableSortedSet()
-		{
-			return collection.ToImmutable();
 		}
 
 		/// <summary>
