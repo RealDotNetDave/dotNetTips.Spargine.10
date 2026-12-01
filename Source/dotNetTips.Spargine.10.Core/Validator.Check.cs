@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 06-26-2017
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-25-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="Validator.Check.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -445,7 +445,7 @@ public static partial class Validator
 	/// <remarks>The string is checked using <see cref="string.IsNullOrWhiteSpace(string)" /> and is not trimmed or modified.</remarks>
 	[Pure]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(CheckIsNotNullOrWhiteSpace), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
+	[Information(nameof(CheckIsNotNullOrWhiteSpace), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 	public static bool CheckIsNotNullOrWhiteSpace([AllowNull] this string? input, in bool throwException = false, string errorMessage = ControlChars.EmptyString)
 	{
 		var isValid = string.IsNullOrWhiteSpace(input) is false;

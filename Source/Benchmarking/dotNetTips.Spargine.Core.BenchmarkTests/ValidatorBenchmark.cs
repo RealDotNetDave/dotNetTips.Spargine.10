@@ -4,7 +4,7 @@
 // Created          : 12-27-2022
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 07-10-2026
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="ValidatorBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -12,7 +12,9 @@
 // <summary></summary>
 // ***********************************************************************
 using System.Runtime.CompilerServices;
+
 using BenchmarkDotNet.Attributes;
+
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.Tester;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
@@ -57,6 +59,15 @@ public class ValidatorBenchmark : Benchmark
 	public void ArgumentNotNullOrEmpty_Validation_Inlining_ForComparison()
 	{
 		_ = this.ValidateIsNullOrEmpty_Test_Validation_Inlining(TestString);
+	}
+
+	[Benchmark(Description = nameof(Validator.CheckIsNotNullOrWhiteSpace))]
+	[BenchmarkCategory(Categories.Validation)]
+	public void CheckIsNotNullOrWhiteSpace()
+	{
+		var result = TestString.CheckIsNotNullOrWhiteSpace();
+
+		this.Consume(result);
 	}
 
 	[Benchmark(Description = "Validating Collection: No Validation")]

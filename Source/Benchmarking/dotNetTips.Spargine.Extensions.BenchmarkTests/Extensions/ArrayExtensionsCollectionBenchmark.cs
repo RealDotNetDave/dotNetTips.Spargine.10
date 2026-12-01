@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-13-2021
 //
-// Last Modified By : David McCarter
-// Last Modified On : 06-21-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsCollectionBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -14,8 +14,10 @@
 
 using System.Globalization;
 using System.Text;
+
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Diagnostics.Windows.Configs;
+
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
@@ -36,12 +38,13 @@ public class ArrayExtensionsCollectionBenchmark : LargeCollectionBenchmark
 {
 	private const int OperationsCount = 1024;
 	private byte[] _byteArray = default!;
+	private int[] _intArray = default!;
 	private PersonRecord[] _personRecordArray = default!;
 	private Person[] _personRefArray = default!;
 	private Person[] _personRefArrayHalf = default!;
 	private Person[] _personRefArrayWithDups = default!;
-	private Spargine.Tester.Models.ValueTypes.Person[] _personValArray = default!;
-	private Spargine.Tester.Models.ValueTypes.Person[] _personValArrayHalf = default!;
+	private Tester.Models.ValueTypes.Person[] _personValArray = default!;
+	private Tester.Models.ValueTypes.Person[] _personValArrayHalf = default!;
 
 	[Benchmark(Description = nameof(ArrayExtensions.AreEqual) + ": Different collections as Reference")]
 	[BenchmarkCategory(Categories.Array, Categories.ReferenceType)]
@@ -161,6 +164,15 @@ public class ArrayExtensionsCollectionBenchmark : LargeCollectionBenchmark
 	public void CloneFastClonePersonVal()
 	{
 		var result = this._personValArray.FastClone();
+
+		this.Consume(result);
+	}
+
+	[Benchmark(Description = nameof(ArrayExtensions.FastConvertToBytes) + " : int[]")]
+	[BenchmarkCategory(Categories.Array, Categories.ValueType)]
+	public void FastConvertToBytes()
+	{
+		var result = this._intArray.FastConvertToBytes();
 
 		this.Consume(result);
 	}
@@ -402,6 +414,7 @@ public class ArrayExtensionsCollectionBenchmark : LargeCollectionBenchmark
 		this._personValArray = this.GetPersonValArray();
 		this._personValArrayHalf = [.. this.GetPersonValArray().Take(this.HalfCount)];
 		this._byteArray = this.GetByteArray(this.Count);
+		this._intArray = Enumerable.Range(1, this.Count).ToArray();
 
 		this._personRefArrayWithDups = this.GetPersonRefArray();
 

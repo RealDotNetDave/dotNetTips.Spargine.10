@@ -111,7 +111,7 @@ public static partial class RegexProcessor
 	/// Supported values may contain an optional leading plus sign, decimal digits, parentheses, separators, and an optional extension.
 	/// Null and empty values are not considered valid phone number formats.
 	/// </remarks>
-	[Information(nameof(HasPhoneNumberFormat), UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
+	[Information(nameof(HasPhoneNumberFormat), UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static bool HasPhoneNumberFormat(string? value)
 	{
 		return value is not null && PhoneNumberFormatRegex().IsMatch(value.AsSpan().Trim());

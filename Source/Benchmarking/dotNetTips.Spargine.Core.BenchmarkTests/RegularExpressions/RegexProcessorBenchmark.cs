@@ -4,7 +4,7 @@
 // Created          : 06-03-2024
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 05-19-2026
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="RegexProcessorBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -13,6 +13,7 @@
 // ***********************************************************************
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Diagnosers;
+
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.Core.RegularExpressions;
 using DotNetTips.Spargine.Tester;
@@ -53,6 +54,15 @@ public class RegexProcessorBenchmark : Benchmark
 		this.Consume(result);
 	}
 
+	[Benchmark(Description = nameof(RegexProcessor.HasPhoneNumberFormat))]
+	[BenchmarkCategory(Categories.Strings)]
+	public void HasPhoneNumberFormat()
+	{
+		var result = RegexProcessor.HasPhoneNumberFormat("+1 (555) 123-4567");
+
+		this.Consume(result);
+	}
+
 	[Benchmark(Description = nameof(RegexProcessor.IsCreditCardNumber))]
 	[BenchmarkCategory(Categories.Strings)]
 	public void IsCreditCardNumber()
@@ -66,7 +76,7 @@ public class RegexProcessorBenchmark : Benchmark
 	[BenchmarkCategory(Categories.Strings)]
 	public void IsCurrencyCode()
 	{
-		var result = RegexProcessor.IsCreditCardNumber("USD");
+		var result = RegexProcessor.IsCurrencyCode("USD");
 
 		this.Consume(result);
 	}
@@ -129,7 +139,7 @@ public class RegexProcessorBenchmark : Benchmark
 	[BenchmarkCategory(Categories.Strings)]
 	public void IsOneToSevenAlpha()
 	{
-		var result = RegexProcessor.GetNumbers("abcdefg");
+		var result = RegexProcessor.IsOneToSevenAlpha("abcdefg");
 
 		this.Consume(result);
 	}

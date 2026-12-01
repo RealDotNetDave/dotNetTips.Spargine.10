@@ -3,7 +3,7 @@
 // Author           : Copilot Agent
 // Created          : 07-08-2026
 //
-// Last Modified By : Copilot Agent
+// Last Modified By : David McCarter
 // Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="FileInfoExtensions.cs" company="dotNetTips.com - McCarter Consulting">
@@ -104,7 +104,7 @@ public static class FileInfoExtensions
 	/// <exception cref="OperationCanceledException">
 	/// The cancellation token is observed before or during the read.
 	/// </exception>
-	[Information(nameof(ReadAllTextSafeAsync), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New, Documentation = "")]
+	[Information(nameof(ReadAllTextSafeAsync), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 	public static async Task<string> ReadAllTextSafeAsync([DisallowNull] this FileInfo file, string fallback = ControlChars.EmptyString, Encoding? encoding = null, CancellationToken cancellationToken = default)
 	{
 		file = file.ArgumentNotNull();
@@ -210,7 +210,7 @@ public static class FileInfoExtensions
 	/// <exception cref="UnauthorizedAccessException">
 	/// Access to a required file or directory is denied.
 	/// </exception>
-	[Information(nameof(WriteAllTextAtomicAsync), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.None, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New, Documentation = "")]
+	[Information(nameof(WriteAllTextAtomicAsync), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 	public static async Task WriteAllTextAtomicAsync([DisallowNull] this FileInfo file, [DisallowNull] string content, Encoding? encoding = null, CancellationToken cancellationToken = default)
 	{
 		file = file.ArgumentNotNull();

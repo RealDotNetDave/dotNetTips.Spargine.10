@@ -3,7 +3,7 @@
 // Author           : Copilot Agent
 // Created          : 07-09-2026
 //
-// Last Modified By : David McCarter
+// Last Modified By : Copilot Agent
 // Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="FileInfoExtensionsBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
@@ -75,6 +75,14 @@ public class FileInfoExtensionsBenchmark : Benchmark
 		this.Consume(result);
 	}
 
+	[Benchmark(Description = nameof(FileInfoExtensions.ReadAllTextSafeAsync))]
+	public async Task ReadAllTextSafeAsync()
+	{
+		var result = await this._existingFile.ReadAllTextSafeAsync(fallback: string.Empty).ConfigureAwait(false);
+
+		this.Consume(result);
+	}
+
 	[Benchmark(Description = nameof(FileInfoExtensions.ReadAllTextSafe) + ": Missing file")]
 	public void ReadAllTextSafeMissingFile()
 	{
@@ -115,6 +123,12 @@ public class FileInfoExtensionsBenchmark : Benchmark
 		File.WriteAllText(this._existingFile.FullName, TestContent);
 	}
 
+	[IterationSetup(Target = nameof(ReadAllTextSafeAsync))]
+	public void SetupReadAllTextSafeAsync()
+	{
+		File.WriteAllText(this._existingFile.FullName, TestContent);
+	}
+
 	/// <summary>
 	/// Prepares per-iteration state for <see cref="WriteAllTextAtomic"/> benchmark.
 	/// </summary>
@@ -124,10 +138,24 @@ public class FileInfoExtensionsBenchmark : Benchmark
 		DeleteFileIfExists(this._existingFile);
 	}
 
+	[IterationSetup(Target = nameof(WriteAllTextAtomicAsync))]
+	public void SetupWriteAllTextAtomicAsync()
+	{
+		DeleteFileIfExists(this._existingFile);
+	}
+
 	[Benchmark(Description = nameof(FileInfoExtensions.WriteAllTextAtomic))]
 	public void WriteAllTextAtomic()
 	{
 		this._existingFile.WriteAllTextAtomic(TestContent);
+		this.Consume(this._existingFile.Length);
+	}
+
+	[Benchmark(Description = nameof(FileInfoExtensions.WriteAllTextAtomicAsync))]
+	public async Task WriteAllTextAtomicAsync()
+	{
+		await this._existingFile.WriteAllTextAtomicAsync(TestContent).ConfigureAwait(false);
+
 		this.Consume(this._existingFile.Length);
 	}
 
