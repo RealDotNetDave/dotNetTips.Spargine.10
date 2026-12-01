@@ -31,6 +31,6 @@ public sealed class NotInFutureAttribute : ValidationAttribute
 	/// </summary>
 	/// <param name="value">The value to validate. Null is considered valid; non-null values must be a <see cref="DateTimeOffset"/>.</param>
 	/// <returns><see langword="true"/> if the value is null or is a <see cref="DateTimeOffset"/> no later than the current UTC time; otherwise, <see langword="false"/>.</returns>
-	[Information(nameof(IsValid), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
+	[Information(nameof(IsValid), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public override bool IsValid(object? value) => value is null || (value is DateTimeOffset date && date <= DateTimeOffset.UtcNow);
 }

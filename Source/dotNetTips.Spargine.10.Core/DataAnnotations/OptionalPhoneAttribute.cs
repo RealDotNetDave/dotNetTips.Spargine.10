@@ -49,7 +49,7 @@ public sealed class OptionalPhoneAttribute : ValidationAttribute
 	/// </summary>
 	/// <param name="value">The value to validate. Null and empty strings are allowed; non-empty values must be strings in the supported phone number format.</param>
 	/// <returns><see langword="true"/> if the value is null, empty, or a correctly formatted phone number; otherwise, <see langword="false"/>.</returns>
-	[Information(nameof(IsValid), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
+	[Information(nameof(IsValid), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public override bool IsValid(object? value)
 	{
 		return value is null or EmptyString || (value is string phone && RegexProcessor.HasPhoneNumberFormat(phone));
