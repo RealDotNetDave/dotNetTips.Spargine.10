@@ -38,7 +38,7 @@ public sealed partial class PersonValidator :
 	/// <param name="name">The name of the options instance being validated, or <see langword="null"/> if no specific name is required.</param>
 	/// <param name="person">The value-type person whose annotated members are validated.</param>
 	/// <returns>A <see cref="ValidateOptionsResult"/> indicating whether validation succeeded or failed, including any validation error messages.</returns>
-	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
+	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
 	public ValidateOptionsResult Validate(string? name, ValuePerson person) => this.Validate(name, new ValuePersonOptions(person));
 }
 

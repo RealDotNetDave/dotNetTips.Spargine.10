@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 05-16-2025
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-25-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="PersonValidationExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -35,14 +35,14 @@ public static class PersonValidationExtensions
 	private static readonly PersonValidator _validator = new();
 
 	/// <summary>Validates a reference-type person.</summary>
-	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
+	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
 	public static ValidateOptionsResult Validate(this Person person) => _validator.Validate(null, person);
 
 	/// <summary>Validates a value-type person.</summary>
-	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
+	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
 	public static ValidateOptionsResult Validate(this ValuePerson person) => _validator.Validate(null, person);
 
 	/// <summary>Validates a person record.</summary>
-	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
+	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
 	public static ValidateOptionsResult Validate(this PersonRecord person) => _validator.Validate(null, person);
 }

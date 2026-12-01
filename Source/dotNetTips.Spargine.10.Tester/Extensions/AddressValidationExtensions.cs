@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 05-16-2025
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-25-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="AddressValidationExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -40,7 +40,7 @@ public static class AddressValidationExtensions
 	/// </summary>
 	/// <param name="address">The address.</param>
 	/// <returns>ValidateOptionsResult.</returns>
-	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
+	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
 	public static ValidateOptionsResult Validate(this RefAddress address) => _validator.Validate(null, address);
 
 	/// <summary>
@@ -48,7 +48,7 @@ public static class AddressValidationExtensions
 	/// </summary>
 	/// <param name="address">The address.</param>
 	/// <returns>ValidateOptionsResult.</returns>
-	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
+	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
 	public static ValidateOptionsResult Validate(this ValueAddress address) => _validator.Validate(null, address);
 
 	/// <summary>
@@ -56,6 +56,6 @@ public static class AddressValidationExtensions
 	/// </summary>
 	/// <param name="address">The address.</param>
 	/// <returns>ValidateOptionsResult.</returns>
-	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
+	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
 	public static ValidateOptionsResult Validate(this AddressRecord address) => _validator.Validate(null, address);
 }

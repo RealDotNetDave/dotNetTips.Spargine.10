@@ -39,7 +39,7 @@ public sealed partial class AddressValidator :
 	/// <param name="name">The name associated with the options instance, or <see langword="null"/> if no specific name is required.</param>
 	/// <param name="address">The value-type address whose annotated members are validated.</param>
 	/// <returns>A <see cref="ValidateOptionsResult"/> indicating whether validation succeeded or failed, including any validation error messages.</returns>
-	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
+	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
 	public ValidateOptionsResult Validate(string? name, ValueAddress address) =>
 		this.Validate(name, new ValueAddressOptions(address));
 }
