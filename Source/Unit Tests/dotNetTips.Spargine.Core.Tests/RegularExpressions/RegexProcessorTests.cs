@@ -4,7 +4,7 @@
 // Created          : 02-05-2024
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 04-03-2026
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="RegexProcessorTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -13,10 +13,10 @@
 // ***********************************************************************
 using System;
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core.RegularExpressions;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -261,6 +261,55 @@ public class RegexProcessorTests
 
 		// Assert
 		Assert.AreEqual("123456", result);
+	}
+
+	[TestMethod]
+	public void HasPhoneNumberFormat_EmptyInput_ReturnsFalse()
+	{
+		// Arrange
+		var input = string.Empty;
+
+		// Act
+		var result = RegexProcessor.HasPhoneNumberFormat(input);
+
+		// Assert
+		Assert.IsFalse(result);
+	}
+
+	[TestMethod]
+	public void HasPhoneNumberFormat_InvalidInput_ReturnsFalse()
+	{
+		// Arrange
+		var input = "not-a-phone-number";
+
+		// Act
+		var result = RegexProcessor.HasPhoneNumberFormat(input);
+
+		// Assert
+		Assert.IsFalse(result);
+	}
+
+	[TestMethod]
+	public void HasPhoneNumberFormat_NullInput_ReturnsFalse()
+	{
+		// Act
+		var result = RegexProcessor.HasPhoneNumberFormat(null);
+
+		// Assert
+		Assert.IsFalse(result);
+	}
+
+	[TestMethod]
+	public void HasPhoneNumberFormat_ValidInput_ReturnsTrue()
+	{
+		// Arrange
+		var input = "  +1 (555) 123-4567  ";
+
+		// Act
+		var result = RegexProcessor.HasPhoneNumberFormat(input);
+
+		// Assert
+		Assert.IsTrue(result);
 	}
 
 	[TestMethod]

@@ -3,16 +3,16 @@
 // Author           : David McCarter
 // Created          : 03-16-2023
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-25-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="RegexProcessor.Methods.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
 // <summary>
 // Utility methods for common string regular expressions. Included
-// methods: ContainsWord, IsCreditCardNumber, IsEmailAddress, IsUrl,
-// IsISBN, and more.
+// methods: ContainsWord, HasPhoneNumberFormat, IsCreditCardNumber,
+// IsEmailAddress, IsUrl, IsISBN, and more.
 // </summary>
 // ***********************************************************************
 
@@ -103,11 +103,15 @@ public static partial class RegexProcessor
 	}
 
 	/// <summary>
-	/// Determines whether [has phone number format] [the specified value].
+	/// Determines whether the specified value is a supported phone number format.
 	/// </summary>
-	/// <param name="value">The value.</param>
-	/// <returns><c>true</c> if [has phone number format] [the specified value]; otherwise, <c>false</c>.</returns>
-	[Information(nameof(HasPhoneNumberFormat), UnitTestStatus = UnitTestStatus.None, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	/// <param name="value">The phone number to validate. Leading and trailing whitespace is ignored.</param>
+	/// <returns><c>true</c> if <paramref name="value"/> matches the supported phone number format; otherwise, <c>false</c>.</returns>
+	/// <remarks>
+	/// Supported values may contain an optional leading plus sign, decimal digits, parentheses, separators, and an optional extension.
+	/// Null and empty values are not considered valid phone number formats.
+	/// </remarks>
+	[Information(nameof(HasPhoneNumberFormat), UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 	public static bool HasPhoneNumberFormat(string? value)
 	{
 		return value is not null && PhoneNumberFormatRegex().IsMatch(value.AsSpan().Trim());
