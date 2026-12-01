@@ -168,7 +168,6 @@ public class Config<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.P
 			File.Delete(this.ConfigFileName);
 		}
 
-		//TODO: CHANGE TO USE WriteAllTextAtomic
 		XmlSerialization.SerializeToFile(this.Instance, new FileInfo(this.ConfigFileName));
 
 		return true;

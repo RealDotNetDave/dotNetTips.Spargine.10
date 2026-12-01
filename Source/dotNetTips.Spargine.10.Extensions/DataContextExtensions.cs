@@ -4,7 +4,7 @@
 // Created          : 10-08-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-26-2026
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="DataContextExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -49,8 +49,6 @@ namespace DotNetTips.Spargine.Extensions;
 [Information(Status = Status.Available, Documentation = "")]
 public static class DataContextExtensions
 {
-	// TODO: LOOK INTO REPLACING GETRECORDCOUNTASYNC FROM CODE FROM BOOK (STRAIGHT SQL).
-
 	/// <summary>
 	/// Deletes a collection of entities from the database.
 	/// Validates that <paramref name="context"/> and <paramref name="entities"/> are not null.
@@ -98,7 +96,7 @@ public static class DataContextExtensions
 	public static async Task ExecuteInTransactionAsync([DisallowNull] this DataContext context, [DisallowNull] Func<DataContext, CancellationToken, Task> action, CancellationToken cancellationToken = default)
 	{
 		context = context.ArgumentNotNull();
-		ArgumentNullException.ThrowIfNull(action);
+		action = action.ArgumentNotNull();
 
 		var transaction = await context.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
 
@@ -153,7 +151,7 @@ public static class DataContextExtensions
 		where T : class
 	{
 		context = context.ArgumentNotNull();
-		ArgumentNullException.ThrowIfNull(predicate);
+		predicate = predicate.ArgumentNotNull();
 
 		var table = context.GetTable<T>();
 
@@ -259,7 +257,7 @@ public static class DataContextExtensions
 		where T : class
 	{
 		context = context.ArgumentNotNull();
-		ArgumentNullException.ThrowIfNull(predicate);
+		predicate = predicate.ArgumentNotNull();
 
 		var table = context.GetTable<T>();
 

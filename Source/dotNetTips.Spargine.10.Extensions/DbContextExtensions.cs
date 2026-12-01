@@ -4,7 +4,7 @@
 // Created          : 04-13-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 10-03-2026
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="DbContextExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -108,7 +108,7 @@ public static class DbContextExtensions
 	public static async Task ExecuteInTransactionAsync([DisallowNull] this DbContext context, [DisallowNull] Func<DbContext, CancellationToken, Task> action, CancellationToken cancellationToken = default)
 	{
 		context = context.ArgumentNotNull();
-		ArgumentNullException.ThrowIfNull(action);
+		action = action.ArgumentNotNull();
 
 		var transaction = await context.Database.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
 
@@ -145,6 +145,7 @@ public static class DbContextExtensions
 		where T : class
 	{
 		context = context.ArgumentNotNull();
+		state = state.ArgumentDefined();
 
 		if (!Enum.IsDefined(state))
 		{
@@ -202,7 +203,7 @@ public static class DbContextExtensions
 		where T : class
 	{
 		context = context.ArgumentNotNull();
-		ArgumentNullException.ThrowIfNull(predicate);
+		predicate = predicate.ArgumentNotNull();
 
 		return await context.Set<T>().CountAsync(predicate, cancellationToken).ConfigureAwait(false);
 	}
@@ -261,7 +262,7 @@ public static class DbContextExtensions
 		where T : class
 	{
 		context = context.ArgumentNotNull();
-		ArgumentNullException.ThrowIfNull(predicate);
+		predicate = predicate.ArgumentNotNull();
 
 		return await context.Set<T>().AnyAsync(predicate, cancellationToken).ConfigureAwait(false);
 	}
