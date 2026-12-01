@@ -4,7 +4,7 @@
 // Created          : 09-24-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-19-2026
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="TaskTrackerExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -21,7 +21,7 @@ namespace DotNetTips.Spargine.Core.Threading;
 /// <summary>
 /// Extension methods for registering <see cref="Task"/> instances with an <see cref="ITaskTracker"/>.
 /// </summary>
-[Information(nameof(TaskTrackerExtensions), Status = Status.Available, Documentation = "ADD URL")]
+[Information(nameof(TaskTrackerExtensions), Status = Status.Available, Documentation = "https://bit.ly/SpargineTaskTracker")]
 public static class TaskTrackerExtensions
 {
 
