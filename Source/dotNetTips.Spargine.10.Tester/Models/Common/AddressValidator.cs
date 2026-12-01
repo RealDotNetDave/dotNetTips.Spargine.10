@@ -3,13 +3,13 @@
 // Author           : David McCarter
 // Created          : 07-10-2019
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-25-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="AddressValidator.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
-// <summary></summary>
+// <summary>Provides options validation for address models.</summary>
 // ***********************************************************************
 
 using DotNetTips.Spargine.Core;
@@ -24,7 +24,7 @@ using ValueAddress = DotNetTips.Spargine.Tester.Models.ValueTypes.Address;
 namespace DotNetTips.Spargine.Tester.Models.Common;
 
 /// <summary>
-/// Validates the annotations on reference-type, value-type, and record addresses.
+/// Provides generated options validation for reference-type addresses, address records, and wrapped value-type addresses.
 /// </summary>
 [Information(Status = Status.New, Documentation = "https://bit.ly/SpargineTester")]
 [OptionsValidator]
@@ -34,11 +34,11 @@ public sealed partial class AddressValidator :
 		IValidateOptions<ValueAddressOptions>
 {
 	/// <summary>
-	/// Validates a value-type address and returns its validation result.
+	/// Validates the annotated members of the specified value-type address by wrapping it as an options instance.
 	/// </summary>
-	/// <param name="name">The name associated with the address, or <see langword="null"/>.</param>
-	/// <param name="address">The address to validate.</param>
-	/// <returns>The result of validating the annotated properties.</returns>
+	/// <param name="name">The name associated with the options instance, or <see langword="null"/> if no specific name is required.</param>
+	/// <param name="address">The value-type address whose annotated members are validated.</param>
+	/// <returns>A <see cref="ValidateOptionsResult"/> indicating whether validation succeeded or failed, including any validation error messages.</returns>
 	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
 	public ValidateOptionsResult Validate(string? name, ValueAddress address) =>
 		this.Validate(name, new ValueAddressOptions(address));

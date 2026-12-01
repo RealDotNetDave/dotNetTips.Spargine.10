@@ -3,13 +3,13 @@
 // Author           : David McCarter
 // Created          : 07-10-2019
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-26-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="NotInFutureAttribute.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
-// <summary></summary>
+// <summary>Provides validation for property values that must not be in the future.</summary>
 // ***********************************************************************
 
 using System.ComponentModel.DataAnnotations;
@@ -19,8 +19,7 @@ using System.ComponentModel.DataAnnotations;
 namespace DotNetTips.Spargine.Core.DataAnnotations;
 
 /// <summary>
-/// Class NotInFutureAttribute. This class cannot be inherited.
-/// Implements the <see cref="ValidationAttribute" />
+/// Validates that a property value is null or a <see cref="DateTimeOffset"/> that is not later than the current UTC time.
 /// </summary>
 /// <seealso cref="ValidationAttribute" />
 [AttributeUsage(AttributeTargets.Property)]
@@ -28,11 +27,10 @@ namespace DotNetTips.Spargine.Core.DataAnnotations;
 public sealed class NotInFutureAttribute : ValidationAttribute
 {
 	/// <summary>
-	/// Determines whether the specified value of the object is valid.
+	/// Determines whether the specified value is null or a <see cref="DateTimeOffset"/> no later than the current UTC time.
 	/// </summary>
-	/// <param name="value">The value of the object to validate.</param>
-	/// <returns><see langword="true" /> if the specified value is valid; otherwise, <see langword="false" />.</returns>
-	/// <returns><see langword="true" /> if the specified value is valid; otherwise, <see langword="false" />.</returns>
+	/// <param name="value">The value to validate. Null is considered valid; non-null values must be a <see cref="DateTimeOffset"/>.</param>
+	/// <returns><see langword="true"/> if the value is null or is a <see cref="DateTimeOffset"/> no later than the current UTC time; otherwise, <see langword="false"/>.</returns>
 	[Information(nameof(IsValid), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
 	public override bool IsValid(object? value) => value is null || (value is DateTimeOffset date && date <= DateTimeOffset.UtcNow);
 }

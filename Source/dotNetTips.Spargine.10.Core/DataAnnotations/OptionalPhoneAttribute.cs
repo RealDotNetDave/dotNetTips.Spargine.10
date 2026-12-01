@@ -3,13 +3,13 @@
 // Author           : David McCarter
 // Created          : 07-10-2019
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-26-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="OptionalPhoneAttribute.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
-// <summary></summary>
+// <summary>Provides validation for optional phone numbers.</summary>
 // ***********************************************************************
 
 using System.ComponentModel.DataAnnotations;
@@ -23,8 +23,7 @@ using DotNetTips.Spargine.Core.RegularExpressions;
 namespace DotNetTips.Spargine.Core.DataAnnotations;
 
 /// <summary>
-/// Class OptionalPhoneAttribute. This class cannot be inherited.
-/// Implements the <see cref="ValidationAttribute" />
+/// Validates an optional phone number, allowing null or empty values and requiring non-empty values to match the supported phone number format.
 /// </summary>
 /// <seealso cref="ValidationAttribute" />
 [AttributeUsage(AttributeTargets.Property)]
@@ -38,7 +37,7 @@ public sealed class OptionalPhoneAttribute : ValidationAttribute
 	private const string EmptyString = "";
 
 	/// <summary>
-	/// Initializes a new instance of the <see cref="OptionalPhoneAttribute"/> class.
+	/// Initializes a new instance of the <see cref="OptionalPhoneAttribute"/> class with the standard invalid-phone-number message.
 	/// </summary>
 	public OptionalPhoneAttribute()
 	: base(static () => Resources.ErrorPhoneNumberInvalid)
@@ -46,10 +45,10 @@ public sealed class OptionalPhoneAttribute : ValidationAttribute
 	}
 
 	/// <summary>
-	/// Determines whether the specified value of the object is valid.
+	/// Determines whether the specified value is null, empty, or a string in the supported phone number format.
 	/// </summary>
-	/// <param name="value">The value of the object to validate.</param>
-	/// <returns><see langword="true" /> if the specified value is valid; otherwise, <see langword="false" />.</returns>
+	/// <param name="value">The value to validate. Null and empty strings are allowed; non-empty values must be strings in the supported phone number format.</param>
+	/// <returns><see langword="true"/> if the value is null, empty, or a correctly formatted phone number; otherwise, <see langword="false"/>.</returns>
 	[Information(nameof(IsValid), UnitTestStatus = UnitTestStatus.None, Status = Status.New)]
 	public override bool IsValid(object? value)
 	{

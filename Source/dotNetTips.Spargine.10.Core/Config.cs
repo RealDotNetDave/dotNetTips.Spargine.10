@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 02-07-2021
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 05-20-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="Config.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -169,7 +169,6 @@ public class Config<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.P
 		}
 
 		//TODO: CHANGE TO USE WriteAllTextAtomic
-
 		XmlSerialization.SerializeToFile(this.Instance, new FileInfo(this.ConfigFileName));
 
 		return true;

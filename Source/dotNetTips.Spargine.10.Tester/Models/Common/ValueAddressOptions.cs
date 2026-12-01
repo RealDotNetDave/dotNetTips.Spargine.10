@@ -3,13 +3,13 @@
 // Author           : David McCarter
 // Created          : 11-25-2026
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-25-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="ValueAddressOptions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
-// <summary></summary>
+// <summary>Wraps a value-type address for options validation.</summary>
 // ***********************************************************************
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Tester.Models.ValueTypes;
@@ -21,14 +21,14 @@ using Microsoft.Extensions.Options;
 namespace DotNetTips.Spargine.Tester.Models.Common;
 
 /// <summary>
-/// Wraps an address value for the options validation source generator.
+/// Wraps a value-type address so the options validation source generator can validate its annotated members.
 /// </summary>
-/// <param name="address">The address to validate.</param>
+/// <param name="address">The value-type address to validate.</param>
 [Information(Status = Status.New, Documentation = "https://bit.ly/SpargineTester")]
 public sealed class ValueAddressOptions(Address address)
 {
 	/// <summary>
-	/// Gets the address whose annotated properties are validated.
+	/// Gets the value-type address whose annotated members are validated.
 	/// </summary>
 	[Information(nameof(Address), Status = Status.New)]
 	[ValidateObjectMembers]
