@@ -4,7 +4,7 @@
 // Created          : 03-16-2023
 //
 // Last Modified By : David McCarter
-// Last Modified On : 01-27-2025
+// Last Modified On : 11-25-2026
 // ***********************************************************************
 // <copyright file="RegexProcessor.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -159,6 +159,14 @@ public static partial class RegexProcessor
 	/// <returns>Regex.</returns>
 	[GeneratedRegex(ContainsWordPattern, RegexOptions.CultureInvariant | RegexOptions.Multiline)]
 	private static partial Regex ContainsWordRegex();
+
+	/// <summary>
+	/// Phones the number format regex.
+	/// </summary>
+	/// <returns>Regex.</returns>
+	[GeneratedRegex(@"\A\+?(?:\p{Nd}|\(\p{Nd}+\))(?:[\p{Zs}\p{Pd}./]*(?:\p{Nd}|\(\p{Nd}+\)))*(?:\p{Zs}*(?:ext(?:ension)?\.?|x|#|;ext=)\p{Zs}*\p{Nd}+)?\z",
+	RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+	private static partial Regex PhoneNumberFormatRegex();
 
 	/// <summary>
 	/// Credits the card regex single line.

@@ -12,9 +12,10 @@
 // <summary></summary>
 // ***********************************************************************
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using System.Reflection;
 using System.Text;
+
+using DotNetTips.Spargine.Core.DataAnnotations;
 
 namespace DotNetTips.Spargine.Core.Tests;
 

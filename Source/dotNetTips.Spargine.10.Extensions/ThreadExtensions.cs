@@ -29,7 +29,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// The <see cref="ThreadExtensions"/> class includes methods for safely adjusting thread priority
 /// and performing spin-wait loops without allocating a timer.
 /// </remarks>
-[Information(Status = Status.NeedsDocumentation)]
+[Information(Status = Status.NeedsDocumentation, Documentation = "")]
 public static class ThreadExtensions
 {
 

@@ -11,11 +11,10 @@
 // </copyright>
 // <summary></summary>
 // ***********************************************************************
-using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics.CodeAnalysis;
-using DotNetTips.Spargine.Core;
+
+using DotNetTips.Spargine.Core.DataAnnotations;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -90,17 +89,17 @@ public class DisposableFieldsWithCollection : IDisposable
 	/// <summary>Disposes the specified disposing.</summary>
 	protected virtual void Dispose(bool disposing)
 	{
-		if (!_disposedValue)
+		if (!this._disposedValue)
 		{
 			if (disposing)
 			{
-				foreach (var item in _disposableItems)
+				foreach (var item in this._disposableItems)
 				{
 					item.Dispose();
 				}
 			}
 
-			_disposedValue = true;
+			this._disposedValue = true;
 		}
 	}
 }

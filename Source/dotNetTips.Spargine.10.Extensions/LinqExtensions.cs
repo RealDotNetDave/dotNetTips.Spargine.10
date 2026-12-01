@@ -37,7 +37,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// additional fast paths for zero and single transforms to minimize allocation and delegate
 /// invocation cost.
 /// </remarks>
-[Information(nameof(LinqExtensions), "David McCarter", "8/18/20", Status = Status.NeedsDocumentation)]
+[Information(nameof(LinqExtensions), "David McCarter", "8/18/20", Status = Status.NeedsDocumentation, Documentation = "")]
 public static class LinqExtensions
 {
 

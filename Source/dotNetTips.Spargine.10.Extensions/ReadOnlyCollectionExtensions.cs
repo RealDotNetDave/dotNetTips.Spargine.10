@@ -29,7 +29,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// Provides extension methods for <c>IReadOnlyCollection{T}</c> covering hash code generation,
 /// safe index access, and item-presence checks.
 /// </summary>
-[Information(Status = Status.NeedsDocumentation)]
+[Information(Status = Status.NeedsDocumentation, Documentation = "")]
 public static class ReadOnlyCollectionExtensions
 {
 	/// <summary>

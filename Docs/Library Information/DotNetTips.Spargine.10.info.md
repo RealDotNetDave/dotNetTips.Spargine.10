@@ -1,4 +1,4 @@
-# DotNetTips.Spargine.10 - 2026.10.11.22
+# DotNetTips.Spargine.10 - 2026.10.11.24
 
 ## DotNetTips.Spargine.Extensions.RegistryExtensions
 
@@ -9,9 +9,9 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 3/1/2021
 * **Description:** GetSubKey
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### T GetValue(Microsoft.Win32.RegistryKey key, System.String name)
 
@@ -20,9 +20,9 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 3/1/2021
 * **Description:** GetValue
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 *****
 ## DotNetTips.Spargine.IO.DirectoryHelper
@@ -34,9 +34,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 2/14/2018
 * **Description:** AppDataFolder
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Boolean CheckPermission(System.IO.DirectoryInfo directory, System.Security.AccessControl.FileSystemRights permission)
 
@@ -45,9 +45,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 6/17/2020
 * **Description:** CheckPermission
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Void CopyDirectory(System.IO.DirectoryInfo source, System.IO.DirectoryInfo destination, System.Boolean overwrite, System.Threading.CancellationToken cancellationToken)
 
@@ -56,9 +56,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 2/14/2018
 * **Description:** CopyDirectory
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### DotNetTips.Spargine.Core.SimpleResult<System.Int32> DeleteDirectory(System.IO.DirectoryInfo path, System.Byte retries, System.Boolean recursive, System.Threading.CancellationToken cancellationToken)
 
@@ -67,9 +67,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 2/14/2018
 * **Description:** DeleteDirectory
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.ValueTuple<System.Boolean, System.Boolean> IsFileOrFolder(System.String path)
 
@@ -78,9 +78,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** IsFileOrFolder
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Collections.Generic.IAsyncEnumerable<System.Collections.Generic.IEnumerable<System.IO.FileInfo>> LoadFilesAsync(System.Collections.Generic.IEnumerable<System.IO.DirectoryInfo> directories, System.String searchPattern, System.IO.SearchOption searchOption, System.Threading.CancellationToken cancellationToken)
 
@@ -89,9 +89,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** LoadFilesAsync
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Void LoadOneDriveAccounts(Microsoft.Win32.RegistryKey accountKey, System.Collections.Generic.List<DotNetTips.Spargine.IO.OneDriveFolder> folders)
 
@@ -100,6 +100,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** LoadOneDriveAccounts
+* **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<DotNetTips.Spargine.IO.OneDriveFolder> LoadOneDriveFolders()
 
@@ -108,9 +109,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 2/14/2018
 * **Description:** LoadOneDriveFolders
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<DotNetTips.Spargine.IO.OneDriveFolder> LoadOneDriveFoldersFromKey(Microsoft.Win32.RegistryKey oneDriveKey)
 
@@ -119,6 +120,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** LoadOneDriveFoldersFromKey
+* **Modified On:** 1/1/0001
 
 ### DotNetTips.Spargine.Core.SimpleResult<System.Int32> MoveDirectory(System.IO.DirectoryInfo source, System.IO.DirectoryInfo destination, System.Byte retries, System.Threading.CancellationToken cancellationToken)
 
@@ -127,9 +129,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 2/14/2018
 * **Description:** MoveDirectory
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### DotNetTips.Spargine.IO.OneDriveFolder ParseOneDriveFolder(Microsoft.Win32.RegistryKey key)
 
@@ -138,6 +140,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** ParseOneDriveFolder
+* **Modified On:** 1/1/0001
 
 ### System.Void RemoveAttributes(System.IO.DirectoryInfo path, System.IO.FileAttributes& attributesToRemove)
 
@@ -146,6 +149,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** RemoveAttributes
+* **Modified On:** 1/1/0001
 
 ### System.Collections.Generic.IEnumerable<System.IO.DirectoryInfo> SafeDirectorySearch(System.IO.DirectoryInfo path, System.String searchPattern, System.IO.SearchOption searchOption, System.Threading.CancellationToken cancellationToken)
 
@@ -154,9 +158,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 2/14/2018
 * **Description:** SafeDirectorySearch
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<System.IO.FileInfo> SafeFileSearch(System.IO.DirectoryInfo path, System.String searchPattern, System.IO.SearchOption searchOption, System.Threading.CancellationToken cancellationToken)
 
@@ -165,9 +169,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 2/14/2018
 * **Description:** SafeFileSearch
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Collections.Generic.IEnumerable<System.IO.FileInfo> SafeFileSearch(System.Collections.Generic.IEnumerable<System.IO.DirectoryInfo> directories, System.String searchPattern, System.IO.SearchOption searchOption, System.Threading.CancellationToken cancellationToken)
 
@@ -176,9 +180,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 2/14/2018
 * **Description:** SafeFileSearch
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Boolean SafeHasFoldersOrFiles(System.IO.DirectoryInfo path, System.IO.SearchOption searchOption, System.Collections.ObjectModel.ReadOnlyCollection<System.String> searchPatterns)
 
@@ -187,9 +191,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 6/14/2021
 * **Description:** SafeDirectorySearch
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Void SetFileAttributesToNormal(System.IO.DirectoryInfo path, System.Threading.CancellationToken cancellationToken)
 
@@ -198,9 +202,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 2/14/2018
 * **Description:** SetFileAttributesToNormal
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Void SetOneDriveFolderAccount(Microsoft.Win32.RegistryKey key, DotNetTips.Spargine.IO.OneDriveFolder folder, System.String displayNameKey)
 
@@ -209,6 +213,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** SetOneDriveFolderAccount
+* **Modified On:** 1/1/0001
 
 ### System.Void SetOneDriveFolderEmail(Microsoft.Win32.RegistryKey key, DotNetTips.Spargine.IO.OneDriveFolder folder, System.String emailKey)
 
@@ -217,6 +222,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** SetOneDriveFolderEmail
+* **Modified On:** 1/1/0001
 
 *****
 ## DotNetTips.Spargine.IO.DriveHelper
@@ -228,6 +234,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** GetDriveFormat
+* **Modified On:** 1/1/0001
 
 ### System.Int64 GetDriveFreeSpace(System.String drive)
 
@@ -236,6 +243,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** GetDriveFreeSpace
+* **Modified On:** 1/1/0001
 
 ### System.String GetDriveLabel(System.String drive)
 
@@ -244,6 +252,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** GetDriveLabel
+* **Modified On:** 1/1/0001
 
 ### System.String GetDriveSerialNumber(System.String drive)
 
@@ -252,9 +261,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 9/6/2020
 * **Description:** GetDriveSerialNumber
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Int64 GetDriveTotalSize(System.String drive)
 
@@ -263,9 +272,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 10/10/2023
 * **Description:** GetDriveTotalSize
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<System.IO.DriveInfo> GetFixedDrives()
 
@@ -274,10 +283,10 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 9/6/2020
 * **Description:** GetFixedDrives
 * **Documentation:** https://bit.ly/SpargineJun2021
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<System.IO.DriveInfo> GetRemovableDrives()
 
@@ -286,10 +295,10 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 9/6/2020
 * **Description:** GetRemovableDrives
 * **Documentation:** https://bit.ly/SpargineJun2021
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 *****
 ## DotNetTips.Spargine.IO.FileHelper
@@ -301,6 +310,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** AddAttributes
+* **Modified On:** 1/1/0001
 
 ### System.Void AddReadOnlyAttribute(System.IO.FileInfo file)
 
@@ -309,6 +319,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** AddReadOnlyAttribute
+* **Modified On:** 1/1/0001
 
 ### System.Int64 CalculateTotalFileSize(System.ReadOnlySpan<System.IO.FileInfo> files)
 
@@ -317,9 +328,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 5/9/2026
 * **Description:** CalculateTotalFileSize
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Boolean CheckPermission(System.IO.FileInfo file, System.Security.AccessControl.FileSystemRights permission)
 
@@ -328,9 +339,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 6/17/2020
 * **Description:** CheckPermission
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Int64 CopyFile(System.IO.FileInfo file, System.IO.DirectoryInfo destination)
 
@@ -339,6 +350,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** CopyFile
+* **Modified On:** 1/1/0001
 
 ### System.Boolean CopyFile(System.IO.FileInfo file, System.IO.DirectoryInfo destination, DotNetTips.Spargine.IO.FileHelper.CopyProgressRoutine progressCallback)
 
@@ -347,6 +359,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** CopyFile
+* **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.Task<System.Int64> CopyFileAsync(System.IO.FileInfo file, System.IO.DirectoryInfo destination, System.Threading.CancellationToken cancellationToken)
 
@@ -355,6 +368,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** CopyFileAsync
+* **Modified On:** 1/1/0001
 
 ### DotNetTips.Spargine.Core.SimpleResult<System.Collections.ObjectModel.ReadOnlyCollection<System.String>> DeleteFiles(System.Collections.ObjectModel.ReadOnlyCollection<System.String> files, System.Boolean stopOnFirstError)
 
@@ -363,6 +377,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** DeleteFiles
+* **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.Task DownloadFileFromWebAndUnzipAsync(System.Uri remoteUri, System.IO.DirectoryInfo destination, System.Threading.CancellationToken cancellationToken)
 
@@ -371,6 +386,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** DownloadFileFromWebAndUnzipAsync
+* **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.Task<DotNetTips.Spargine.Core.SimpleResult<System.Int32>> DownloadFileFromWebAsync(System.Uri remoteUri, System.IO.DirectoryInfo destination, System.Threading.CancellationToken cancellationToken)
 
@@ -379,6 +395,7 @@
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Description:** DownloadFileFromWebAsync
+* **Modified On:** 1/1/0001
 
 ### System.Boolean FileHasInvalidChars(System.IO.FileInfo file)
 
@@ -387,9 +404,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** FileHasInvalidChars
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<System.Char> InvalidFileNameChars { get; set; }
 
@@ -398,9 +415,9 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** From .NET Core source.
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.ValueTuple<System.Boolean, System.Boolean> IsFileOrFolder(System.String path)
 
@@ -409,9 +426,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** IsFileOrFolder
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Boolean MoveFile(System.IO.FileInfo file, System.IO.FileInfo destinationFile, System.Boolean replaceExisting, System.Int32 retryCount)
 
@@ -420,6 +437,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** MoveFile
+* **Modified On:** 1/1/0001
 
 ### System.Void RemoveArchiveAttribute(System.IO.FileInfo file)
 
@@ -428,6 +446,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** RemoveArchiveAttribute
+* **Modified On:** 1/1/0001
 
 ### System.Void RemoveAttributes(System.IO.FileInfo file, System.IO.FileAttributes& attributesToRemove)
 
@@ -436,6 +455,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** RemoveAttributes
+* **Modified On:** 1/1/0001
 
 ### System.Void RemoveReadOnlyAttribute(System.IO.FileInfo file)
 
@@ -444,6 +464,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** RemoveReadOnlyAttribute
+* **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.Task UnGZipAsync(System.IO.FileInfo file, System.IO.DirectoryInfo destination, System.Threading.CancellationToken cancellationToken)
 
@@ -452,6 +473,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** UnGZipAsync
+* **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.Task UnGZipAsync(System.IO.FileInfo file, System.IO.DirectoryInfo destination, System.Boolean deleteGZipFile, System.Threading.CancellationToken cancellationToken)
 
@@ -460,6 +482,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** UnGZipAsync
+* **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.Task UnWinZipAsync(System.String zipPath, System.String expandedDirectoryPath, System.Threading.CancellationToken cancellationToken)
 
@@ -468,6 +491,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Not Required
 * **Description:** UnWinZipAsync
+* **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.Task UnZipAsync(System.IO.FileInfo file, System.IO.DirectoryInfo destination, System.Threading.CancellationToken cancellationToken)
 
@@ -476,6 +500,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** UnZipAsync
+* **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.Task UnZipAsync(System.IO.FileInfo file, System.IO.DirectoryInfo destination, System.Boolean deleteZipFile, System.Threading.CancellationToken cancellationToken)
 
@@ -484,6 +509,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** UnZipAsync
+* **Modified On:** 1/1/0001
 
 *****
 ## DotNetTips.Spargine.IO.FileProcessor
@@ -495,9 +521,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 1/20/2026
 * **Description:** CopyFiles
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Int32 CopyFilesWithOriginalPath(System.Collections.Generic.IEnumerable`1[[System.IO.FileInfo, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& files, System.IO.DirectoryInfo destination, System.Threading.CancellationToken cancellationToken)
 
@@ -506,9 +532,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 8/6/2017
 * **Description:** CopyFilesWithOriginalPath
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Int32 DeleteFiles(System.Collections.Generic.IEnumerable<System.IO.FileInfo> files, System.Threading.CancellationToken cancellationToken)
 
@@ -517,9 +543,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 8/6/2017
 * **Description:** DeleteFiles
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Int32 DeleteFolders(System.Collections.Generic.IEnumerable<System.IO.DirectoryInfo> folders, System.Boolean& recursive, System.Threading.CancellationToken cancellationToken)
 
@@ -528,6 +554,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** DeleteFolders
+* **Modified On:** 1/1/0001
 
 ### System.Int32 MoveFiles(System.Collections.Generic.IEnumerable<System.IO.FileInfo> files, System.IO.DirectoryInfo destination, System.Boolean& overwrite, System.Threading.CancellationToken cancellationToken)
 
@@ -536,9 +563,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 1/20/2026
 * **Description:** MoveFiles
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Int32 MoveFilesWithOriginalPath(System.Collections.Generic.IEnumerable`1[[System.IO.FileInfo, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& files, System.IO.DirectoryInfo destination, System.Boolean& overwrite, System.Threading.CancellationToken cancellationToken)
 
@@ -547,9 +574,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 1/20/2026
 * **Description:** MoveFilesWithOriginalPath
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 *****
 ## DotNetTips.Spargine.IO.PathHelper
@@ -561,9 +588,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 8/10/2020
 * **Description:** CombinePaths
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.IO.DirectoryInfo CombinePaths(System.Boolean createIfNotExists, System.String path1, System.String path2)
 
@@ -572,9 +599,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 8/10/2020
 * **Description:** CombinePaths
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.IO.DirectoryInfo CombinePaths(System.Boolean createIfNotExists, System.String path1, System.String path2, System.String path3)
 
@@ -583,9 +610,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 8/10/2020
 * **Description:** CombinePaths
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.IO.DirectoryInfo CombinePaths(System.Boolean createIfNotExists, System.String path1, System.String path2, System.String path3, System.String path4)
 
@@ -594,9 +621,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 8/10/2020
 * **Description:** CombinePaths
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.IO.DirectoryInfo EnsureDirectoryCreated(System.IO.DirectoryInfo di, System.Boolean create)
 
@@ -605,9 +632,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Not Required
 * **Author:** David McCarter
-* **CreatedOn:** 8/10/2020
 * **Description:** EnsureDirectoryCreated
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.String EnsureTrailingSlash(System.String path)
 
@@ -616,9 +643,9 @@
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** From .NET Core source.
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Boolean HasInvalidFilterChars(System.String filter)
 
@@ -627,9 +654,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** From .NET Core source.
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<System.Char> InvalidFilterChars()
 
@@ -638,9 +665,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** From .NET Core source.
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<System.Char> InvalidPathNameChars()
 
@@ -649,9 +676,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** From .NET Core source.
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Boolean PathContainsWildcard(System.String path)
 
@@ -660,9 +687,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** PathContainsWildcard
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Boolean PathHasInvalidChars(System.String path)
 
@@ -671,9 +698,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** From .NET Core source.
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<System.Char> PathSeparators { get; set; }
 
@@ -682,9 +709,9 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 7/15/2020
 * **Description:** From .NET Core source.
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 *****
 ## DotNetTips.Spargine.IO.TempFileManager
@@ -696,6 +723,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** CreateFile
+* **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<System.String> CreateFiles(System.Int32& count)
 
@@ -704,6 +732,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** CreateFiles
+* **Modified On:** 1/1/0001
 
 ### System.Void DeleteAllFiles()
 
@@ -712,6 +741,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** DeleteAllFiles
+* **Modified On:** 1/1/0001
 
 ### System.Void DeleteFile(System.String fileName)
 
@@ -720,6 +750,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Not Required
 * **Description:** DeleteFile
+* **Modified On:** 1/1/0001
 
 ### System.Void Dispose()
 
@@ -728,6 +759,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Not Required
 * **Description:** Dispose
+* **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<System.String> GetManagedFiles()
 
@@ -736,6 +768,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** GetManagedFiles
+* **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.ValueTask System.IAsyncDisposable.DisposeAsync()
 
@@ -744,6 +777,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** DisposeAsync
+* **Modified On:** 1/1/0001
 
 *****
 ## DotNetTips.Spargine.Net.Http.HttpClientHelper
@@ -755,6 +789,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Description:** CreateOptimizedHttpClient
+* **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> GetHttpResponseAsync(System.Uri url, System.Threading.CancellationToken cancellationToken)
 
@@ -763,6 +798,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** GetHttpResponseAsync
+* **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.Task<System.IO.Stream> GetStreamAsync(System.Uri url, System.Threading.CancellationToken cancellationToken)
 
@@ -771,6 +807,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Description:** GetHttpResponseAsync
+* **Modified On:** 1/1/0001
 
 *****
 ## DotNetTips.Spargine.Net.Http.HttpClientOptions
@@ -788,9 +825,9 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 1/1/2016
 * **Description:** AllServices
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Boolean IsProcessRunning(System.String processName)
 
@@ -799,6 +836,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Modified By:** UNKNOWN
+* **Modified On:** 1/1/0001
 
 ### System.Void KillProcess(System.String processName, System.Int32 waitForExitMilliseconds, Microsoft.Extensions.Logging.ILogger logger)
 
@@ -807,6 +845,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Modified By:** UNKNOWN
+* **Modified On:** 1/1/0001
 
 ### System.ServiceProcess.ServiceController LoadService(System.String serviceName)
 
@@ -815,9 +854,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Not Required
 * **Author:** David McCarter
-* **CreatedOn:** 1/1/2016
 * **Description:** LoadService
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Boolean ServiceExists(System.String serviceName)
 
@@ -826,9 +865,9 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 1/1/2016
 * **Description:** ServiceExists
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.ServiceProcess.ServiceControllerStatus ServiceStatus(System.String serviceName)
 
@@ -837,9 +876,9 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 1/1/2016
 * **Description:** ServiceStatus
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### DotNetTips.Spargine.ServiceActionResult StartService(System.String serviceName, System.Boolean startServicesDependedOn, System.Boolean startDependingServices, Microsoft.Extensions.Logging.ILogger logger)
 
@@ -848,9 +887,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 1/1/2016
 * **Description:** StartService
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Void StartServices(System.Collections.Generic.IEnumerable`1[[System.String, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& requests, Microsoft.Extensions.Logging.ILogger logger)
 
@@ -859,20 +898,20 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 1/1/2016
 * **Description:** StartServices
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
-### System.Void StartStopServices(System.Collections.Generic.IEnumerable`1[[DotNetTips.Spargine.ServiceAction, DotNetTips.Spargine.10, Version=2026.10.11.22, Culture=neutral, PublicKeyToken=null]]& requests, Microsoft.Extensions.Logging.ILogger logger)
+### System.Void StartStopServices(System.Collections.Generic.IEnumerable`1[[DotNetTips.Spargine.ServiceAction, DotNetTips.Spargine.10, Version=2026.10.11.24, Culture=neutral, PublicKeyToken=null]]& requests, Microsoft.Extensions.Logging.ILogger logger)
 
 * **Status:** Available
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 1/1/2016
 * **Description:** StartStopServices
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### DotNetTips.Spargine.ServiceActionResult StopService(System.String serviceName, System.Boolean stopServicesDependedOn, System.Boolean stopDependingServices, Microsoft.Extensions.Logging.ILogger logger)
 
@@ -881,9 +920,9 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 1/1/2016
 * **Description:** StopService
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 ### System.Void StopServices(System.Collections.Generic.IEnumerable<System.String> requests, Microsoft.Extensions.Logging.ILogger logger)
 
@@ -892,9 +931,9 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **CreatedOn:** 1/1/2016
 * **Description:** StopServices
 * **Modified By:** David McCarter
+* **Modified On:** 1/1/0001
 
 *****
-**Generated by Spargine - dotNetTips.com on 11/23/2026 6:28:51 PM UTC**
+**Generated by Spargine - dotNetTips.com on 12/1/2026 1:02:25 PM UTC**

@@ -34,7 +34,7 @@ namespace DotNetTips.Spargine.Core.Web;
 /// ensuring best practices like connection reuse are followed. This class is part of the DotNetTips.Spargine.Core library,
 /// aimed at enhancing .NET development productivity.
 /// </remarks>
-[Information(nameof(WebHelper), Status = Status.NeedsDocumentation)]
+[Information(nameof(WebHelper), Status = Status.NeedsDocumentation, Documentation = "")]
 public static class WebHelper
 {
 

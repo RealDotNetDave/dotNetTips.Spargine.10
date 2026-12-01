@@ -31,7 +31,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// Provides extension methods for <see cref="HashSet{T}" /> that extend its built-in API
 /// with conditional add, upsert, and conversion operations.
 /// </summary>
-[Information(Status = Status.NeedsDocumentation)]
+[Information(Status = Status.NeedsDocumentation, Documentation = "")]
 public static class HashSetExtensions
 {
 	/// <summary>

@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-21-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 11-16-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-28-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -38,9 +38,76 @@ namespace DotNetTips.Spargine.Extensions;
 /// generating hash codes for arrays, removing elements, and more. These methods are designed to be efficient and
 /// are optimized for performance where applicable.
 /// </remarks>
-[Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineArrayExtensions")]
+[Information(Status = Status.UpdateDocumentation, Documentation = "https://bit.ly/SpargineArrayExtensions")]
 public static class ArrayExtensions
 {
+
+	/// <summary>
+	/// Provides extension methods for arrays of unmanaged types.
+	/// </summary>
+	/// <typeparam name="T">The unmanaged element type.</typeparam>
+	/// <param name="array">The source array.</param>
+	extension<T>([DisallowNull] T[] array) where T : unmanaged
+	{
+		/// <summary>
+		/// Converts an unmanaged array to its native-endian byte
+		/// representation using optimized bulk memory copying.
+		/// </summary>
+		/// <returns>
+		/// A byte array containing the binary representation of the
+		/// source array, or an empty array if the source array is empty.
+		/// </returns>
+		/// <remarks>
+		/// Uses <see cref="MemoryMarshal.Cast{TFrom, TTo}(Span{TFrom})"/>
+		/// to reinterpret the destination byte array as a span of
+		/// <typeparamref name="T"/> elements, enabling efficient bulk
+		/// memory copying without intermediate allocations.
+		/// <para>
+		/// The resulting bytes use the system's native endianness and
+		/// reflect the in-memory layout of the source elements,
+		/// including any structure padding.
+		/// </para>
+		/// <para>
+		/// This method is not intended for platform-independent
+		/// binary serialization.
+		/// </para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">
+		/// Thrown when the array is null.
+		/// </exception>
+		/// <exception cref="OverflowException">
+		/// Thrown when the required byte length exceeds
+		/// <see cref="int.MaxValue"/>.
+		/// </exception>
+		/// <example>
+		/// <code>
+		/// int[] numbers = [1, 2, 3, 4, 5];
+		/// byte[] bytes = numbers.FastConvertToBytes();
+		/// Console.WriteLine(bytes.Length); // Output: 20
+		/// </code>
+		/// </example>
+		[Pure]
+		[return: NotNull]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastConvertToBytes), UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public byte[] FastConvertToBytes()
+		{
+			array = array.ArgumentNotNull();
+
+			if (array.Length == 0)
+			{
+				return [];
+			}
+
+			var bytes = new byte[checked(array.Length * Unsafe.SizeOf<T>())];
+			var destination = MemoryMarshal.Cast<byte, T>(bytes.AsSpan());
+
+			array.AsSpan().CopyTo(destination);
+
+			return bytes;
+		}
+	}
+
 	/// <summary>
 	/// Provides extension methods for <see cref="byte"/> arrays.
 	/// </summary>
@@ -144,6 +211,7 @@ public static class ArrayExtensions
 
 			return result;
 		}
+
 
 		/// <summary>
 		/// Searches for the specified item and returns the zero-based index of its first occurrence in the array.

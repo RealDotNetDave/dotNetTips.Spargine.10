@@ -3,8 +3,8 @@
 // Author           : Copilot Agent
 // Created          : 07-09-2026
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 07-09-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="FileInfoExtensionsBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -14,6 +14,7 @@
 
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Diagnostics.Windows.Configs;
+
 using DotNetTips.Spargine.Benchmarking;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -49,10 +50,11 @@ public class FileInfoExtensionsBenchmark : Benchmark
 		base.Cleanup();
 	}
 
-	[Benchmark(Description = nameof(FileInfoExtensions.CreateTempFileThenMove))]
+	[Benchmark(Description = nameof(FileInfoExtensions.WriteAllTextAtomic))]
 	public void CreateTempFileThenMove()
 	{
-		this._existingFile.CreateTempFileThenMove(TestContent);
+		this._existingFile.WriteAllTextAtomic(TestContent);
+
 		this.Consume(this._existingFile.Length);
 	}
 

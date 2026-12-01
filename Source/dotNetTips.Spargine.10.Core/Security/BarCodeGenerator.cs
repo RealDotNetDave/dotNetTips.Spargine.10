@@ -27,7 +27,7 @@ namespace DotNetTips.Spargine.Core.Security;
 /// Provides HMAC-based barcode generation and validation using HMAC-SHA256 signatures
 /// with Crockford Base32 encoding. Supports key rotation, expiry checking, and clock skew tolerance.
 /// </summary>
-[Information(nameof(BarcodeGenerator), "David McCarter", "03/01/2026", Status = Status.NeedsDocumentation)]
+[Information(nameof(BarcodeGenerator), "David McCarter", "03/01/2026", Status = Status.NeedsDocumentation, Documentation = "")]
 public static class BarcodeGenerator
 {
 	private const string ALG = "alg";

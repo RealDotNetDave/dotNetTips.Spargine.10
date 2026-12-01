@@ -4,7 +4,7 @@
 // Created          : 03-16-2023
 //
 // Last Modified By : David McCarter
-// Last Modified On : 05-18-2026
+// Last Modified On : 11-25-2026
 // ***********************************************************************
 // <copyright file="RegexProcessor.Methods.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -22,7 +22,7 @@ using System.Text.RegularExpressions;
 
 namespace DotNetTips.Spargine.Core.RegularExpressions;
 
-[Information("RegexProcessor.Methods", Documentation = "https://bit.ly/SpargineRegexProcessor", Status = Status.Available)]
+[Information("RegexProcessor.Methods", Documentation = "https://bit.ly/SpargineRegexProcessor", Status = Status.UpdateDocumentation)]
 public static partial class RegexProcessor
 {
 	/// <summary>
@@ -100,6 +100,17 @@ public static partial class RegexProcessor
 		{
 			_stringBuilderPool.Value.Return(sb.Clear());
 		}
+	}
+
+	/// <summary>
+	/// Determines whether [has phone number format] [the specified value].
+	/// </summary>
+	/// <param name="value">The value.</param>
+	/// <returns><c>true</c> if [has phone number format] [the specified value]; otherwise, <c>false</c>.</returns>
+	[Information(nameof(HasPhoneNumberFormat), UnitTestStatus = UnitTestStatus.None, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	public static bool HasPhoneNumberFormat(string? value)
+	{
+		return value is not null && PhoneNumberFormatRegex().IsMatch(value.AsSpan().Trim());
 	}
 
 	/// <summary>

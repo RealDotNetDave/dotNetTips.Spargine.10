@@ -23,7 +23,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// <summary>
 /// Provides null-safe helper extensions for OpenTelemetry-style activity tagging and status assignment.
 /// </summary>
-[Information(Status = Status.NeedsDocumentation)]
+[Information(Status = Status.NeedsDocumentation, Documentation = "")]
 public static class OpenTelemetryExtensions
 {
 	/// <summary>

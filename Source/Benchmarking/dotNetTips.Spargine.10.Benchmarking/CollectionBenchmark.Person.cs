@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 04-18-2022
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 09-28-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-29-2026
 // ***********************************************************************
 // <copyright file="CollectionBenchmark.Person.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -17,7 +17,9 @@
 // ***********************************************************************
 
 using System.Runtime.InteropServices;
+
 using DotNetTips.Spargine.Core;
+using DotNetTips.Spargine.Core.DataAnnotations;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
 using DotNetTips.Spargine.Tester.Models.RefTypes.SerializerContexts;

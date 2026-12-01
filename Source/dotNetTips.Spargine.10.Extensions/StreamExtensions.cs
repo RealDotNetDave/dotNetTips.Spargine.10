@@ -24,7 +24,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// <summary>
 /// Provides extension methods for <c>Stream</c> covering pooled async I/O and flush-and-close operations.
 /// </summary>
-[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", Status = Status.NeedsDocumentation)]
+[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", Status = Status.NeedsDocumentation, Documentation = "")]
 public static class StreamExtensions
 {
 	private const int DefaultCopyBufferSize = 81920;

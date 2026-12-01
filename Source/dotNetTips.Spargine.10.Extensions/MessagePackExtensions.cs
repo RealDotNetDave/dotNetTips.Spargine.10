@@ -26,7 +26,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// <summary>
 /// Provides thin wrapper extension methods for MessagePack serialization and deserialization.
 /// </summary>
-[Information(Status = Status.NeedsDocumentation)]
+[Information(Status = Status.NeedsDocumentation, Documentation = "")]
 public static class MessagePackExtensions
 {
 	/// <summary>

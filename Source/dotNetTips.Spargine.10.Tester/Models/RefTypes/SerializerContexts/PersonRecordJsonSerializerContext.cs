@@ -4,7 +4,7 @@
 // Created          : 03-08-2023
 //
 // Last Modified By : David McCarter
-// Last Modified On : 03-14-2026
+// Last Modified On : 11-24-2026
 // ***********************************************************************
 // <copyright file="PersonRecordJsonSerializerContext.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -17,6 +17,7 @@
 // ***********************************************************************
 
 using System.Text.Json.Serialization;
+
 using DotNetTips.Spargine.Core;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)

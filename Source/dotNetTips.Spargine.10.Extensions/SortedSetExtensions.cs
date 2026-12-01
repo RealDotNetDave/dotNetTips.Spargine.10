@@ -34,7 +34,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// against a predicate, and converting the set to an <c>ImmutableSortedSet{T}</c>
 /// (<c>ToImmutable</c>, <c>ToImmutableSortedSet</c>).
 /// </remarks>
-[Information(Status = Status.NeedsDocumentation)]
+[Information(Status = Status.NeedsDocumentation, Documentation = "")]
 public static class SortedSetExtensions
 {
 	/// <summary>

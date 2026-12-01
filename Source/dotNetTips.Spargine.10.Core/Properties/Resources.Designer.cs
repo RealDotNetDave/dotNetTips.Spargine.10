@@ -422,6 +422,15 @@ namespace DotNetTips.Spargine.Core.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Phone number format is invalid..
+        /// </summary>
+        internal static string ErrorPhoneNumberInvalid {
+            get {
+                return ResourceManager.GetString("ErrorPhoneNumberInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Collection cannot be read-only..
         /// </summary>
         internal static string ErrorReadOnlyCollection {

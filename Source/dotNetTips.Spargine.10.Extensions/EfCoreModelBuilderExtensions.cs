@@ -25,7 +25,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// <summary>
 /// Provides common <see cref="ModelBuilder"/> helpers for registering EF Core <see cref="ValueConverter"/> instances.
 /// </summary>
-[Information(Status = Status.NeedsDocumentation)]
+[Information(Status = Status.NeedsDocumentation, Documentation = "")]
 public static class EfCoreModelBuilderExtensions
 {
 	private static readonly ValueConverter<Guid, string> _guidToStringConverter = new(

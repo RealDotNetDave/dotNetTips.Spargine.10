@@ -12,9 +12,13 @@
 // <summary>Custom exception to be utilized when a value for an Enum is invalid.</summary>
 // ***********************************************************************
 
+
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
 using System.Diagnostics.CodeAnalysis;
+
+//'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
+
 
 namespace DotNetTips.Spargine.Core;
 

@@ -4,7 +4,7 @@
 // Created          : 07-10-2019
 //
 // Last Modified By : David McCarter
-// Last Modified On : 08-12-2025
+// Last Modified On : 11-25-2026
 // ***********************************************************************
 // <copyright file="IPerson.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -71,4 +71,3 @@ public interface IPerson<TSelf, TAddress> : IDataModel<TSelf, string>
 	static abstract TSelf Create(string id, string email, string firstName, string lastName, DateTimeOffset? bornOn, Collection<TAddress>? addresses = null, string? cellPhone = null, string? phone = null);
 
 }
-#pragma warning restore IDE0040

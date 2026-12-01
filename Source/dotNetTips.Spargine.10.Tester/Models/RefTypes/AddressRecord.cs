@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 01-03-2021
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 05-12-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-26-2026
 // ***********************************************************************
 // <copyright file="AddressRecord.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -24,6 +24,7 @@ using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 
 using DotNetTips.Spargine.Core;
+using DotNetTips.Spargine.Core.RegularExpressions;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester.Models.Common;
 using DotNetTips.Spargine.Tester.Properties;
@@ -119,8 +120,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	[DataMember(Name = "address1", IsRequired = false, Order = 1)]
 	[Display(Name = "Address Line 1")]
 	[JsonPropertyName("address1")]
-	[MaxLength(100, ErrorMessageResourceName = "ErrorAddressLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[StringLength(100, ErrorMessageResourceName = "ErrorAddressLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(100, ErrorMessageResourceName = nameof(Resources.ErrorAddressLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("Address1")]
 	[Information(nameof(Address1), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Address1
@@ -153,8 +153,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	[DataMember(Name = "address2", IsRequired = false, Order = 2)]
 	[Display(Name = "Address Line 2")]
 	[JsonPropertyName("address2")]
-	[MaxLength(100, ErrorMessageResourceName = "ErrorAddressLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[StringLength(100, ErrorMessageResourceName = "ErrorAddressLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(100, ErrorMessageResourceName = nameof(Resources.ErrorAddressLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("Address2")]
 	[Information(nameof(Address2), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Address2
@@ -186,8 +185,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	[DataMember(Name = "city", IsRequired = false, Order = 3)]
 	[Display(Name = "City")]
 	[JsonPropertyName("city")]
-	[MaxLength(100, ErrorMessageResourceName = "ErrorCityLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[StringLength(100, ErrorMessageResourceName = "ErrorCityLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(100, ErrorMessageResourceName = nameof(Resources.ErrorCityLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("City")]
 	[Information(nameof(City), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string City
@@ -219,8 +217,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	[DataMember(Name = "country", IsRequired = false, Order = 4)]
 	[Display(Name = "Country")]
 	[JsonPropertyName("country")]
-	[MaxLength(55, ErrorMessageResourceName = "ErrorCountryLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[StringLength(55, ErrorMessageResourceName = "ErrorCountryLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(55, ErrorMessageResourceName = nameof(Resources.ErrorCountryLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("Country")]
 	[Information(nameof(Country), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Country
@@ -253,8 +250,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	[DataMember(Name = "countyProvince", IsRequired = false, Order = 5)]
 	[Display(Name = "County/Province")]
 	[JsonPropertyName("countyProvince")]
-	[MaxLength(60, ErrorMessageResourceName = "ErrorCountyProvinceLengthIsLimitedToCharacter", ErrorMessageResourceType = typeof(Resources))]
-	[StringLength(60, ErrorMessageResourceName = "ErrorCountyProvinceLengthIsLimitedToCharacter", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(60, ErrorMessageResourceName = nameof(Resources.ErrorCountyProvinceLengthIsLimitedToCharacter), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("CountyProvince")]
 	[Information(nameof(CountyProvince), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string CountyProvince
@@ -288,10 +284,10 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	[DisallowNull]
 	[Display(Name = "Identifier")]
 	[JsonPropertyName("id")]
-	[MaxLength(50, ErrorMessageResourceName = "ErrorIdLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[MinLength(10, ErrorMessageResourceName = "ErrorIdLengthIsMinimumCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(50, ErrorMessageResourceName = nameof(Resources.ErrorIdLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
+	[MinLength(10, ErrorMessageResourceName = nameof(Resources.ErrorIdLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
 	[ReadOnly(true)]
-	[Required(AllowEmptyStrings = false, ErrorMessageResourceName = "ErrorIdIsRequired", ErrorMessageResourceType = typeof(Resources))]
+	[Required(AllowEmptyStrings = false, ErrorMessageResourceName = nameof(Resources.ErrorIdIsRequired), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("Id", IsNullable = false)]
 	[Information(nameof(Id), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Id
@@ -322,8 +318,8 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	[DataMember(Name = "phone", IsRequired = false, Order = 6)]
 	[Display(Name = "Phone Number")]
 	[JsonPropertyName("phone")]
-	[MaxLength(50, ErrorMessageResourceName = "ErrorMessagePhoneNumberIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[Phone(ErrorMessageResourceName = "ErrorMessagePhoneNumberIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(50, ErrorMessageResourceName = nameof(Resources.ErrorMessagePhoneNumberIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
+	[OptionalPhone]
 	[XmlElement("Phone")]
 	[Information(nameof(Phone), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Phone
@@ -342,6 +338,11 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 					Resources.ErrorMessagePhoneNumberIsLimitedToCharacters, nameof(this.Phone));
 			}
 
+			if (safeValue.Length > 0 && !RegexProcessor.HasPhoneNumberFormat(safeValue))
+			{
+				ExceptionThrower.ThrowArgumentException(Resources.ErrorPhoneNumberInvalid, nameof(this.Phone));
+			}
+
 			this._phone = safeValue;
 		}
 	}
@@ -355,8 +356,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	[DataMember(Name = "postalCode", IsRequired = false, Order = 7)]
 	[Display(Name = "Postal Code")]
 	[JsonPropertyName("postalCode")]
-	[MaxLength(25, ErrorMessageResourceName = "ErrorPostalCodeLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[StringLength(25, ErrorMessageResourceName = "ErrorPostalCodeLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(25, ErrorMessageResourceName = nameof(Resources.ErrorPostalCodeLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("PostalCode")]
 	[Information(nameof(PostalCode), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string PostalCode
@@ -389,8 +389,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	[DataMember(Name = "state", IsRequired = false, Order = 8)]
 	[Display(Name = "State")]
 	[JsonPropertyName("state")]
-	[MaxLength(60, ErrorMessageResourceName = "ErrorStateLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[StringLength(60, ErrorMessageResourceName = "ErrorStateLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(60, ErrorMessageResourceName = nameof(Resources.ErrorStateLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("State")]
 	[Information(nameof(State), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string State

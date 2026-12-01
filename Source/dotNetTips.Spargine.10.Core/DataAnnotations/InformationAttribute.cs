@@ -4,7 +4,7 @@
 // Created          : 09-28-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 08-14-2026
+// Last Modified On : 11-26-2026
 // ***********************************************************************
 // <copyright file="InformationAttribute.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -19,16 +19,18 @@ using DotNetTips.Spargine.Core.Properties;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
-namespace DotNetTips.Spargine.Core;
+namespace DotNetTips.Spargine.Core.DataAnnotations;
 
 /// <summary>
 /// Attribute that enables the addition of informational data to methods, classes, and other members.
 /// This includes authorship, creation and modification dates, documentation links, and more.
 /// </summary>
 [AttributeUsage(AttributeTargets.Assembly | AttributeTargets.Module | AttributeTargets.Class | AttributeTargets.Struct | AttributeTargets.Enum | AttributeTargets.Interface | AttributeTargets.Constructor | AttributeTargets.Method | AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Event | AttributeTargets.Delegate, Inherited = false)]
-[Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineInformationAttribute")]
+[Information(Status = Status.UpdateDocumentation, Documentation = "https://bit.ly/SpargineInformationAttribute")]
 public sealed class InformationAttribute : Attribute
 {
+	private readonly DateTimeOffset _createdOn;
+	private readonly DateTimeOffset _modifiedOn;
 
 	/// <summary>
 	/// Initializes a new instance of the <see cref="InformationAttribute"/> class.
@@ -54,6 +56,10 @@ public sealed class InformationAttribute : Attribute
 	public InformationAttribute(string description, string author, string createdOn)
 		: this(description, author, createdOn, createdOn)
 	{
+		if (string.IsNullOrEmpty(createdOn) is false && DateTimeOffset.TryParse(createdOn, out var createdDate))
+		{
+			this._createdOn = createdDate;
+		}
 	}
 
 	/// <summary>
@@ -70,11 +76,11 @@ public sealed class InformationAttribute : Attribute
 
 		if (string.IsNullOrEmpty(createdOn) is false && DateTimeOffset.TryParse(createdOn, out var createdDate))
 		{
-			this.CreatedOn = createdDate;
+			this._createdOn = createdDate;
 
 			if (string.IsNullOrEmpty(modifiedOn) == DateTimeOffset.TryParse(modifiedOn, out var modifiedDate))
 			{
-				this.ModifiedOn = modifiedDate;
+				this._modifiedOn = modifiedDate;
 			}
 		}
 
@@ -125,7 +131,13 @@ public sealed class InformationAttribute : Attribute
 	/// <summary>
 	/// Gets the last modification date of the member.
 	/// </summary>
-	public DateTimeOffset? ModifiedOn { get; private set; }
+	public DateTimeOffset? ModifiedOn
+	{
+		get
+		{
+			return this._modifiedOn;
+		}
+	}
 
 	/// <summary>
 	/// Gets or sets the optimization status of the member.

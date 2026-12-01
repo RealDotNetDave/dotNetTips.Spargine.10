@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 07-08-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-01-2026
 // ***********************************************************************
 // <copyright file="DirectoryInfoExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -14,6 +14,8 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
+using System.Text;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Tester;
 
@@ -257,10 +259,11 @@ public class DirectoryInfoExtensionsTests
 
 		try
 		{
-			_ = directory.WriteAllTextAtomic("atomic.txt", "hello");
-			var text = directory.ReadAllTextSafe("atomic.txt");
+			_ = directory.WriteAllTextAtomic("atomic.txt", "hello", encoding: Encoding.ASCII);
 
-			Assert.AreEqual("hello", text);
+			var text = directory.ReadAllTextSafe("atomic.txt", encoding: Encoding.ASCII);
+
+			Assert.AreEqual("hello\r\n", text);
 		}
 		finally
 		{

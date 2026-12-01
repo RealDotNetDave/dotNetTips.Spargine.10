@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 10-25-2021
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 05-12-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-26-2026
 // ***********************************************************************
 // <copyright file="Person.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -26,10 +26,13 @@ using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 
 using DotNetTips.Spargine.Core;
+using DotNetTips.Spargine.Core.RegularExpressions;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester.Models.Common;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
 using DotNetTips.Spargine.Tester.Properties;
+
+using Microsoft.Extensions.Options;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -88,6 +91,7 @@ public struct Person() : IPerson<Person, Address>
 	/// </summary>
 	[DataMember(Name = "addresses", IsRequired = false)]
 	[JsonPropertyName("addresses")]
+	[ValidateEnumeratedItems]
 	[XmlIgnore]
 	[Information(nameof(Addresses), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public Collection<Address> Addresses
@@ -118,6 +122,7 @@ public struct Person() : IPerson<Person, Address>
 	/// </summary>
 	[EditorBrowsable(EditorBrowsableState.Never)]
 	[JsonIgnore]
+	[ValidateEnumeratedItems]
 	[XmlArray("Addresses")]
 	[Preserve(PreserveReason.Other, "Preserve for XML serialization.", "4/24/2005", "David McCarter")]
 	[Information(nameof(AddressesSerialization), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
@@ -136,8 +141,9 @@ public struct Person() : IPerson<Person, Address>
 	/// Thrown if the value is in the future.
 	/// </exception>
 	[DataMember(Name = "bornOn", IsRequired = false)]
-	[DataType(DataType.Date, ErrorMessageResourceName = "ErrorMessageBornOnMustBeDate", ErrorMessageResourceType = typeof(Resources))]
+	[DataType(DataType.Date, ErrorMessageResourceName = nameof(Resources.ErrorMessageBornOnMustBeDate), ErrorMessageResourceType = typeof(Resources))]
 	[JsonPropertyName("bornOn")]
+	[NotInFuture(ErrorMessageResourceName = nameof(Resources.ErrorMessageBornOnCannotBeInTheFuture), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("BornOn")]
 	[Information(nameof(BornOn), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public DateTimeOffset? BornOn
@@ -173,8 +179,8 @@ public struct Person() : IPerson<Person, Address>
 	/// </exception>
 	[DataMember(Name = "cellPhone", IsRequired = false)]
 	[JsonPropertyName("cellPhone")]
-	[MaxLength(50, ErrorMessageResourceName = "ErrorMessagePhoneNumberIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[Phone(ErrorMessageResourceName = "ErrorMessagePhoneNumberIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(50, ErrorMessageResourceName = nameof(Resources.ErrorMessagePhoneNumberIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
+	[OptionalPhone]
 	[XmlElement("CellPhone")]
 	[Information(nameof(CellPhone), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string CellPhone
@@ -214,10 +220,11 @@ public struct Person() : IPerson<Person, Address>
 	/// Thrown if the value is not between 10 and 75 chars.
 	/// </exception>
 	[DataMember(Name = "email", IsRequired = true)]
-	[EmailAddress(ErrorMessageResourceName = "ErrorMessageEmailLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[EmailAddress(ErrorMessageResourceName = nameof(Resources.ErrorMessageEmailAddressInvalidFormat), ErrorMessageResourceType = typeof(Resources))]
 	[JsonPropertyName("email")]
-	[MaxLength(75, ErrorMessageResourceName = "ErrorMessageEmailLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[Required(ErrorMessageResourceName = "ErrorMessageEmailIsRequired", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(75, ErrorMessageResourceName = nameof(Resources.ErrorMessageEmailLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
+	[MinLength(10, ErrorMessageResourceName = nameof(Resources.ErrorMessageEmailLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
+	[Required(ErrorMessageResourceName = nameof(Resources.ErrorMessageEmailIsRequired), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("Email", IsNullable = false)]
 	[Information(nameof(Email), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Email
@@ -253,9 +260,8 @@ public struct Person() : IPerson<Person, Address>
 	/// </exception>
 	[DataMember(Name = "firstName", IsRequired = true)]
 	[JsonPropertyName("firstName")]
-	[MaxLength(50, ErrorMessageResourceName = "ErrorFirstNameLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[Required(ErrorMessageResourceName = "ErrorFirstNameIsRequired", ErrorMessageResourceType = typeof(Resources))]
-	[StringLength(50, ErrorMessageResourceName = "ErrorFirstNameLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(50, ErrorMessageResourceName = nameof(Resources.ErrorFirstNameLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
+	[Required(ErrorMessageResourceName = nameof(Resources.ErrorFirstNameIsRequired), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("FirstName")]
 	[Information(nameof(FirstName), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string FirstName
@@ -293,10 +299,10 @@ public struct Person() : IPerson<Person, Address>
 	/// </exception>
 	[DataMember(Name = "id", IsRequired = true)]
 	[JsonPropertyName("id")]
-	[MaxLength(50, ErrorMessageResourceName = "ErrorIdLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[MinLength(10, ErrorMessageResourceName = "ErrorIdLengthIsMinimumCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(50, ErrorMessageResourceName = nameof(Resources.ErrorIdLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
+	[MinLength(10, ErrorMessageResourceName = nameof(Resources.ErrorIdLengthIsMinimumCharacters), ErrorMessageResourceType = typeof(Resources))]
 	[ReadOnly(true)]
-	[Required(AllowEmptyStrings = false, ErrorMessageResourceName = "ErrorIdIsRequired", ErrorMessageResourceType = typeof(Resources))]
+	[Required(AllowEmptyStrings = false, ErrorMessageResourceName = nameof(Resources.ErrorIdIsRequired), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("Id", IsNullable = false)]
 	[Information(nameof(Id), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Id
@@ -327,9 +333,8 @@ public struct Person() : IPerson<Person, Address>
 	/// </exception>
 	[DataMember(Name = "lastName", IsRequired = true)]
 	[JsonPropertyName("lastName")]
-	[MaxLength(50, ErrorMessageResourceName = "ErrorLastNameLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[Required(ErrorMessageResourceName = "ErrorLastNameIsRequired", ErrorMessageResourceType = typeof(Resources))]
-	[StringLength(50, ErrorMessageResourceName = "ErrorLastNameLengthIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(50, ErrorMessageResourceName = nameof(Resources.ErrorLastNameLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
+	[Required(ErrorMessageResourceName = nameof(Resources.ErrorLastNameIsRequired), ErrorMessageResourceType = typeof(Resources))]
 	[XmlElement("LastName")]
 	[Information(nameof(LastName), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string LastName
@@ -367,8 +372,8 @@ public struct Person() : IPerson<Person, Address>
 	/// </exception>
 	[DataMember(Name = "homePhone", IsRequired = false)]
 	[JsonPropertyName("homePhone")]
-	[MaxLength(50, ErrorMessageResourceName = "ErrorMessagePhoneNumberIsLimitedToCharacters", ErrorMessageResourceType = typeof(Resources))]
-	[Phone(ErrorMessageResourceName = "ErrorPhoneNumberInvalid", ErrorMessageResourceType = typeof(Resources))]
+	[MaxLength(50, ErrorMessageResourceName = nameof(Resources.ErrorMessagePhoneNumberIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
+	[OptionalPhone]
 	[XmlElement("Phone")]
 	[Information(nameof(Phone), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public string Phone
@@ -391,10 +396,13 @@ public struct Person() : IPerson<Person, Address>
 				ExceptionThrower.ThrowArgumentOutOfRangeException(
 					Resources.ErrorMessagePhoneNumberIsLimitedToCharacters, nameof(this.Phone));
 			}
-			else
+
+			if (safeValue.Length > 0 && !RegexProcessor.HasPhoneNumberFormat(safeValue))
 			{
-				this._phone = safeValue;
+				ExceptionThrower.ThrowArgumentException(Resources.ErrorPhoneNumberInvalid, nameof(this.Phone));
 			}
+
+			this._phone = safeValue;
 		}
 	}
 

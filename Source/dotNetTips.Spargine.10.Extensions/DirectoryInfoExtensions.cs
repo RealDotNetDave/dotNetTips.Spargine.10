@@ -4,7 +4,7 @@
 // Created          : 10-08-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 10-02-2026
+// Last Modified On : 11-29-2026
 // ***********************************************************************
 // <copyright file="DirectoryInfoExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -61,7 +61,8 @@ public static class DirectoryInfoExtensions
 
 		var destinationPath = Path.Combine(directory.FullName, destinationFileName);
 		var destinationFile = new FileInfo(destinationPath);
-		destinationFile.CreateTempFileThenMove(content, encoding);
+
+		destinationFile.WriteAllTextAtomic(content, encoding);
 		destinationFile.Refresh();
 
 		return destinationFile;
@@ -128,6 +129,7 @@ public static class DirectoryInfoExtensions
 		fileName = fileName.ArgumentNotNullOrEmpty();
 
 		var file = new FileInfo(Path.Combine(directory.FullName, fileName));
+
 		return file.ReadAllTextSafe(fallback, encoding);
 	}
 

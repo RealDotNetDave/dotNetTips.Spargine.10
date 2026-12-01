@@ -15,10 +15,6 @@
 // </summary>
 // ***********************************************************************
 
-//'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
-
-
-
 namespace DotNetTips.Spargine.Core;
 
 /// <summary>
@@ -34,35 +30,6 @@ public readonly ref struct LineSplitEntry(ReadOnlySpan<char> line, ReadOnlySpan<
 {
 
 	/// <summary>
-	/// Performs an implicit conversion from <see cref="LineSplitEntry"/> to <see cref="ReadOnlySpan{Char}"/>.
-	/// This allows the line content to be used directly as a ReadOnlySpan&lt;char&gt;.
-	/// </summary>
-	/// <param name="entry">The line split entry.</param>
-	/// <returns>The line content as a ReadOnlySpan&lt;char&gt;.</returns>
-	[Information(Status = Status.Available)]
-	public static implicit operator ReadOnlySpan<char>(LineSplitEntry entry) => entry.Line;
-
-	/// <summary>
-	/// Deconstructs this instance into its line and separator components.
-	/// </summary>
-	/// <param name="line">When this method returns, contains the line content.</param>
-	/// <param name="separator">When this method returns, contains the line terminator.</param>
-	[Information(nameof(Deconstruct), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-	public void Deconstruct(out ReadOnlySpan<char> line, out ReadOnlySpan<char> separator)
-	{
-		line = this.Line;
-		separator = this.Separator;
-	}
-
-	/// <summary>
-	/// Converts the <see cref="LineSplitEntry"/> to a <see cref="ReadOnlySpan{Char}"/> representing the line content.
-	/// </summary>
-	/// <param name="entry">The line split entry.</param>
-	/// <returns>A <see cref="ReadOnlySpan{Char}"/> that contains the line content.</returns>
-	[Information(nameof(ToReadOnlySpan), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-	public static ReadOnlySpan<char> ToReadOnlySpan(LineSplitEntry entry) => entry.Line;
-
-	/// <summary>
 	/// Gets the content of the line, excluding any line terminator.
 	/// </summary>
 	/// <value>The line content.</value>
@@ -75,5 +42,34 @@ public readonly ref struct LineSplitEntry(ReadOnlySpan<char> line, ReadOnlySpan<
 	/// <value>The line terminator.</value>
 	[Information(nameof(Separator), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public ReadOnlySpan<char> Separator { get; } = separator;
+
+	/// <summary>
+	/// Performs an implicit conversion from <see cref="LineSplitEntry"/> to <see cref="ReadOnlySpan{Char}"/>.
+	/// This allows the line content to be used directly as a ReadOnlySpan&lt;char&gt;.
+	/// </summary>
+	/// <param name="entry">The line split entry.</param>
+	/// <returns>The line content as a ReadOnlySpan&lt;char&gt;.</returns>
+	[Information(Status = Status.Available)]
+	public static implicit operator ReadOnlySpan<char>(LineSplitEntry entry) => entry.Line;
+
+	/// <summary>
+	/// Converts the <see cref="LineSplitEntry"/> to a <see cref="ReadOnlySpan{Char}"/> representing the line content.
+	/// </summary>
+	/// <param name="entry">The line split entry.</param>
+	/// <returns>A <see cref="ReadOnlySpan{Char}"/> that contains the line content.</returns>
+	[Information(nameof(ToReadOnlySpan), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	public static ReadOnlySpan<char> ToReadOnlySpan(LineSplitEntry entry) => entry.Line;
+
+	/// <summary>
+	/// Deconstructs this instance into its line and separator components.
+	/// </summary>
+	/// <param name="line">When this method returns, contains the line content.</param>
+	/// <param name="separator">When this method returns, contains the line terminator.</param>
+	[Information(nameof(Deconstruct), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	public void Deconstruct(out ReadOnlySpan<char> line, out ReadOnlySpan<char> separator)
+	{
+		line = this.Line;
+		separator = this.Separator;
+	}
 
 }

@@ -21,6 +21,7 @@
 using System;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.IO;
 using DotNetTips.Spargine.Tester;
@@ -942,7 +943,7 @@ public class FileProcessorTests
 		processor.Processed += this.Processor_Processed;
 
 		// Act & Assert
-		Assert.AreEqual(0, processor.DeleteFolders(null, true));
+		Assert.AreEqual(0, processor.DeleteFolders(folders: null, recursive: true));
 	}
 
 	/// <summary>

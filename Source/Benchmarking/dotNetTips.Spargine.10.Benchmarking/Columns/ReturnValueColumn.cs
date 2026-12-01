@@ -4,7 +4,7 @@
 // Created          : 08-03-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 08-06-2026
+// Last Modified On : 11-29-2026
 // ***********************************************************************
 // <copyright file="ReturnValueColumn.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -13,10 +13,13 @@
 // ***********************************************************************
 
 using System.Reflection;
+
 using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
+
 using DotNetTips.Spargine.Core;
+using DotNetTips.Spargine.Core.DataAnnotations;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 

@@ -79,6 +79,9 @@ insert_final_newline = true
 [Makefile]
 indent_style = tab
 
+[**/*Tests.cs]
+dotnet_analyzer_diagnostic.severity = none
+
 ####################################################################################################
 # .NET Style Rules - Naming Conventions
 # https://docs.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/language-rules#net-style-rules

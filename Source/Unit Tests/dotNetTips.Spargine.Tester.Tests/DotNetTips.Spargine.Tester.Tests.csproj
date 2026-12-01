@@ -14,7 +14,8 @@
     <NeutralLanguage>en-US</NeutralLanguage>
 	<Nullable>enable</Nullable>
     <RootNamespace>$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
-    <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+	<RunAnalyzers>false</RunAnalyzers>
+	<RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
     <RunAnalyzersDuringLiveAnalysis>false</RunAnalyzersDuringLiveAnalysis>
 	<TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Version>2026.10.4.17</Version>

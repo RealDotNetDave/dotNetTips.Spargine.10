@@ -134,6 +134,15 @@ namespace DotNetTips.Spargine.Tester.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to First name is required..
+        /// </summary>
+        internal static string ErrorFirstNameIsRequired {
+            get {
+                return ResourceManager.GetString("ErrorFirstNameIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to First name length is limited to 50 characters..
         /// </summary>
         internal static string ErrorFirstNameLengthIsLimitedToCharacters {
@@ -143,11 +152,29 @@ namespace DotNetTips.Spargine.Tester.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Id is required..
+        /// </summary>
+        internal static string ErrorIdIsRequired {
+            get {
+                return ResourceManager.GetString("ErrorIdIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Id length is limited to 50 characters..
         /// </summary>
         internal static string ErrorIdLengthIsLimitedToCharacters {
             get {
                 return ResourceManager.GetString("ErrorIdLengthIsLimitedToCharacters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Id minimum length is 10 characters..
+        /// </summary>
+        internal static string ErrorIdLengthIsMinimumCharacters {
+            get {
+                return ResourceManager.GetString("ErrorIdLengthIsMinimumCharacters", resourceCulture);
             }
         }
         
@@ -170,6 +197,15 @@ namespace DotNetTips.Spargine.Tester.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Last name is required..
+        /// </summary>
+        internal static string ErrorLastNameIsRequired {
+            get {
+                return ResourceManager.GetString("ErrorLastNameIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Last name length is limited to 50 characters..
         /// </summary>
         internal static string ErrorLastNameLengthIsLimitedToCharacters {
@@ -188,6 +224,33 @@ namespace DotNetTips.Spargine.Tester.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to BornOn must be a date..
+        /// </summary>
+        internal static string ErrorMessageBornOnMustBeDate {
+            get {
+                return ResourceManager.GetString("ErrorMessageBornOnMustBeDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The email address is not in a valid format..
+        /// </summary>
+        internal static string ErrorMessageEmailAddressInvalidFormat {
+            get {
+                return ResourceManager.GetString("ErrorMessageEmailAddressInvalidFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Email address is required..
+        /// </summary>
+        internal static string ErrorMessageEmailIsRequired {
+            get {
+                return ResourceManager.GetString("ErrorMessageEmailIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Email length is limited required to be 10 to 75 characters..
         /// </summary>
         internal static string ErrorMessageEmailLengthIsLimitedToCharacters {
@@ -202,6 +265,15 @@ namespace DotNetTips.Spargine.Tester.Properties {
         internal static string ErrorMessagePhoneNumberIsLimitedToCharacters {
             get {
                 return ResourceManager.GetString("ErrorMessagePhoneNumberIsLimitedToCharacters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Phone number format is invalid..
+        /// </summary>
+        internal static string ErrorPhoneNumberInvalid {
+            get {
+                return ResourceManager.GetString("ErrorPhoneNumberInvalid", resourceCulture);
             }
         }
         

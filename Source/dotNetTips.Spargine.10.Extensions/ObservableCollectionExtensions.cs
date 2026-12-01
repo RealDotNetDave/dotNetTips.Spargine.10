@@ -32,7 +32,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// <remarks>
 /// All methods short-circuit on a <c>null</c> collection and return <c>false</c> safely.
 /// </remarks>
-[Information(Status = Status.NeedsDocumentation)]
+[Information(Status = Status.NeedsDocumentation, Documentation = "")]
 public static class ObservableCollectionExtensions
 {
 	/// <summary>

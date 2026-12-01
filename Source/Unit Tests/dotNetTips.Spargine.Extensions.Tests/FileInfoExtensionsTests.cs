@@ -3,8 +3,8 @@
 // Author           : Copilot Agent
 // Created          : 07-08-2026
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 07-08-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-29-2026
 // ***********************************************************************
 // <copyright file="FileInfoExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -14,7 +14,6 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -29,7 +28,7 @@ public class FileInfoExtensionsTests
 	{
 		FileInfo file = null;
 
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => file.CreateTempFileThenMove("content"));
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => file.WriteAllTextAtomic("content"));
 	}
 
 	[TestMethod]

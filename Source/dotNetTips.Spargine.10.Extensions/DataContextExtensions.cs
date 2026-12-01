@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 10-08-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 11-11-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-26-2026
 // ***********************************************************************
 // <copyright file="DataContextExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -46,9 +46,11 @@ namespace DotNetTips.Spargine.Extensions;
 /// Note: <c>GetTrackedObjects</c> uses reflection to access internal LinqToDB fields and may be subject
 /// to change in future versions of the library.
 /// </remarks>
-[Information(Status = Status.NeedsDocumentation)]
+[Information(Status = Status.Available, Documentation = "")]
 public static class DataContextExtensions
 {
+	// TODO: LOOK INTO REPLACING GETRECORDCOUNTASYNC FROM CODE FROM BOOK (STRAIGHT SQL).
+
 	/// <summary>
 	/// Deletes a collection of entities from the database.
 	/// Validates that <paramref name="context"/> and <paramref name="entities"/> are not null.

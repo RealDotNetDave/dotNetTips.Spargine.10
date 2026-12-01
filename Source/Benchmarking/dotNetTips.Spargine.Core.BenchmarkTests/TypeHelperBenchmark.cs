@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 05-01-2025
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 07-10-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-29-2026
 // ***********************************************************************
 // <copyright file="TypeHelperBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -22,8 +22,11 @@ using System.Globalization;
 using System.Numerics;
 using System.Reflection;
 using System.Text;
+
 using BenchmarkDotNet.Attributes;
+
 using DotNetTips.Spargine.Benchmarking;
+using DotNetTips.Spargine.Core.DataAnnotations;
 using DotNetTips.Spargine.Core.Serialization;
 using DotNetTips.Spargine.Tester;
 using DotNetTips.Spargine.Tester.Models.RefTypes;

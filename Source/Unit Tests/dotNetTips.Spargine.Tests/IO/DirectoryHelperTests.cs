@@ -17,6 +17,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.Versioning;
 using System.Security.AccessControl;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.IO;
@@ -1700,7 +1701,7 @@ public class DirectoryHelperTests
 
 		// Act & Assert
 		Assert.ThrowsExactly<ArgumentNullException>(() =>
-			DirectoryHelper.SafeFileSearch(directories, null, SearchOption.TopDirectoryOnly).ToList());
+			DirectoryHelper.SafeFileSearch(directories, searchPattern: null, searchOption: SearchOption.TopDirectoryOnly).ToList());
 	}
 
 	[SupportedOSPlatform("windows")]
@@ -1737,7 +1738,7 @@ public class DirectoryHelperTests
 		{
 			// Act & Assert
 			Assert.ThrowsExactly<ArgumentNullException>(() =>
-				DirectoryHelper.SafeFileSearch(tempDirectory, null, SearchOption.TopDirectoryOnly));
+				DirectoryHelper.SafeFileSearch(tempDirectory, searchPattern: null, searchOption: SearchOption.TopDirectoryOnly));
 		}
 		finally
 		{

@@ -19,14 +19,14 @@
 // </summary>
 // ***********************************************************************
 
-//'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
-
 using System.Collections.Immutable;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
+
+//'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
 namespace DotNetTips.Spargine.Core.Collections.Generic;
 
@@ -208,7 +208,10 @@ public sealed class AutoDefaultDictionary<TKey, TValue> : Dictionary<TKey, TValu
 	[Information(UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public TValue DefaultValue
 	{
-		get => this._defaultValue;
+		get
+		{
+			return this._defaultValue;
+		}
 	}
 
 	/// <summary>
@@ -219,7 +222,10 @@ public sealed class AutoDefaultDictionary<TKey, TValue> : Dictionary<TKey, TValu
 	[Information(UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public Func<TKey, TValue>? OnMissingKeyFactory
 	{
-		get => this._onMissingKey;
+		get
+		{
+			return this._onMissingKey;
+		}
 	}
 
 	/// <summary>

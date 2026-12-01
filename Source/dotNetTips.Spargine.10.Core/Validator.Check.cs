@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 06-26-2017
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 11-17-2026
+// Last Modified By : David McCarter
+// Last Modified On : 11-25-2026
 // ***********************************************************************
 // <copyright file="Validator.Check.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
