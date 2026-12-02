@@ -4,7 +4,7 @@
 // Created          : 07-08-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-01-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="FileInfoExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -26,7 +26,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// <summary>
 /// Provides extension methods for <see cref="FileInfo"/> that support atomic writes and resilient reads.
 /// </summary>
-[Information(Status = Status.NeedsDocumentation, Documentation = "")]
+[Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineFileInfoExtensions")]
 public static class FileInfoExtensions
 {
 	/// <summary>
