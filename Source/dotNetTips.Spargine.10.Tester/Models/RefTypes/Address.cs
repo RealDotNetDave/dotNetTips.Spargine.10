@@ -454,7 +454,7 @@ public sealed class Address : IAddress<Address>
 	/// Thrown if <paramref name="address"/> is null.
 	/// </exception>
 	[return: NotNull]
-	[Information("op_Implicit", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(Address) + "", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static implicit operator Address(in ValueTypes.Address address)
 	{
 		return ToAddress(address);

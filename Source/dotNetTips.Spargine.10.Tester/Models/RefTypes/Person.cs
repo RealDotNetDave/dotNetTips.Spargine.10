@@ -410,7 +410,7 @@ public sealed class Person : IPerson<Person, Address>
 	/// <param name="person">The value type person to convert.</param>
 	/// <returns>A new <see cref="Person"/> instance.</returns>
 	[return: NotNull]
-	[Information("op_Implicit", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(Person), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static implicit operator Person(in ValueTypes.Person person)
 	{
 		return ToPerson(person);
@@ -422,7 +422,7 @@ public sealed class Person : IPerson<Person, Address>
 	/// <param name="person">The person record to convert.</param>
 	/// <returns>A new <see cref="Person"/> instance.</returns>
 	[return: NotNull]
-	[Information("op_Implicit", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(Address), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static implicit operator Person(in PersonRecord person)
 	{
 		return ToPerson(person);
