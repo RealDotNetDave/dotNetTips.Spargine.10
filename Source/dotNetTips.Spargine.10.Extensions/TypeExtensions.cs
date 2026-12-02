@@ -4,7 +4,7 @@
 // Created          : 09-15-2017
 //
 // Last Modified By : David McCarter
-// Last Modified On : 07-09-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="TypeExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter - dotNetTips.com
@@ -62,7 +62,7 @@ public static class TypeExtensions
 	[return: MaybeNull]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[RequiresUnreferencedCode("This method uses reflection to discover attributes at runtime.")]
-	[Information("Original Code from: https://github.com/dotnet/BenchmarkDotNet.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(GetAttribute), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "Original Code from: https://github.com/dotnet/BenchmarkDotNet.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static TAttribute GetAttribute<TAttribute>([DisallowNull] this PropertyInfo propertyInfo) where TAttribute : Attribute
 	{
 		return TypeHelper.GetAttribute<TAttribute>(propertyInfo);
@@ -82,7 +82,7 @@ public static class TypeExtensions
 	[return: MaybeNull]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[RequiresUnreferencedCode("This method uses reflection to discover attributes at runtime.")]
-	[Information("Original Code from: https://github.com/dotnet/BenchmarkDotNet.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(GetAttribute), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "Original Code from: https://github.com/dotnet/BenchmarkDotNet.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static TAttribute GetAttribute<TAttribute>([DisallowNull] this FieldInfo fieldInfo) where TAttribute : Attribute
 	{
 		return TypeHelper.GetAttribute<TAttribute>(fieldInfo);
@@ -96,7 +96,7 @@ public static class TypeExtensions
 	/// <returns><c>true</c> if the method has the attribute; otherwise, <c>false</c>.</returns>
 	/// <exception cref="ArgumentNullException">Thrown when the methodInfo is null.</exception>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("Original Code from: https://github.com/dotnet/BenchmarkDotNet.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(HasAttribute), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "Original Code from: https://github.com/dotnet/BenchmarkDotNet.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static bool HasAttribute<T>([DisallowNull] this MethodInfo methodInfo) where T : Attribute
 	{
 		return TypeHelper.HasAttribute<T>(methodInfo);
@@ -109,7 +109,7 @@ public static class TypeExtensions
 	/// <returns><c>true</c> if the <paramref name="property"/> is static; otherwise, <c>false</c>.</returns>
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="property"/> is null.</exception>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("From .NET EF Core source.", author: "David McCarter", createdOn: "7/31/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(IsStatic), author: "David McCarter", createdOn: "7/31/2020", CodeCredit = "From .NET EF Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static bool IsStatic([DisallowNull] this PropertyInfo property)
 	{
 		return TypeHelper.IsStatic(property);

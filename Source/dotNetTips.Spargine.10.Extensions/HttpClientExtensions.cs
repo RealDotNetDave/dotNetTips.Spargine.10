@@ -4,7 +4,7 @@
 // Created          : 07-13-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-19-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="HttpClientExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -165,7 +165,7 @@ public static class HttpClientExtensions
 	/// <remarks>This overload reads the entire response into a string before deserializing. For large payloads, prefer <see cref="GetAndDeserializeFromStreamAsync{T}(HttpClient, Uri, JsonSerializerOptions, CancellationToken)"/> which uses stream-based deserialization to minimize allocations.</remarks>
 	[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
 	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
-	[Information("Original code from: https://ardalis.com/keep-tests-short-and-dry-with-extensions", "David McCarter", "7/13/2021", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+	[Information(nameof(GetAndDeserializeAsync), CodeCredit = "Original code from: https://ardalis.com/keep-tests-short-and-dry-with-extensions", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static async Task<T> GetAndDeserializeAsync<T>([DisallowNull] this HttpClient client, [DisallowNull] Uri url, [DisallowNull] JsonSerializerOptions options, CancellationToken cancellationToken = default)
 	{
 		client = client.ArgumentNotNull();
@@ -679,36 +679,6 @@ public static class HttpClientExtensions
 	}
 
 	/// <summary>
-	/// Sends an HTTP request with a JSON-serialized body and deserializes the JSON response into an instance of <typeparamref name="TResponse"/>.
-	/// Uses stream-based deserialization to minimize memory allocations.
-	/// </summary>
-	/// <typeparam name="TRequest">The type of the request body to serialize as JSON.</typeparam>
-	/// <typeparam name="TResponse">The type to deserialize the JSON response into.</typeparam>
-	/// <param name="client">The <see cref="HttpClient"/> instance to send the request.</param>
-	/// <param name="method">The HTTP method to use (e.g., POST, PUT, PATCH).</param>
-	/// <param name="url">The URL to send the request to.</param>
-	/// <param name="request">The request body to serialize as JSON.</param>
-	/// <param name="options">The <see cref="JsonSerializerOptions"/> to use for serialization and deserialization.</param>
-	/// <param name="cancellationToken">A <see cref="CancellationToken"/> to observe while waiting for the task to complete.</param>
-	/// <returns>A task that represents the asynchronous operation. The task result contains the deserialized object of type <typeparamref name="TResponse"/>.</returns>
-	/// <exception cref="InvalidOperationException">Thrown if the operation is canceled, times out, or encounters an HTTP error.</exception>
-	[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
-	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
-	private static async Task<TResponse> SendAndDeserializeAsync<TRequest, TResponse>(HttpClient client, HttpMethod method, Uri url, TRequest request, JsonSerializerOptions options, CancellationToken cancellationToken)
-	{
-		var jsonBytes = JsonSerializer.SerializeToUtf8Bytes(request, options);
-		using var content = new ByteArrayContent(jsonBytes);
-		content.Headers.ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" };
-
-		using var requestMessage = new HttpRequestMessage(method, url)
-		{
-			Content = content,
-		};
-
-		return await SendAndDeserializeAsync<TResponse>(client, requestMessage, url, options, cancellationToken).ConfigureAwait(false);
-	}
-
-	/// <summary>
 	/// Sends an HTTP request and deserializes the successful JSON response.
 	/// </summary>
 	/// <typeparam name="TResponse">The type to deserialize the JSON response into.</typeparam>
@@ -753,6 +723,36 @@ public static class HttpClientExtensions
 			ExceptionThrower.ThrowInvalidOperationException(message: string.Format(CultureInfo.CurrentCulture, _resourceWasNotFound, url), ex);
 			return default!;
 		}
+	}
+
+	/// <summary>
+	/// Sends an HTTP request with a JSON-serialized body and deserializes the JSON response into an instance of <typeparamref name="TResponse"/>.
+	/// Uses stream-based deserialization to minimize memory allocations.
+	/// </summary>
+	/// <typeparam name="TRequest">The type of the request body to serialize as JSON.</typeparam>
+	/// <typeparam name="TResponse">The type to deserialize the JSON response into.</typeparam>
+	/// <param name="client">The <see cref="HttpClient"/> instance to send the request.</param>
+	/// <param name="method">The HTTP method to use (e.g., POST, PUT, PATCH).</param>
+	/// <param name="url">The URL to send the request to.</param>
+	/// <param name="request">The request body to serialize as JSON.</param>
+	/// <param name="options">The <see cref="JsonSerializerOptions"/> to use for serialization and deserialization.</param>
+	/// <param name="cancellationToken">A <see cref="CancellationToken"/> to observe while waiting for the task to complete.</param>
+	/// <returns>A task that represents the asynchronous operation. The task result contains the deserialized object of type <typeparamref name="TResponse"/>.</returns>
+	/// <exception cref="InvalidOperationException">Thrown if the operation is canceled, times out, or encounters an HTTP error.</exception>
+	[RequiresDynamicCode("Uses reflection-based System.Text.Json serialization, which may require runtime code generation.")]
+	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
+	private static async Task<TResponse> SendAndDeserializeAsync<TRequest, TResponse>(HttpClient client, HttpMethod method, Uri url, TRequest request, JsonSerializerOptions options, CancellationToken cancellationToken)
+	{
+		var jsonBytes = JsonSerializer.SerializeToUtf8Bytes(request, options);
+		using var content = new ByteArrayContent(jsonBytes);
+		content.Headers.ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" };
+
+		using var requestMessage = new HttpRequestMessage(method, url)
+		{
+			Content = content,
+		};
+
+		return await SendAndDeserializeAsync<TResponse>(client, requestMessage, url, options, cancellationToken).ConfigureAwait(false);
 	}
 
 	/// <summary>

@@ -4,7 +4,7 @@
 // Created          : 04-09-2025
 //
 // Last Modified By : David McCarter
-// Last Modified On : 05-12-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="AssemblyHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -519,7 +519,7 @@ public static class AssemblyHelper
 	/// <exception cref="IOException">Thrown when an I/O error occurs.</exception>
 	/// <exception cref="UnauthorizedAccessException">Thrown when access to the file is unauthorized.</exception>
 	[Pure]
-	[Information("Original code by GÉRALD BARRÉ", author: "David McCarter", createdOn: "5/20/2024", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "https://bit.ly/SpargineAug2024")]
+	[Information(nameof(IsDotNetAssembly), author: "David McCarter", createdOn: "5/20/2024", CodeCredit = "Original code by GÉRALD BARRÉ", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static bool IsDotNetAssembly([DisallowNull] FileInfo file)
 	{
 		file = file.ArgumentExists();

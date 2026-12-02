@@ -4,7 +4,7 @@
 // Created          : 09-15-2017
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-10-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="DateTimeExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter - dotNetTips.com
@@ -117,7 +117,7 @@ public static class DateTimeExtensions
 	/// <param name="dayOfWeek">The day of week.</param>
 	/// <returns>DateTimeOffset.</returns>
 	[Pure]
-	[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(GetLastDayOfWeek), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static DateTimeOffset GetLastDayOfWeek(this in DateTimeOffset input, DayOfWeek dayOfWeek = DayOfWeek.Sunday)
 	{
 		return input.AddDays((input.DayOfWeek > dayOfWeek
@@ -133,7 +133,7 @@ public static class DateTimeExtensions
 	/// <param name="dayOfWeek">The day of week.</param>
 	/// <returns>DateTimeOffset.</returns>
 	[Pure]
-	[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(GetNextDayOfWeek), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static DateTimeOffset GetNextDayOfWeek(this in DateTimeOffset input, DayOfWeek dayOfWeek)
 	{
 		var daysToAdd = input.DayOfWeek < dayOfWeek
@@ -257,7 +257,7 @@ public static class DateTimeExtensions
 	/// <param name="intersectingEndDate">The end of the range to test for intersection.</param>
 	/// <returns><c>true</c> if the two date ranges overlap; otherwise, <c>false</c>.</returns>
 	[Pure]
-	[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(Intersects), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static bool Intersects(this in DateTimeOffset startDate, in DateTimeOffset endDate, in DateTimeOffset intersectingStartDate, in DateTimeOffset intersectingEndDate)
 	{
 		return intersectingEndDate >= startDate && intersectingStartDate <= endDate;
@@ -608,7 +608,7 @@ public static class DateTimeExtensions
 	/// </example>
 	[Pure]
 	[return: NotNull]
-	[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(ToFriendlyDateString), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static string ToFriendlyDateString(this in DateTimeOffset input)
 	{
 		string formattedDate;

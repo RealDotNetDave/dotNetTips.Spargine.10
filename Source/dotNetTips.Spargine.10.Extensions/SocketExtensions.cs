@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 07-22-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 08-08-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="SocketExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -208,7 +208,7 @@ public static class SocketExtensions
 	/// <param name="socket">The <c>Socket</c> to modify. Must not be <c>null</c>.</param>
 	/// <param name="force">If <c>true</c>, forces the socket into non-blocking mode.</param>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(ForceNonBlocking), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static void ForceNonBlocking([DisallowNull] this Socket socket, bool force)
 	{
 		socket = socket.ArgumentNotNull();
@@ -229,7 +229,7 @@ public static class SocketExtensions
 	/// <exception cref="ArgumentNullException">Thrown when <paramref name="socket"/> or <paramref name="remoteEndpoint"/> is <c>null</c>.</exception>
 	/// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="millisecondsTimeout"/> is less than 1.</exception>
 	/// <exception cref="PlatformNotSupportedException">Thrown on non-Windows platforms.</exception>
-	[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(TryConnect), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static bool TryConnect([DisallowNull] this Socket socket, [DisallowNull] EndPoint remoteEndpoint, int millisecondsTimeout)
 	{
 		socket = socket.ArgumentNotNull();

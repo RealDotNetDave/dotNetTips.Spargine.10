@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-11-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 11-19-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="PerformanceStopwatch.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -304,7 +304,7 @@ public sealed class PerformanceStopwatch : Stopwatch
 	/// <summary>
 	/// Gets the threshold for performance alerts.
 	/// </summary>
-	[Information("AlertThreshold", "David McCarter", "11/11/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(AlertThreshold), "David McCarter", "11/11/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public TimeSpan? AlertThreshold { get; private set; }
 
 	/// <summary>

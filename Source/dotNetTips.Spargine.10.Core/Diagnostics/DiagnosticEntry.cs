@@ -4,7 +4,7 @@
 // Created          : 05-09-2025
 //
 // Last Modified By : David McCarter
-// Last Modified On : 01-09-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="DiagnosticEntry.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -80,7 +80,7 @@ namespace DotNetTips.Spargine.Core.Diagnostics;
 /// Thrown when <paramref name="message"/> is <c>null</c>.
 /// </exception>
 /// <seealso cref="IEquatable{T}"/>
-[Information("DiagnosticEntry", "David McCarter", "05/08/2025", Status = Status.Available)]
+[Information(nameof(DiagnosticEntry), "David McCarter", "05/08/2025", Status = Status.Available)]
 [DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
 public readonly struct DiagnosticEntry([NotNull] DateTimeOffset timestamp, [NotNull] string message, [NotNull] TimeSpan elapsed) : IEquatable<DiagnosticEntry>
 {

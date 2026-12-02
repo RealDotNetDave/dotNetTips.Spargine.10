@@ -69,7 +69,7 @@ public class Config<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.P
 	/// The configuration file is created at: %LocalApplicationData%\{companyName}\{productName}.config
 	/// Both parameters are validated using <see cref="Validator"/> extension methods before use.
 	/// </remarks>
-	[Information("Config", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(Config<>), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	protected Config([DisallowNull] string companyName, [DisallowNull] string productName)
 	{
 		companyName = companyName.ArgumentNotNullOrEmpty();

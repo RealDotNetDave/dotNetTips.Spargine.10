@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 01-03-2025
 //
-// Last Modified By : David McCarter
-// Last Modified On : 05-01-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="AutoDefaultDictionary.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -36,7 +36,7 @@ namespace DotNetTips.Spargine.Core.Collections.Generic;
 /// <typeparam name="TKey">The type of the keys in the dictionary.</typeparam>
 /// <typeparam name="TValue">The type of the values in the dictionary.</typeparam>
 [Serializable]
-[Information("Original Code by: Simon Painter. Improvement suggested by: James Curran.", Status = Status.Available, Documentation = "https://bit.ly/SpargineAutoDefaultDictionary")]
+[Information("Special Dictionary type that features a default value.", CodeCredit = "Original Code by: Simon Painter. Improvement suggested by: James Curran.", Status = Status.Available, Documentation = "https://bit.ly/SpargineAutoDefaultDictionary")]
 public sealed class AutoDefaultDictionary<TKey, TValue> : Dictionary<TKey, TValue>, ISerializable, IReadOnlyDictionary<TKey, TValue>
 	where TKey : notnull
 	where TValue : notnull
@@ -68,7 +68,7 @@ public sealed class AutoDefaultDictionary<TKey, TValue> : Dictionary<TKey, TValu
 	[Information(UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public AutoDefaultDictionary(TValue defaultValue)
 	{
-		this._defaultValue = defaultValue ?? throw new ArgumentNullException(nameof(defaultValue));
+		this._defaultValue = defaultValue.ArgumentNotNull();
 		this._onMissingKey = _ => defaultValue;
 	}
 
@@ -88,9 +88,9 @@ public sealed class AutoDefaultDictionary<TKey, TValue> : Dictionary<TKey, TValu
 	/// </summary>
 	/// <param name="onMissingKey">The function to call when a key is not found in the dictionary.</param>
 	[Information(UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-	public AutoDefaultDictionary(in Func<TKey, TValue> onMissingKey)
+	public AutoDefaultDictionary(Func<TKey, TValue> onMissingKey)
 	{
-		this._onMissingKey = onMissingKey ?? throw new ArgumentNullException(nameof(onMissingKey));
+		this._onMissingKey = onMissingKey.ArgumentNotNull();
 		this._defaultValue = default!;
 	}
 
@@ -102,7 +102,7 @@ public sealed class AutoDefaultDictionary<TKey, TValue> : Dictionary<TKey, TValu
 	[Information(UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public AutoDefaultDictionary(in IDictionary<TKey, TValue> dictionary, in TValue defaultValue) : base(dictionary)
 	{
-		this._defaultValue = defaultValue ?? throw new ArgumentNullException(nameof(defaultValue));
+		this._defaultValue = defaultValue.ArgumentNotNull();
 
 	}
 
@@ -115,7 +115,7 @@ public sealed class AutoDefaultDictionary<TKey, TValue> : Dictionary<TKey, TValu
 	[Information(UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public AutoDefaultDictionary(in IDictionary<TKey, TValue> dictionary, in Func<TKey, TValue> onMissingKey) : base(dictionary)
 	{
-		this._onMissingKey = onMissingKey ?? throw new ArgumentNullException(nameof(onMissingKey));
+		this._onMissingKey = onMissingKey.ArgumentNotNull();
 		this._defaultValue = default!;
 	}
 
@@ -154,7 +154,7 @@ public sealed class AutoDefaultDictionary<TKey, TValue> : Dictionary<TKey, TValu
 	[Information(UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public AutoDefaultDictionary(in TValue defaultValue, in IEqualityComparer<TKey> comparer) : base(comparer)
 	{
-		this._defaultValue = defaultValue ?? throw new ArgumentNullException(nameof(defaultValue));
+		this._defaultValue = defaultValue.ArgumentNotNull();
 
 	}
 
@@ -167,7 +167,7 @@ public sealed class AutoDefaultDictionary<TKey, TValue> : Dictionary<TKey, TValu
 	[Information(UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public AutoDefaultDictionary(in Func<TKey, TValue> onMissingKey, in IEqualityComparer<TKey> comparer) : base(comparer)
 	{
-		this._onMissingKey = onMissingKey ?? throw new ArgumentNullException(nameof(onMissingKey));
+		this._onMissingKey = onMissingKey.ArgumentNotNull();
 		this._defaultValue = default!;
 	}
 
@@ -181,7 +181,7 @@ public sealed class AutoDefaultDictionary<TKey, TValue> : Dictionary<TKey, TValu
 	[Information(UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public AutoDefaultDictionary(TValue defaultValue, int capacity) : base(capacity)
 	{
-		this._defaultValue = defaultValue ?? throw new ArgumentNullException(nameof(defaultValue));
+		this._defaultValue = defaultValue.ArgumentNotNull();
 		this._onMissingKey = _ => defaultValue;
 	}
 
@@ -195,7 +195,7 @@ public sealed class AutoDefaultDictionary<TKey, TValue> : Dictionary<TKey, TValu
 	[Information(UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public AutoDefaultDictionary(in Func<TKey, TValue> onMissingKey, int capacity) : base(capacity)
 	{
-		this._onMissingKey = onMissingKey ?? throw new ArgumentNullException(nameof(onMissingKey));
+		this._onMissingKey = onMissingKey.ArgumentNotNull();
 		this._defaultValue = default!;
 	}
 

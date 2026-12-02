@@ -1,4 +1,4 @@
-# DotNetTips.Spargine.10.Extensions - 2026.10.12.1
+# DotNetTips.Spargine.10.Extensions - 2026.10.12.2
 
 ## DotNetTips.Spargine.Extensions.ArrayExtensions
 
@@ -81,10 +81,10 @@
 
 ### System.Byte[] FastConvertToBytes(T[] array)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Optimize
-* **BenchMarkStatus:** Benchmark
-* **Unit Test Status:** None
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
 * **Description:** FastConvertToBytes
 * **Modified On:** 1/1/0001
 
@@ -591,10 +591,10 @@
 
 ### System.Byte[] FastConvertToBytes()
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Optimize
-* **BenchMarkStatus:** Benchmark
-* **Unit Test Status:** None
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
 * **Description:** FastConvertToBytes
 * **Modified On:** 1/1/0001
 
@@ -727,7 +727,7 @@
 * **BenchMarkStatus:** Not Required
 * **Unit Test Status:** None
 * **Author:** David McCarter
-* **Description:** Original Code from: https://github.com/dotnet/BenchmarkDotNet.
+* **Description:** ToLowerCase
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -788,7 +788,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** IsAsciiControl
+* **Description:** get_IsAsciiControl
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -799,7 +799,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** IsAsciiPunctuation
+* **Description:** get_IsAsciiPunctuation
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -810,7 +810,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** IsAsciiUpper
+* **Description:** get_IsAsciiUpper
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -821,7 +821,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** IsAsciiWhitespace
+* **Description:** get_IsAsciiWhitespace
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -832,7 +832,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** IsHexDigit
+* **Description:** get_IsHexDigit
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -843,7 +843,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** IsNewLine
+* **Description:** get_IsNewLine
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -854,7 +854,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** IsUnicodeDigit
+* **Description:** get_IsUnicodeDigit
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -1415,7 +1415,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** GetLastDayOfWeek
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -1426,7 +1426,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** GetNextDayOfWeek
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -1523,7 +1523,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** Intersects
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -1754,7 +1754,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** ToFriendlyDateString
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -1903,7 +1903,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** AddIfNotExists
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -1995,17 +1995,6 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### System.Collections.Frozen.FrozenDictionary<TKey, TValue> ToFrozenDictionary(System.Collections.Generic.IDictionary<TKey, TValue> list)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToFrozenDictionary
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
 ### System.Collections.Immutable.ImmutableDictionary<TKey, TValue> ToImmutable(System.Collections.Generic.IDictionary<TKey, TValue> collection, System.Collections.Generic.IEqualityComparer<TKey> keyComparer)
 
 * **Status:** Available
@@ -2014,17 +2003,6 @@
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** ToImmutable
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
-### System.Collections.Immutable.ImmutableDictionary<TKey, TValue> ToImmutableDictionary(System.Collections.Generic.IDictionary<TKey, TValue> collection)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToImmutableDictionary
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -2039,17 +2017,6 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### System.Collections.Immutable.ImmutableSortedDictionary<TKey, TValue> ToImmutableSortedDictionary(System.Collections.Generic.IDictionary<TKey, TValue> collection)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** Completed
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToImmutableSortedDictionary
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
 ### System.Func<TKey, TValue> ToLookupWithDefault(System.Collections.Generic.IDictionary<TKey, TValue> collection, TValue defaultValue)
 
 * **Status:** Available
@@ -2057,7 +2024,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code by Simon Painter.
+* **Description:** ToLookupWithDefault
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -2069,28 +2036,6 @@
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** ToReadOnly
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
-### System.Collections.ObjectModel.ReadOnlyDictionary<TKey, TValue> ToReadOnlyCollection(System.Collections.Generic.IDictionary<TKey, TValue> dictionary)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToReadOnlyCollection
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
-### System.Collections.ObjectModel.ReadOnlyDictionary<TKey, TValue> ToReadOnlyDictionary(System.Collections.Generic.IDictionary<TKey, TValue> collection)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** Completed
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToReadOnlyDictionary
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -2114,26 +2059,6 @@
 * **Description:** ToSorted
 * **Modified On:** 1/1/0001
 
-### System.Collections.Generic.SortedDictionary<TKey, TValue> ToSortedDictionary(System.Collections.Generic.IDictionary<TKey, TValue> collection)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToSortedDictionary
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
-### System.Collections.Generic.SortedDictionary<TKey, TValue> ToSortedDictionary(System.Collections.Generic.IDictionary<TKey, TValue> collection, System.Collections.Generic.IComparer<TKey> comparer)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
-* **Unit Test Status:** Completed
-* **Description:** ToSortedDictionary
-* **Modified On:** 1/1/0001
-
 ### TValue TryGetValue(System.Collections.Generic.IDictionary<TKey, TValue> collection, TKey key, System.Func<TKey, TValue> valueFunction)
 
 * **Status:** Available
@@ -2141,7 +2066,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code by Simon Painter.
+* **Description:** TryGetValue
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -2490,7 +2415,7 @@
 * **Optimization Status:** None
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
-* **Description:** Original code by Simon Painter.
+* **Description:** IndexOf
 * **Modified On:** 1/1/0001
 
 ### System.Boolean IsEmpty(System.Collections.Generic.IEnumerable<T> collection)
@@ -2603,17 +2528,6 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### System.Collections.Generic.IEnumerable<T> RemoveDuplicates(System.Collections.Generic.IEnumerable<T> collection)
-
-* **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** RemoveDuplicates
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
 ### System.Collections.Generic.IEnumerable<T> RemoveNulls(System.Collections.Generic.IEnumerable<T> collection)
 
 * **Status:** Available
@@ -2631,7 +2545,7 @@
 * **Optimization Status:** Completed
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
-* **Description:** Original code by Simon Painter.
+* **Description:** ReplaceIf
 * **Modified On:** 1/1/0001
 
 ### System.Boolean StartsWith(System.Collections.Generic.IEnumerable<T> collection, IEnumerable`1& second)
@@ -3012,7 +2926,7 @@
 * **Optimization Status:** None
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
-* **Description:** Original code by Simon Painter.
+* **Description:** IndexOf
 * **Modified On:** 1/1/0001
 
 ### System.Boolean IsEmpty()
@@ -3114,17 +3028,6 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### System.Collections.Generic.IEnumerable<$T0> RemoveDuplicates()
-
-* **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** RemoveDuplicates
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
 ### System.Collections.Generic.IEnumerable<$T0> RemoveNulls()
 
 * **Status:** Available
@@ -3142,7 +3045,7 @@
 * **Optimization Status:** Completed
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
-* **Description:** Original code by Simon Painter.
+* **Description:** ReplaceIf
 * **Modified On:** 1/1/0001
 
 ### System.Boolean StartsWith(IEnumerable`1& second)
@@ -3518,10 +3421,10 @@
 
 ### System.Threading.Tasks.Task<System.String> ReadAllTextSafeAsync(System.IO.FileInfo file, System.String fallback, System.Text.Encoding encoding, System.Threading.CancellationToken cancellationToken)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** Optimize
-* **BenchMarkStatus:** Benchmark
-* **Unit Test Status:** None
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
 * **Description:** ReadAllTextSafeAsync
 * **Modified On:** 1/1/0001
 
@@ -3538,10 +3441,10 @@
 
 ### System.Threading.Tasks.Task WriteAllTextAtomicAsync(System.IO.FileInfo file, System.String content, System.Text.Encoding encoding, System.Threading.CancellationToken cancellationToken)
 
-* **Status:** New
-* **Optimization Status:** None
-* **BenchMarkStatus:** Benchmark
-* **Unit Test Status:** None
+* **Status:** Available
+* **Optimization Status:** Completed
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
 * **Description:** WriteAllTextAtomicAsync
 * **Modified On:** 1/1/0001
 
@@ -3582,17 +3485,6 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### DotNetTips.Spargine.Core.Collections.Generic.Concurrent.ConcurrentHashSet<T> ToConcurrentHashSet(System.Collections.Generic.HashSet<T> collection)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToConcurrentHashSet
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
 ### System.Collections.Immutable.ImmutableHashSet<T> ToImmutable(System.Collections.Generic.HashSet<T> collection, System.Collections.Generic.IEqualityComparer<T> comparer)
 
 * **Status:** Available
@@ -3601,17 +3493,6 @@
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** ToImmutable
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
-### System.Collections.Immutable.ImmutableHashSet<T> ToImmutableHashSet(System.Collections.Generic.HashSet<T> collection)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToImmutableHashSet
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -3651,17 +3532,6 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### DotNetTips.Spargine.Core.Collections.Generic.Concurrent.ConcurrentHashSet<$T0> ToConcurrentHashSet()
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToConcurrentHashSet
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
 ### System.Collections.Immutable.ImmutableHashSet<$T0> ToImmutable(System.Collections.Generic.IEqualityComparer<$T0> comparer)
 
 * **Status:** Available
@@ -3670,17 +3540,6 @@
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** ToImmutable
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
-### System.Collections.Immutable.ImmutableHashSet<$T0> ToImmutableHashSet()
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToImmutableHashSet
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -3722,9 +3581,7 @@
 * **Optimization Status:** None
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** Original code from: https://ardalis.com/keep-tests-short-and-dry-with-extensions
-* **Modified By:** David McCarter
+* **Description:** GetAndDeserializeAsync
 * **Modified On:** 1/1/0001
 
 ### System.Threading.Tasks.Task<T> GetAndDeserializeFromStreamAsync(System.Net.Http.HttpClient client, System.Uri url, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> typeInfo, System.Threading.CancellationToken cancellationToken)
@@ -3849,7 +3706,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code from: https://edi.wang/post/2017/10/16/get-client-ip-aspnet-20
+* **Description:** GetRemoteIPAddress
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4053,7 +3910,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** GetName
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4194,7 +4051,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code from https://github.com/exceptionnotfound/ConditionalLinqQueryEngine
+* **Description:** If
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4205,7 +4062,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code from https://github.com/exceptionnotfound/ConditionalLinqQueryEngine
+* **Description:** If
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4219,7 +4076,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** AddFirst
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4230,7 +4087,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** AddLast
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4307,7 +4164,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** GenerateHashCode
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4518,17 +4375,6 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### DotNetTips.Spargine.Core.Collections.Generic.ObservableList<T> ToObservableList(System.Collections.Generic.List<T> list)
-
-* **Status:** Not Used
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Not Required
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToObservableList
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
 ### System.Collections.Generic.IReadOnlyList<T> ToReadOnly(System.Collections.Generic.List<T> list)
 
 * **Status:** Available
@@ -4537,17 +4383,6 @@
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** ToReadOnly
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
-### System.Collections.Generic.IReadOnlyList<T> ToReadOnlyList(System.Collections.Generic.List<T> list)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
-* **Unit Test Status:** None
-* **Author:** David McCarter
-* **Description:** ToReadOnlyList
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4572,7 +4407,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** AddFirst
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4583,7 +4418,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** AddLast
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4660,7 +4495,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** GenerateHashCode
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4871,17 +4706,6 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### DotNetTips.Spargine.Core.Collections.Generic.ObservableList<$T0> ToObservableList()
-
-* **Status:** Not Used
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Not Required
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToObservableList
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
 ### System.Collections.Generic.IReadOnlyList<$T0> ToReadOnly()
 
 * **Status:** Available
@@ -4890,17 +4714,6 @@
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** ToReadOnly
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
-### System.Collections.Generic.IReadOnlyList<$T0> ToReadOnlyList()
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
-* **Unit Test Status:** None
-* **Author:** David McCarter
-* **Description:** ToReadOnlyList
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -5536,7 +5349,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsNegative
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -5547,7 +5360,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsNegative
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -5558,7 +5371,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsNegative
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -5569,7 +5382,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsNegative
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -5580,7 +5393,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsNegative
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -5591,7 +5404,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsNegative
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -5602,7 +5415,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsNegative
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -6319,7 +6132,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code by: Diego De Vita
+* **Description:** PropertiesToDictionary
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -6757,7 +6570,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code by: Diego De Vita
+* **Description:** PropertiesToDictionary
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -6944,7 +6757,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original Code from: https://github.com/dotnet/BenchmarkDotNet.
+* **Description:** EnsureHighPriority
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -6955,7 +6768,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original Code from: https://github.com/dotnet/BenchmarkDotNet.
+* **Description:** EnsureLowPriority
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -6966,7 +6779,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original Code from: https://github.com/dotnet/BenchmarkDotNet.
+* **Description:** RunProcessAndIgnoreOutput
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -6977,7 +6790,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original Code from: https://github.com/dotnet/BenchmarkDotNet.
+* **Description:** RunProcessAndReadOutput
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -6988,7 +6801,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original Code from: https://github.com/dotnet/BenchmarkDotNet.
+* **Description:** TrySetPriority
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -7270,7 +7083,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** ForceNonBlocking
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -7281,7 +7094,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** TryConnect
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -7401,17 +7214,6 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### System.Collections.Immutable.ImmutableSortedSet<T> ToImmutableSortedSet(System.Collections.Generic.SortedSet<T> collection)
-
-* **Status:** Not Used
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToImmutableSortedSet
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
 *****
 ## DotNetTips.Spargine.Extensions.SortedSetExtensions.<G>$F1C0CBBD0AD4EAFCC53922F46F921833<$T0>
 
@@ -7445,17 +7247,6 @@
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** ToImmutable
-* **Modified By:** David McCarter
-* **Modified On:** 1/1/0001
-
-### System.Collections.Immutable.ImmutableSortedSet<$T0> ToImmutableSortedSet()
-
-* **Status:** Not Used
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
-* **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** ToImmutableSortedSet
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8033,12 +7824,12 @@
 
 ### System.Boolean HasWhitespace(System.String input)
 
-* **Status:** Available
+* **Status:** Not Set
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** HasWhitespace
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8234,7 +8025,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** Split
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8245,7 +8036,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** Split
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8256,7 +8047,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** Split
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8298,7 +8089,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** StartsWithOrdinalIgnoreCase
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8442,7 +8233,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App
+* **Description:** FireAndForget
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8453,7 +8244,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App
+* **Description:** FireAndForget
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8511,7 +8302,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original Code from: https://github.com/dotnet/BenchmarkDotNet.
+* **Description:** TrySetPriority
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8658,7 +8449,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original Code from: https://github.com/dotnet/BenchmarkDotNet.
+* **Description:** GetAttribute
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8669,7 +8460,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original Code from: https://github.com/dotnet/BenchmarkDotNet.
+* **Description:** GetAttribute
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8711,7 +8502,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original Code from: https://github.com/dotnet/BenchmarkDotNet.
+* **Description:** HasAttribute
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8814,7 +8605,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET EF Core source.
+* **Description:** IsStatic
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -9049,16 +8840,4 @@
 * **Modified On:** 1/1/0001
 
 *****
-## DotNetTips.Spargine.Extensions.WebClientExtensions
-
-### T ConvertFrom(System.Net.WebClient client, System.Uri url)
-
-* **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** None
-* **Unit Test Status:** Completed
-* **Description:** ConvertFrom
-* **Modified On:** 1/1/0001
-
-*****
-**Generated by Spargine - dotNetTips.com on 12/1/2026 3:06:55 PM UTC**
+**Generated by Spargine - dotNetTips.com on 12/2/2026 4:10:27 PM UTC**

@@ -3,15 +3,13 @@
 // Author           : David McCarter
 // Created          : 05-04-2025
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 05-12-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="ExceptionExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
-// <summary>
-// Provides extension methods for enhanced exception handling, traversal, logging, and metadata management.
-// </summary>
+// <summary>Provides extension methods for enhanced exception handling, traversal, logging, and metadata management.</summary>
 // ***********************************************************************
 using System.Collections;
 using System.Collections.ObjectModel;
@@ -488,7 +486,7 @@ public static partial class ExceptionExtensions
 		/// Critical exceptions typically indicate severe runtime failures that may not be recoverable.
 		/// This implementation is derived from .NET Core source patterns.
 		/// </remarks>
-		[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+		[Information(nameof(IsCritical), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 		public bool IsCritical()
 		{
 			return exception is null
@@ -509,7 +507,7 @@ public static partial class ExceptionExtensions
 		/// Fatal exceptions represent catastrophic failures from which the application typically cannot recover.
 		/// This implementation is derived from .NET Core source patterns.
 		/// </remarks>
-		[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+		[Information(nameof(IsFatal), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 		public bool IsFatal()
 		{
 			return exception is null ? false : exception is OutOfMemoryException;
@@ -524,7 +522,7 @@ public static partial class ExceptionExtensions
 		/// This method combines security-related exception checking with critical exception detection.
 		/// This implementation is derived from .NET Core source patterns.
 		/// </remarks>
-		[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+		[Information(nameof(IsSecurityOrCritical), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 		public bool IsSecurityOrCritical()
 		{
 			return exception is null ? false : (exception is SecurityException) || exception.IsCritical();

@@ -4,7 +4,7 @@
 // Created          : 07-25-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 08-06-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="TaskHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -40,7 +40,7 @@ public static class TaskHelper
 	/// TaskHelper.RunSync(() =&gt; SomeType.FireAsync("Test Message"));
 	/// </example>
 	[return: NotNull]
-	[Information("Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", "David McCarter", "7/13/2021", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "https://bit.ly/SpargineSep2022")]
+	[Information(nameof(RunSync), "David McCarter", "7/13/2021", CodeCredit = "Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "https://bit.ly/SpargineSep2022")]
 	public static void RunSync([DisallowNull] Func<Task> taskFunction)
 	{
 		_taskFactory.StartNew(taskFunction.ArgumentNotNull(), CancellationToken.None, TaskCreationOptions.None, TaskScheduler.Default).Unwrap().GetAwaiter().GetResult();
@@ -74,7 +74,7 @@ public static class TaskHelper
 	/// var result = TaskHelper.RunSync(() => SomeType.CalculateAsync());
 	/// </example>
 	[return: NotNull]
-	[Information("Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", "David McCarter", "7/13/2021", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "https://bit.ly/SpargineSep2022")]
+	[Information(nameof(RunSync), "David McCarter", "7/13/2021", CodeCredit = "Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "https://bit.ly/SpargineSep2022")]
 	public static TResult RunSync<TResult>([DisallowNull] this Func<Task<TResult>> taskFunction)
 	{
 		taskFunction = taskFunction.ArgumentNotNull();
@@ -137,7 +137,7 @@ public static class TaskHelper
 	/// var result = TaskHelper.RunSync(() => SomeType.CalculateAsync(), cancelToken);
 	/// </example>
 	[return: NotNull]
-	[Information("Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", "David McCarter", "7/13/2021", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "https://bit.ly/SpargineSep2022")]
+	[Information(nameof(RunSync), "David McCarter", "7/13/2021", CodeCredit = "Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "https://bit.ly/SpargineSep2022")]
 	public static TResult RunSync<TResult>([DisallowNull] Func<Task<TResult>> taskFunction, CancellationToken cancellationToken, TaskCreationOptions taskCreation = TaskCreationOptions.None, TaskContinuationOptions taskContinuation = TaskContinuationOptions.None, TaskScheduler? taskScheduler = null)
 	{
 		taskFunction = taskFunction.ArgumentNotNull();
@@ -172,7 +172,7 @@ public static class TaskHelper
 	/// TaskHelper.RunSync(() => SomeType.FireAsync("Test Message"), cancellationToken: cancelToken);
 	/// </example>
 	[return: NotNull]
-	[Information("Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", "David McCarter", "7/13/2021", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "https://bit.ly/SpargineSep2022")]
+	[Information(nameof(RunSync), "David McCarter", "7/13/2021", CodeCredit = "Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "https://bit.ly/SpargineSep2022")]
 	public static void RunSync([DisallowNull] this Func<Task> taskFunction, CancellationToken cancellationToken, TaskCreationOptions taskCreation = TaskCreationOptions.None, TaskContinuationOptions taskContinuation = TaskContinuationOptions.None, TaskScheduler? taskScheduler = null)
 	{
 		taskFunction = taskFunction.ArgumentNotNull();

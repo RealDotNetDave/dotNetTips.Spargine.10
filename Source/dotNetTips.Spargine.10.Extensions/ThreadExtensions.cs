@@ -4,7 +4,7 @@
 // Created          : 09-15-2017
 //
 // Last Modified By : David McCarter
-// Last Modified On : 06-20-2025
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="ThreadExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter - dotNetTips.com
@@ -43,7 +43,7 @@ public static class ThreadExtensions
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="thread"/> is null.</exception>
 	/// <exception cref="ArgumentOutOfRangeException">Thrown if <paramref name="priority"/> is not a defined <see cref="ThreadPriority"/> value.</exception>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("Original Code from: https://github.com/dotnet/BenchmarkDotNet.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(TrySetPriority), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "Original Code from: https://github.com/dotnet/BenchmarkDotNet.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static bool TrySetPriority([DisallowNull] this Thread thread, ThreadPriority priority = ThreadPriority.Normal)
 	{
 		thread.ArgumentNotNull().Priority = priority.ArgumentDefined();

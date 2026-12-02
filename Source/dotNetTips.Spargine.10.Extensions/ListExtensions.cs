@@ -58,22 +58,11 @@ public static class ListExtensions
 	extension<T>([DisallowNull] List<T> list)
 	{
 		/// <summary>
-		/// Inserts the specified <paramref name="item"/> at the beginning of the <see cref="List{T}"/>.
+		/// Adds the first.
 		/// </summary>
-		/// <param name="item">The item to insert at index zero.</param>
-		/// <remarks>
-		/// <para>
-		/// This operation has O(n) time complexity because all existing elements are shifted one position to the right.
-		/// </para>
-		/// <para>
-		/// If the list needs to grow its internal capacity, an additional allocation and copy will occur.
-		/// </para>
-		/// </remarks>
-		/// <exception cref="ArgumentNullException">
-		/// Thrown when <paramref name="item"/> is <c>null</c>.
-		/// </exception>
+		/// <param name="item">The item.</param>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(AddFirst), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public void AddFirst([DisallowNull] T item)
 		{
 			item = item.ArgumentNotNull();
@@ -106,7 +95,7 @@ public static class ListExtensions
 		/// </code>
 		/// </example>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(AddLast), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public void AddLast([DisallowNull] T item)
 		{
 			list = list.ArgumentNotNull();
@@ -231,7 +220,7 @@ public static class ListExtensions
 		/// <returns>A hash code representing the contents of the list.</returns>
 		/// <exception cref="ArgumentNullException">Thrown if the list is null.</exception>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(GenerateHashCode), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public int GenerateHashCode([AllowNull] IEqualityComparer<T>? comparer = null)
 		{
 			list = list.ArgumentNotNull();

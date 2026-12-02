@@ -4,7 +4,7 @@
 // Created          : 06-25-2025
 //
 // Last Modified By : David McCarter
-// Last Modified On : 06-11-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="CharacterExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -52,7 +52,7 @@ public static class CharacterExtensions
 		/// <remarks>
 		/// This property uses <see cref="char.IsDigit(char)"/> and is not limited to ASCII digits (<c>0</c>-<c>9</c>).
 		/// </remarks>
-		[Information("IsUnicodeDigit", author: "David McCarter", createdOn: "6/10/2021", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(get_IsUnicodeDigit), author: "David McCarter", createdOn: "6/10/2021", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public bool IsUnicodeDigit
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -65,7 +65,7 @@ public static class CharacterExtensions
 		/// <value>
 		/// <c>true</c> if the character is an ASCII uppercase letter; otherwise, <c>false</c>.
 		/// </value>
-		[Information("IsAsciiUpper", author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(get_IsAsciiUpper), author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public bool IsAsciiUpper
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -78,7 +78,7 @@ public static class CharacterExtensions
 		/// <value>
 		/// <c>true</c> if the character is a hexadecimal digit; otherwise, <c>false</c>.
 		/// </value>
-		[Information("IsHexDigit", author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(get_IsHexDigit), author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public bool IsHexDigit
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -91,7 +91,7 @@ public static class CharacterExtensions
 		/// <value>
 		/// <c>true</c> if the character is a newline character; otherwise, <c>false</c>.
 		/// </value>
-		[Information("IsNewLine", author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(get_IsNewLine), author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public bool IsNewLine
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -104,7 +104,7 @@ public static class CharacterExtensions
 		/// <value>
 		/// <c>true</c> if the character is an ASCII punctuation character; otherwise, <c>false</c>.
 		/// </value>
-		[Information("IsAsciiPunctuation", author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(get_IsAsciiPunctuation), author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public bool IsAsciiPunctuation
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -117,7 +117,7 @@ public static class CharacterExtensions
 		/// <value>
 		/// <c>true</c> if the character is an ASCII control character; otherwise, <c>false</c>.
 		/// </value>
-		[Information("IsAsciiControl", author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(get_IsAsciiControl), author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public bool IsAsciiControl
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -131,7 +131,7 @@ public static class CharacterExtensions
 		/// The uppercase equivalent of the character if it is a lowercase ASCII letter; otherwise, the original character.
 		/// </value>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information("ToAsciiUpper", author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(ToAsciiUpper), author: "David McCarter", createdOn: "2/16/2026", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public char ToAsciiUpper()
 		{
 			return character is >= 'a' and <= 'z' ? (char)(character - 32) : character;
@@ -168,7 +168,7 @@ public static class CharacterExtensions
 		/// <remarks>
 		/// This property checks if the character is a whitespace character using <see cref="char.IsWhiteSpace(char)"/>.
 		/// </remarks>
-		[Information("IsAsciiWhitespace", author: "David McCarter", createdOn: "6/10/2021", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(get_IsAsciiWhitespace), author: "David McCarter", createdOn: "6/10/2021", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public bool IsAsciiWhitespace
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]

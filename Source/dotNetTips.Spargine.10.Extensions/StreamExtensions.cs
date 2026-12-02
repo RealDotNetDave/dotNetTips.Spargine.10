@@ -4,7 +4,7 @@
 // Created          : 07-22-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-19-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="StreamExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -24,7 +24,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// <summary>
 /// Provides extension methods for <c>Stream</c> covering pooled async I/O and flush-and-close operations.
 /// </summary>
-[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", Status = Status.NeedsDocumentation, Documentation = "")]
+[Information("Extension methods for Stream.", author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", Status = Status.NeedsDocumentation, Documentation = "")]
 public static class StreamExtensions
 {
 	private const int DefaultCopyBufferSize = 81920;

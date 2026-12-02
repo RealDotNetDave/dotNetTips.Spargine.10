@@ -4,7 +4,7 @@
 // Created          : 01-03-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-26-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="Address.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -454,7 +454,7 @@ public sealed class Address : IAddress<Address>
 	/// Thrown if <paramref name="address"/> is null.
 	/// </exception>
 	[return: NotNull]
-	[Information(nameof(Address) + "", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(Address) + " Operator", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static implicit operator Address(in ValueTypes.Address address)
 	{
 		return ToAddress(address);
@@ -469,7 +469,7 @@ public sealed class Address : IAddress<Address>
 	/// Thrown if <paramref name="address"/> is null.
 	/// </exception>
 	[return: NotNull]
-	[Information("op_Implicit", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(Address) + " Operator", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static implicit operator Address(in AddressRecord address)
 	{
 		return ToAddress(address);

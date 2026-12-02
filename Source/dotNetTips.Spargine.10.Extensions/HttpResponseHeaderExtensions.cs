@@ -4,7 +4,7 @@
 // Created          : 07-17-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-17-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="HttpResponseHeaderExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -145,7 +145,7 @@ public static class HttpResponseHeaderExtensions
 	/// <exception cref="ArgumentOutOfRangeException">Thrown if <paramref name="header"/> is not a defined enum value.</exception>
 	[Pure]
 	[return: NotNull]
-	[Information("From .NET Core source.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(GetName), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static string GetName([DisallowNull] this HttpResponseHeader header)
 	{
 		header = header.ArgumentDefined();

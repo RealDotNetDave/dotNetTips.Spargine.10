@@ -1,4 +1,4 @@
-# DotNetTips.Spargine.10.Core - 2026.10.12.1
+# DotNetTips.Spargine.10.Core - 2026.10.12.2
 
 ## DotNetTips.Spargine.Core.ApiLibraries
 
@@ -470,8 +470,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code by GÉRALD BARRÉ
-* **Documentation:** https://bit.ly/SpargineAug2024
+* **Description:** IsDotNetAssembly
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -1039,7 +1038,7 @@
 * **Modified By:** UNKNOWN
 * **Modified On:** 1/1/0001
 
-### DotNetTips.Spargine.Core.Collections.Generic.AutoDefaultDictionary<TKey, TValue> (Func`2& onMissingKey)
+### DotNetTips.Spargine.Core.Collections.Generic.AutoDefaultDictionary<TKey, TValue> (System.Func<TKey, TValue> onMissingKey)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -2896,10 +2895,10 @@
 
 ### System.Boolean IsValid(System.Object value)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
-* **Unit Test Status:** None
+* **Unit Test Status:** Completed
 * **Description:** IsValid
 * **Modified On:** 1/1/0001
 
@@ -2908,10 +2907,10 @@
 
 ### System.Boolean IsValid(System.Object value)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
-* **Unit Test Status:** None
+* **Unit Test Status:** Completed
 * **Description:** IsValid
 * **Modified On:** 1/1/0001
 
@@ -4029,7 +4028,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsCritical
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4040,7 +4039,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsFatal
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4060,7 +4059,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsSecurityOrCritical
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4195,7 +4194,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsCritical
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4206,7 +4205,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsFatal
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4217,7 +4216,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** IsSecurityOrCritical
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -4323,7 +4322,7 @@
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
-* **Description:** Optimized ThrowArgumentException method for better performance and clarity.
+* **Description:** ThrowArgumentException
 * **Modified On:** 1/1/0001
 
 ### System.Void ThrowArgumentException(System.String message, System.Exception innerException)
@@ -4332,7 +4331,7 @@
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
-* **Description:** Optimized ThrowArgumentException method for better performance and clarity.
+* **Description:** ThrowArgumentException
 * **Modified On:** 1/1/0001
 
 ### System.Void ThrowArgumentInvalidException(System.String message, System.String paramName)
@@ -4503,7 +4502,7 @@
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
-* **Description:** From .NET Core source.
+* **Description:** ThrowInvalidOperationException
 * **Modified On:** 1/1/0001
 
 ### System.Void ThrowInvalidOperationException(System.String message, System.Exception innerException)
@@ -4512,7 +4511,7 @@
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
-* **Description:** From .NET Core source.
+* **Description:** ThrowInvalidOperationException
 * **Modified On:** 1/1/0001
 
 ### System.Void ThrowInvalidValueException(System.String message, TValue value)
@@ -4894,7 +4893,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code by: Diego De Vita
+* **Description:** PropertiesToDictionary
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -5712,10 +5711,10 @@
 
 ### System.Boolean HasPhoneNumberFormat(System.String value)
 
-* **Status:** New
+* **Status:** Available
 * **Optimization Status:** None
-* **BenchMarkStatus:** Benchmark
-* **Unit Test Status:** None
+* **BenchMarkStatus:** Completed
+* **Unit Test Status:** Completed
 * **Description:** HasPhoneNumberFormat
 * **Modified On:** 1/1/0001
 
@@ -6572,7 +6571,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App
+* **Description:** RunSync
 * **Documentation:** https://bit.ly/SpargineSep2022
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
@@ -6595,7 +6594,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App
+* **Description:** RunSync
 * **Documentation:** https://bit.ly/SpargineSep2022
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
@@ -6618,7 +6617,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App
+* **Description:** RunSync
 * **Documentation:** https://bit.ly/SpargineSep2022
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
@@ -6630,7 +6629,7 @@
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App
+* **Description:** RunSync
 * **Documentation:** https://bit.ly/SpargineSep2022
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
@@ -7092,7 +7091,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** Original Code .NET Core source.
+* **Description:** GetAllDeclaredMethods
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -8239,7 +8238,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Optimize
-* **BenchMarkStatus:** Benchmark
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Description:** CheckIsNotNullOrWhiteSpace
 * **Modified On:** 1/1/0001
@@ -8364,4 +8363,4 @@
 * **Modified On:** 1/1/0001
 
 *****
-**Generated by Spargine - dotNetTips.com on 12/1/2026 3:06:42 PM UTC**
+**Generated by Spargine - dotNetTips.com on 12/2/2026 4:10:27 PM UTC**

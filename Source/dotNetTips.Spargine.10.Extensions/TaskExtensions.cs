@@ -4,7 +4,7 @@
 // Created          : 11-25-2019
 //
 // Last Modified By : David McCarter
-// Last Modified On : 10-03-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="TaskExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -51,7 +51,7 @@ public static class TaskExtensions
 	/// PerformLongRunningWorkAsync().FireAndForget();
 	/// </example>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", "David McCarter", "7/13/2021", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(FireAndForget), "David McCarter", "7/13/2021", CodeCredit = "Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static void FireAndForget([DisallowNull] this Task task)
 	{
 		_ = task.ArgumentNotNull().ContinueWith(tsk => tsk.Exception, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
@@ -69,7 +69,7 @@ public static class TaskExtensions
 	/// SomeType.FireAsync("Test Message").FireAndForget(exAction);
 	/// </example>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", "David McCarter", "7/13/2021", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(FireAndForget), "David McCarter", "7/13/2021", CodeCredit = "Original code from: https://weblog.west-wind.com/posts/2021/Jul/07/Thoughts-on-AsyncAwait-Conversion-in-a-Desktop-App", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static void FireAndForget([DisallowNull] this Task task, [DisallowNull] Action<Exception> action)
 	{
 		task = task.ArgumentNotNull();

@@ -4,7 +4,7 @@
 // Created          : 05-01-2025
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-26-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="Person.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -53,7 +53,7 @@ namespace DotNetTips.Spargine.Tester.Models.RefTypes;
 [DebuggerDisplay("{Email}")]
 [Serializable]
 [XmlRoot(ElementName = "Person", Namespace = "http://DotNetTips.Spargine.Tester.Models.Ref")]
-[Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineTester")]
+[Information("Person-Reference Type", Status = Status.Available, Documentation = "https://bit.ly/SpargineTester")]
 public sealed class Person : IPerson<Person, Address>
 {
 	[JsonIgnore, NonSerialized] private Collection<Address> _addresses = [];
@@ -410,7 +410,7 @@ public sealed class Person : IPerson<Person, Address>
 	/// <param name="person">The value type person to convert.</param>
 	/// <returns>A new <see cref="Person"/> instance.</returns>
 	[return: NotNull]
-	[Information(nameof(Person), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(Person) + " Operator", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static implicit operator Person(in ValueTypes.Person person)
 	{
 		return ToPerson(person);
@@ -422,7 +422,7 @@ public sealed class Person : IPerson<Person, Address>
 	/// <param name="person">The person record to convert.</param>
 	/// <returns>A new <see cref="Person"/> instance.</returns>
 	[return: NotNull]
-	[Information(nameof(Address), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(Address) + " Operator", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static implicit operator Person(in PersonRecord person)
 	{
 		return ToPerson(person);

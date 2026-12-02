@@ -4,7 +4,7 @@
 // Created          : 01-03-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-26-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="PersonRecord.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -379,7 +379,7 @@ public sealed record PersonRecord : IPerson<PersonRecord, AddressRecord>
 	/// Thrown if <paramref name="person"/> is null.
 	/// </exception>
 	[return: NotNull]
-	[Information("op_Implicit", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(PersonRecord) + " Operator", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static implicit operator PersonRecord(in Person person)
 	{
 		return ToPersonRecord(person);
@@ -394,7 +394,7 @@ public sealed record PersonRecord : IPerson<PersonRecord, AddressRecord>
 	/// Thrown if <paramref name="person"/> is null.
 	/// </exception>
 	[return: NotNull]
-	[Information("op_Implicit", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(PersonRecord) + " Operator", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static implicit operator PersonRecord(in ValueTypes.Person person)
 	{
 		return ToPersonRecord(person);

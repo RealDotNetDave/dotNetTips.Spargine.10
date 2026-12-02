@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 07-15-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 05-21-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="ProcessExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -48,7 +48,7 @@ public static class ProcessExtensions
 	/// <param name="logger">Optional logger used to record any failure.</param>
 	/// <exception cref="ArgumentNullException">Thrown when <paramref name="process"/> is <c>null</c>.</exception>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("Original Code from: https://github.com/dotnet/BenchmarkDotNet.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(EnsureHighPriority), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "Original Code from: https://github.com/dotnet/BenchmarkDotNet.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static void EnsureHighPriority([DisallowNull] this Process process, [AllowNull] ILogger logger)
 	{
 		process = process.ArgumentNotNull();
@@ -74,7 +74,7 @@ public static class ProcessExtensions
 	/// <param name="logger">Optional logger used to record any failure.</param>
 	/// <exception cref="ArgumentNullException">Thrown when <paramref name="process"/> is <c>null</c>.</exception>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("Original Code from: https://github.com/dotnet/BenchmarkDotNet.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(EnsureLowPriority), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "Original Code from: https://github.com/dotnet/BenchmarkDotNet.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static void EnsureLowPriority([DisallowNull] this Process process, [AllowNull] ILogger logger)
 	{
 		process = process.ArgumentNotNull();
@@ -102,7 +102,7 @@ public static class ProcessExtensions
 	/// <returns>The exit code returned by the process.</returns>
 	/// <exception cref="ArgumentNullException">Thrown when <paramref name="fileName"/> or <paramref name="arguments"/> is <c>null</c>.</exception>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("Original Code from: https://github.com/dotnet/BenchmarkDotNet.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(RunProcessAndIgnoreOutput), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "Original Code from: https://github.com/dotnet/BenchmarkDotNet.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static int RunProcessAndIgnoreOutput([DisallowNull] this string fileName, [DisallowNull] string arguments, in TimeSpan timeout)
 	{
 		fileName = fileName.ArgumentNotNullOrEmpty();
@@ -141,7 +141,7 @@ public static class ProcessExtensions
 	/// </returns>
 	/// <exception cref="ArgumentNullException">Thrown when <paramref name="fileName"/> or <paramref name="arguments"/> is <c>null</c>.</exception>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("Original Code from: https://github.com/dotnet/BenchmarkDotNet.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(RunProcessAndReadOutput), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "Original Code from: https://github.com/dotnet/BenchmarkDotNet.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static (int exitCode, string output) RunProcessAndReadOutput([DisallowNull] this string fileName, [DisallowNull] string arguments, in TimeSpan timeout)
 	{
 		fileName = fileName.ArgumentNotNullOrEmpty();
@@ -180,7 +180,7 @@ public static class ProcessExtensions
 	/// <exception cref="ArgumentNullException">Thrown when <paramref name="process"/> is <c>null</c>.</exception>
 	/// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="priority"/> is not a defined enum value.</exception>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information("Original Code from: https://github.com/dotnet/BenchmarkDotNet.", author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(TrySetPriority), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "Original Code from: https://github.com/dotnet/BenchmarkDotNet.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static bool TrySetPriority([DisallowNull] this Process process, ProcessPriorityClass priority, [AllowNull] ILogger logger)
 	{
 		if (process is null)

@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 02-10-2021
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 04-28-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="InternalMethods.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -38,7 +38,7 @@ internal static class InternalMethods
 	[return: NotNull]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[RequiresUnreferencedCode("Uses reflection to enumerate object properties and read property values. Properties may be removed in trimmed apps.")]
-	[Information("Original code by: Diego De Vita", author: "David McCarter", createdOn: "11/19/2020", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, Status = Status.Available)]
+	[Information(nameof(PropertiesToDictionary), author: "David McCarter", createdOn: "11/19/2020", CodeCredit = "Original code by: Diego De Vita", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, Status = Status.Available)]
 	public static ReadOnlyDictionary<string, string> PropertiesToDictionary(this object obj, string memberName = ControlChars.EmptyString,
 	bool ignoreNulls = true)
 	{

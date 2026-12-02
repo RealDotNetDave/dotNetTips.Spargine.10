@@ -4,7 +4,7 @@
 // Created          : 01-12-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 10-02-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="DistinctBlockingCollection.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -43,7 +43,7 @@ public sealed class DistinctBlockingCollection<T> : BlockingCollection<T>, IClon
 	/// <summary>
 	/// Initializes a new instance of the <see cref="DistinctBlockingCollection{T}" /> class.
 	/// </summary>
-	[Information("DistinctBlockingCollection", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(DistinctBlockingCollection<>), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public DistinctBlockingCollection()
 	{ }
 
@@ -51,7 +51,7 @@ public sealed class DistinctBlockingCollection<T> : BlockingCollection<T>, IClon
 	/// Initializes a new instance of the <see cref="DistinctBlockingCollection{T}" /> class.
 	/// </summary>
 	/// <param name="boundedCapacity">The bounded size of the collection.</param>
-	[Information("DistinctBlockingCollection", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(DistinctBlockingCollection<>), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public DistinctBlockingCollection(in int boundedCapacity) : base(boundedCapacity)
 	{ }
 
@@ -59,7 +59,7 @@ public sealed class DistinctBlockingCollection<T> : BlockingCollection<T>, IClon
 	/// Initializes a new instance of the <see cref="DistinctBlockingCollection{T}" /> class.
 	/// </summary>
 	/// <param name="collection">The collection.</param>
-	[Information("DistinctBlockingCollection", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(DistinctBlockingCollection<>), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public DistinctBlockingCollection(in IEnumerable<T> collection)
 	{
 		if (collection?.FastLongCount() > 0)

@@ -4,7 +4,7 @@
 // Created          : 05-01-2025
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 04-30-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="AutoDefaultDictionaryTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -13,10 +13,9 @@
 // ***********************************************************************
 
 using System;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core.Collections.Generic;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -24,7 +23,7 @@ namespace DotNetTips.Spargine.Core.Tests.Collections.Generic;
 
 [ExcludeFromCodeCoverage]
 [TestClass]
-public class AutoDefaultDictionaryTests
+public sealed class AutoDefaultDictionaryTests
 {
 	[TestMethod]
 	public void AddOrUpdate_KeyDoesNotExist_ShouldAddNewValue()
@@ -125,6 +124,27 @@ public class AutoDefaultDictionaryTests
 	}
 
 	[TestMethod]
+	public void ConstructorWithCapacity_NegativeCapacity_ShouldThrowArgumentOutOfRangeException()
+	{
+		// Arrange & Act & Assert
+		_ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new AutoDefaultDictionary<int, string>("default", -1));
+	}
+
+	[TestMethod]
+	public void ConstructorWithFactoryAndCapacity_NegativeCapacity_ShouldThrowArgumentOutOfRangeException()
+	{
+		// Arrange & Act & Assert
+		_ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new AutoDefaultDictionary<int, string>((Func<int, string>)(key => key.ToString()), -1));
+	}
+
+	[TestMethod]
+	public void ConstructorWithDictionary_NullDictionaryAndDefaultValue_ShouldThrowArgumentNullException()
+	{
+		// Arrange & Act & Assert
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => new AutoDefaultDictionary<int, string>((IDictionary<int, string>)null!, "default"));
+	}
+
+	[TestMethod]
 	public void ConstructorWithCapacity_ShouldInitializeWithDefaultValue()
 	{
 		// Arrange
@@ -168,13 +188,6 @@ public class AutoDefaultDictionaryTests
 		// Assert - case-insensitive comparer means "key" and "Key" are the same key
 		Assert.AreEqual("value1", value);
 		Assert.HasCount(1, dictionary);
-	}
-
-	[TestMethod]
-	public void ConstructorWithDefaultValue_NullDefaultValue_ShouldThrowArgumentNullException()
-	{
-		// Act & Assert
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => new AutoDefaultDictionary<int, string>(null!));
 	}
 
 	[TestMethod]
@@ -377,6 +390,16 @@ public class AutoDefaultDictionaryTests
 	}
 
 	[TestMethod]
+	public void ConstructorWithKeyValuePairsAndDefaultValue_NullDefaultValue_ShouldThrowArgumentNullException()
+	{
+		// Arrange
+		var keyValuePairs = new List<KeyValuePair<int, string>> { new KeyValuePair<int, string>(1, "one") };
+
+		// Act & Assert
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => new AutoDefaultDictionary<int, string>(keyValuePairs, (string)null!));
+	}
+
+	[TestMethod]
 	public void ConstructorWithKeyValuePairsAndDefaultValue_NullKeyValuePairs_ShouldThrowArgumentNullException()
 	{
 		// Act & Assert
@@ -393,16 +416,6 @@ public class AutoDefaultDictionaryTests
 		// Act & Assert
 		var ex = Assert.ThrowsExactly<ArgumentNullException>(() => new AutoDefaultDictionary<int, string>((IEnumerable<KeyValuePair<int, string>>)null!, onMissingKey));
 		StringAssert.StartsWith(ex.ParamName, "keyValuePairs");
-	}
-
-	[TestMethod]
-	public void ConstructorWithKeyValuePairsAndDefaultValue_NullDefaultValue_ShouldThrowArgumentNullException()
-	{
-		// Arrange
-		var keyValuePairs = new List<KeyValuePair<int, string>> { new KeyValuePair<int, string>(1, "one") };
-
-		// Act & Assert
-		_ = Assert.ThrowsExactly<ArgumentNullException>(() => new AutoDefaultDictionary<int, string>(keyValuePairs, (string)null!));
 	}
 
 	[TestMethod]

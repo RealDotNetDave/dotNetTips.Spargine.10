@@ -1,4 +1,4 @@
-# DotNetTips.Spargine.10 - 2026.10.12.1
+# DotNetTips.Spargine.10 - 2026.10.12.2
 
 ## DotNetTips.Spargine.Extensions.RegistryExtensions
 
@@ -414,9 +414,7 @@
 * **Optimization Status:** None
 * **BenchMarkStatus:** None
 * **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** From .NET Core source.
-* **Modified By:** David McCarter
+* **Description:** InvalidFileNameChars
 * **Modified On:** 1/1/0001
 
 ### System.ValueTuple<System.Boolean, System.Boolean> IsFileOrFolder(System.String path)
@@ -525,7 +523,7 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### System.Int32 CopyFilesWithOriginalPath(System.Collections.Generic.IEnumerable`1[[System.IO.FileInfo, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& files, System.IO.DirectoryInfo destination, System.Threading.CancellationToken cancellationToken)
+### System.Int32 CopyFilesWithOriginalPath(System.Collections.Generic.IEnumerable`1[[System.IO.FileInfo, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& files, System.IO.DirectoryInfo destination, System.Threading.CancellationToken cancellationToken)
 
 * **Status:** Available
 * **Optimization Status:** Completed
@@ -567,7 +565,7 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### System.Int32 MoveFilesWithOriginalPath(System.Collections.Generic.IEnumerable`1[[System.IO.FileInfo, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& files, System.IO.DirectoryInfo destination, System.Boolean& overwrite, System.Threading.CancellationToken cancellationToken)
+### System.Int32 MoveFilesWithOriginalPath(System.Collections.Generic.IEnumerable`1[[System.IO.FileInfo, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& files, System.IO.DirectoryInfo destination, System.Boolean& overwrite, System.Threading.CancellationToken cancellationToken)
 
 * **Status:** Available
 * **Optimization Status:** Completed
@@ -643,7 +641,7 @@
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** EnsureTrailingSlash
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -653,9 +651,7 @@
 * **Optimization Status:** Completed
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** From .NET Core source.
-* **Modified By:** David McCarter
+* **Description:** HasInvalidFilterChars
 * **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<System.Char> InvalidFilterChars()
@@ -665,7 +661,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** InvalidFilterChars
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -676,7 +672,7 @@
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
-* **Description:** From .NET Core source.
+* **Description:** InvalidPathNameChars
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
@@ -697,9 +693,7 @@
 * **Optimization Status:** Completed
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** From .NET Core source.
-* **Modified By:** David McCarter
+* **Description:** PathHasInvalidChars
 * **Modified On:** 1/1/0001
 
 ### System.Collections.ObjectModel.ReadOnlyCollection<System.Char> PathSeparators { get; set; }
@@ -708,9 +702,7 @@
 * **Optimization Status:** Not Required
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** From .NET Core source.
-* **Modified By:** David McCarter
+* **Description:** PathSeparators
 * **Modified On:** 1/1/0001
 
 *****
@@ -791,29 +783,8 @@
 * **Description:** CreateOptimizedHttpClient
 * **Modified On:** 1/1/0001
 
-### System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> GetHttpResponseAsync(System.Uri url, System.Threading.CancellationToken cancellationToken)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** Not Required
-* **Unit Test Status:** Completed
-* **Description:** GetHttpResponseAsync
-* **Modified On:** 1/1/0001
-
-### System.Threading.Tasks.Task<System.IO.Stream> GetStreamAsync(System.Uri url, System.Threading.CancellationToken cancellationToken)
-
-* **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** Not Required
-* **Unit Test Status:** Completed
-* **Description:** GetHttpResponseAsync
-* **Modified On:** 1/1/0001
-
 *****
 ## DotNetTips.Spargine.Net.Http.HttpClientOptions
-
-*****
-## DotNetTips.Spargine.Net.Sockets.SocketsHelper
 
 *****
 ## DotNetTips.Spargine.ServiceHelper
@@ -891,7 +862,7 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### System.Void StartServices(System.Collections.Generic.IEnumerable`1[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& requests, Microsoft.Extensions.Logging.ILogger logger)
+### System.Void StartServices(System.Collections.Generic.IEnumerable`1[[System.String, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]& requests, Microsoft.Extensions.Logging.ILogger logger)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -902,7 +873,7 @@
 * **Modified By:** David McCarter
 * **Modified On:** 1/1/0001
 
-### System.Void StartStopServices(System.Collections.Generic.IEnumerable`1[[DotNetTips.Spargine.ServiceAction, DotNetTips.Spargine.10, Version=2026.10.12.1, Culture=neutral, PublicKeyToken=null]]& requests, Microsoft.Extensions.Logging.ILogger logger)
+### System.Void StartStopServices(System.Collections.Generic.IEnumerable`1[[DotNetTips.Spargine.ServiceAction, DotNetTips.Spargine.10, Version=2026.10.12.2, Culture=neutral, PublicKeyToken=null]]& requests, Microsoft.Extensions.Logging.ILogger logger)
 
 * **Status:** Available
 * **Optimization Status:** None
@@ -936,4 +907,4 @@
 * **Modified On:** 1/1/0001
 
 *****
-**Generated by Spargine - dotNetTips.com on 12/1/2026 3:06:55 PM UTC**
+**Generated by Spargine - dotNetTips.com on 12/2/2026 4:10:27 PM UTC**

@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 09-28-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 07-09-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="ExceptionThrower.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -57,7 +57,7 @@ public static partial class ExceptionThrower
 	[DoesNotReturn]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[ExcludeFromCodeCoverage(Justification = "Not needed for this pass-through method.")]
-	[Information("Optimized ThrowArgumentException method for better performance and clarity.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(ThrowArgumentException), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static void ThrowArgumentException([AllowNull] string message, [DisallowNull] string paramName)
 	{
 		throw new ArgumentException(message ?? Resources.ErrorInvalidArgument, paramName);
@@ -73,7 +73,7 @@ public static partial class ExceptionThrower
 	[DoesNotReturn]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[ExcludeFromCodeCoverage(Justification = "Not needed for this pass-through method.")]
-	[Information("Optimized ThrowArgumentException method for better performance and clarity.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(ThrowArgumentException), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static void ThrowArgumentException([AllowNull] string message, [AllowNull] Exception innerException)
 	{
 		throw new ArgumentException(message ?? Resources.ErrorInvalidArgument, innerException);
@@ -353,7 +353,7 @@ public static partial class ExceptionThrower
 	[DoesNotReturn]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[ExcludeFromCodeCoverage(Justification = "Not needed for this pass-through method.")]
-	[Information("From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(ThrowInvalidOperationException), CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static void ThrowInvalidOperationException([AllowNull] string message)
 	{
 		throw new InvalidOperationException(message ?? Resources.ErrorInvalidOperation);
@@ -367,7 +367,7 @@ public static partial class ExceptionThrower
 	[DoesNotReturn]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[ExcludeFromCodeCoverage(Justification = "Not needed for this pass-through method.")]
-	[Information("From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
+	[Information(nameof(ThrowInvalidOperationException), CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public static void ThrowInvalidOperationException([AllowNull] string message, [AllowNull] Exception innerException)
 	{
 		throw new InvalidOperationException(message ?? Resources.ErrorInvalidOperation);

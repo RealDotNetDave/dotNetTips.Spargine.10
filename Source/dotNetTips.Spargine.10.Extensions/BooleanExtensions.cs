@@ -4,7 +4,7 @@
 // Created          : 07-15-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 09-28-2026
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="BooleanExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -44,7 +44,7 @@ public static class BooleanExtensions
 	/// <returns>A <see cref="string"/> containing "true" or "false" in lowercase.</returns>
 	[Pure]
 	[return: NotNull]
-	[Information("Original Code from: https://github.com/dotnet/BenchmarkDotNet.", author: "David McCarter", createdOn: "7/15/2020", BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
+	[Information(nameof(ToLowerCase), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "Original Code from: https://github.com/dotnet/BenchmarkDotNet.", BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	public static string ToLowerCase(this bool value)
 	{
 		return value ? Resources.TrueLowerCase : Resources.FalseLowerCase;
