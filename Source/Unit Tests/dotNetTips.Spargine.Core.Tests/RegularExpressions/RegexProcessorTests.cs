@@ -13,6 +13,7 @@
 // ***********************************************************************
 using System;
 using System.Diagnostics.CodeAnalysis;
+using System.Text.RegularExpressions;
 
 using DotNetTips.Spargine.Core.RegularExpressions;
 using DotNetTips.Spargine.Extensions;
@@ -186,6 +187,107 @@ public class RegexProcessorTests
 
 		// Assert
 		Assert.AreEqual("1.2.3", result);
+	}
+
+	[TestMethod]
+	public void GetCustomRegex_ConcurrentCalls_ReturnSameInstance()
+	{
+		// Arrange
+		var pattern = string.Concat("^", Guid.NewGuid().ToString("N"), "$");
+		var regexes = new Regex[8];
+
+		// Act
+		Parallel.For(0, regexes.Length, index => regexes[index] = RegexProcessor.GetCustomRegex(pattern));
+
+		// Assert
+		for (var regexIndex = 1; regexIndex < regexes.Length; regexIndex++)
+		{
+			Assert.AreSame(regexes[0], regexes[regexIndex]);
+		}
+	}
+
+	[TestMethod]
+	public void GetCustomRegex_CustomMatchTimeout_UsesSpecifiedTimeout()
+	{
+		// Arrange
+		var matchTimeout = TimeSpan.FromSeconds(4);
+		var pattern = string.Concat("^", Guid.NewGuid().ToString("N"), "$");
+
+		// Act
+		var regex = RegexProcessor.GetCustomRegex(pattern, matchTimeout: matchTimeout);
+
+		// Assert
+		Assert.AreEqual(matchTimeout, regex.MatchTimeout);
+	}
+
+	[TestMethod]
+	public void GetCustomRegex_DifferentOptions_ReturnsDistinctInstances()
+	{
+		// Arrange
+		const string pattern = "^spargine$";
+
+		// Act
+		var caseSensitiveRegex = RegexProcessor.GetCustomRegex(pattern);
+		var caseInsensitiveRegex = RegexProcessor.GetCustomRegex(pattern, RegexOptions.IgnoreCase);
+
+		// Assert
+		Assert.AreNotSame(caseSensitiveRegex, caseInsensitiveRegex);
+		Assert.IsFalse(caseSensitiveRegex.IsMatch("SPARGINE"));
+		Assert.IsTrue(caseInsensitiveRegex.IsMatch("SPARGINE"));
+	}
+
+	[TestMethod]
+	public void GetCustomRegex_ExpiredEntry_CreatesNewInstance()
+	{
+		// Arrange
+		var pattern = string.Concat("^", Guid.NewGuid().ToString("N"), "$");
+		var cacheTimeout = TimeSpan.FromMilliseconds(1);
+		var firstRegex = RegexProcessor.GetCustomRegex(pattern, cacheTimeout: cacheTimeout);
+		Thread.Sleep(TimeSpan.FromMilliseconds(50));
+
+		// Act
+		var secondRegex = RegexProcessor.GetCustomRegex(pattern, cacheTimeout: cacheTimeout);
+
+		// Assert
+		Assert.AreNotSame(firstRegex, secondRegex);
+	}
+
+	[TestMethod]
+	public void GetCustomRegex_InvalidMatchTimeout_ThrowsArgumentOutOfRangeException()
+	{
+		Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => RegexProcessor.GetCustomRegex("pattern", matchTimeout: TimeSpan.Zero));
+	}
+
+	[TestMethod]
+	public void GetCustomRegex_InvalidPattern_ThrowsArgumentException()
+	{
+		Assert.Throws<ArgumentException>(() => RegexProcessor.GetCustomRegex("["));
+	}
+
+	[TestMethod]
+	public void GetCustomRegex_NonPositiveCacheTimeout_ThrowsArgumentOutOfRangeException()
+	{
+		Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => RegexProcessor.GetCustomRegex("pattern", cacheTimeout: TimeSpan.Zero));
+	}
+
+	[TestMethod]
+	public void GetCustomRegex_NullPattern_ThrowsArgumentNullException()
+	{
+		Assert.ThrowsExactly<ArgumentNullException>(() => RegexProcessor.GetCustomRegex(null!));
+	}
+
+	[TestMethod]
+	public void GetCustomRegex_SameCacheKey_ReturnsSameInstance()
+	{
+		// Arrange
+		var pattern = string.Concat("^", Guid.NewGuid().ToString("N"), "$");
+
+		// Act
+		var firstRegex = RegexProcessor.GetCustomRegex(pattern);
+		var secondRegex = RegexProcessor.GetCustomRegex(pattern);
+
+		// Assert
+		Assert.AreSame(firstRegex, secondRegex);
 	}
 
 	[TestMethod]

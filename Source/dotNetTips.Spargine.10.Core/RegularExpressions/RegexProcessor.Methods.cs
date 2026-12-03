@@ -3,7 +3,7 @@
 // Author           : David McCarter
 // Created          : 03-16-2023
 //
-// Last Modified By : Copilot Agent
+// Last Modified By : David McCarter
 // Last Modified On : 12-03-2026
 // ***********************************************************************
 // <copyright file="RegexProcessor.Methods.cs" company="dotNetTips.com - McCarter Consulting">
@@ -16,8 +16,13 @@
 // </summary>
 // ***********************************************************************
 
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
+
+using DotNetTips.Spargine.Core.Cache;
+
+using Microsoft.Extensions.Caching.Memory;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -26,7 +31,10 @@ namespace DotNetTips.Spargine.Core.RegularExpressions;
 [Information("RegexProcessor.Methods", Documentation = "https://bit.ly/SpargineRegexProcessor", Status = Status.UpdateDocumentation)]
 public static partial class RegexProcessor
 {
-	//TODO: ADD CUSTOM CASHED REGEXES
+	private const string CustomRegexCacheKeyPrefix = "RegexProcessor.CustomRegex|";
+	private static readonly Lock _customRegexCacheLock = new();
+	private static readonly TimeSpan _defaultCustomRegexCacheTimeout = TimeSpan.FromMinutes(5);
+	private static readonly TimeSpan _defaultCustomRegexMatchTimeout = TimeSpan.FromSeconds(2);
 
 	/// <summary>
 	/// Determines whether the input begins with a recognizable first and last name pattern.
@@ -69,6 +77,69 @@ public static partial class RegexProcessor
 	public static string ExtractVersion(string input)
 	{
 		return ExtractVersionRegex().Match(input).Value;
+	}
+
+	/// <summary>
+	/// Gets a cached regular expression for a caller-supplied pattern, creating it when no unexpired entry exists.
+	/// </summary>
+	/// <param name="pattern">A trusted regular expression pattern.</param>
+	/// <param name="options">Options that control how the regular expression is interpreted.</param>
+	/// <param name="cacheTimeout">How long the regular expression remains in the cache. Defaults to five minutes.</param>
+	/// <param name="matchTimeout">The maximum time allowed for a match operation. Defaults to two seconds.</param>
+	/// <returns>The cached or newly created regular expression.</returns>
+	/// <exception cref="ArgumentNullException">Thrown when <paramref name="pattern"/> is <see langword="null"/>.</exception>
+	/// <exception cref="ArgumentException">Thrown when <paramref name="pattern"/> is not a valid regular expression.</exception>
+	/// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="cacheTimeout"/> is not positive, or <paramref name="matchTimeout"/> is invalid.</exception>
+	/// <remarks>
+	/// Patterns are part of the cache key along with options, current culture, and both timeouts. Do not pass untrusted patterns; the match timeout limits execution time but does not make hostile patterns safe.
+	/// </remarks>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(GetCustomRegex), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	public static Regex GetCustomRegex(string pattern, RegexOptions options = RegexOptions.None, TimeSpan? cacheTimeout = null, TimeSpan? matchTimeout = null)
+	{
+		pattern = pattern.ArgumentNotNull();
+
+		var effectiveCacheTimeout = cacheTimeout ?? _defaultCustomRegexCacheTimeout;
+
+		if (effectiveCacheTimeout <= TimeSpan.Zero)
+		{
+			ExceptionThrower.ThrowArgumentOutOfRangeException(nameof(cacheTimeout));
+		}
+
+		var effectiveMatchTimeout = matchTimeout ?? _defaultCustomRegexMatchTimeout;
+
+		var cacheKey = string.Concat(
+			CustomRegexCacheKeyPrefix,
+			CultureInfo.CurrentCulture.Name,
+			"|",
+			((int)options).ToString(CultureInfo.InvariantCulture),
+			"|",
+			effectiveMatchTimeout.Ticks.ToString(CultureInfo.InvariantCulture),
+			"|",
+			effectiveCacheTimeout.Ticks.ToString(CultureInfo.InvariantCulture),
+			"|",
+			pattern);
+
+		var cache = InMemoryCache.Instance.Cache;
+
+		if (cache.TryGetValue<Regex>(cacheKey, out var cachedRegex) && cachedRegex is not null)
+		{
+			return cachedRegex;
+		}
+
+		lock (_customRegexCacheLock)
+		{
+			if (cache.TryGetValue<Regex>(cacheKey, out var cachedRegexAfterLock) && cachedRegexAfterLock is not null)
+			{
+				return cachedRegexAfterLock;
+			}
+
+			var regex = new Regex(pattern, options, effectiveMatchTimeout);
+
+			_ = cache.Set(cacheKey, regex, new MemoryCacheEntryOptions().SetAbsoluteExpiration(effectiveCacheTimeout));
+
+			return regex;
+		}
 	}
 
 	/// <summary>
