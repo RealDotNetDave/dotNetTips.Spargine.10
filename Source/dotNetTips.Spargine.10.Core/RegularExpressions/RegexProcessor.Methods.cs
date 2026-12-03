@@ -11,18 +11,19 @@
 // </copyright>
 // <summary>
 // Utility methods for common string regular expressions. Included
-// methods: ContainsWord, HasPhoneNumberFormat, IsCreditCardNumber,
-// IsEmailAddress, IsUrl, IsISBN, and more.
+// methods: ContainsWord, hash formats, HasPhoneNumberFormat,
+// IsCreditCardNumber, IsEmailAddress, IsUrl, IsISBN, and more.
 // </summary>
 // ***********************************************************************
 
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
 namespace DotNetTips.Spargine.Core.RegularExpressions;
 
-[Information("RegexProcessor.Methods", Documentation = "https://bit.ly/SpargineRegexProcessor", Status = Status.Available)]
+[Information("RegexProcessor.Methods", Documentation = "https://bit.ly/SpargineRegexProcessor", Status = Status.UpdateDocumentation)]
 public static partial class RegexProcessor
 {
 	//TODO: ADD CUSTOM CASHED REGEXES
@@ -228,6 +229,19 @@ public static partial class RegexProcessor
 	}
 
 	/// <summary>
+	/// Determines whether the input contains a sequence of 32 hexadecimal characters consistent with the textual representation of an MD5 hash.
+	/// </summary>
+	/// <param name="input">The input string to check.</param>
+	/// <returns><c>true</c> if the input contains a sequence matching the MD5 hash format; otherwise, <c>false</c>.</returns>
+	/// <remarks>This method checks the hash format only; it does not verify integrity or cryptographic authenticity. MD5 is considered cryptographically insecure and should not be used for security-sensitive hashing.</remarks>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(IsMD5Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	public static bool IsMD5Hash(string? input)
+	{
+		return input is not null && MD5HashRegexSingleLine().IsMatch(input);
+	}
+
+	/// <summary>
 	/// Determines whether the input contains between one and seven English alphabetic characters.
 	/// </summary>
 	/// <param name="input">The input string to check.</param>
@@ -266,9 +280,46 @@ public static partial class RegexProcessor
 	[Information(nameof(IsSHA1Hash), "David McCarter", "9/28/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static bool IsSHA1Hash(string input)
 	{
-		//TODO: ADD MORE HASHES?
-
 		return input is null ? false : SHA1HashRegexSingleLine().IsMatch(input);
+	}
+
+	/// <summary>
+	/// Determines whether the input contains a sequence of 64 hexadecimal characters consistent with the textual representation of a SHA-256 hash.
+	/// </summary>
+	/// <param name="input">The input string to check.</param>
+	/// <returns><c>true</c> if the input contains a sequence matching the SHA-256 hash format; otherwise, <c>false</c>.</returns>
+	/// <remarks>This method checks the hash format rather than verifying integrity or cryptographic authenticity.</remarks>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(IsSHA256Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	public static bool IsSHA256Hash(string? input)
+	{
+		return input is not null && SHA256HashRegexSingleLine().IsMatch(input);
+	}
+
+	/// <summary>
+	/// Determines whether the input contains a sequence of 96 hexadecimal characters consistent with the textual representation of a SHA-384 hash.
+	/// </summary>
+	/// <param name="input">The input string to check.</param>
+	/// <returns><c>true</c> if the input contains a sequence matching the SHA-384 hash format; otherwise, <c>false</c>.</returns>
+	/// <remarks>This method checks the hash format rather than verifying integrity or cryptographic authenticity.</remarks>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(IsSHA384Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	public static bool IsSHA384Hash(string? input)
+	{
+		return input is not null && SHA384HashRegexSingleLine().IsMatch(input);
+	}
+
+	/// <summary>
+	/// Determines whether the input contains a sequence of 128 hexadecimal characters consistent with the textual representation of a SHA-512 hash.
+	/// </summary>
+	/// <param name="input">The input string to check.</param>
+	/// <returns><c>true</c> if the input contains a sequence matching the SHA-512 hash format; otherwise, <c>false</c>.</returns>
+	/// <remarks>This method checks the hash format rather than verifying integrity or cryptographic authenticity.</remarks>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(IsSHA512Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	public static bool IsSHA512Hash(string? input)
+	{
+		return input is not null && SHA512HashRegexSingleLine().IsMatch(input);
 	}
 
 	/// <summary>

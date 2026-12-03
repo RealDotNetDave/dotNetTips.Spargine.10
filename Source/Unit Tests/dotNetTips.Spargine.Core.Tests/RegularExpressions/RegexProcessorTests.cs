@@ -4,7 +4,7 @@
 // Created          : 02-05-2024
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 12-01-2026
+// Last Modified On : 12-03-2026
 // ***********************************************************************
 // <copyright file="RegexProcessorTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -829,6 +829,47 @@ public class RegexProcessorTests
 	}
 
 	[TestMethod]
+	public void IsMD5Hash_InvalidInput_ReturnsFalse()
+	{
+		// Arrange
+		var invalidHashLength = new string('a', 31);
+		var invalidHashCharacter = $"g{new string('a', 31)}";
+
+		// Act
+		var invalidLengthResult = RegexProcessor.IsMD5Hash(invalidHashLength);
+		var invalidCharacterResult = RegexProcessor.IsMD5Hash(invalidHashCharacter);
+
+		// Assert
+		Assert.IsFalse(invalidLengthResult);
+		Assert.IsFalse(invalidCharacterResult);
+	}
+
+	[TestMethod]
+	public void IsMD5Hash_NullOrEmptyInput_ReturnsFalse()
+	{
+		// Act
+		var nullResult = RegexProcessor.IsMD5Hash(null);
+		var emptyResult = RegexProcessor.IsMD5Hash(string.Empty);
+
+		// Assert
+		Assert.IsFalse(nullResult);
+		Assert.IsFalse(emptyResult);
+	}
+
+	[TestMethod]
+	public void IsMD5Hash_ValidInput_ReturnsTrue()
+	{
+		// Arrange
+		var input = new string('a', 32);
+
+		// Act
+		var result = RegexProcessor.IsMD5Hash(input);
+
+		// Assert
+		Assert.IsTrue(result);
+	}
+
+	[TestMethod]
 	public void IsOneToSevenAlpha_InvalidInput_ReturnsFalse()
 	{
 		// Arrange
@@ -1021,6 +1062,129 @@ public class RegexProcessorTests
 
 		result = RegexProcessor.IsSHA1Hash("2ef7bde608ce5404e97d5f042f95f89f1c232871");
 
+		Assert.IsTrue(result);
+	}
+
+	[TestMethod]
+	public void IsSHA256Hash_InvalidInput_ReturnsFalse()
+	{
+		// Arrange
+		var invalidHashLength = new string('a', 63);
+		var invalidHashCharacter = $"g{new string('a', 63)}";
+
+		// Act
+		var invalidLengthResult = RegexProcessor.IsSHA256Hash(invalidHashLength);
+		var invalidCharacterResult = RegexProcessor.IsSHA256Hash(invalidHashCharacter);
+
+		// Assert
+		Assert.IsFalse(invalidLengthResult);
+		Assert.IsFalse(invalidCharacterResult);
+	}
+
+	[TestMethod]
+	public void IsSHA256Hash_NullOrEmptyInput_ReturnsFalse()
+	{
+		// Act
+		var nullResult = RegexProcessor.IsSHA256Hash(null);
+		var emptyResult = RegexProcessor.IsSHA256Hash(string.Empty);
+
+		// Assert
+		Assert.IsFalse(nullResult);
+		Assert.IsFalse(emptyResult);
+	}
+
+	[TestMethod]
+	public void IsSHA256Hash_ValidInput_ReturnsTrue()
+	{
+		// Arrange
+		var input = new string('a', 64);
+
+		// Act
+		var result = RegexProcessor.IsSHA256Hash(input);
+
+		// Assert
+		Assert.IsTrue(result);
+	}
+
+	[TestMethod]
+	public void IsSHA384Hash_InvalidInput_ReturnsFalse()
+	{
+		// Arrange
+		var invalidHashLength = new string('a', 95);
+		var invalidHashCharacter = $"g{new string('a', 95)}";
+
+		// Act
+		var invalidLengthResult = RegexProcessor.IsSHA384Hash(invalidHashLength);
+		var invalidCharacterResult = RegexProcessor.IsSHA384Hash(invalidHashCharacter);
+
+		// Assert
+		Assert.IsFalse(invalidLengthResult);
+		Assert.IsFalse(invalidCharacterResult);
+	}
+
+	[TestMethod]
+	public void IsSHA384Hash_NullOrEmptyInput_ReturnsFalse()
+	{
+		// Act
+		var nullResult = RegexProcessor.IsSHA384Hash(null);
+		var emptyResult = RegexProcessor.IsSHA384Hash(string.Empty);
+
+		// Assert
+		Assert.IsFalse(nullResult);
+		Assert.IsFalse(emptyResult);
+	}
+
+	[TestMethod]
+	public void IsSHA384Hash_ValidInput_ReturnsTrue()
+	{
+		// Arrange
+		var input = new string('a', 96);
+
+		// Act
+		var result = RegexProcessor.IsSHA384Hash(input);
+
+		// Assert
+		Assert.IsTrue(result);
+	}
+
+	[TestMethod]
+	public void IsSHA512Hash_InvalidInput_ReturnsFalse()
+	{
+		// Arrange
+		var invalidHashLength = new string('a', 127);
+		var invalidHashCharacter = $"g{new string('a', 127)}";
+
+		// Act
+		var invalidLengthResult = RegexProcessor.IsSHA512Hash(invalidHashLength);
+		var invalidCharacterResult = RegexProcessor.IsSHA512Hash(invalidHashCharacter);
+
+		// Assert
+		Assert.IsFalse(invalidLengthResult);
+		Assert.IsFalse(invalidCharacterResult);
+	}
+
+	[TestMethod]
+	public void IsSHA512Hash_NullOrEmptyInput_ReturnsFalse()
+	{
+		// Act
+		var nullResult = RegexProcessor.IsSHA512Hash(null);
+		var emptyResult = RegexProcessor.IsSHA512Hash(string.Empty);
+
+		// Assert
+		Assert.IsFalse(nullResult);
+		Assert.IsFalse(emptyResult);
+	}
+
+	[TestMethod]
+	public void IsSHA512Hash_ValidInput_ReturnsTrue()
+	{
+		// Arrange
+		var input = new string('a', 128);
+
+		// Act
+		var result = RegexProcessor.IsSHA512Hash(input);
+
+		// Assert
 		Assert.IsTrue(result);
 	}
 

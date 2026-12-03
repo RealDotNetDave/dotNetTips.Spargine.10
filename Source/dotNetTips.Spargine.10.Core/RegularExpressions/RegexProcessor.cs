@@ -3,16 +3,16 @@
 // Author           : David McCarter
 // Created          : 03-16-2023
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-25-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-03-2026
 // ***********************************************************************
 // <copyright file="RegexProcessor.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
 // <summary>
 // Source Generator methods for common string regular expressions. Included
-// methods: ContainsWord, IsCreditCardNumber, IsEmailAddress, IsUrl,
-// IsISBN, and more.
+// methods: ContainsWord, hash formats, IsCreditCardNumber, IsEmailAddress,
+// IsUrl, IsISBN, and more.
 // </summary>
 // ***********************************************************************
 
@@ -28,7 +28,7 @@ namespace DotNetTips.Spargine.Core.RegularExpressions;
 /// <summary>
 /// Provides utility methods for common string regular expressions. This includes
 /// methods for validating and processing strings against common patterns such as
-/// email addresses, URLs, credit card numbers, and more.
+/// email addresses, URLs, hash formats, credit card numbers, and more.
 /// </summary>
 public static partial class RegexProcessor
 {
@@ -89,6 +89,11 @@ public static partial class RegexProcessor
 	private const string MACAddressPattern = @"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$";
 
 	/// <summary>
+	/// The pattern to validate MD5 hashes.
+	/// </summary>
+	private const string MD5HashPattern = @"\b([a-fA-F0-9]{32})\b";
+
+	/// <summary>
 	/// The pattern to validate strings with 1 to 7 alphabetic characters.
 	/// </summary>
 	private const string OneTo7AlphaPattern = @"^[a-zA-Z]{1,7}$";
@@ -122,6 +127,21 @@ public static partial class RegexProcessor
 	/// The pattern to validate SHA1 hashes.
 	/// </summary>
 	private const string SHA1HashPattern = @"\b([a-fA-F0-9]{40})\b";
+
+	/// <summary>
+	/// The pattern to validate SHA-256 hashes.
+	/// </summary>
+	private const string SHA256HashPattern = @"\b([a-fA-F0-9]{64})\b";
+
+	/// <summary>
+	/// The pattern to validate SHA-384 hashes.
+	/// </summary>
+	private const string SHA384HashPattern = @"\b([a-fA-F0-9]{96})\b";
+
+	/// <summary>
+	/// The pattern to validate SHA-512 hashes.
+	/// </summary>
+	private const string SHA512HashPattern = @"\b([a-fA-F0-9]{128})\b";
 
 	/// <summary>
 	/// The pattern to validate strings.
@@ -159,14 +179,6 @@ public static partial class RegexProcessor
 	/// <returns>Regex.</returns>
 	[GeneratedRegex(ContainsWordPattern, RegexOptions.CultureInvariant | RegexOptions.Multiline)]
 	private static partial Regex ContainsWordRegex();
-
-	/// <summary>
-	/// Phones the number format regex.
-	/// </summary>
-	/// <returns>Regex.</returns>
-	[GeneratedRegex(@"\A\+?(?:\p{Nd}|\(\p{Nd}+\))(?:[\p{Zs}\p{Pd}./]*(?:\p{Nd}|\(\p{Nd}+\)))*(?:\p{Zs}*(?:ext(?:ension)?\.?|x|#|;ext=)\p{Zs}*\p{Nd}+)?\z",
-	RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-	private static partial Regex PhoneNumberFormatRegex();
 
 	/// <summary>
 	/// Credits the card regex single line.
@@ -242,11 +254,26 @@ public static partial class RegexProcessor
 	private static partial Regex MACAddressSingleLine();
 
 	/// <summary>
+	/// Gets a regex instance for matching an MD5 hash.
+	/// </summary>
+	/// <returns>A <see cref="Regex"/> instance configured to match MD5 hashes.</returns>
+	[GeneratedRegex(MD5HashPattern, RegexOptions.CultureInvariant | RegexOptions.Singleline)]
+	private static partial Regex MD5HashRegexSingleLine();
+
+	/// <summary>
 	/// The pattern to validate strings with 1 to 7 alphabetic characters.
 	/// </summary>
 	/// <returns>A <see cref="Regex"/> instance configured to validate strings with 1 to 7 alphabetic characters.</returns>
 	[GeneratedRegex(OneTo7AlphaPattern, RegexOptions.CultureInvariant | RegexOptions.Singleline)]
 	private static partial Regex OneTo7AlphaRegexSingleLine();
+
+	/// <summary>
+	/// Phones the number format regex.
+	/// </summary>
+	/// <returns>Regex.</returns>
+	[GeneratedRegex(@"\A\+?(?:\p{Nd}|\(\p{Nd}+\))(?:[\p{Zs}\p{Pd}./]*(?:\p{Nd}|\(\p{Nd}+\)))*(?:\p{Zs}*(?:ext(?:ension)?\.?|x|#|;ext=)\p{Zs}*\p{Nd}+)?\z",
+	RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+	private static partial Regex PhoneNumberFormatRegex();
 
 	/// <summary>
 	/// Removes the cr/lf regex.
@@ -278,6 +305,27 @@ public static partial class RegexProcessor
 	/// <returns>System.Text.RegularExpressions.Regex.</returns>
 	[GeneratedRegex(SHA1HashPattern, RegexOptions.CultureInvariant | RegexOptions.Singleline)]
 	private static partial Regex SHA1HashRegexSingleLine();
+
+	/// <summary>
+	/// Gets a regex instance for matching a SHA-256 hash.
+	/// </summary>
+	/// <returns>A <see cref="Regex"/> instance configured to match SHA-256 hashes.</returns>
+	[GeneratedRegex(SHA256HashPattern, RegexOptions.CultureInvariant | RegexOptions.Singleline)]
+	private static partial Regex SHA256HashRegexSingleLine();
+
+	/// <summary>
+	/// Gets a regex instance for matching a SHA-384 hash.
+	/// </summary>
+	/// <returns>A <see cref="Regex"/> instance configured to match SHA-384 hashes.</returns>
+	[GeneratedRegex(SHA384HashPattern, RegexOptions.CultureInvariant | RegexOptions.Singleline)]
+	private static partial Regex SHA384HashRegexSingleLine();
+
+	/// <summary>
+	/// Gets a regex instance for matching a SHA-512 hash.
+	/// </summary>
+	/// <returns>A <see cref="Regex"/> instance configured to match SHA-512 hashes.</returns>
+	[GeneratedRegex(SHA512HashPattern, RegexOptions.CultureInvariant | RegexOptions.Singleline)]
+	private static partial Regex SHA512HashRegexSingleLine();
 
 	/// <summary>
 	/// Spaceses the regex.
