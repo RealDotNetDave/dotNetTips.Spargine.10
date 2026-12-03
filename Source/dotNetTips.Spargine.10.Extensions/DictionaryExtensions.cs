@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-02-2026
+// Last Modified On : 12-03-2026
 // ***********************************************************************
 // <copyright file="DictionaryExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -47,8 +47,9 @@ namespace DotNetTips.Spargine.Extensions;
 /// </list>
 /// Obsolete methods are retained with deprecation notices that redirect to their modern replacements.
 /// </summary>
-[Information(Status = Status.UpdateDocumentation, Documentation = "https://bit.ly/SpargineDictionaryExtensions")]
+[Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineDictionaryExtensions")]
 public static class DictionaryExtensions
+
 {
 	/// <summary>
 	/// Adds the specified key and value to the dictionary if the key does not already exist.
