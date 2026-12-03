@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-16-2024
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 05-14-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-02-2026
 // ***********************************************************************
 // <copyright file="InformationAttributeDocGenerator.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -32,6 +32,10 @@ namespace DotNetTips.Spargine.Core.DataAnnotations;
 [Information(Status = Status.Available)]
 public static class InformationAttributeDocGenerator
 {
+	//TODO: FIX ISSUE WITH Modified On: 1/1/0001 IN REPORTS.  NEED TO CHECK FOR DEFAULT DATE AND NOT DISPLAY IF DEFAULT DATE.
+	//TODO: FIX - DotNetTips.Spargine.Extensions.EnumerableExtensions.$80073E1EF8BFBE3894A8F13DEEA08DF4<$T0>
+	//TODO: ADD CODECREDIT, VERSION, AND TAGS TO REPORT
+
 	/// <summary>
 	/// The string builder pool
 	/// </summary>

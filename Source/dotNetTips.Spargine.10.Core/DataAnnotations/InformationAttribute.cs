@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 09-28-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 12-02-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-03-2026
 // ***********************************************************************
 // <copyright file="InformationAttribute.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -28,7 +28,7 @@ namespace DotNetTips.Spargine.Core.DataAnnotations;
 /// Use the named properties to record authorship, dates, documentation, status, tags, and version information.
 /// </remarks>
 [AttributeUsage(AttributeTargets.Assembly | AttributeTargets.Module | AttributeTargets.Class | AttributeTargets.Struct | AttributeTargets.Enum | AttributeTargets.Interface | AttributeTargets.Constructor | AttributeTargets.Method | AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Event | AttributeTargets.Delegate, Inherited = false)]
-[Information(Status = Status.UpdateDocumentation, Documentation = "https://bit.ly/SpargineInformationAttribute")]
+[Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineInformationAttribute")]
 public sealed class InformationAttribute : Attribute
 {
 	private readonly DateTimeOffset _createdOn;

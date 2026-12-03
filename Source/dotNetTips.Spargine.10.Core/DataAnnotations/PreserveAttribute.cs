@@ -4,7 +4,7 @@
 // Created          : 09-28-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-26-2026
+// Last Modified On : 12-03-2026
 // ***********************************************************************
 // <copyright file="PreserveAttribute.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -25,7 +25,7 @@ namespace DotNetTips.Spargine.Core.DataAnnotations;
 /// Attribute used to indicate that the associated code should be preserved during compilation or linking processes, typically for reasons specified in <see cref="PreserveReason"/>.
 /// </summary>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct | AttributeTargets.Enum | AttributeTargets.Interface | AttributeTargets.Constructor | AttributeTargets.Method | AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Event | AttributeTargets.Delegate, Inherited = false)]
-[Information(nameof(PreserveAttribute), "David McCarter", "2/7/2023", Version = "1", Status = Status.UpdateDocumentation, Documentation = "")]
+[Information(nameof(PreserveAttribute), "David McCarter", "2/7/2023", Version = "1", Status = Status.NeedsDocumentation)]
 public sealed class PreserveAttribute : Attribute
 {
 	private readonly DateTimeOffset _createdOn;
