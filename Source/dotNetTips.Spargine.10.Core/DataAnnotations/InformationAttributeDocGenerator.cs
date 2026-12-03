@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-16-2024
 //
-// Last Modified By : David McCarter
-// Last Modified On : 12-02-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-03-2026
 // ***********************************************************************
 // <copyright file="InformationAttributeDocGenerator.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -32,10 +32,6 @@ namespace DotNetTips.Spargine.Core.DataAnnotations;
 [Information(Status = Status.Available)]
 public static class InformationAttributeDocGenerator
 {
-	//TODO: FIX ISSUE WITH Modified On: 1/1/0001 IN REPORTS.  NEED TO CHECK FOR DEFAULT DATE AND NOT DISPLAY IF DEFAULT DATE.
-	//TODO: FIX - DotNetTips.Spargine.Extensions.EnumerableExtensions.$80073E1EF8BFBE3894A8F13DEEA08DF4<$T0>
-	//TODO: ADD CODECREDIT, VERSION, AND TAGS TO REPORT
-
 	/// <summary>
 	/// The string builder pool
 	/// </summary>
@@ -48,7 +44,7 @@ public static class InformationAttributeDocGenerator
 	/// <param name="assembly">The assembly for which to generate documentation.</param>
 	/// <returns>A string containing the generated documentation for the entire assembly.</returns>
 	[RequiresUnreferencedCode("This method uses reflection to discover types at runtime.")]
-	[Information(nameof(GenerateMarkdownDocumentForAssembly), "David McCarter", "11/18/2024", BenchmarkStatus = BenchmarkStatus.Completed, UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, Version = "2", Status = Status.Available)]
+	[Information(nameof(GenerateMarkdownDocumentForAssembly), "David McCarter", "11/18/2024", BenchmarkStatus = BenchmarkStatus.CheckPerformance, UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, Version = "2", Status = Status.Available)]
 	public static string GenerateMarkdownDocumentForAssembly(Assembly assembly)
 	{
 		assembly = assembly.ArgumentNotNull();
@@ -60,7 +56,10 @@ public static class InformationAttributeDocGenerator
 			_ = sb.AppendLine(CultureInfo.CurrentCulture, $"# {assembly.GetName().Name} - {assembly.GetName().Version}");
 			_ = sb.AppendLine();
 
-			var types = assembly.GetTypes().Where(type => type != null && HasInformationAttribute(type)).OrderBy(p => p.FullName).ToArray();
+			var types = assembly.GetTypes()
+				.Where(type => type is not null && !IsExtensionBlockImplementation(type) && HasInformationAttribute(type))
+				.OrderBy(type => type.FullName)
+				.ToArray();
 
 			foreach (var type in types)
 			{
@@ -121,7 +120,11 @@ public static class InformationAttributeDocGenerator
 		_ = sb.AppendLine(CultureInfo.CurrentCulture, $"## {GetTypeName(type)}");
 		_ = sb.AppendLine();
 
-		var members = TypeHelper.GetTypeMembersWithAttribute<InformationAttribute>(type);
+		var members = TypeHelper.GetTypeMembersWithAttribute<InformationAttribute>(type)
+			.Concat(type.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic)
+				.Where(IsExtensionBlockImplementation)
+				.SelectMany(nestedType => TypeHelper.GetTypeMembersWithAttribute<InformationAttribute>(nestedType)))
+			.ToArray();
 
 		// Add document for class-level member first
 		MemberInfo? classInfo = null;
@@ -185,6 +188,11 @@ public static class InformationAttributeDocGenerator
 				_ = sb.AppendLine(CultureInfo.CurrentCulture, $"* **Author:** {info.Author}");
 			}
 
+			if (info.CodeCredit.HasValue())
+			{
+				_ = sb.AppendLine(CultureInfo.CurrentCulture, $"* **Code Credit:** {info.CodeCredit}");
+			}
+
 			if (info.CreatedOn.HasValue)
 			{
 				_ = sb.AppendLine(CultureInfo.CurrentCulture, $"* **CreatedOn:** {info.CreatedOn.Value.ToString("d", CultureInfo.CurrentCulture)}");
@@ -205,9 +213,9 @@ public static class InformationAttributeDocGenerator
 				_ = sb.AppendLine(CultureInfo.CurrentCulture, $"* **Modified By:** {info.ModifiedBy}");
 			}
 
-			if (info.ModifiedOn.HasValue)
+			if (info.ModifiedOn is { } modifiedOn && modifiedOn != default)
 			{
-				_ = sb.AppendLine(CultureInfo.CurrentCulture, $"* **Modified On:** {info.ModifiedOn.Value.ToString("d", CultureInfo.CurrentCulture)}");
+				_ = sb.AppendLine(CultureInfo.CurrentCulture, $"* **Modified On:** {modifiedOn.ToString("d", CultureInfo.CurrentCulture)}");
 			}
 
 			if (info.Tags.CheckIsNotEmpty())
@@ -238,7 +246,7 @@ public static class InformationAttributeDocGenerator
 				var constructor = (ConstructorInfo)member;
 				var constructorName = GetTypeName(constructor.DeclaringType!); // Use the class name for the constructor
 				var constructorParameters = constructor.GetParameters();
-				var constructorParameterList = string.Join(", ", Array.ConvertAll(constructorParameters, p => $"{GetTypeName(p.ParameterType)} {p.Name}"));
+				var constructorParameterList = string.Join(", ", Array.ConvertAll(constructorParameters, GetParameterSignature));
 				return $"{constructorName} ({constructorParameterList})";
 
 			case MemberTypes.Method:
@@ -246,7 +254,7 @@ public static class InformationAttributeDocGenerator
 				var returnType = GetTypeName(method.ReturnType);
 				var methodName = method.Name;
 				var parameters = method.GetParameters();
-				var parameterList = string.Join(", ", Array.ConvertAll(parameters, p => $"{GetTypeName(p.ParameterType)} {p.Name}"));
+				var parameterList = string.Join(", ", Array.ConvertAll(parameters, GetParameterSignature));
 				return $"{returnType} {methodName}({parameterList})";
 
 			case MemberTypes.Property:
@@ -268,6 +276,20 @@ public static class InformationAttributeDocGenerator
 	}
 
 	/// <summary>
+	/// Gets the formatted signature of the specified parameter.
+	/// </summary>
+	/// <param name="parameter">The parameter to format.</param>
+	/// <returns>The parameter's C# modifier, type, and name.</returns>
+	[RequiresUnreferencedCode("Formats parameter types using reflection metadata that may be removed in trimmed apps.")]
+	private static string GetParameterSignature(ParameterInfo parameter)
+	{
+		var modifier = parameter.IsOut ? "out " : parameter.IsIn ? "in " : parameter.ParameterType.IsByRef ? "ref " : string.Empty;
+		var parameterType = parameter.ParameterType.IsByRef ? parameter.ParameterType.GetElementType()! : parameter.ParameterType;
+
+		return $"{modifier}{GetTypeName(parameterType)} {parameter.Name}";
+	}
+
+	/// <summary>
 	/// Gets the display name of the specified type, including generic parameter names if applicable.
 	/// </summary>
 	/// <param name="type">The type for which to get the display name.</param>
@@ -275,7 +297,13 @@ public static class InformationAttributeDocGenerator
 	[RequiresUnreferencedCode("Formats type names using reflection metadata that may be removed in trimmed apps.")]
 	private static string GetTypeName(Type type)
 	{
-		return TypeHelper.GetTypeDisplayName(type, includeGenericParameterNames: true);
+		if (type.IsByRef)
+		{
+			type = type.GetElementType()!;
+		}
+
+		return TypeHelper.GetTypeDisplayName(type, includeGenericParameterNames: true)
+			.Replace("$T", "T", StringComparison.Ordinal);
 	}
 
 	/// <summary>
@@ -293,6 +321,25 @@ public static class InformationAttributeDocGenerator
 		}
 
 		// Check if any of the members of the type have the InformationAttribute
-		return type.GetMembers().Any(member => Attribute.IsDefined(member, typeof(InformationAttribute)));
+		if (type.GetMembers().Any(member => Attribute.IsDefined(member, typeof(InformationAttribute))))
+		{
+			return true;
+		}
+
+		return type.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic)
+			.Any(nestedType => IsExtensionBlockImplementation(nestedType) && HasInformationAttribute(nestedType));
+	}
+
+	/// <summary>
+	/// Checks if the specified type is a compiler-generated extension-block implementation.
+	/// </summary>
+	/// <param name="type">The type to inspect.</param>
+	/// <returns><see langword="true"/> if the type is a compiler-generated extension-block implementation; otherwise, <see langword="false"/>.</returns>
+	[RequiresUnreferencedCode("This method uses reflection to inspect generated type metadata.")]
+	private static bool IsExtensionBlockImplementation(Type type)
+	{
+		return type.IsNested
+			&& type.DeclaringType is not null
+			&& type.Name.StartsWith("<G>$", StringComparison.Ordinal);
 	}
 }
