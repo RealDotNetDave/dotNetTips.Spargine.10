@@ -4,7 +4,7 @@
 // Created          : 02-14-2018
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-01-2026
+// Last Modified On : 12-03-2026
 // ***********************************************************************
 // <copyright file="ListExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -47,7 +47,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// <see cref="FrozenSet{T}"/>, <see cref="ImmutableArray{T}"/>,
 /// observable, concurrent, and read-only collection types.
 /// </remarks>
-[Information(Status = Status.UpdateDocumentation, Documentation = "https://bit.ly/SpargineListExtentions")]
+[Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineListExtentions")]
 public static class ListExtensions
 {
 	/// <summary>
