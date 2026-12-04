@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-16-2024
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 12-03-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="InformationAttributeDocGenerator.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -123,7 +123,7 @@ public static class InformationAttributeDocGenerator
 		var members = TypeHelper.GetTypeMembersWithAttribute<InformationAttribute>(type)
 			.Concat(type.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic)
 				.Where(IsExtensionBlockImplementation)
-				.SelectMany(nestedType => TypeHelper.GetTypeMembersWithAttribute<InformationAttribute>(nestedType)))
+				.SelectMany(TypeHelper.GetTypeMembersWithAttribute<InformationAttribute>))
 			.ToArray();
 
 		// Add document for class-level member first

@@ -4,7 +4,7 @@
 // Created          : 09-28-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-03-2026
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="PreserveAttribute.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -28,7 +28,6 @@ namespace DotNetTips.Spargine.Core.DataAnnotations;
 [Information(nameof(PreserveAttribute), "David McCarter", "2/7/2023", Version = "1", Status = Status.NeedsDocumentation)]
 public sealed class PreserveAttribute : Attribute
 {
-	private readonly DateTimeOffset _createdOn;
 
 	/// <summary>
 	/// Initializes a new instance of the <see cref="PreserveAttribute"/> class with a specified reason for preservation.
@@ -52,7 +51,7 @@ public sealed class PreserveAttribute : Attribute
 
 		if (string.IsNullOrEmpty(createdOn) is false && DateTimeOffset.TryParse(createdOn, out var createdDate))
 		{
-			this._createdOn = createdDate;
+			this.CreatedOn = createdDate;
 		}
 	}
 
@@ -73,7 +72,7 @@ public sealed class PreserveAttribute : Attribute
 
 		if (string.IsNullOrEmpty(createdOn) is false && DateTimeOffset.TryParse(createdOn, out var createdDate))
 		{
-			this._createdOn = createdDate;
+			this.CreatedOn = createdDate;
 		}
 	}
 
@@ -95,7 +94,7 @@ public sealed class PreserveAttribute : Attribute
 
 		if (string.IsNullOrEmpty(createdOn) is false && DateTimeOffset.TryParse(createdOn, out var createdDate))
 		{
-			this._createdOn = createdDate;
+			this.CreatedOn = createdDate;
 		}
 	}
 
@@ -109,13 +108,7 @@ public sealed class PreserveAttribute : Attribute
 	/// Gets the date when the reason for preservation was created.
 	/// </summary>
 	/// <value>The date when the reason was added.</value>
-	public DateTimeOffset CreatedOn
-	{
-		get
-		{
-			return this._createdOn;
-		}
-	}
+	public DateTimeOffset CreatedOn { get; }
 
 	/// <summary>
 	/// Gets the preservation reason as defined in <see cref="PreserveReason"/>.
