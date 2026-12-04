@@ -3,13 +3,13 @@
 // Author           : David McCarter
 // Created          : 08-04-2024
 //
-// Last Modified By : David McCarter
-// Last Modified On : 05-22-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="TempFileManagerTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
 // </copyright>
-// <summary></summary>
+// <summary>Contains unit tests for the <see cref="TempFileManager"/> class.</summary>
 // ***********************************************************************
 
 using System;
@@ -22,7 +22,7 @@ namespace DotNetTips.Spargine.Tests.IO;
 
 [ExcludeFromCodeCoverage]
 [TestClass]
-public class TempFileManagerTests
+public sealed class TempFileManagerTests
 {
 	[TestMethod]
 	public void CreateFile_ShouldAddFileToList()
@@ -176,6 +176,55 @@ public class TempFileManagerTests
 	}
 
 	[TestMethod]
+	public void DeleteAllFiles_WhenOneFileWasAlreadyDeletedExternally_RetainsOnlyUndeletedCacheEntry()
+	{
+		// Arrange
+		using (var manager = new TempFileManager())
+		{
+			var files = manager.CreateFiles(3);
+			var externallyDeletedFile = files[0];
+			File.Delete(externallyDeletedFile);
+
+			// Act
+			manager.DeleteAllFiles();
+
+			// Assert
+			Assert.Contains(externallyDeletedFile, manager.GetManagedFiles());
+			foreach (var remainingFile in files)
+			{
+				if (!StringComparer.OrdinalIgnoreCase.Equals(remainingFile, externallyDeletedFile))
+				{
+					Assert.DoesNotContain(remainingFile, manager.GetManagedFiles());
+					Assert.IsFalse(File.Exists(remainingFile));
+				}
+			}
+		}
+	}
+	[TestMethod]
+	public async Task DeleteAllFiles_WhenCacheChangesDuringEnumeration_CompletesWithoutCacheMismatch()
+	{
+		for (var attemptIndex = 0; attemptIndex < 20; attemptIndex++)
+		{
+			// Arrange
+			using (var manager = new TempFileManager())
+			{
+				var files = manager.CreateFiles(500);
+
+				// Act
+				var deleteAllTask = Task.Run(manager.DeleteAllFiles);
+				var deleteFileTask = Task.Run(() =>
+				{
+					Parallel.For(0, files.Count, fileIndex => manager.DeleteFile(files[fileIndex]));
+				});
+
+				await Task.WhenAll(deleteAllTask, deleteFileTask);
+
+				// Assert
+				Assert.IsEmpty(manager.GetManagedFiles());
+			}
+		}
+	}
+	[TestMethod]
 	public void DeleteAllFilesWithNoFilesShouldNotThrow()
 	{
 		// Arrange
@@ -218,6 +267,24 @@ public class TempFileManagerTests
 	}
 
 	[TestMethod]
+	public void DeleteFile_WithInvalidPath_ShouldKeepManagedFile()
+	{
+		// Arrange
+		using (var manager = new TempFileManager())
+		{
+			var filePath = manager.CreateFile();
+			var invalidPath = filePath + "\0invalid";
+
+			// Act
+			manager.DeleteFile(invalidPath);
+
+			// Assert
+			Assert.IsTrue(File.Exists(filePath));
+			Assert.Contains(filePath, manager.GetManagedFiles());
+		}
+	}
+
+	[TestMethod]
 	public void DeleteFile_ShouldRemoveFileFromList()
 	{
 		// Arrange
@@ -237,8 +304,7 @@ public class TempFileManagerTests
 	[TestMethod]
 	public void DeleteFile_WithMoreThanFiftyManagedFiles_UsesParallelFilter()
 	{
-		// Arrange – 51 files forces _files.Count > 50 inside DeleteFilesFromCache,
-		// which routes execution through FilterFilesParallel instead of FilterFilesSequential.
+		// Arrange – 51 files exceeds a single delete cache removal path.
 		using (var manager = new TempFileManager())
 		{
 			var files = manager.CreateFiles(51);
@@ -325,24 +391,6 @@ public class TempFileManagerTests
 
 		// Assert
 		Assert.IsEmpty(manager.GetManagedFiles());
-	}
-
-	[TestMethod]
-	public async Task DisposeAsync_ShouldSuppressFinalize()
-	{
-		// Arrange
-		var manager = new TempFileManager();
-		var finalizeCalled = false;
-
-		// Act
-		await (manager as IAsyncDisposable).DisposeAsync();
-
-		// Assert
-		GC.ReRegisterForFinalize(manager);
-		GC.Collect();
-		GC.WaitForPendingFinalizers();
-
-		Assert.IsFalse(finalizeCalled, "Finalize should not be called after DisposeAsync.");
 	}
 
 	[TestMethod]

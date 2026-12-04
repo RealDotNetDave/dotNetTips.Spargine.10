@@ -54,18 +54,6 @@ internal static class AssemblyExtensionsHelper
 	}
 
 	/// <summary>
-	/// Determines whether a type should be skipped during instance discovery.
-	/// A type is skipped when it is abstract, an interface, a generic type definition,
-	/// or not assignable to <paramref name="targetType"/>.
-	/// </summary>
-	/// <param name="type">The candidate type to evaluate.</param>
-	/// <param name="targetType">The target type that the candidate must be assignable to.</param>
-	/// <returns><c>true</c> if the type should be skipped; otherwise <c>false</c>.</returns>
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	internal static bool ShouldSkipType(Type type, Type targetType) =>
-		type.IsAbstract || type.IsInterface || type.IsGenericTypeDefinition || !targetType.IsAssignableFrom(type);
-
-	/// <summary>
 	/// Attempts to create an instance of <paramref name="type"/> as <typeparamref name="T"/>.
 	/// Returns <c>false</c> when the type has no parameterless constructor or instantiation fails.
 	/// </summary>
