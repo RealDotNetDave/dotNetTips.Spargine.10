@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 10-22-2023
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="TypeHelperTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -973,10 +973,7 @@ public class TypeHelperTests : UnitTester
 		Assert.IsNotNull(result);
 		Assert.IsNotEmpty(result);
 
-		foreach (var prop in result)
-		{
-			Debug.WriteLine($"Property: {prop.Name}, Type: {prop.PropertyType}");
-		}
+		Assert.IsNotEmpty(result);
 	}
 
 	[TestMethod]

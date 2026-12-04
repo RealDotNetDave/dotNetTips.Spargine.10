@@ -4,7 +4,7 @@
 // Created          : 05-01-2025
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 11-19-2026
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="FastLoggerExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -31,7 +31,8 @@ public sealed class FastLoggerExtensionsTests
 {
 	private ILogger _logger;
 
-	public FastLoggerExtensionsTests()
+	[TestInitialize]
+	public void Initialize()
 	{
 		this._logger = new NullLogger<FastLoggerExtensionsTests>();
 	}

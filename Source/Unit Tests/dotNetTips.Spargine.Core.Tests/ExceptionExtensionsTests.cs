@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 05-05-2025
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="ExceptionExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -17,9 +17,11 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Security;
 using System.ServiceModel.Security;
+
 using DotNetTips.Spargine.Core.Tests.Logging;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester;
+
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -33,11 +35,6 @@ public class ExceptionExtensionsTests
 {
 
 	private NullLogger<FastLoggerExtensionsTests> _logger;
-
-	public ExceptionExtensionsTests()
-	{
-		this._logger = new NullLogger<FastLoggerExtensionsTests>();
-	}
 
 	[TestMethod]
 	public void ClearIsLogged_ShouldResetIsLoggedState()
@@ -625,6 +622,12 @@ public class ExceptionExtensionsTests
 		// Assert
 		Assert.IsNotNull(metadata);
 		Assert.IsEmpty(metadata);
+	}
+
+	[TestInitialize]
+	public void Initialize()
+	{
+		this._logger = new NullLogger<FastLoggerExtensionsTests>();
 	}
 
 	[TestMethod]

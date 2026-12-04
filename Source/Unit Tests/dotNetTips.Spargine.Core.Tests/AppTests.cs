@@ -4,7 +4,7 @@
 // Created          : 05-01-2025
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 05-02-2026
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="AppTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -16,14 +16,13 @@ using System;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Tests.Properties;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -547,10 +546,7 @@ public class AppTests
 
 		Assert.IsGreaterThan(0, result.FastLongCount());
 
-		foreach (var info in result)
-		{
-			Debug.WriteLine($"{info.Key}:{info.Value}");
-		}
+		Assert.IsNotEmpty(result);
 	}
 
 	[TestMethod]

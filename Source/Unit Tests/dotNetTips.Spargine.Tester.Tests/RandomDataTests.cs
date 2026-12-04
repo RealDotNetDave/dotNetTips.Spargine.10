@@ -4,7 +4,7 @@
 // Created          : 05-01-2025
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 07-10-2026
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="RandomDataTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -20,6 +20,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text.Json;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Serialization;
 using DotNetTips.Spargine.Extensions;
@@ -45,11 +46,6 @@ public class RandomDataTests
 
 	private List<Person> _people;
 
-	public RandomDataTests()
-	{
-		this._people = RandomData.GeneratePersonRefCollection(Count).Shuffle().ToList();
-	}
-
 	[TestMethod]
 	public void AddToPersonCollectionTest()
 	{
@@ -68,8 +64,7 @@ public class RandomDataTests
 		}
 		catch (Exception ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail();
+			Assert.Fail(ex.Message);
 		}
 	}
 
@@ -86,8 +81,7 @@ public class RandomDataTests
 		}
 		catch (Exception ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail();
+			Assert.Fail(ex.Message);
 		}
 	}
 
@@ -2116,6 +2110,12 @@ public class RandomDataTests
 		Assert.AreEqual(25, stringValue.Length);
 	}
 
+	[TestInitialize]
+	public void Initialize()
+	{
+		this._people = RandomData.GeneratePersonRefCollection(Count).Shuffle().ToList();
+	}
+
 	[TestMethod]
 	public void LongTestString_IsNotNullOrEmpty()
 	{
@@ -2201,8 +2201,7 @@ public class RandomDataTests
 		}
 		catch (Exception ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail();
+			Assert.Fail(ex.Message);
 		}
 	}
 
@@ -2240,9 +2239,9 @@ public class RandomDataTests
 
 		Assert.IsNotNull(person2);
 
-		Debug.WriteLine(person2.ToString());
+		Assert.IsNotNull(person2.ToString());
 
-		Debug.WriteLine(person2.PropertiesToString());
+		Assert.IsNotNull(person2.PropertiesToString());
 	}
 
 	private void DeleteFiles(IEnumerable<string> files)

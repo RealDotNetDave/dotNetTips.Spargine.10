@@ -4,7 +4,7 @@
 // Created          : 06-24-2024
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 05-01-2026
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="ObservableListTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -13,13 +13,12 @@
 // ***********************************************************************
 
 using System;
-using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+
 using DotNetTips.Spargine.Core.Collections.Generic;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
@@ -33,16 +32,6 @@ public class ObservableListTests
 	private List<NotifyCollectionChangedEventArgs> _collectionChangedEvents;
 	private ObservableList<int> _observableList;
 	private List<PropertyChangedEventArgs> _propertyChangedEvents;
-
-	public ObservableListTests()
-	{
-		this._observableList = new ObservableList<int>();
-		this._collectionChangedEvents = new List<NotifyCollectionChangedEventArgs>();
-		this._propertyChangedEvents = new List<PropertyChangedEventArgs>();
-
-		this._observableList.CollectionChanged += (sender, e) => this._collectionChangedEvents.Add(e);
-		this._observableList.PropertyChanged += (sender, e) => this._propertyChangedEvents.Add(e);
-	}
 
 	[TestMethod]
 	public void Add_DuplicateItem_ShouldReturnFalse()
@@ -845,6 +834,17 @@ public class ObservableListTests
 		Assert.IsTrue(items.Contains(30), "Enumerator should include 30.");
 	}
 
+	[TestInitialize]
+	public void Initialize()
+	{
+		this._observableList = new ObservableList<int>();
+		this._collectionChangedEvents = new List<NotifyCollectionChangedEventArgs>();
+		this._propertyChangedEvents = new List<PropertyChangedEventArgs>();
+
+		this._observableList.CollectionChanged += (sender, e) => this._collectionChangedEvents.Add(e);
+		this._observableList.PropertyChanged += (sender, e) => this._propertyChangedEvents.Add(e);
+	}
+
 	[TestMethod]
 	public void IntersectWith_EmptyOtherCollection_ShouldClearList()
 	{
@@ -1444,24 +1444,6 @@ public class ObservableListTests
 	}
 
 	[TestMethod]
-	public void RemoveRange_WithPureEnumerable_ShouldRemoveItems()
-	{
-		// Arrange - use a pure IEnumerable<T> (not ICollection) to exercise the capacity=0 path
-		this._observableList.Add(1);
-		this._observableList.Add(2);
-		this._observableList.Add(3);
-		var itemsToRemove = Enumerable.Range(1, 2); // pure IEnumerable
-
-		// Act
-		var removedCount = this._observableList.RemoveRange(itemsToRemove);
-
-		// Assert
-		Assert.AreEqual(2, removedCount, "Two items should have been removed.");
-		Assert.AreEqual(1, this._observableList.Count, "One item should remain.");
-		Assert.IsTrue(this._observableList.Contains(3), "Item 3 should remain.");
-	}
-
-	[TestMethod]
 	public void RemoveRange_WithNullItemsInCollection_ShouldSkipNulls()
 	{
 		// Arrange
@@ -1478,6 +1460,24 @@ public class ObservableListTests
 		Assert.AreEqual(2, removedCount, "Should remove 2 items, skipping nulls.");
 		Assert.AreEqual(1, list.Count, "List should contain 1 item after removal.");
 		Assert.IsTrue(list.Contains("b"), "List should still contain 'b'.");
+	}
+
+	[TestMethod]
+	public void RemoveRange_WithPureEnumerable_ShouldRemoveItems()
+	{
+		// Arrange - use a pure IEnumerable<T> (not ICollection) to exercise the capacity=0 path
+		this._observableList.Add(1);
+		this._observableList.Add(2);
+		this._observableList.Add(3);
+		var itemsToRemove = Enumerable.Range(1, 2); // pure IEnumerable
+
+		// Act
+		var removedCount = this._observableList.RemoveRange(itemsToRemove);
+
+		// Assert
+		Assert.AreEqual(2, removedCount, "Two items should have been removed.");
+		Assert.AreEqual(1, this._observableList.Count, "One item should remain.");
+		Assert.IsTrue(this._observableList.Contains(3), "Item 3 should remain.");
 	}
 
 	[TestMethod]

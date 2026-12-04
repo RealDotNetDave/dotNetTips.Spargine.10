@@ -4,7 +4,7 @@
 // Created          : 01-16-2022
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 07-08-2026
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="TaskExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) dotNetTips.com - David McCarter. All rights reserved.
@@ -12,8 +12,8 @@
 // <summary></summary>
 // ***********************************************************************
 using System;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Tester;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -49,7 +49,7 @@ public class TaskExtensionsTests
 	public void FireAndForgetTest02()
 	{
 		var input = RandomData.GenerateWord(10);
-		Action<Exception> exceptionHandler = (Exception ex) => Debug.WriteLine(ex.Message);
+		Action<Exception> exceptionHandler = _ => { };
 
 		this.FireAsync(input).FireAndForget(exceptionHandler);
 
@@ -80,7 +80,7 @@ public class TaskExtensionsTests
 	public void FireAndForgetWithActionNullTaskTest()
 	{
 		Task task = null;
-		Action<Exception> exceptionHandler = (Exception ex) => Debug.WriteLine(ex.Message);
+		Action<Exception> exceptionHandler = _ => { };
 
 		_ = Assert.ThrowsExactly<ArgumentNullException>(() => task.FireAndForget(exceptionHandler));
 	}
@@ -200,9 +200,9 @@ public class TaskExtensionsTests
 	{
 		this._fireResult = input;
 
-		Console.WriteLine(input);
-
 		await Task.Delay(1).ConfigureAwait(false);
+
+		Assert.IsNotNull(this._fireResult);
 	}
 
 }

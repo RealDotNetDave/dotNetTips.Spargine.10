@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="ObjectExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -13,19 +13,20 @@
 // ***********************************************************************
 using System;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
+
 using DotNetTips.Spargine.Core.Devices;
 using DotNetTips.Spargine.Core.Network;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
 using DotNetTips.Spargine.Tester.Models.RefTypes.SerializerContexts;
+
 using MessagePack;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -58,8 +59,7 @@ public class ObjectExtensionsTests : UnitTester
 		}
 		catch (InvalidCastException ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail();
+			Assert.Fail(ex.Message);
 		}
 	}
 
@@ -78,8 +78,7 @@ public class ObjectExtensionsTests : UnitTester
 		}
 		catch (Exception ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail();
+			Assert.Fail(ex.Message);
 		}
 	}
 	[TestMethod]
@@ -163,8 +162,7 @@ public class ObjectExtensionsTests : UnitTester
 		}
 		catch (Exception ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail("Should not throw for empty collection");
+			Assert.Fail(ex.Message);
 		}
 	}
 
@@ -179,8 +177,7 @@ public class ObjectExtensionsTests : UnitTester
 		}
 		catch (Exception ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail("Should not throw for null collection");
+			Assert.Fail(ex.Message);
 		}
 	}
 
@@ -200,8 +197,7 @@ public class ObjectExtensionsTests : UnitTester
 		}
 		catch (Exception ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail();
+			Assert.Fail(ex.Message);
 		}
 	}
 
@@ -280,8 +276,7 @@ public class ObjectExtensionsTests : UnitTester
 		}
 		catch (Exception ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail("Should dispose each item in an IEnumerable<IDisposable> field.");
+			Assert.Fail(ex.Message);
 		}
 		finally
 		{
@@ -302,8 +297,7 @@ public class ObjectExtensionsTests : UnitTester
 		}
 		catch (Exception ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail();
+			Assert.Fail(ex.Message);
 		}
 	}
 
@@ -1086,8 +1080,7 @@ public class ObjectExtensionsTests : UnitTester
 		}
 		catch (Exception ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail("Should initialize fields without throwing");
+			Assert.Fail(ex.Message);
 		}
 	}
 
@@ -2034,8 +2027,7 @@ public class ObjectExtensionsTests : UnitTester
 		}
 		catch (Exception ex)
 		{
-			Debug.WriteLine(ex.Message);
-			Assert.Fail();
+			Assert.Fail(ex.Message);
 		}
 
 		File.Delete(fileName.FullName);
@@ -2203,8 +2195,7 @@ public class ObjectExtensionsTests : UnitTester
 			}
 			catch (Exception ex)
 			{
-				Debug.WriteLine(ex.Message);
-				Assert.Fail("Should suppress exception when throwException is false");
+				Assert.Fail(ex.Message);
 			}
 		}
 	}

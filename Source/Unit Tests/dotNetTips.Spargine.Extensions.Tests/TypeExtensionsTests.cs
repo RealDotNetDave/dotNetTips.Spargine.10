@@ -4,7 +4,7 @@
 // Created          : 12-17-2020
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 11-19-2026
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="TypeExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -107,10 +107,7 @@ public class TypeExtensionsTests
 		Assert.IsNotNull(result);
 		Assert.IsNotEmpty(result);
 
-		foreach (var prop in result)
-		{
-			Debug.WriteLine($"Property: {prop.Name}, Type: {prop.PropertyType}");
-		}
+		Assert.IsNotEmpty(result);
 	}
 
 	[TestMethod]

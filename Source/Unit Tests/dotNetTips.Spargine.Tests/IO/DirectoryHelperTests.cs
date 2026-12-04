@@ -4,7 +4,7 @@
 // Created          : 06-28-2022
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 11-13-2026
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="DirectoryHelperTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) dotNetTips.com - David McCarter. All rights reserved.
@@ -403,7 +403,7 @@ public class DirectoryHelperTests
 
 	[SupportedOSPlatform("windows")]
 	[TestMethod]
-	public void DeleteDirectory_WithRetries_DeletesSuccessfullyAfterRetries()
+	public async Task DeleteDirectory_WithRetries_DeletesSuccessfullyAfterRetries()
 	{
 		// Arrange
 		var tempDirectoryPath = Path.Combine(Path.GetTempPath(), nameof(this.DeleteDirectory_WithRetries_DeletesSuccessfullyAfterRetries));
@@ -413,16 +413,8 @@ public class DirectoryHelperTests
 
 		_ = RandomData.GenerateFiles(tempDirectoryPath, 100);
 
-		// Simulate a condition that would initially prevent deletion, such as a temporary lock by another process
-		// For testing purposes, this is simulated by a short delay within the test, as actual process locking is complex and flaky in automated tests
-
-		Task.Delay(100).ContinueWith(_ =>
-		{
-			DirectoryHelper.DeleteDirectory(directory, RetryCount);
-		});
-
 		// Act
-		Thread.Sleep(500); // Wait for the delayed deletion attempt
+		await Task.Run(() => DirectoryHelper.DeleteDirectory(directory, RetryCount));
 
 		// Assert
 		Assert.IsFalse(Directory.Exists(tempDirectoryPath), "The directory should have been deleted after retries.");

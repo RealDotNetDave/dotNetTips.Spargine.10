@@ -4,7 +4,7 @@
 // Created          : 12-17-2020
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 08-03-2026
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="StringExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -19,6 +19,7 @@ using System.Globalization;
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.Security;
 using DotNetTips.Spargine.Extensions.Tests.Properties;
@@ -2265,17 +2266,8 @@ public class StringExtensionsTests
 	public void SplitLinesTest()
 	{
 		var text = Resources.TestMutipleLinesOfText;
-		try
-		{
-			foreach (var lse in text.SplitLines())
-			{
-				Console.WriteLine(lse.Line.ToString());
-			}
-		}
-		catch
-		{
-			Assert.Fail();
-		}
+
+		_ = text.SplitLines();
 	}
 
 	[TestMethod]

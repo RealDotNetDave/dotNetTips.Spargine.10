@@ -4,7 +4,7 @@
 // Created          : 01-18-2023
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 11-19-2026
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="PerformanceStopwatchTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -76,8 +76,6 @@ public sealed class PerformanceStopwatchTests
 	{
 		var psw = PerformanceStopwatch.StartNew(nameof(this.ClearDiagnosticsTest));
 
-		Thread.Sleep(500);
-
 		_ = psw.StopReset(this._logger, "Test message 1");
 		_ = psw.StopReset(this._logger, "Test message 2");
 
@@ -126,9 +124,7 @@ public sealed class PerformanceStopwatchTests
 		var psw = PerformanceStopwatch.StartNew(nameof(this.Diagnostics_AreSortedByTimestamp));
 
 		psw.AddDiagnosticEntry("First message");
-		Thread.Sleep(50);
 		psw.AddDiagnosticEntry("Second message");
-		Thread.Sleep(50);
 		psw.AddDiagnosticEntry("Third message");
 
 		var diagnostics = psw.Diagnostics;

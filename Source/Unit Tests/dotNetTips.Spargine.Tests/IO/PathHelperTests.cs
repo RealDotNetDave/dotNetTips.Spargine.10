@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 06-24-2024
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="PathHelperTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) McCarter Consulting. All rights reserved.
@@ -15,6 +15,7 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.IO;
 
@@ -27,14 +28,6 @@ public sealed class PathHelperTests : IDisposable
 {
 
 	private readonly string _testDirectory = Path.Combine(Path.GetTempPath(), "PathHelperTests");
-
-	public PathHelperTests()
-	{
-		if (Directory.Exists(this._testDirectory))
-		{
-			Directory.Delete(this._testDirectory, true);
-		}
-	}
 
 	[TestMethod]
 	public void CombinePaths_FourStrings_CreateIfNotExistsTrue_DirectoryCreated()
@@ -364,6 +357,15 @@ public sealed class PathHelperTests : IDisposable
 		var filter = "file?.txt";
 		var result = PathHelper.HasInvalidFilterChars(filter);
 		Assert.IsFalse(result, "Wildcard '?' should not be considered as an invalid filter character.");
+	}
+
+	[TestInitialize]
+	public void Initialize()
+	{
+		if (Directory.Exists(this._testDirectory))
+		{
+			Directory.Delete(this._testDirectory, true);
+		}
 	}
 
 	[TestMethod]

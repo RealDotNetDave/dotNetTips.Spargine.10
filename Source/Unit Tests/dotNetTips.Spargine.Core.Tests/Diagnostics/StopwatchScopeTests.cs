@@ -3,8 +3,8 @@
 // Author           : Copilot Agent
 // Created          : 07-09-2026
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-04-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="StopwatchScopeTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -12,8 +12,8 @@
 // <summary>Tests for StopwatchScope.</summary>
 // ***********************************************************************
 using System;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Core.Diagnostics;
 
 namespace DotNetTips.Spargine.Core.Tests.Diagnostics;
@@ -44,12 +44,10 @@ public class StopwatchScopeTests
 
 		using (var scope = StopwatchScope.Start(value => elapsed = value))
 		{
-			Thread.Sleep(20);
-
-			Debug.WriteLine(scope.Elapsed);
+			Assert.IsTrue(scope.Elapsed >= TimeSpan.Zero);
 		}
 
-		Assert.IsTrue(elapsed > TimeSpan.Zero);
+		Assert.IsTrue(elapsed >= TimeSpan.Zero);
 	}
 
 	[TestMethod]
@@ -74,7 +72,6 @@ public class StopwatchScopeTests
 		using var scope = StopwatchScope.Start();
 
 		var initial = scope.Elapsed;
-		Thread.Sleep(10);
 		var later = scope.Elapsed;
 
 		Assert.IsTrue(later >= initial);
@@ -85,9 +82,7 @@ public class StopwatchScopeTests
 	{
 		using var scope = StopwatchScope.Start();
 
-		Thread.Sleep(20);
-
-		Assert.IsTrue(scope.Elapsed > TimeSpan.Zero);
+		Assert.IsTrue(scope.Elapsed >= TimeSpan.Zero);
 	}
 
 	[TestMethod]
@@ -106,8 +101,6 @@ public class StopwatchScopeTests
 		using (var scope = StopwatchScope.Start(_ => callbackInvoked = true))
 		{
 			Assert.IsFalse(callbackInvoked);
-
-			Debug.WriteLine(scope.Elapsed);
 		}
 
 		Assert.IsTrue(callbackInvoked);

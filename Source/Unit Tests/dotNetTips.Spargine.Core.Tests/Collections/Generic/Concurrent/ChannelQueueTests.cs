@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 07-26-2021
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="ChannelQueueTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -19,6 +19,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Channels;
+
 using DotNetTips.Spargine.Core.Queues;
 using DotNetTips.Spargine.Tester;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
@@ -1214,7 +1215,7 @@ public class ChannelQueueTests
 	}
 
 	[TestMethod]
-	public void TryWriteOnce_WithDedupeWindow_KeyExpiresAfterWindow()
+	public async Task TryWriteOnce_WithDedupeWindow_KeyExpiresAfterWindow()
 	{
 		// Arrange
 		var queue = new ChannelQueue<int>();
@@ -1228,7 +1229,7 @@ public class ChannelQueueTests
 		Assert.IsFalse(queue.TryWriteOnce(2, key, window));
 
 		// Wait for window to expire
-		Thread.Sleep(100);
+		await Task.Delay(100).ConfigureAwait(false);
 
 		// After expiry, write should succeed
 		Assert.IsTrue(queue.TryWriteOnce(3, key, window));

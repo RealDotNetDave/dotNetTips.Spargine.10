@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 01-16-2022
 //
-// Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-04-2026
 // ***********************************************************************
 // <copyright file="TaskHelperTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) dotNetTips.com - David McCarter. All rights reserved.
@@ -13,6 +13,7 @@
 // ***********************************************************************
 using System;
 using System.Diagnostics.CodeAnalysis;
+
 using DotNetTips.Spargine.Tester;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -165,8 +166,6 @@ public class TaskHelperTests
 	{
 		this._fireResult = input;
 
-		Console.WriteLine(input);
-
 		await Task.Delay(1).ConfigureAwait(false);
 	}
 
@@ -174,16 +173,12 @@ public class TaskHelperTests
 	{
 		this._fireResult = input;
 
-		Console.WriteLine(input);
-
 		await Task.Delay(1).ConfigureAwait(false);
 	}
 
 	private async ValueTask<string> FireValueWithReturn(string input)
 	{
 		this._fireResult = input;
-
-		Console.WriteLine(input);
 
 		await Task.Delay(1).ConfigureAwait(false);
 
@@ -193,8 +188,6 @@ public class TaskHelperTests
 	private async Task<string> FireWithReturn(string input)
 	{
 		this._fireResult = input;
-
-		Console.WriteLine(input);
 
 		await Task.Delay(1).ConfigureAwait(false);
 
