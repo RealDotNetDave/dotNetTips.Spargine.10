@@ -30,7 +30,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// Provides extension methods for <c>SortedDictionary{TKey, TValue}</c> covering empty checks,
 /// immutable conversion, and insert-or-update operations.
 /// </summary>
-[Information(Status = Status.NeedsDocumentation, Documentation = "")]
+[Information(Status = Status.NeedsDocumentation)]
 public static class SortedDictionaryExtensions
 {
 

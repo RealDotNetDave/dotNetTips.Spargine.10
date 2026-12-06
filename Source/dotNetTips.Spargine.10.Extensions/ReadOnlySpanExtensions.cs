@@ -29,7 +29,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// Provides extension methods for <c>ReadOnlySpan{T}</c> covering byte-to-string conversion
 /// and random element selection.
 /// </summary>
-[Information(Status = Status.NeedsDocumentation, Documentation = "")]
+[Information(Status = Status.NeedsDocumentation)]
 public static class ReadOnlySpanExtensions
 {
 	/// <summary>

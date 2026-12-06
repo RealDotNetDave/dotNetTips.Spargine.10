@@ -33,7 +33,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// Includes presence checks (<c>IsNotEmpty</c>), count comparisons, predicate-based filtering,
 /// and cryptographically random shuffling via <c>FastShuffle</c>.
 /// </summary>
-[Information(Status = Status.NeedsDocumentation, Documentation = "")]
+[Information(Status = Status.NeedsDocumentation)]
 public static class ImmutableArrayExtensions
 {
 	/// <summary>

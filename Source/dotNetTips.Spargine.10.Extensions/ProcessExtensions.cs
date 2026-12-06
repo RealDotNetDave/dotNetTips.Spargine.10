@@ -36,7 +36,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// <c>EnsureLowPriority</c>, <c>TrySetPriority</c>) and for running an external process with
 /// optional output capture (<c>RunProcessAndIgnoreOutput</c>, <c>RunProcessAndReadOutput</c>).
 /// </remarks>
-[Information(Status = Status.NeedsDocumentation, Documentation = "")]
+[Information(Status = Status.NeedsDocumentation)]
 public static class ProcessExtensions
 {
 
