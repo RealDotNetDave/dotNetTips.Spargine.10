@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 08-18-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 12-02-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-08-2026
 // ***********************************************************************
 // <copyright file="LinqExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -48,19 +48,56 @@ public static class LinqExtensions
 	/// <typeparam name="T">The type of the elements in the <see cref="IQueryable{T}"/>.</typeparam>
 	/// <param name="input">The input query to transform.</param>
 	/// <param name="should">A boolean value indicating whether the transformations should be applied.</param>
-	/// <param name="transformsFunction">A params array of functions that represent the transformations to apply to the input query.</param>
+	/// <param name="transformsFunction">An array of functions that represent the transformations to apply to the input query.</param>
 	/// <returns>An <see cref="IQueryable{T}"/> that has been conditionally transformed based on the provided functions.</returns>
-	/// <exception cref="ArgumentNullException">Thrown if <paramref name="input"/> or <paramref name="transformsFunction"/> is null.</exception>
+	/// <exception cref="ArgumentNullException">Thrown if <paramref name="input"/> or <paramref name="transformsFunction"/> is null or empty.</exception>
 	[Pure]
 	[return: NotNull]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(If), "David McCarter", "8/18/20", ModifiedBy = "David McCarter", CodeCredit = "Original code from https://github.com/exceptionnotfound/ConditionalLinqQueryEngine", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-	public static IQueryable<T> If<T>(this IQueryable<T> input, bool should, params Func<IQueryable<T>, IQueryable<T>>[] transformsFunction)
+	[Information(nameof(If), "David McCarter", "8/18/20", ModifiedBy = "David McCarter", CodeCredit = "Original code from https://github.com/exceptionnotfound/ConditionalLinqQueryEngine", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static IQueryable<T> If<T>(this IQueryable<T> input, bool should, Func<IQueryable<T>, IQueryable<T>>[] transformsFunction)
 	{
 		input = input.ArgumentNotNull();
 		transformsFunction = transformsFunction.ArgumentItemsExists();
 
 		return should ? transformsFunction.Aggregate(input, (current, transform) => transform(current)) : input;
+	}
+
+	/// <summary>
+	/// Conditionally applies inline transformations to the input <see cref="IQueryable{T}"/> without allocating a params array.
+	/// </summary>
+	/// <typeparam name="T">The type of the elements in the query.</typeparam>
+	/// <param name="input">The input query to transform.</param>
+	/// <param name="should">Whether the transformations should be applied.</param>
+	/// <param name="transformsFunction">The transformations to apply in order.</param>
+	/// <returns>The original or transformed query.</returns>
+	/// <exception cref="ArgumentNullException">Thrown if <paramref name="input"/> is null or no transforms are supplied.</exception>
+	[Pure]
+	[return: NotNull]
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(If), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static IQueryable<T> If<T>(this IQueryable<T> input, bool should, params ReadOnlySpan<Func<IQueryable<T>, IQueryable<T>>> transformsFunction)
+	{
+		input = input.ArgumentNotNull();
+
+		if (transformsFunction.IsEmpty)
+		{
+			ExceptionThrower.ThrowArgumentNullException(nameof(transformsFunction));
+		}
+
+		if (!should)
+		{
+			return input;
+		}
+
+		var result = input;
+
+		foreach (var transform in transformsFunction)
+		{
+			result = transform(result);
+		}
+
+		return result;
 	}
 
 	/// <summary>
@@ -70,9 +107,9 @@ public static class LinqExtensions
 	/// <typeparam name="T">The type of the elements in the <see cref="IEnumerable{T}"/>.</typeparam>
 	/// <param name="input">The input sequence to transform.</param>
 	/// <param name="should">A boolean value indicating whether the transformations should be applied.</param>
-	/// <param name="transformsFunction">A params array of functions that represent the transformations to apply to the input sequence.</param>
+	/// <param name="transformsFunction">An array of functions that represent the transformations to apply to the input sequence.</param>
 	/// <returns>An <see cref="IEnumerable{T}"/> that has been conditionally transformed based on the provided functions.</returns>
-	/// <exception cref="ArgumentNullException">Thrown if <paramref name="input"/> or <paramref name="transformsFunction"/> is null.</exception>
+	/// <exception cref="ArgumentNullException">Thrown if <paramref name="input"/> or <paramref name="transformsFunction"/> is null or empty.</exception>
 	/// <remarks>
 	/// <para>
 	/// <b>Performance Optimization (.NET 10):</b> This method uses optimized paths for different transformation counts:
@@ -94,31 +131,64 @@ public static class LinqExtensions
 	[Pure]
 	[return: NotNull]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(If), "David McCarter", "8/18/20", ModifiedBy = "David McCarter", CodeCredit = "Original code from https://github.com/exceptionnotfound/ConditionalLinqQueryEngine", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static IEnumerable<T> If<T>([DisallowNull] this IEnumerable<T> input, bool should, [DisallowNull] params Func<IEnumerable<T>, IEnumerable<T>>[] transformsFunction)
+	[Information(nameof(If), "David McCarter", "8/18/20", ModifiedBy = "David McCarter", CodeCredit = "Original code from https://github.com/exceptionnotfound/ConditionalLinqQueryEngine", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static IEnumerable<T> If<T>([DisallowNull] this IEnumerable<T> input, bool should, [DisallowNull] Func<IEnumerable<T>, IEnumerable<T>>[] transformsFunction)
 	{
 		input = input.ArgumentNotNull();
 		transformsFunction = transformsFunction.ArgumentItemsExists();
 
-		// Fast path: condition false - return immediately
 		if (!should)
 		{
 			return input;
 		}
 
-		// Fast path: no transforms
-		if (transformsFunction.Length == 0)
-		{
-			return input;
-		}
-
-		// Fast path: single transform
 		if (transformsFunction.Length == 1)
 		{
 			return transformsFunction[0](input);
 		}
 
-		// Multiple transforms: use simple for loop (faster than Aggregate)
+		var result = input;
+
+		for (var transformIndex = 0; transformIndex < transformsFunction.Length; transformIndex++)
+		{
+			result = transformsFunction[transformIndex](result);
+		}
+
+		return result;
+	}
+
+	/// <summary>
+	/// Conditionally applies inline transformations to the input <see cref="IEnumerable{T}"/> without allocating a params array.
+	/// </summary>
+	/// <typeparam name="T">The type of the elements in the sequence.</typeparam>
+	/// <param name="input">The input sequence to transform.</param>
+	/// <param name="should">Whether the transformations should be applied.</param>
+	/// <param name="transformsFunction">The transformations to apply in order.</param>
+	/// <returns>The original or transformed sequence.</returns>
+	/// <exception cref="ArgumentNullException">Thrown if <paramref name="input"/> is null or no transforms are supplied.</exception>
+	[Pure]
+	[return: NotNull]
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(If), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static IEnumerable<T> If<T>([DisallowNull] this IEnumerable<T> input, bool should, [DisallowNull] params ReadOnlySpan<Func<IEnumerable<T>, IEnumerable<T>>> transformsFunction)
+	{
+		input = input.ArgumentNotNull();
+
+		if (transformsFunction.IsEmpty)
+		{
+			ExceptionThrower.ThrowArgumentNullException(nameof(transformsFunction));
+		}
+
+		if (!should)
+		{
+			return input;
+		}
+
+		if (transformsFunction.Length == 1)
+		{
+			return transformsFunction[0](input);
+		}
+
 		var result = input;
 
 		for (var transformIndex = 0; transformIndex < transformsFunction.Length; transformIndex++)

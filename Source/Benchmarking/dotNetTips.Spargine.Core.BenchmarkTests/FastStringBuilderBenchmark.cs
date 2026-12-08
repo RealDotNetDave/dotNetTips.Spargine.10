@@ -4,7 +4,7 @@
 // Created          : 03-06-2025
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 07-10-2026
+// Last Modified On : 12-08-2026
 // ***********************************************************************
 // <copyright file="FastStringBuilderBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -56,11 +56,29 @@ public class FastStringBuilderBenchmark : Benchmark
 		this.Consume(result);
 	}
 
+	[Benchmark(Description = "FormatCurrentCulture: inline argument")]
+	[BenchmarkCategory(Categories.Strings, Categories.Globalization)]
+	public void FormatCurrentCultureInlineArgument()
+	{
+		var result = FastStringBuilder.FormatCurrentCulture("Value: {0:N1}", 1234.5);
+
+		this.Consume(result);
+	}
+
 	[Benchmark(Description = nameof(FastStringBuilder.FormatInvariant))]
 	[BenchmarkCategory(Categories.Strings, Categories.Globalization)]
 	public void FormatInvariant()
 	{
 		var result = FastStringBuilder.FormatInvariant("Word1 {0}, Word2 {1}, Word3 {1}", this._words);
+
+		this.Consume(result);
+	}
+
+	[Benchmark(Description = "FormatInvariant: inline argument")]
+	[BenchmarkCategory(Categories.Strings, Categories.Globalization)]
+	public void FormatInvariantInlineArgument()
+	{
+		var result = FastStringBuilder.FormatInvariant("Value: {0:N1}", 1234.5);
 
 		this.Consume(result);
 	}

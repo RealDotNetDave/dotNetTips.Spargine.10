@@ -4,7 +4,7 @@
 // Created          : 08-03-2022
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 08-03-2026
+// Last Modified On : 12-08-2026
 // ***********************************************************************
 // <copyright file="StringExtensionsBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -57,6 +57,15 @@ public class StringExtensionsBenchmark : Benchmark
 	public void CombineToString()
 	{
 		var result = this.LongTestString.CombineToString(this.GetStringArray(10, 15, 15));
+
+		this.Consume(result);
+	}
+
+	[Benchmark(Description = "CombineToString: inline arguments")]
+	[BenchmarkCategory(Categories.Strings)]
+	public void CombineToStringInlineArguments()
+	{
+		var result = this.LongTestString.CombineToString("first", "second", "third");
 
 		this.Consume(result);
 	}
@@ -214,11 +223,29 @@ public class StringExtensionsBenchmark : Benchmark
 		this.Consume(result);
 	}
 
+	[Benchmark(Description = "FormatCurrentCulture: inline arguments")]
+	[BenchmarkCategory(Categories.Strings)]
+	public void FormatCurrentCultureInlineArguments()
+	{
+		var result = "Name: {0}, Age: {1}, Score: {2}".FormatCurrentCulture("David", 42, 123.45M);
+
+		this.Consume(result);
+	}
+
 	[Benchmark(Description = nameof(StringExtensions.FormatInvariant))]
 	[BenchmarkCategory(Categories.Strings)]
 	public void FormatInvariant()
 	{
 		var result = "Name: {0}, Age: {1}, Score: {2}".FormatInvariant(this._formatArgs);
+
+		this.Consume(result);
+	}
+
+	[Benchmark(Description = "FormatInvariant: inline arguments")]
+	[BenchmarkCategory(Categories.Strings)]
+	public void FormatInvariantInlineArguments()
+	{
+		var result = "Name: {0}, Age: {1}, Score: {2}".FormatInvariant("David", 42, 123.45M);
 
 		this.Consume(result);
 	}
@@ -446,6 +473,15 @@ public class StringExtensionsBenchmark : Benchmark
 	public void JoinFormatted()
 	{
 		var result = "{0}".JoinFormatted(" | ", this._formatArgs);
+
+		this.Consume(result);
+	}
+
+	[Benchmark(Description = "JoinFormatted: inline arguments")]
+	[BenchmarkCategory(Categories.Strings)]
+	public void JoinFormattedInlineArguments()
+	{
+		var result = "{0}".JoinFormatted(" | ", "first", "second", "third");
 
 		this.Consume(result);
 	}

@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 09-15-2017
 //
-// Last Modified By : David McCarter
-// Last Modified On : 12-02-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-08-2026
 // ***********************************************************************
 // <copyright file="StringExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter - dotNetTips.com
@@ -124,10 +124,46 @@ public static class StringExtensions
 	/// <param name="args">An array of strings to combine with the initial string. Must not be null.</param>
 	/// <returns>A combined string.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(Concat), "David McCarter", "1/3/2023", BenchmarkStatus = BenchmarkStatus.Completed, UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
-	public static string CombineToString([DisallowNull] this string input, [DisallowNull] params string[] args)
+	[Information(nameof(CombineToString), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static string CombineToString([DisallowNull] this string input, [DisallowNull] string[] args)
 	{
 		return FastStringBuilder.Combine(false, args: args.AddFirst(input).AsReadOnlySpan());
+	}
+
+	/// <summary>
+	/// Combines inline strings with the input without creating a params array or a temporary combined array.
+	/// </summary>
+	/// <param name="input">The initial string to start the combination. Must not be null.</param>
+	/// <param name="args">Strings to combine with the initial string.</param>
+	/// <returns>A combined string.</returns>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(CombineToString), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static string CombineToString([DisallowNull] this string input, [DisallowNull] params ReadOnlySpan<string> args)
+	{
+		var capacity = input?.Length ?? 0;
+
+		foreach (var argument in args)
+		{
+			capacity += argument?.Length ?? 0;
+		}
+
+		var stringBuilder = _stringBuilderPool.Value.Get().SetCapacity(capacity);
+
+		try
+		{
+			_ = stringBuilder.Append(input);
+
+			foreach (var argument in args)
+			{
+				_ = stringBuilder.Append(argument);
+			}
+
+			return stringBuilder.ToString();
+		}
+		finally
+		{
+			_stringBuilderPool.Value.Return(stringBuilder.Clear());
+		}
 	}
 
 	/// <summary>
@@ -548,11 +584,27 @@ public static class StringExtensions
 	/// <param name="args">The arguments to format.</param>
 	/// <returns>The formatted string.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(FormatCurrentCulture), "Copilot Agent", "07-08-2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static string FormatCurrentCulture([DisallowNull] this string format, [DisallowNull] params object?[] args)
+	[Information(nameof(FormatCurrentCulture), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static string FormatCurrentCulture([DisallowNull] this string format, [DisallowNull] object?[] args)
 	{
 		format = format.ArgumentNotNullOrEmpty();
 		args = args.ArgumentNotNull();
+		var compositeFormat = CompositeFormatCache.GetOrAdd(format);
+
+		return string.Format(CultureInfo.CurrentCulture, compositeFormat, args);
+	}
+
+	/// <summary>
+	/// Formats inline arguments using <see cref="CultureInfo.CurrentCulture"/> without creating a params array.
+	/// </summary>
+	/// <param name="format">The composite format string to apply.</param>
+	/// <param name="args">The arguments to format.</param>
+	/// <returns>The formatted string.</returns>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(FormatCurrentCulture), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static string FormatCurrentCulture([DisallowNull] this string format, [DisallowNull] params ReadOnlySpan<object?> args)
+	{
+		format = format.ArgumentNotNullOrEmpty();
 		var compositeFormat = CompositeFormatCache.GetOrAdd(format);
 
 		return string.Format(CultureInfo.CurrentCulture, compositeFormat, args);
@@ -565,11 +617,27 @@ public static class StringExtensions
 	/// <param name="args">The arguments to format.</param>
 	/// <returns>The formatted string.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(FormatInvariant), "Copilot Agent", "07-08-2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static string FormatInvariant([DisallowNull] this string format, [DisallowNull] params object?[] args)
+	[Information(nameof(FormatInvariant), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static string FormatInvariant([DisallowNull] this string format, [DisallowNull] object?[] args)
 	{
 		format = format.ArgumentNotNullOrEmpty();
 		args = args.ArgumentNotNull();
+		var compositeFormat = CompositeFormatCache.GetOrAdd(format);
+
+		return string.Format(CultureInfo.InvariantCulture, compositeFormat, args);
+	}
+
+	/// <summary>
+	/// Formats inline arguments using <see cref="CultureInfo.InvariantCulture"/> without creating a params array.
+	/// </summary>
+	/// <param name="format">The composite format string to apply.</param>
+	/// <param name="args">The arguments to format.</param>
+	/// <returns>The formatted string.</returns>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(FormatInvariant), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static string FormatInvariant([DisallowNull] this string format, [DisallowNull] params ReadOnlySpan<object?> args)
+	{
+		format = format.ArgumentNotNullOrEmpty();
 		var compositeFormat = CompositeFormatCache.GetOrAdd(format);
 
 		return string.Format(CultureInfo.InvariantCulture, compositeFormat, args);
@@ -1210,13 +1278,37 @@ public static class StringExtensions
 	/// <param name="args">The values to format and join.</param>
 	/// <returns>A joined string of formatted values, or <see cref="string.Empty"/> when <paramref name="args"/> is empty.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(JoinFormatted), "Copilot Agent", "07-08-2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+	[Information(nameof(JoinFormatted), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 	public static string JoinFormatted([DisallowNull] this string format, [ConstantExpected] string delimiter = ControlChars.CommaSpace, [DisallowNull] params object?[] args)
 	{
 		format = format.ArgumentNotNullOrEmpty();
 		args = args.ArgumentNotNull();
 
 		if (args.Length == 0)
+		{
+			return string.Empty;
+		}
+
+		delimiter = string.IsNullOrEmpty(delimiter) ? ControlChars.CommaSpace : delimiter;
+		var compositeFormat = CompositeFormatCache.GetOrAdd(format);
+
+		return JoinFormattedCore(compositeFormat, CultureInfo.InvariantCulture, delimiter, args);
+	}
+
+	/// <summary>
+	/// Formats and joins inline values without allocating a params array.
+	/// </summary>
+	/// <param name="format">The composite format string used for each value.</param>
+	/// <param name="delimiter">The delimiter inserted between formatted values.</param>
+	/// <param name="args">The values to format and join.</param>
+	/// <returns>A joined string of formatted values, or <see cref="string.Empty"/> when <paramref name="args"/> is empty.</returns>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(JoinFormatted), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static string JoinFormatted([DisallowNull] this string format, [ConstantExpected] string delimiter = ControlChars.CommaSpace, [DisallowNull] params ReadOnlySpan<object?> args)
+	{
+		format = format.ArgumentNotNullOrEmpty();
+
+		if (args.IsEmpty)
 		{
 			return string.Empty;
 		}
@@ -1919,7 +2011,7 @@ public static class StringExtensions
 	/// <summary>
 	/// Formats each value in <paramref name="args"/> with the supplied <paramref name="compositeFormat"/> and joins the results with <paramref name="delimiter"/>.
 	/// </summary>
-	private static string JoinFormattedCore(CompositeFormat compositeFormat, IFormatProvider formatProvider, string delimiter, object?[] args)
+	private static string JoinFormattedCore(CompositeFormat compositeFormat, IFormatProvider formatProvider, string delimiter, ReadOnlySpan<object?> args)
 	{
 		var pooledSb = _stringBuilderPool.Value.Get().Clear();
 
@@ -1932,7 +2024,7 @@ public static class StringExtensions
 					_ = pooledSb.Append(delimiter);
 				}
 
-				_ = pooledSb.AppendFormat(formatProvider, compositeFormat, args[index]);
+				_ = pooledSb.AppendFormat(formatProvider, compositeFormat, args.Slice(index, 1));
 			}
 
 			return pooledSb.ToString();

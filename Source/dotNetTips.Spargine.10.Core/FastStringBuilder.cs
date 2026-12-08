@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-27-2022
 //
-// Last Modified By : David McCarter
-// Last Modified On : 10-02-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-08-2026
 // ***********************************************************************
 // <copyright file="FastStringBuilder.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -327,10 +327,39 @@ public static class FastStringBuilder
 	/// <returns>The formatted string.</returns>
 	[return: NotNull]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(FormatCurrentCulture), "Copilot Agent", "07-09-2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static string FormatCurrentCulture(string format, params object?[] args)
+	[Information(nameof(FormatCurrentCulture), "Copilot Agent", "07-09-2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static string FormatCurrentCulture(string format, object?[] args)
 	{
 		if (format is null || args.CheckItemsExists() is false)
+		{
+			return ControlChars.EmptyString;
+		}
+
+		var sb = _stringBuilderPool.Get().SetCapacity(format.Length);
+		var compositeFormat = ResourceFormatCache.GetOrAdd(format);
+
+		try
+		{
+			return sb.AppendFormat(CultureInfo.CurrentCulture, compositeFormat, args).ToString();
+		}
+		finally
+		{
+			_stringBuilderPool.Return(sb.Clear());
+		}
+	}
+
+	/// <summary>
+	/// Formats a composite format string using the current culture without allocating a params array for inline arguments.
+	/// </summary>
+	/// <param name="format">The composite format string.</param>
+	/// <param name="args">The format arguments.</param>
+	/// <returns>The formatted string, or an empty string when the format or arguments are empty.</returns>
+	[return: NotNull]
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(FormatCurrentCulture), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static string FormatCurrentCulture(string format, params ReadOnlySpan<object?> args)
+	{
+		if (format is null || args.IsEmpty)
 		{
 			return ControlChars.EmptyString;
 		}
@@ -356,10 +385,39 @@ public static class FastStringBuilder
 	/// <returns>The formatted string.</returns>
 	[return: NotNull]
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(FormatInvariant), "Copilot Agent", "07-09-2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static string FormatInvariant(string format, params object?[] args)
+	[Information(nameof(FormatInvariant), "Copilot Agent", "07-09-2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static string FormatInvariant(string format, object?[] args)
 	{
 		if (format is null || args.CheckItemsExists() is false)
+		{
+			return ControlChars.EmptyString;
+		}
+
+		var sb = _stringBuilderPool.Get().SetCapacity(format.Length);
+		var compositeFormat = ResourceFormatCache.GetOrAdd(format);
+
+		try
+		{
+			return sb.AppendFormat(CultureInfo.InvariantCulture, compositeFormat, args).ToString();
+		}
+		finally
+		{
+			_stringBuilderPool.Return(sb.Clear());
+		}
+	}
+
+	/// <summary>
+	/// Formats a composite format string using the invariant culture without allocating a params array for inline arguments.
+	/// </summary>
+	/// <param name="format">The composite format string.</param>
+	/// <param name="args">The format arguments.</param>
+	/// <returns>The formatted string, or an empty string when the format or arguments are empty.</returns>
+	[return: NotNull]
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[Information(nameof(FormatInvariant), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
+	public static string FormatInvariant(string format, params ReadOnlySpan<object?> args)
+	{
+		if (format is null || args.IsEmpty)
 		{
 			return ControlChars.EmptyString;
 		}
