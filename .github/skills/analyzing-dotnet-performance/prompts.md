@@ -1,10 +1,12 @@
-# Copilot Prompts for the `analyzing-dotnet-performance` Skill
+# dotNetTips.com Copilot Prompts for the `analyzing-dotnet-performance` Skill
 
 Use these prompts with the Copilot skill located at:
 
 `/.github/skills/analyzing-dotnet-performance/skill.md`
 
 This skill is designed to scan C#/.NET code for performance anti-patterns across async code, memory usage, strings, collections, LINQ, regex, serialization, I/O, and related structural concerns.
+
+ **Do not analyze test projects.**
 
 ---
 
@@ -85,7 +87,8 @@ Use the analyzing-dotnet-performance skill to find avoidable allocations in this
 ```
 
 ```text
-Use the analyzing-dotnet-performance skill to analyze this class for hidden allocation costs. Include compound allocation findings across method calls, branches, string interpolation, string.Format, regex, LINQ, and repeated object creation.
+
+Use the analyzing-dotnet-performance skill to analyze this class for hidden allocation costs. Include compound allocation findings across method calls, branches, string interpolation, string.Format, regex, LINQ, and repeated object creation. 
 ```
 
 ---
@@ -97,7 +100,7 @@ Use the analyzing-dotnet-performance skill to review this code for string perfor
 ```
 
 ```text
-Use the analyzing-dotnet-performance skill to scan this file for string APIs that should use StringComparison.Ordinal or OrdinalIgnoreCase. Report exact locations and one-line fixes.
+Use the analyzing-dotnet-performance skill to scan this file for string APIs that should use StringComparison.Ordinal or OrdinalIgnoreCase. Report exact locations and one-line fixes. **Do not analyze test projects.**
 ```
 
 ---

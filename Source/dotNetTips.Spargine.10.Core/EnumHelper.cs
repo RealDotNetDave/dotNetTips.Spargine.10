@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 11-18-2026
+// Last Modified By : Copilot Agent
+// Last Modified On : 12-08-2026
 // ***********************************************************************
 // <copyright file="EnumHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -289,8 +289,7 @@ public static partial class EnumHelper
 	/// <returns>The adjusted name with underscores replaced by spaces and camel case naming applied.</returns>
 	private static string AdjustName(string name)
 	{
-		return AdjustCamelCase(name.Replace(ControlChars.Underscore, ControlChars.Space))
-					.Replace(ControlChars.Space, ControlChars.Space);
+		return AdjustCamelCase(name.Replace(ControlChars.Underscore, ControlChars.Space));
 	}
 
 	/// <summary>
@@ -300,11 +299,8 @@ public static partial class EnumHelper
 	/// <param name="fixNames">If set to <c>true</c>, adjusts the names for readability by adding spaces in camel case names and replacing underscores with spaces.</param>
 	/// <returns>A list of enumeration names as strings.</returns>
 	/// <exception cref="ArgumentNullException">Thrown when <paramref name="type"/> is null.</exception>
-	private static List<string> GetNames(
-		[DisallowNull]
-	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)]
-	Type type,
-		bool fixNames = true)
+	private static List<string> GetNames([DisallowNull]
+	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)]Type type, bool fixNames = true)
 	{
 		var fields = type.GetFields(BindingFlags.Public | BindingFlags.Static);
 		var result = new List<string>(fields.Length);
