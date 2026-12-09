@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-13-2021
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 12-01-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-09-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsCollectionBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -168,6 +168,20 @@ public class ArrayExtensionsCollectionBenchmark : LargeCollectionBenchmark
 		this.Consume(result);
 	}
 
+	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": Managed foreach-loop")]
+	[BenchmarkCategory(Categories.Array, Categories.ValueType, Categories.ForComparison)]
+	public void Fast_SumForEach_ForComparison()
+	{
+		long sum = 0;
+
+		foreach (var item in this._byteArray)
+		{
+			sum += item;
+		}
+
+		this.Consume(sum);
+	}
+
 	[Benchmark(Description = nameof(ArrayExtensions.FastConvertToBytes) + " : int[]")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType)]
 	public void FastConvertToBytes()
@@ -200,6 +214,53 @@ public class ArrayExtensionsCollectionBenchmark : LargeCollectionBenchmark
 		this._personValArray.FastProcessor(_ => count++);
 
 		this.Consume(count);
+	}
+
+
+	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": byte[]")]
+	[BenchmarkCategory(Categories.Array, Categories.ValueType)]
+	public void FastSum()
+	{
+		this.Consume(this._byteArray.FastSum());
+	}
+
+	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": Enumerable.Sum()")]
+	[BenchmarkCategory(Categories.Array, Categories.ValueType, Categories.ForComparison)]
+	public void FastSum_Enumerable_Sum()
+	{
+		var result = Enumerable.Sum(this._byteArray, static value => (long)value);
+
+		this.Consume(result);
+	}
+
+	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": Managed for-loop")]
+	[BenchmarkCategory(Categories.Array, Categories.ValueType, Categories.ForComparison)]
+	public void FastSum_ForLoop()
+	{
+		var array = this._byteArray;
+		long sum = 0;
+
+		for (var index = 0; index < array.Length; index++)
+		{
+			sum += array[index];
+		}
+
+		this.Consume(sum);
+	}
+
+	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": ReadOnlySpan for-loop")]
+	[BenchmarkCategory(Categories.Array, Categories.ValueType, Categories.ForComparison)]
+	public void FastSum_Span()
+	{
+		ReadOnlySpan<byte> span = this._byteArray;
+		long sum = 0;
+
+		for (var index = 0; index < span.Length; index++)
+		{
+			sum += span[index];
+		}
+
+		this.Consume(sum);
 	}
 
 	[Benchmark(Description = nameof(ArrayExtensions.GenerateHashCode) + " : Reference")]

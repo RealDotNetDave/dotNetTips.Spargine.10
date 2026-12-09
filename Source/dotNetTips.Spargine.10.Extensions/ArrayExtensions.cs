@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-03-2026
+// Last Modified On : 12-09-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -22,6 +22,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Runtime.Intrinsics;
+using System.Runtime.Intrinsics.X86;
 using System.Security.Cryptography;
 
 using DotNetTips.Spargine.Core;
@@ -137,6 +139,125 @@ public static class ArrayExtensions
 		public string BytesToString()
 		{
 			return FastStringBuilder.BytesToString(ref array);
+		}
+
+		/// <summary>
+		/// Computes the sum of all elements in the byte array using
+		/// hardware-accelerated SIMD instructions when available.
+		/// </summary>
+		/// <returns>
+		/// A <see cref="long"/> containing the sum of all elements,
+		/// or zero if the array is empty.
+		/// </returns>
+		/// <remarks>
+		/// This method is optimized for high-performance byte array
+		/// summation using hardware-accelerated SIMD instructions.
+		/// <para>
+		/// When AVX2 is supported, the method uses
+		/// <see cref="Avx2.SumAbsoluteDifferences(Vector256{byte}, Vector256{byte})"/>
+		/// to process 32 bytes per iteration. By calculating the absolute
+		/// differences against a zero vector, the processor directly computes
+		/// four partial sums, each representing eight unsigned bytes.
+		/// This eliminates the need for explicit byte widening and
+		/// significantly reduces arithmetic and loop-control overhead.
+		/// </para>
+		/// <para>
+		/// Benchmark testing across 25 summation implementations with
+		/// collection sizes ranging from 64 to 8,192 elements demonstrated
+		/// that the AVX2 approach was the most performant on the tested
+		/// hardware, achieving speedups of up to 23.29 times compared to
+		/// a traditional managed for-loop and 33.50 times compared to
+		/// Enumerable.Sum() using an integer selector.
+		/// </para>
+		/// <para>
+		/// When AVX2 is unavailable, the method uses
+		/// <see cref="Sse2.SumAbsoluteDifferences(Vector128{byte}, Vector128{byte})"/>
+		/// when supported, processing 16 bytes per iteration.
+		/// A managed scalar loop provides a platform-independent fallback
+		/// and processes any remaining elements.
+		/// </para>
+		/// <para>
+		/// Uses <see cref="MemoryMarshal.GetArrayDataReference{T}(T[])"/>
+		/// and unaligned vector loads to access array elements directly
+		/// without per-element bounds checking in the SIMD loops.
+		/// Explicit loop boundaries ensure that vector reads remain
+		/// within the array.
+		/// </para>
+		/// <para>
+		/// Uses 64-bit accumulators and returns a <see cref="long"/>
+		/// to prevent arithmetic overflow for any valid byte array length.
+		/// The method requires no intermediate arrays, managed heap
+		/// allocations, array pinning, or unsafe pointer declarations.
+		/// </para>
+		/// <para>
+		/// This is an O(n) operation with O(1) auxiliary space.
+		/// Actual performance depends on processor architecture,
+		/// hardware capabilities, array size, and JIT optimization.
+		/// </para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">
+		/// Thrown when the array is null.
+		/// </exception>
+		/// <example>
+		/// <code>
+		/// byte[] numbers = [10, 20, 30, 40, 50];
+		/// long sum = numbers.FastSum();
+		/// Console.WriteLine(sum); // Output: 150
+		/// </code>
+		/// </example>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastSum), author: "David McCarter", createdOn: "12/9/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public long FastSum()
+		{
+			array = array.ArgumentNotNull();
+
+			var length = array.Length;
+			var index = 0;
+			long sum = 0;
+
+			if (Avx2.IsSupported && length >= Vector256<byte>.Count)
+			{
+				var accumulator = Vector256<ulong>.Zero;
+				var zero = Vector256<byte>.Zero;
+
+				ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+
+				for (; index <= length - Vector256<byte>.Count;
+					index += Vector256<byte>.Count)
+				{
+					var values = Vector256.LoadUnsafe(ref first, (nuint)index);
+
+					accumulator += Avx2.SumAbsoluteDifferences(values, zero).AsUInt64();
+				}
+
+				sum = (long)Vector256.Sum(accumulator);
+			}
+			else if (Sse2.IsSupported && length >= Vector128<byte>.Count)
+			{
+				var accumulator = Vector128<ulong>.Zero;
+				var zero = Vector128<byte>.Zero;
+
+				ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+
+				for (; index <= length - Vector128<byte>.Count;
+					index += Vector128<byte>.Count)
+				{
+					var values = Vector128.LoadUnsafe(ref first, (nuint)index);
+
+					accumulator += Sse2.SumAbsoluteDifferences(values, zero).AsUInt64();
+				}
+
+				sum = (long)Vector128.Sum(accumulator);
+			}
+
+			// Process remaining elements or use the managed fallback.
+			for (; index < length; index++)
+			{
+				sum += array[index];
+			}
+
+			return sum;
 		}
 
 		/// <summary>

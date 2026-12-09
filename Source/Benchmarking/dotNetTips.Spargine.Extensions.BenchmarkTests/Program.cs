@@ -15,7 +15,9 @@ using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Reports;
+
 using DotNetTips.Spargine.Benchmarking;
+
 using Perfolizer.Horology;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
@@ -42,29 +44,30 @@ internal sealed class Program
 		//BenchmarkHelper.RunAllBenchmarks(config);
 
 		// Temp tests
-		BenchmarkHelper.RunBenchmarks(config, true,
-typeof(ObjectExtensionsBenchmark)
-		);
+		//		BenchmarkHelper.RunBenchmarks(config, true,
+		//typeof(ObjectExtensionsBenchmark),
+		//typeof(ArrayExtensionsCollectionBenchmark)
+		//		);
 
 		// Group 1: A–D - 9:49 hours, 1,007 benchmarks
-		//BenchmarkHelper.RunBenchmarks(config, true,
-		// typeof(ArrayExtensionsCollectionBenchmark),
-		// typeof(ArrayExtensionsSliceBenchmark),
-		//	typeof(ArrayExtensionsMutatingCollectionBenchmark),
-		//	typeof(AssemblyExtensionsBenchmark),
-		//	typeof(CharacterExtensionsBenchmark),
-		//	typeof(CollectionExtensionsCollectionBenchmark),
-		//	typeof(CollectionExtensionsMutatingCollectionBenchmark),
-		//	typeof(ConcurrentBagExtensionsCollectionBenchmark),
-		//	typeof(DataContextExtensionsBenchmark),
-		//	typeof(DataReaderExtensionsBenchmark),
-		//	typeof(DataTableExtensionsBenchmark),
-		//	typeof(DateTimeExtensionsBenchmark),
-		//	typeof(DbContextExtensionsBenchmark),
-		//	typeof(DictionaryExtensionsCollectionBenchmark),
-		//	typeof(DictionaryExtensionsMutatingCollectionBenchmark),
-		//	typeof(DirectoryInfoExtensionsBenchmark)
-		//);
+		BenchmarkHelper.RunBenchmarks(config, true,
+		 typeof(ArrayExtensionsCollectionBenchmark),
+		 typeof(ArrayExtensionsSliceBenchmark),
+			typeof(ArrayExtensionsMutatingCollectionBenchmark),
+			typeof(AssemblyExtensionsBenchmark),
+			typeof(CharacterExtensionsBenchmark),
+			typeof(CollectionExtensionsCollectionBenchmark),
+			typeof(CollectionExtensionsMutatingCollectionBenchmark),
+			typeof(ConcurrentBagExtensionsCollectionBenchmark),
+			typeof(DataContextExtensionsBenchmark),
+			typeof(DataReaderExtensionsBenchmark),
+			typeof(DataTableExtensionsBenchmark),
+			typeof(DateTimeExtensionsBenchmark),
+			typeof(DbContextExtensionsBenchmark),
+			typeof(DictionaryExtensionsCollectionBenchmark),
+			typeof(DictionaryExtensionsMutatingCollectionBenchmark),
+			typeof(DirectoryInfoExtensionsBenchmark)
+		);
 
 		// Group 2: E–H - 10:15 hours, 950 benchmarks
 		//BenchmarkHelper.RunBenchmarks(config, true,

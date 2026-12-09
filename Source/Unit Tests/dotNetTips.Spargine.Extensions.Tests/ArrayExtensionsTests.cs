@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 12-01-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-09-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -516,6 +516,275 @@ public class ArrayExtensionsTests
 		var result = numbers.FastSliceToSpan(1, 3);
 
 		CollectionAssert.AreEqual(new[] { 20, 30, 40 }, result.ToArray());
+	}
+
+	[TestMethod]
+	public void FastSum_AllPossibleByteValues_ReturnsCorrectSum()
+	{
+		// Arrange
+		var array = Enumerable.Range(0, 256)
+			.Select(static value => (byte)value)
+			.ToArray();
+
+		// Act
+		var result = array.FastSum();
+
+		// Assert
+		Assert.AreEqual(32_640L, result);
+	}
+
+	[TestMethod]
+	[DataRow(16)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	public void FastSum_AlternatingByteValues_ReturnsCorrectSum(int count)
+	{
+		// Arrange
+		var array = new byte[count];
+
+		for (var index = 0; index < array.Length; index++)
+		{
+			array[index] = index % 2 == 0
+				? byte.MaxValue
+				: byte.MinValue;
+		}
+
+		var expected = Enumerable.Sum(
+			array, static value => (long)value);
+
+		// Act
+		var result = array.FastSum();
+
+		// Assert
+		Assert.AreEqual(expected, result);
+	}
+
+	[TestMethod]
+	public void FastSum_DoesNotModifySourceArray()
+	{
+		// Arrange
+		var array = new byte[8193];
+		var random = new Random(12345);
+
+		random.NextBytes(array);
+
+		var original = (byte[])array.Clone();
+
+		// Act
+		_ = array.FastSum();
+
+		// Assert
+		CollectionAssert.AreEqual(original, array);
+	}
+
+	[TestMethod]
+	public void FastSum_EmptyArray_ReturnsZero()
+	{
+		// Arrange
+		byte[] array = [];
+
+		// Act
+		var result = array.FastSum();
+
+		// Assert
+		Assert.AreEqual(0L, result);
+	}
+
+	[TestMethod]
+	public void FastSum_KnownValues_ReturnsCorrectSum()
+	{
+		// Arrange
+		byte[] array = [10, 20, 30, 40, 50];
+
+		// Act
+		var result = array.FastSum();
+
+		// Assert
+		Assert.AreEqual(150L, result);
+	}
+
+	[TestMethod]
+	public void FastSum_LargeArray_ExceedsIntMaxValueWithoutOverflow()
+	{
+		// Arrange
+		const int count = 10_000_000;
+
+		var array = new byte[count];
+		Array.Fill(array, byte.MaxValue);
+
+		// Act
+		var result = array.FastSum();
+
+		// Assert
+		Assert.AreEqual(2_550_000_000L, result);
+		Assert.IsTrue(result > int.MaxValue);
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(4095)]
+	[DataRow(4096)]
+	[DataRow(4097)]
+	[DataRow(8191)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	[DataRow(65536)]
+	public void FastSum_MaximumByteValues_ReturnsCorrectSum(int count)
+	{
+		// Arrange
+		var array = new byte[count];
+		Array.Fill(array, byte.MaxValue);
+
+		var expected = (long)count * byte.MaxValue;
+
+		// Act
+		var result = array.FastSum();
+
+		// Assert
+		Assert.AreEqual(expected, result);
+	}
+
+	[TestMethod]
+	[DataRow(17)]
+	[DataRow(33)]
+	[DataRow(65)]
+	[DataRow(129)]
+	[DataRow(8193)]
+	public void FastSum_NonZeroRemainder_ReturnsCorrectSum(int count)
+	{
+		// Arrange
+		var array = new byte[count];
+
+		array[^1] = byte.MaxValue;
+
+		// Act
+		var result = array.FastSum();
+
+		// Assert
+		Assert.AreEqual(255L, result);
+	}
+
+	[TestMethod]
+	public void FastSum_NullArray_ThrowsArgumentNullException()
+	{
+		// Arrange
+		byte[] array = null;
+
+		// Act & Assert
+		Assert.ThrowsExactly<ArgumentNullException>(
+			() => array.FastSum());
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(256)]
+	[DataRow(512)]
+	[DataRow(1024)]
+	[DataRow(2048)]
+	[DataRow(4096)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	[DataRow(65536)]
+	public void FastSum_RandomByteValues_MatchesEnumerableSum(int count)
+	{
+		// Arrange
+		var array = new byte[count];
+		var random = new Random(12345);
+
+		random.NextBytes(array);
+
+		var expected = Enumerable.Sum(
+			array, static value => (long)value);
+
+		// Act
+		var result = array.FastSum();
+
+		// Assert
+		Assert.AreEqual(expected, result);
+	}
+
+	[TestMethod]
+	public void FastSum_RepeatedCalls_ReturnConsistentResults()
+	{
+		// Arrange
+		var array = new byte[8193];
+		var random = new Random(12345);
+
+		random.NextBytes(array);
+
+		var expected = Enumerable.Sum(
+			array, static value => (long)value);
+
+		// Act
+		var firstResult = array.FastSum();
+		var secondResult = array.FastSum();
+
+		// Assert
+		Assert.AreEqual(expected, firstResult);
+		Assert.AreEqual(firstResult, secondResult);
+	}
+
+	[TestMethod]
+	public void FastSum_SingleElement_ReturnsElementValue()
+	{
+		// Arrange
+		byte[] array = [byte.MaxValue];
+
+		// Act
+		var result = array.FastSum();
+
+		// Assert
+		Assert.AreEqual(255L, result);
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(8192)]
+	public void FastSum_ZeroFilledArray_ReturnsZero(int count)
+	{
+		// Arrange
+		var array = new byte[count];
+
+		// Act
+		var result = array.FastSum();
+
+		// Assert
+		Assert.AreEqual(0L, result);
 	}
 
 	[TestMethod]
