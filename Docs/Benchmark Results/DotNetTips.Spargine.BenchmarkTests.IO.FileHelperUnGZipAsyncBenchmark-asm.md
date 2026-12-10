@@ -1,4 +1,4 @@
-## .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v3 (Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1))
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1))
 
 ```assembly
 ; DotNetTips.Spargine.BenchmarkTests.IO.FileHelperUnGZipAsyncBenchmark.UnGZipAsync()
@@ -10,16 +10,16 @@
        vxorps    xmm4,xmm4,xmm4
        vmovdqu   ymmword ptr [rbp-20],ymm4
        mov       [rbp+10],rcx
-       call      qword ptr [7FFD97FBF480]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create()
+       call      qword ptr [7FFDEAC9FA38]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create()
        mov       [rbp-18],rax
        mov       rax,[rbp+10]
        mov       [rbp-28],rax
        mov       dword ptr [rbp-20],0FFFFFFFF
        lea       rdx,[rbp-28]
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFD97FBF468]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start[[DotNetTips.Spargine.BenchmarkTests.IO.FileHelperUnGZipAsyncBenchmark+<UnGZipAsync>d__9, DotNetTips.Spargine.BenchmarkTests]](<UnGZipAsync>d__9 ByRef)
+       call      qword ptr [7FFDEAC9FA20]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start[[DotNetTips.Spargine.BenchmarkTests.IO.FileHelperUnGZipAsyncBenchmark+<UnGZipAsync>d__9, DotNetTips.Spargine.BenchmarkTests]](<UnGZipAsync>d__9 ByRef)
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFD97FBF498]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task()
+       call      qword ptr [7FFDEAC9FA50]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task()
        nop
        add       rsp,50
        pop       rbp
@@ -36,10 +36,10 @@
        mov       [rbp+10],rcx
        mov       rcx,[rbp+10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFD97FB7240]; System.Threading.Tasks.Task.GetAwaiter()
+       call      qword ptr [7FFDEAC978E8]; System.Threading.Tasks.Task.GetAwaiter()
        mov       [rbp-8],rax
        lea       rcx,[rbp-8]
-       call      qword ptr [7FFD97FB7258]; System.Runtime.CompilerServices.TaskAwaiter.GetResult()
+       call      qword ptr [7FFDEAC97900]; System.Runtime.CompilerServices.TaskAwaiter.GetResult()
        nop
        add       rsp,30
        pop       rbp
@@ -60,7 +60,7 @@
        mov       [rbp+10],rcx
        mov       [rbp+18],rdx
        mov       rcx,[rbp+18]
-       call      qword ptr [7FFD97FBF4B0]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.BenchmarkTests.IO.FileHelperUnGZipAsyncBenchmark+<UnGZipAsync>d__9, DotNetTips.Spargine.BenchmarkTests]](<UnGZipAsync>d__9 ByRef)
+       call      qword ptr [7FFDEAC9FA68]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.BenchmarkTests.IO.FileHelperUnGZipAsyncBenchmark+<UnGZipAsync>d__9, DotNetTips.Spargine.BenchmarkTests]](<UnGZipAsync>d__9 ByRef)
        nop
        add       rsp,20
        pop       rbp
@@ -74,7 +74,7 @@
        je        short M04_L00
        ret
 M04_L00:
-       jmp       qword ptr [7FFD98176AD8]
+       jmp       qword ptr [7FFDEAE46880]
 ; Total bytes of code 15
 ```
 ```assembly
@@ -93,7 +93,7 @@ M04_L00:
        ret
 M06_L00:
        xor       edx,edx
-       jmp       qword ptr [7FFD98045EC0]; System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(System.Threading.Tasks.Task, System.Threading.Tasks.ConfigureAwaitOptions)
+       jmp       qword ptr [7FFDEAD26478]; System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(System.Threading.Tasks.Task, System.Threading.Tasks.ConfigureAwaitOptions)
 ; Total bytes of code 29
 ```
 

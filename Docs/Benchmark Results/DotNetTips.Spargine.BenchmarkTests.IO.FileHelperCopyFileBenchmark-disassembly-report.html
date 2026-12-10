@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileHelperCopyFileBenchmark-20261003-134041</title>
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileHelperCopyFileBenchmark-20261209-181318</title>
 
 <style type="text/css">
     table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -14,9 +14,9 @@
 <body>
 <table>
 <thead>
-<tr><th colspan="1">DotNetTips.Spargine.BenchmarkTests.IO.FileHelperCopyFileBenchmark-20261003-134041</th></tr>
+<tr><th colspan="1">DotNetTips.Spargine.BenchmarkTests.IO.FileHelperCopyFileBenchmark-20261209-181318</th></tr>
 <tr>
-<th>CopyFileAsync .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v3</th>
+<th>CopyFileAsync .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
 </tr>
 </thead>
 <tbody>
@@ -31,16 +31,16 @@ mov       [rbp-28],rax
 vxorps    xmm4,xmm4,xmm4
 vmovdqu   ymmword ptr [rbp-20],ymm4
 mov       [rbp+10],rcx
-call      qword ptr [7FFD97FCEC40]
+call      qword ptr [7FFDEAC8EA60]
 mov       [rbp-18],rax
 mov       rax,[rbp+10]
 mov       [rbp-28],rax
 mov       dword ptr [rbp-20],0FFFFFFFF
 lea       rdx,[rbp-28]
 lea       rcx,[rbp-18]
-call      qword ptr [7FFD97FCEC28]
+call      qword ptr [7FFDEAC8EA48]
 lea       rcx,[rbp-18]
-call      qword ptr [7FFD97FCEC58]
+call      qword ptr [7FFDEAC8EA78]
 nop
 add       rsp,50
 pop       rbp
@@ -55,10 +55,10 @@ mov       [rbp-8],rax
 mov       [rbp+10],rcx
 mov       rcx,[rbp+10]
 cmp       [rcx],ecx
-call      qword ptr [7FFD97FC7450]
+call      qword ptr [7FFDEAC872E8]
 mov       [rbp-8],rax
 lea       rcx,[rbp-8]
-call      qword ptr [7FFD97FC7468]
+call      qword ptr [7FFDEAC87300]
 nop
 add       rsp,30
 pop       rbp
@@ -75,7 +75,7 @@ lea       rbp,[rsp+20]
 mov       [rbp+10],rcx
 mov       [rbp+18],rdx
 mov       rcx,[rbp+18]
-call      qword ptr [7FFD97FCEC70]
+call      qword ptr [7FFDEAC8EA90]
 nop
 add       rsp,20
 pop       rbp
@@ -88,23 +88,23 @@ sub       rsp,28
 mov       rbx,rcx
 mov       rsi,[rbx]
 test      rsi,rsi
-je        short 00007FFD981105EA
-mov       rcx,7FFD9824DBA0
+je        short 00007FFDEADCBD2A
+mov       rcx,7FFDEAEF6EA0
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rsi
 add       rsp,28
 pop       rbx
 pop       rsi
 ret
-mov       rcx,7FFD9824DBA4
+mov       rcx,7FFDEAEF6EA4
 call      CORINFO_HELP_COUNTPROFILE32
-mov       rcx,7FFD9824DBA0
+mov       rcx,7FFDEAEF6EA0
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rbx
 add       rsp,28
 pop       rbx
 pop       rsi
-jmp       qword ptr [7FFD98225980]
+jmp       qword ptr [7FFDEAE6F990]
 
 System.Threading.Tasks.Task.GetAwaiter()
 mov       rax,rcx
@@ -115,10 +115,10 @@ mov       rcx,[rcx]
 mov       edx,[rcx+34]
 and       edx,11000000
 cmp       edx,1000000
-jne       short 00007FFD981106B5
+jne       short 00007FFDEADCBDF5
 ret
 xor       edx,edx
-jmp       qword ptr [7FFD98045068]
+jmp       qword ptr [7FFDEAD151A0]
 
 </code></pre></td>
 </tr>

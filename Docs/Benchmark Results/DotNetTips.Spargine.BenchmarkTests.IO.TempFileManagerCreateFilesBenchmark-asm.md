@@ -1,4 +1,4 @@
-## .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v3 (Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1))
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1))
 
 ```assembly
 ; DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerCreateFilesBenchmark.CreateFile()
@@ -11,12 +11,12 @@
        mov       rax,[rbp+10]
        mov       rcx,[rax+1A8]
        cmp       [rcx],ecx
-       call      qword ptr [7FFD97FFED78]; DotNetTips.Spargine.IO.TempFileManager.CreateFile()
+       call      qword ptr [7FFDEAC8EBF8]; DotNetTips.Spargine.IO.TempFileManager.CreateFile()
        mov       [rbp-8],rax
        mov       rcx,[rbp+10]
        mov       r8,[rbp-8]
-       mov       rdx,7FFD980637E0
-       call      qword ptr [7FFD97FFED48]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
+       mov       rdx,7FFDEACF4808
+       call      qword ptr [7FFDEAC8EBC8]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
        nop
        add       rsp,30
        pop       rbp
@@ -25,33 +25,31 @@
 ```
 ```assembly
 ; DotNetTips.Spargine.IO.TempFileManager.CreateFile()
-; 		_ = this._files.TryAdd(GenerateRandomFile(), default);
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-; 		return GenerateRandomFile();
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        push      rbp
        sub       rsp,30
        lea       rbp,[rsp+30]
        xor       eax,eax
        mov       [rbp-8],rax
-       mov       [rbp-10],rax
        mov       [rbp+10],rcx
-       mov       rax,[rbp+10]
-       mov       rax,[rax+8]
+; 		var randomFile = GenerateRandomFile();
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       call      qword ptr [7FFDEAC8EC10]; DotNetTips.Spargine.IO.TempFileManager.GenerateRandomFile()
        mov       [rbp-8],rax
-       call      qword ptr [7FFD97FFED90]; DotNetTips.Spargine.IO.TempFileManager.GenerateRandomFile()
-       mov       [rbp-10],rax
-       mov       rdx,[rbp-10]
-       mov       rcx,[rbp-8]
+; 		_ = this._files.TryAdd(randomFile, default);
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       mov       rax,[rbp+10]
+       mov       rcx,[rax+8]
+       mov       rdx,[rbp-8]
        xor       r8d,r8d
        cmp       [rcx],ecx
-       call      qword ptr [7FFD97FFEDA8]; System.Collections.Concurrent.ConcurrentDictionary`2[[System.__Canon, System.Private.CoreLib],[System.Byte, System.Private.CoreLib]].TryAdd(System.__Canon, Byte)
-       call      qword ptr [7FFD97FFED90]; DotNetTips.Spargine.IO.TempFileManager.GenerateRandomFile()
-       nop
+       call      qword ptr [7FFDEAC8EC28]; System.Collections.Concurrent.ConcurrentDictionary`2[[System.__Canon, System.Private.CoreLib],[System.Byte, System.Private.CoreLib]].TryAdd(System.__Canon, Byte)
+; 		return randomFile;
+; 		^^^^^^^^^^^^^^^^^^
+       mov       rax,[rbp-8]
        add       rsp,30
        pop       rbp
        ret
-; Total bytes of code 78
+; Total bytes of code 63
 ```
 ```assembly
 ; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
@@ -75,18 +73,18 @@
        jmp       short M02_L01
 M02_L00:
        mov       rcx,[rbp+18]
-       mov       rdx,7FFD9804B180
-       call      qword ptr [7FFD97BE7B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       mov       rdx,7FFDEACD87F8
+       call      qword ptr [7FFDEA857B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
        mov       [rbp-10],rax
 M02_L01:
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFD97FFF270]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
+       call      qword ptr [7FFDEAC8F090]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
        mov       [rbp-18],rax
        mov       rcx,[rbp-18]
        lea       r8,[rbp+20]
        mov       rdx,[rbp-10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFD97FFF228]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
+       call      qword ptr [7FFDEAC8F048]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
        nop
        add       rsp,40
        pop       rbp
@@ -94,7 +92,7 @@ M02_L01:
 ; Total bytes of code 130
 ```
 
-## .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v3 (Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1))
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1))
 
 ```assembly
 ; DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerCreateFilesBenchmark.CreateFilesParallel()
@@ -113,12 +111,12 @@ M02_L01:
        lea       rdx,[rbp-10]
        mov       rcx,[rbp-18]
        cmp       [rcx],ecx
-       call      qword ptr [7FFD97FCE6B8]; DotNetTips.Spargine.IO.TempFileManager.CreateFiles(Int32 ByRef)
+       call      qword ptr [7FFDEAC77060]; DotNetTips.Spargine.IO.TempFileManager.CreateFiles(Int32 ByRef)
        mov       [rbp-8],rax
        mov       rcx,[rbp+10]
        mov       r8,[rbp-8]
-       mov       rdx,7FFD98024B50
-       call      qword ptr [7FFD97FCE688]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
+       mov       rdx,7FFDEACAF808
+       call      qword ptr [7FFDEAC77030]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
        nop
        add       rsp,40
        pop       rbp
@@ -148,34 +146,34 @@ M02_L01:
        mov       [rbp-14],eax
        xor       eax,eax
        mov       [rbp-10],rax
-       mov       rax,27985820008
+       mov       rax,2A9199E0008
        mov       [rsp+20],rax
-       mov       rax,27985823620
+       mov       rax,2A9199E3620
        mov       [rsp+28],rax
        lea       r9,[rbp-10]
        mov       ecx,[rbp-14]
        mov       edx,1
        mov       r8d,7FFFFFFF
-       call      qword ptr [7FFD97F3FF30]; DotNetTips.Spargine.Core.Validator.ArgumentInRange(Int32, Int32, Int32, System.Nullable`1<Int32> ByRef, System.String, System.String)
+       call      qword ptr [7FFDEABFC228]; DotNetTips.Spargine.Core.Validator.ArgumentInRange(Int32, Int32, Int32, System.Nullable`1<Int32> ByRef, System.String, System.String)
        mov       [rbp-4],eax
-       call      qword ptr [7FFD97FCE6D0]; DotNetTips.Spargine.Core.App.MaxDegreeOfParallelism()
+       call      qword ptr [7FFDEAC77078]; DotNetTips.Spargine.Core.App.MaxDegreeOfParallelism()
        cmp       eax,[rbp-4]
        jg        short M01_L00
-       mov       rcx,7FFD98293FD0
+       mov       rcx,7FFDEAF33858
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,[rbp+10]
        mov       edx,[rbp-4]
-       call      qword ptr [7FFD97FCE6E8]; DotNetTips.Spargine.IO.TempFileManager.CreateFilesParallel(Int32)
+       call      qword ptr [7FFDEAC77090]; DotNetTips.Spargine.IO.TempFileManager.CreateFilesParallel(Int32)
        nop
        add       rsp,50
        pop       rbp
        ret
 M01_L00:
-       mov       rcx,7FFD98293FD4
+       mov       rcx,7FFDEAF3385C
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,[rbp+10]
        mov       edx,[rbp-4]
-       call      qword ptr [7FFD97FCE700]
+       call      qword ptr [7FFDEAC770A8]
        nop
        add       rsp,50
        pop       rbp
@@ -204,18 +202,18 @@ M01_L00:
        jmp       short M02_L01
 M02_L00:
        mov       rcx,[rbp+18]
-       mov       rdx,7FFD980CE688
-       call      qword ptr [7FFD97BB7B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       mov       rdx,7FFDEAD75C08
+       call      qword ptr [7FFDEA867B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
        mov       [rbp-10],rax
 M02_L01:
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFD9809C570]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
+       call      qword ptr [7FFDEAD854D0]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
        mov       [rbp-18],rax
        mov       rcx,[rbp-18]
        lea       r8,[rbp+20]
        mov       rdx,[rbp-10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFD9809C528]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
+       call      qword ptr [7FFDEAD85488]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
        nop
        add       rsp,40
        pop       rbp
@@ -223,7 +221,7 @@ M02_L01:
 ; Total bytes of code 130
 ```
 
-## .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v3 (Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1))
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1))
 
 ```assembly
 ; DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerCreateFilesBenchmark.CreateFilesSequential()
@@ -242,12 +240,12 @@ M02_L01:
        lea       rdx,[rbp-10]
        mov       rcx,[rbp-18]
        cmp       [rcx],ecx
-       call      qword ptr [7FFD97F968C8]; DotNetTips.Spargine.IO.TempFileManager.CreateFiles(Int32 ByRef)
+       call      qword ptr [7FFDEAC6E508]; DotNetTips.Spargine.IO.TempFileManager.CreateFiles(Int32 ByRef)
        mov       [rbp-8],rax
        mov       rcx,[rbp+10]
        mov       r8,[rbp-8]
-       mov       rdx,7FFD97FC8EC0
-       call      qword ptr [7FFD97F96898]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
+       mov       rdx,7FFDEACD2FF0
+       call      qword ptr [7FFDEAC6E4D8]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
        nop
        add       rsp,40
        pop       rbp
@@ -256,14 +254,6 @@ M02_L01:
 ```
 ```assembly
 ; DotNetTips.Spargine.IO.TempFileManager.CreateFiles(Int32 ByRef)
-; 		var fileCount = count.ArgumentInRange(min: 1);
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-; 		return fileCount < App.MaxDegreeOfParallelism()
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-; 			? this.CreateFilesSequential(fileCount)
-; 			                                       
-; 			: this.CreateFilesParallel(fileCount);
-; 			                                      
        push      rbp
        sub       rsp,50
        lea       rbp,[rsp+50]
@@ -272,44 +262,48 @@ M02_L01:
        mov       [rbp-10],rax
        mov       [rbp+10],rcx
        mov       [rbp+18],rdx
+; 		var fileCount = count.ArgumentInRange(min: 1);
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        mov       rax,[rbp+18]
        mov       eax,[rax]
        mov       [rbp-14],eax
        xor       eax,eax
        mov       [rbp-10],rax
-       mov       rax,243368E0008
+       mov       rax,213F7F20008
        mov       [rsp+20],rax
-       mov       rax,243368E3620
+       mov       rax,213F7F23620
        mov       [rsp+28],rax
        lea       r9,[rbp-10]
        mov       ecx,[rbp-14]
        mov       edx,1
        mov       r8d,7FFFFFFF
-       call      qword ptr [7FFD97F1C0C0]; DotNetTips.Spargine.Core.Validator.ArgumentInRange(Int32, Int32, Int32, System.Nullable`1<Int32> ByRef, System.String, System.String)
+       call      qword ptr [7FFDEABEF810]; DotNetTips.Spargine.Core.Validator.ArgumentInRange(Int32, Int32, Int32, System.Nullable`1<Int32> ByRef, System.String, System.String)
        mov       [rbp-4],eax
-       call      qword ptr [7FFD97F968E0]; DotNetTips.Spargine.Core.App.MaxDegreeOfParallelism()
+; 		return fileCount < App.MaxDegreeOfParallelism()
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+; 			? this.CreateFilesSequential(fileCount)
+; 			                                       
+; 			: this.CreateFilesParallel(fileCount);
+; 			                                      
+       call      qword ptr [7FFDEAC6E520]; DotNetTips.Spargine.Core.App.MaxDegreeOfParallelism()
        cmp       eax,[rbp-4]
        jg        short M01_L00
-       mov       rcx,7FFD98246A40
-       call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,[rbp+10]
        mov       edx,[rbp-4]
-       call      qword ptr [7FFD97F968F8]
+       call      qword ptr [7FFDEAC6E538]
        nop
        add       rsp,50
        pop       rbp
        ret
 M01_L00:
-       mov       rcx,7FFD98246A44
-       call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,[rbp+10]
        mov       edx,[rbp-4]
-       call      qword ptr [7FFD97F96910]; DotNetTips.Spargine.IO.TempFileManager.CreateFilesSequential(Int32)
+       call      qword ptr [7FFDEAC6E550]; DotNetTips.Spargine.IO.TempFileManager.CreateFilesSequential(Int32)
        nop
        add       rsp,50
        pop       rbp
        ret
-; Total bytes of code 180
+; Total bytes of code 150
 ```
 ```assembly
 ; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
@@ -333,18 +327,18 @@ M01_L00:
        jmp       short M02_L01
 M02_L00:
        mov       rcx,[rbp+18]
-       mov       rdx,7FFD98065D50
-       call      qword ptr [7FFD97BA7B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       mov       rdx,7FFDEAD8D2B8
+       call      qword ptr [7FFDEA857B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
        mov       [rbp-10],rax
 M02_L01:
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFD97F9EE08]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
+       call      qword ptr [7FFDEAD56D30]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
        mov       [rbp-18],rax
        mov       rcx,[rbp-18]
        lea       r8,[rbp+20]
        mov       rdx,[rbp-10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFD97F9EDC0]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
+       call      qword ptr [7FFDEAD56CE8]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
        nop
        add       rsp,40
        pop       rbp

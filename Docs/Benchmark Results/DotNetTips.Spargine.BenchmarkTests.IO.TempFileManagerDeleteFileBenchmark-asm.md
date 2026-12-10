@@ -1,4 +1,4 @@
-## .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v3 (Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1))
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1))
 
 ```assembly
 ; DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerDeleteFileBenchmark.DeleteFile()
@@ -11,7 +11,7 @@
        mov       rax,[rbp+10]
        mov       rcx,[rax+1A8]
        cmp       [rcx],ecx
-       call      qword ptr [7FFD980B6A78]; DotNetTips.Spargine.IO.TempFileManager.DeleteFile(System.String)
+       call      qword ptr [7FFDEAD66BC8]; DotNetTips.Spargine.IO.TempFileManager.DeleteFile(System.String)
        nop
        add       rsp,20
        pop       rbp
@@ -32,10 +32,10 @@
        mov       [rbp+10],rcx
        mov       [rbp+18],rdx
        mov       rcx,[rbp+18]
-       call      qword ptr [7FFD97BDE5C8]; System.String.IsNullOrEmpty(System.String)
+       call      qword ptr [7FFDEA87E598]; System.String.IsNullOrEmpty(System.String)
        test      eax,eax
        je        short M01_L00
-       mov       rcx,7FFD98265C68
+       mov       rcx,7FFDEAF2DC70
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,20
@@ -43,16 +43,16 @@
        ret
 M01_L00:
        mov       rcx,[rbp+18]
-       call      qword ptr [7FFD980B6A90]; DotNetTips.Spargine.IO.TempFileManager.TryDeleteFile(System.String)
+       call      qword ptr [7FFDEAD66BE0]; DotNetTips.Spargine.IO.TempFileManager.TryDeleteFile(System.String)
        test      eax,eax
        je        short M01_L01
-       mov       rcx,7FFD98265C6C
+       mov       rcx,7FFDEAF2DC74
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,[rbp+10]
        mov       rdx,[rbp+18]
-       call      qword ptr [7FFD980B6AA8]; DotNetTips.Spargine.IO.TempFileManager.DeleteFileFromCache(System.String)
+       call      qword ptr [7FFDEAD66BF8]; DotNetTips.Spargine.IO.TempFileManager.DeleteFileFromCache(System.String)
 M01_L01:
-       mov       rcx,7FFD98265C70
+       mov       rcx,7FFDEAF2DC78
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,20

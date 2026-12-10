@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DotNetTips.Spargine.BenchmarkTests.IO.PathHelperBenchmark-20261003-151139</title>
+<title>DotNetTips.Spargine.BenchmarkTests.IO.PathHelperBenchmark-20261209-193706</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,11 +13,11 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7725/22H2/2022Update)
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7940/22H2/2022Update)
 Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
-.NET SDK 10.0.401
-  [Host]     : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v3
-  Job-PSYKRA : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v3
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
 </code></pre>
 <pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
 Categories=IO  
@@ -26,20 +26,20 @@ Categories=IO
 <table>
 <thead><tr><th>Method                                        </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median</th><th>Min </th><th>Q1  </th><th>Q3  </th><th>Max </th><th>Op/s   </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>&#39;CombinePaths(bool, params string[])&#39;</td><td>215.556 ns</td><td>5.1297 ns</td><td>15.0446 ns</td><td>1.5120 ns</td><td>205.651 ns</td><td>200.182 ns</td><td>204.467 ns</td><td>225.091 ns</td><td>251.361 ns</td><td>4,639,176.2</td><td>48.744 ns</td><td>99.00</td><td>No</td><td>-</td><td>1,818 B</td><td>0.0021</td><td>-</td><td>-</td><td>232 B</td>
-</tr><tr><td>&#39;CombinePaths(bool, string, string, string, string)&#39;</td><td>192.401 ns</td><td>1.6170 ns</td><td>1.5126 ns</td><td>0.3905 ns</td><td>193.004 ns</td><td>190.109 ns</td><td>191.138 ns</td><td>193.397 ns</td><td>194.746 ns</td><td>5,197,486.4</td><td>7.305 ns</td><td>15.00</td><td>No</td><td>-</td><td>1,818 B</td><td>0.0081</td><td>0.0005</td><td>0.0005</td><td>232 B</td>
-</tr><tr><td>&#39;CombinePaths(bool, string, string, string)&#39;</td><td>164.478 ns</td><td>1.9986 ns</td><td>1.8695 ns</td><td>0.4827 ns</td><td>164.036 ns</td><td>161.689 ns</td><td>163.408 ns</td><td>165.796 ns</td><td>168.556 ns</td><td>6,079,854.4</td><td>7.259 ns</td><td>15.00</td><td>No</td><td>-</td><td>1,797 B</td><td>0.0072</td><td>0.0002</td><td>0.0002</td><td>1281 B</td>
-</tr><tr><td>&#39;CombinePaths(bool, string, string)&#39;</td><td>136.116 ns</td><td>0.9920 ns</td><td>0.9279 ns</td><td>0.2396 ns</td><td>135.990 ns</td><td>134.726 ns</td><td>135.415 ns</td><td>136.603 ns</td><td>138.117 ns</td><td>7,346,695.5</td><td>7.380 ns</td><td>15.00</td><td>No</td><td>-</td><td>1,789 B</td><td>0.0067</td><td>0.0002</td><td>0.0002</td><td>-</td>
-</tr><tr><td>&#39;HasInvalidFilterChars(string) - Valid&#39;</td><td>1.930 ns</td><td>0.0089 ns</td><td>0.0079 ns</td><td>0.0021 ns</td><td>1.929 ns</td><td>1.918 ns</td><td>1.925 ns</td><td>1.934 ns</td><td>1.946 ns</td><td>518,188,070.5</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>223 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>&#39;PathContainsWildcard(string) - NoWildcard&#39;</td><td>4.635 ns</td><td>0.0230 ns</td><td>0.0215 ns</td><td>0.0056 ns</td><td>4.633 ns</td><td>4.607 ns</td><td>4.618 ns</td><td>4.646 ns</td><td>4.683 ns</td><td>215,760,140.6</td><td>7.497 ns</td><td>15.00</td><td>No</td><td>-</td><td>891 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>&#39;PathHasInvalidChars(string) - Valid&#39;</td><td>5.514 ns</td><td>0.0140 ns</td><td>0.0117 ns</td><td>0.0032 ns</td><td>5.513 ns</td><td>5.492 ns</td><td>5.505 ns</td><td>5.521 ns</td><td>5.532 ns</td><td>181,370,692.8</td><td>6.498 ns</td><td>13.00</td><td>No</td><td>-</td><td>854 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>&#39;PathSeparators property&#39;</td><td>1.778 ns</td><td>0.0061 ns</td><td>0.0054 ns</td><td>0.0014 ns</td><td>1.777 ns</td><td>1.769 ns</td><td>1.774 ns</td><td>1.782 ns</td><td>1.787 ns</td><td>562,347,040.5</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>56 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>EnsureTrailingSlash(string)</td><td>19.995 ns</td><td>0.2072 ns</td><td>0.1938 ns</td><td>0.0500 ns</td><td>20.030 ns</td><td>19.683 ns</td><td>19.840 ns</td><td>20.150 ns</td><td>20.290 ns</td><td>50,012,465.9</td><td>7.475 ns</td><td>15.00</td><td>No</td><td>-</td><td>794 B</td><td>0.0019</td><td>0.0001</td><td>0.0001</td><td>96 B</td>
-</tr><tr><td>HasInvalidFilterChars(string)</td><td>222.772 ns</td><td>0.8112 ns</td><td>0.6774 ns</td><td>0.1879 ns</td><td>222.784 ns</td><td>221.620 ns</td><td>222.471 ns</td><td>223.141 ns</td><td>224.148 ns</td><td>4,488,893.3</td><td>6.406 ns</td><td>13.00</td><td>No</td><td>-</td><td>1,400 B</td><td>0.0653</td><td>-</td><td>-</td><td>1992 B</td>
-</tr><tr><td>InvalidFilterChars()</td><td>7.592 ns</td><td>0.0643 ns</td><td>0.0601 ns</td><td>0.0155 ns</td><td>7.571 ns</td><td>7.492 ns</td><td>7.559 ns</td><td>7.624 ns</td><td>7.711 ns</td><td>131,721,824.2</td><td>7.492 ns</td><td>15.00</td><td>No</td><td>-</td><td>95 B</td><td>0.0008</td><td>0.0000</td><td>0.0000</td><td>24 B</td>
-</tr><tr><td>InvalidPathNameChars()</td><td>7.481 ns</td><td>0.0599 ns</td><td>0.0561 ns</td><td>0.0145 ns</td><td>7.492 ns</td><td>7.322 ns</td><td>7.464 ns</td><td>7.515 ns</td><td>7.546 ns</td><td>133,672,790.4</td><td>7.493 ns</td><td>15.00</td><td>No</td><td>-</td><td>95 B</td><td>0.0008</td><td>0.0000</td><td>0.0000</td><td>24 B</td>
-</tr><tr><td>PathContainsWildcard(string)</td><td>30.530 ns</td><td>0.0704 ns</td><td>0.0624 ns</td><td>0.0167 ns</td><td>30.520 ns</td><td>30.433 ns</td><td>30.489 ns</td><td>30.560 ns</td><td>30.653 ns</td><td>32,755,101.8</td><td>6.992 ns</td><td>14.00</td><td>No</td><td>-</td><td>859 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>PathHasInvalidChars(string)</td><td>37.220 ns</td><td>0.1267 ns</td><td>0.1123 ns</td><td>0.0300 ns</td><td>37.244 ns</td><td>37.037 ns</td><td>37.126 ns</td><td>37.288 ns</td><td>37.393 ns</td><td>26,867,528.6</td><td>6.985 ns</td><td>14.00</td><td>No</td><td>-</td><td>916 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</thead><tbody><tr><td>&#39;CombinePaths(bool, params string[])&#39;</td><td>208.101 ns</td><td>4.1392 ns</td><td>10.1536 ns</td><td>1.2050 ns</td><td>206.404 ns</td><td>190.101 ns</td><td>200.075 ns</td><td>213.771 ns</td><td>231.202 ns</td><td>4,805,366.9</td><td>34.897 ns</td><td>71.00</td><td>No</td><td>-</td><td>1,815 B</td><td>0.0019</td><td>-</td><td>-</td><td>232 B</td>
+</tr><tr><td>&#39;CombinePaths(bool, string, string, string, string)&#39;</td><td>192.210 ns</td><td>1.9957 ns</td><td>1.8668 ns</td><td>0.4820 ns</td><td>191.956 ns</td><td>189.433 ns</td><td>191.085 ns</td><td>193.391 ns</td><td>195.750 ns</td><td>5,202,639.8</td><td>7.259 ns</td><td>15.00</td><td>No</td><td>-</td><td>1,818 B</td><td>0.0100</td><td>0.0002</td><td>0.0002</td><td>-</td>
+</tr><tr><td>&#39;CombinePaths(bool, string, string, string)&#39;</td><td>167.083 ns</td><td>1.9277 ns</td><td>1.8032 ns</td><td>0.4656 ns</td><td>167.310 ns</td><td>163.811 ns</td><td>165.624 ns</td><td>168.457 ns</td><td>169.470 ns</td><td>5,985,059.2</td><td>7.267 ns</td><td>15.00</td><td>No</td><td>-</td><td>1,797 B</td><td>0.0019</td><td>-</td><td>-</td><td>208 B</td>
+</tr><tr><td>&#39;CombinePaths(bool, string, string)&#39;</td><td>149.868 ns</td><td>4.8832 ns</td><td>14.3983 ns</td><td>1.4398 ns</td><td>141.183 ns</td><td>137.094 ns</td><td>139.432 ns</td><td>159.941 ns</td><td>185.773 ns</td><td>6,672,519.6</td><td>49.280 ns</td><td>100.00</td><td>No</td><td>-</td><td>1,789 B</td><td>0.0057</td><td>0.0002</td><td>0.0002</td><td>-</td>
+</tr><tr><td>&#39;HasInvalidFilterChars(string) - Valid&#39;</td><td>1.914 ns</td><td>0.0124 ns</td><td>0.0116 ns</td><td>0.0030 ns</td><td>1.910 ns</td><td>1.900 ns</td><td>1.906 ns</td><td>1.922 ns</td><td>1.936 ns</td><td>522,520,526.7</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>223 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>&#39;PathContainsWildcard(string) - NoWildcard&#39;</td><td>4.562 ns</td><td>0.0115 ns</td><td>0.0102 ns</td><td>0.0027 ns</td><td>4.562 ns</td><td>4.544 ns</td><td>4.554 ns</td><td>4.565 ns</td><td>4.584 ns</td><td>219,219,326.7</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>891 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>&#39;PathHasInvalidChars(string) - Valid&#39;</td><td>5.709 ns</td><td>0.0211 ns</td><td>0.0187 ns</td><td>0.0050 ns</td><td>5.709 ns</td><td>5.676 ns</td><td>5.695 ns</td><td>5.724 ns</td><td>5.734 ns</td><td>175,177,200.6</td><td>6.997 ns</td><td>14.00</td><td>No</td><td>-</td><td>854 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>&#39;PathSeparators property&#39;</td><td>1.964 ns</td><td>0.0131 ns</td><td>0.0116 ns</td><td>0.0031 ns</td><td>1.965 ns</td><td>1.944 ns</td><td>1.956 ns</td><td>1.971 ns</td><td>1.988 ns</td><td>509,249,392.3</td><td>6.998 ns</td><td>14.00</td><td>No</td><td>-</td><td>56 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>EnsureTrailingSlash(string)</td><td>20.094 ns</td><td>0.2867 ns</td><td>0.2542 ns</td><td>0.0679 ns</td><td>20.094 ns</td><td>19.566 ns</td><td>19.960 ns</td><td>20.240 ns</td><td>20.496 ns</td><td>49,766,994.5</td><td>6.966 ns</td><td>14.00</td><td>No</td><td>-</td><td>803 B</td><td>0.0025</td><td>0.0001</td><td>0.0001</td><td>96 B</td>
+</tr><tr><td>HasInvalidFilterChars(string)</td><td>225.046 ns</td><td>0.5214 ns</td><td>0.4354 ns</td><td>0.1207 ns</td><td>225.096 ns</td><td>224.390 ns</td><td>224.570 ns</td><td>225.453 ns</td><td>225.600 ns</td><td>4,443,532.0</td><td>6.440 ns</td><td>13.00</td><td>No</td><td>-</td><td>1,378 B</td><td>0.0653</td><td>-</td><td>-</td><td>1992 B</td>
+</tr><tr><td>InvalidFilterChars()</td><td>7.684 ns</td><td>0.0625 ns</td><td>0.0584 ns</td><td>0.0151 ns</td><td>7.688 ns</td><td>7.559 ns</td><td>7.647 ns</td><td>7.723 ns</td><td>7.783 ns</td><td>130,145,297.7</td><td>7.492 ns</td><td>15.00</td><td>No</td><td>-</td><td>95 B</td><td>0.0008</td><td>0.0000</td><td>0.0000</td><td>-</td>
+</tr><tr><td>InvalidPathNameChars()</td><td>7.972 ns</td><td>0.0513 ns</td><td>0.0455 ns</td><td>0.0122 ns</td><td>7.968 ns</td><td>7.923 ns</td><td>7.933 ns</td><td>7.989 ns</td><td>8.063 ns</td><td>125,440,831.9</td><td>6.994 ns</td><td>14.00</td><td>No</td><td>-</td><td>95 B</td><td>0.0008</td><td>0.0000</td><td>0.0000</td><td>24 B</td>
+</tr><tr><td>PathContainsWildcard(string)</td><td>30.212 ns</td><td>0.0941 ns</td><td>0.0880 ns</td><td>0.0227 ns</td><td>30.242 ns</td><td>30.055 ns</td><td>30.146 ns</td><td>30.278 ns</td><td>30.312 ns</td><td>33,099,826.2</td><td>7.489 ns</td><td>15.00</td><td>No</td><td>-</td><td>859 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>PathHasInvalidChars(string)</td><td>38.152 ns</td><td>0.1185 ns</td><td>0.1051 ns</td><td>0.0281 ns</td><td>38.189 ns</td><td>37.953 ns</td><td>38.102 ns</td><td>38.210 ns</td><td>38.288 ns</td><td>26,210,704.5</td><td>6.986 ns</td><td>14.00</td><td>No</td><td>-</td><td>916 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
 </tr></tbody></table>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDownloadFileFromWebAsyncBenchmark-20261003-134223</title>
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDownloadFileFromWebAsyncBenchmark-20261209-181357</title>
 
 <style type="text/css">
     table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -14,9 +14,9 @@
 <body>
 <table>
 <thead>
-<tr><th colspan="1">DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDownloadFileFromWebAsyncBenchmark-20261003-134223</th></tr>
+<tr><th colspan="1">DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDownloadFileFromWebAsyncBenchmark-20261209-181357</th></tr>
 <tr>
-<th>DownloadFileFromWebAsync .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v3</th>
+<th>DownloadFileFromWebAsync .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
 </tr>
 </thead>
 <tbody>
@@ -31,16 +31,16 @@ mov       [rbp-28],rax
 vxorps    xmm4,xmm4,xmm4
 vmovdqu   ymmword ptr [rbp-20],ymm4
 mov       [rbp+10],rcx
-call      qword ptr [7FFD97FCEA90]
+call      qword ptr [7FFDEAC8F180]
 mov       [rbp-18],rax
 mov       rax,[rbp+10]
 mov       [rbp-28],rax
 mov       dword ptr [rbp-20],0FFFFFFFF
 lea       rdx,[rbp-28]
 lea       rcx,[rbp-18]
-call      qword ptr [7FFD98076DF0]
+call      qword ptr [7FFDEAD573F0]
 lea       rcx,[rbp-18]
-call      qword ptr [7FFD97FCEAA8]
+call      qword ptr [7FFDEAC8F198]
 nop
 add       rsp,50
 pop       rbp
@@ -55,10 +55,10 @@ mov       [rbp-8],rax
 mov       [rbp+10],rcx
 mov       rcx,[rbp+10]
 cmp       [rcx],ecx
-call      qword ptr [7FFD97FCE400]
+call      qword ptr [7FFDEAC8EB38]
 mov       [rbp-8],rax
 lea       rcx,[rbp-8]
-call      qword ptr [7FFD97FCE418]
+call      qword ptr [7FFDEAC8EB50]
 nop
 add       rsp,30
 pop       rbp
@@ -75,7 +75,7 @@ lea       rbp,[rsp+20]
 mov       [rbp+10],rcx
 mov       [rbp+18],rdx
 mov       rcx,[rbp+18]
-call      qword ptr [7FFD98076E08]
+call      qword ptr [7FFDEAD57408]
 nop
 add       rsp,20
 pop       rbp
@@ -84,7 +84,7 @@ ret
 System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task()
 mov       rax,[rcx]
 test      rax,rax
-je        short 00007FFDD1ECAF39
+je        short 00007FFE3B86AF29
 ret
 lea       rax,[System.Threading.Tasks.TaskFactory`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib]].FromAsyncTrim[[System.__Canon, System.Private.CoreLib],[System.IO.Stream+ReadWriteParameters, System.Private.CoreLib]](System.__Canon, ReadWriteParameters, System.Func`5<System.__Canon,ReadWriteParameters,System.AsyncCallback,System.Object,System.IAsyncResult>, System.Func`3<System.__Canon,System.IAsyncResult,System.Threading.Tasks.VoidTaskResult>)]
 jmp       qword ptr [rax]
@@ -98,7 +98,7 @@ mov       rcx,[rcx]
 mov       eax,[rcx+34]
 and       eax,11000000
 cmp       eax,1000000
-jne       short 00007FFDD1ECDC03
+jne       short 00007FFE3B86DBE3
 ret
 lea       rax,[System.Threading.Tasks.TaskFactory`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib]].FromAsyncTrim[[System.__Canon, System.Private.CoreLib],[System.IO.Stream+ReadWriteParameters, System.Private.CoreLib]](System.__Canon, ReadWriteParameters, System.Func`5<System.__Canon,ReadWriteParameters,System.AsyncCallback,System.Object,System.IAsyncResult>, System.Func`3<System.__Canon,System.IAsyncResult,System.Threading.Tasks.VoidTaskResult>)]
 xor       edx,edx

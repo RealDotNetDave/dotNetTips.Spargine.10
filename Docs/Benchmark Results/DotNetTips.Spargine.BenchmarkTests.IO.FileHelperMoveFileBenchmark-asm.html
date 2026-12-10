@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang='en'><head><meta charset='utf-8' /><head>
-<title>Pretty Output of DisassemblyDiagnoser for DotNetTips.Spargine.BenchmarkTests.IO.FileHelperMoveFileBenchmark-20261003-134310</title>
+<title>Pretty Output of DisassemblyDiagnoser for DotNetTips.Spargine.BenchmarkTests.IO.FileHelperMoveFileBenchmark-20261209-181410</title>
 
 <style type="text/css">
     pre { margin: 0px; }
@@ -48,7 +48,7 @@
         }
     });
 });</script>
-<h2>.NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v3</h2>
+<h2>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</h2>
 <h3>Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1)</h3>
 <table><tbody>
 <tr><th colspan="2" style="text-align: left;">DotNetTips.Spargine.BenchmarkTests.IO.FileHelperMoveFileBenchmark.MoveFile()</th><th></th></tr>
@@ -73,7 +73,7 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       r9d,1</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFD97FFF2E8]; DotNetTips.Spargine.IO.FileHelper.MoveFile(System.IO.FileInfo, System.IO.FileInfo, Boolean, Int32)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFDEAC8F2B8]; DotNetTips.Spargine.IO.FileHelper.MoveFile(System.IO.FileInfo, System.IO.FileInfo, Boolean, Int32)</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>nop</pre></code></td>
 </tr><tr class="">
@@ -85,42 +85,6 @@
 </tr><tr><td colspan="{2}">&nbsp;</td></tr>
 <tr><th colspan="2" style="text-align: left;">DotNetTips.Spargine.IO.FileHelper.MoveFile(System.IO.FileInfo, System.IO.FileInfo, Boolean, Int32)</th><th></th></tr>
 <tr class="">
-<td></td><td><pre><code>		file = file.ArgumentNotNull();
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>		destinationFile = destinationFile.ArgumentNotNull();
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>		retryCount = retryCount.EnsureMinimum(1);
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>		ValidateFileCreateDestinationDirectory(file, destinationFile.Directory!);
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>		var sourcePath = file.FullName;
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>		var destinationPath = destinationFile.FullName;
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>		for (var retryIndex = 0; retryIndex < retryCount; retryIndex++)
-		     ^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>			if (TryMoveFileOnce(sourcePath, destinationPath, replaceExisting))
-			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>				return true;
-				^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>			if (retryIndex < retryCount - 1)
-			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>				Thread.Sleep((retryIndex + 1) * 10);
-				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>		return false;
-		^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
 <td></td><td><pre><code>push      rbp</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>sub       rsp,0A0</pre></code></td>
@@ -147,51 +111,63 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       dword ptr [rbp-68],3E8</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rax,2B6775F0FB8</pre></code></td>
+<td></td><td><pre><code>		file = file.ArgumentNotNull();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
+</tr><tr class="">
+<td></td><td><pre><code>mov       rax,285A2B51838</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rsp+20],rax</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       rdx,[rbp+10]</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rcx,7FFD980657D8</pre></code></td>
+<td></td><td><pre><code>mov       rcx,7FFDEACF68F8</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>xor       r8d,r8d</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       r9,2B6775E0008</pre></code></td>
+<td></td><td><pre><code>mov       r9,285A2B40008</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFD97D4F240]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFDEA9CE6A0]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp+10],rax</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rax,2B6775F0FD8</pre></code></td>
+<td></td><td><pre><code>		destinationFile = destinationFile.ArgumentNotNull();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
+</tr><tr class="">
+<td></td><td><pre><code>mov       rax,285A2B51858</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rsp+20],rax</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       rdx,[rbp+18]</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rcx,7FFD980657D8</pre></code></td>
+<td></td><td><pre><code>mov       rcx,7FFDEACF68F8</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>xor       r8d,r8d</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       r9,2B6775E0008</pre></code></td>
+<td></td><td><pre><code>mov       r9,285A2B40008</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFD97D4F240]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFDEA9CE6A0]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp+18],rax</pre></code></td>
+</tr><tr class="">
+<td></td><td><pre><code>		retryCount = retryCount.EnsureMinimum(1);
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       ecx,[rbp+28]</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       edx,1</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFD97FF5020]; DotNetTips.Spargine.Extensions.NumericExtensions.EnsureMinimum(Int32, Int32)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFDEAC84990]; DotNetTips.Spargine.Extensions.NumericExtensions.EnsureMinimum(Int32, Int32)</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp+28],eax</pre></code></td>
+</tr><tr class="">
+<td></td><td><pre><code>		ValidateFileCreateDestinationDirectory(file, destinationFile.Directory!);
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       rcx,[rbp+18]</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>cmp       [rcx],ecx</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFD97FFF318]; System.IO.FileInfo.get_Directory()</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFDEAC8F2E8]; System.IO.FileInfo.get_Directory()</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-70],rax</pre></code></td>
 </tr><tr class="">
@@ -199,7 +175,10 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       rcx,[rbp+10]</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFD97FFF330]; DotNetTips.Spargine.IO.FileHelper.ValidateFileCreateDestinationDirectory(System.IO.FileInfo, System.IO.DirectoryInfo)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFDEAC8F300]; DotNetTips.Spargine.IO.FileHelper.ValidateFileCreateDestinationDirectory(System.IO.FileInfo, System.IO.DirectoryInfo)</pre></code></td>
+</tr><tr class="">
+<td></td><td><pre><code>		var sourcePath = file.FullName;
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       rax,[rbp+10]</pre></code></td>
 </tr><tr class="">
@@ -207,7 +186,7 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       rcx,[rbp-58]</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rdx,7FFD98065908</pre></code></td>
+<td></td><td><pre><code>mov       rdx,7FFDEACF6A28</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>call      CORINFO_HELP_CLASSPROFILE32</pre></code></td>
 </tr><tr class="">
@@ -223,13 +202,16 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-40],rax</pre></code></td>
 </tr><tr class="">
+<td></td><td><pre><code>		var destinationPath = destinationFile.FullName;
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
+</tr><tr class="">
 <td></td><td><pre><code>mov       rax,[rbp+18]</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-60],rax</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       rcx,[rbp-60]</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rdx,7FFD98065A10</pre></code></td>
+<td></td><td><pre><code>mov       rdx,7FFDEACF6B30</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>call      CORINFO_HELP_CLASSPROFILE32</pre></code></td>
 </tr><tr class="">
@@ -245,11 +227,17 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-48],rax</pre></code></td>
 </tr><tr class="">
+<td></td><td><pre><code>		for (var retryIndex = 0; retryIndex < retryCount; retryIndex++)
+		     ^^^^^^^^^^^^^^^^^^</pre></code></td>
+</tr><tr class="">
 <td></td><td><pre><code>xor       eax,eax</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-4C],eax</pre></code></td>
 </tr><tr class="">
 <td></td><td id="2" class="reference" data-reference="2_M01_L03"><a href="#2_M01_L03"><pre><code>jmp       near ptr M01_L03</pre></code></a></td>
+</tr><tr class="">
+<td></td><td><pre><code>			if (TryMoveFileOnce(sourcePath, destinationPath, replaceExisting))
+			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
 </tr><tr class="evenMap">
 <td id="2_M01_L00" class="label" data-label="2_M01_L00"><pre><code>M01_L00</pre></code></td>
 <td>&nbsp;</td></tr>
@@ -260,15 +248,18 @@
 </tr><tr class="evenMap">
 <td></td><td><pre><code>mov       rdx,[rbp-48]</pre></code></td>
 </tr><tr class="evenMap">
-<td></td><td><pre><code>call      qword ptr [7FFD97FFF348]; DotNetTips.Spargine.IO.FileHelper.TryMoveFileOnce(System.String, System.String, Boolean)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFDEAC8F318]; DotNetTips.Spargine.IO.FileHelper.TryMoveFileOnce(System.String, System.String, Boolean)</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td><pre><code>test      eax,eax</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td id="2" class="reference" data-reference="2_M01_L01"><a href="#2_M01_L01"><pre><code>je        short M01_L01</pre></code></a></td>
 </tr><tr class="evenMap">
-<td></td><td><pre><code>mov       rcx,7FFD98065B18</pre></code></td>
+<td></td><td><pre><code>mov       rcx,7FFDEACF6C38</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td><pre><code>call      CORINFO_HELP_COUNTPROFILE32</pre></code></td>
+</tr><tr class="evenMap">
+<td></td><td><pre><code>				return true;
+				^^^^^^^^^^^^</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td><pre><code>mov       eax,1</pre></code></td>
 </tr><tr class="evenMap">
@@ -277,6 +268,9 @@
 <td></td><td><pre><code>pop       rbp</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td><pre><code>ret</pre></code></td>
+</tr><tr class="evenMap">
+<td></td><td><pre><code>			if (retryIndex < retryCount - 1)
+			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
 </tr><tr class="">
 <td id="2_M01_L01" class="label" data-label="2_M01_L01"><pre><code>M01_L01</pre></code></td>
 <td>&nbsp;</td></tr>
@@ -291,9 +285,12 @@
 </tr><tr class="">
 <td></td><td id="2" class="reference" data-reference="2_M01_L02"><a href="#2_M01_L02"><pre><code>jge       short M01_L02</pre></code></a></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rcx,7FFD98065B1C</pre></code></td>
+<td></td><td><pre><code>mov       rcx,7FFDEACF6C3C</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>call      CORINFO_HELP_COUNTPROFILE32</pre></code></td>
+</tr><tr class="">
+<td></td><td><pre><code>				Thread.Sleep((retryIndex + 1) * 10);
+				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       eax,[rbp-4C]</pre></code></td>
 </tr><tr class="">
@@ -305,12 +302,12 @@
 </tr><tr class="">
 <td></td><td id="2" class="reference" data-reference="2_M01_L05"><a href="#2_M01_L05"><pre><code>jo        short M01_L05</pre></code></a></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFD97BE7720]; System.Threading.Thread.Sleep(Int32)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFDEA857720]; System.Threading.Thread.Sleep(Int32)</pre></code></td>
 </tr><tr class="evenMap">
 <td id="2_M01_L02" class="label" data-label="2_M01_L02"><pre><code>M01_L02</pre></code></td>
 <td>&nbsp;</td></tr>
 <tr class="evenMap">
-<td></td><td><pre><code>mov       rcx,7FFD98065B20</pre></code></td>
+<td></td><td><pre><code>mov       rcx,7FFDEACF6C40</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td><pre><code>call      CORINFO_HELP_COUNTPROFILE32</pre></code></td>
 </tr><tr class="evenMap">
@@ -350,9 +347,12 @@
 </tr><tr class="evenMap">
 <td></td><td id="2" class="reference" data-reference="2_M01_L00"><a href="#2_M01_L00"><pre><code>jl        near ptr M01_L00</pre></code></a></td>
 </tr><tr class="evenMap">
-<td></td><td><pre><code>mov       rcx,7FFD98065B24</pre></code></td>
+<td></td><td><pre><code>mov       rcx,7FFDEACF6C44</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td><pre><code>call      CORINFO_HELP_COUNTPROFILE32</pre></code></td>
+</tr><tr class="evenMap">
+<td></td><td><pre><code>		return false;
+		^^^^^^^^^^^^^</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td><pre><code>xor       eax,eax</pre></code></td>
 </tr><tr class="evenMap">

@@ -4,7 +4,7 @@
 // Created          : 01-01-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-03-2026
+// Last Modified On : 12-09-2026
 // ***********************************************************************
 // <copyright file="BenchmarkHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -19,6 +19,8 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.Versioning;
+using System.Security.Cryptography;
+using System.Text;
 
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
@@ -205,7 +207,9 @@ public static class BenchmarkHelper
 		{
 			var type = allTypes[typeIndex];
 
-			if (type.IsClass && !type.IsAbstract && benchmarkBaseType.IsAssignableFrom(type))
+			if (type.IsClass && !type.IsAbstract && benchmarkBaseType.IsAssignableFrom(type)
+				&& (!type.ContainsGenericParameters || (type.IsGenericTypeDefinition
+					&& type.IsDefined(typeof(GenericTypeArgumentsAttribute), inherit: false))))
 			{
 				benchmarkTypes.Add(type);
 			}
@@ -240,7 +244,9 @@ public static class BenchmarkHelper
 
 		foreach (var type in assembly.GetTypes())
 		{
-			if (type.IsClass && !type.IsAbstract && benchmarkBaseType.IsAssignableFrom(type))
+			if (type.IsClass && !type.IsAbstract && benchmarkBaseType.IsAssignableFrom(type)
+				&& (!type.ContainsGenericParameters || (type.IsGenericTypeDefinition
+					&& type.IsDefined(typeof(GenericTypeArgumentsAttribute), inherit: false))))
 			{
 				benchmarkTypes.Add(type);
 			}
@@ -272,7 +278,8 @@ public static class BenchmarkHelper
 	/// </param>
 	/// <param name="benchmarks">
 	/// One or more benchmark <see cref="Type"/> objects to execute.
-	/// Each type must:
+	/// Open generic definitions are expanded using <see cref="GenericTypeArgumentsAttribute"/>.
+	/// Each resulting closed type must:
 	/// <list type="bullet">
 	/// <item><description>Inherit from <see cref="Benchmark"/></description></item>
 	/// <item><description>Be defined in the calling assembly</description></item>
@@ -375,6 +382,113 @@ public static class BenchmarkHelper
 	}
 
 	/// <summary>
+	/// Expands open generic benchmark definitions using their declared type arguments.
+	/// Closed generic and non-generic benchmark types are retained unchanged.
+	/// </summary>
+	/// <remarks>Duplicate closed types are removed while preserving their first occurrence.</remarks>
+	private static Type[] ExpandBenchmarkTypes(Type[] benchmarks)
+	{
+		var expanded = new List<Type>(benchmarks.Length);
+		var seen = new HashSet<Type>();
+
+		foreach (var benchmark in benchmarks)
+		{
+			ArgumentNullException.ThrowIfNull(benchmark);
+
+			if (!benchmark.ContainsGenericParameters)
+			{
+				if (seen.Add(benchmark))
+				{
+					expanded.Add(benchmark);
+				}
+
+				continue;
+			}
+
+			if (!benchmark.IsGenericTypeDefinition)
+			{
+				throw new ArgumentException($"Partially open benchmark type is not supported: {benchmark}.", nameof(benchmarks));
+			}
+
+			var attributes = benchmark.GetCustomAttributes<GenericTypeArgumentsAttribute>(inherit: false).ToArray();
+
+			if (attributes.Length == 0)
+			{
+				throw new ArgumentException($"Open generic benchmark {benchmark} requires GenericTypeArguments attributes or explicit closed types.", nameof(benchmarks));
+			}
+
+			foreach (var attribute in attributes)
+			{
+				Type closedType;
+
+				try
+				{
+					closedType = benchmark.MakeGenericType(attribute.GenericTypeArguments);
+				}
+				catch (ArgumentException ex)
+				{
+					throw new ArgumentException($"Invalid GenericTypeArguments for benchmark {benchmark}.", nameof(benchmarks), ex);
+				}
+
+				if (closedType.ContainsGenericParameters)
+				{
+					throw new ArgumentException($"GenericTypeArguments must produce a closed benchmark type: {closedType}.", nameof(benchmarks));
+				}
+
+				if (seen.Add(closedType))
+				{
+					expanded.Add(closedType);
+				}
+			}
+		}
+
+		return [.. expanded];
+	}
+
+	/// <summary>
+	/// Creates a separate artifacts directory for each closed generic benchmark type.
+	/// </summary>
+	/// <remarks>
+	/// A readable name and a hash of the assembly-qualified identity distinguish types with identical
+	/// simple names, including nested generic types. Existing reports are preserved on subsequent runs.
+	/// </remarks>
+	private static IConfig GetBenchmarkConfig(IConfig config, Type benchmarkType)
+	{
+		if (!benchmarkType.IsGenericType)
+		{
+			return config;
+		}
+
+		var name = GetBenchmarkName(benchmarkType);
+		var safeName = new string(name.Select(static character =>
+			char.IsAsciiLetterOrDigit(character) || character == '_' ? character : '_').ToArray()).TrimEnd('_');
+		var identity = benchmarkType.AssemblyQualifiedName ?? benchmarkType.ToString();
+		var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity)))[..16];
+		var directoryName = $"{safeName[..Math.Min(safeName.Length, 80)]}_{hash}";
+		var artifactsPath = Path.Combine(config.ArtifactsPath, "generic", directoryName);
+
+		return ManualConfig.Create(config)
+			.WithArtifactsPath(artifactsPath)
+			.WithOption(ConfigOptions.DontOverwriteResults, true);
+	}
+
+	/// <summary>
+	/// Returns a readable benchmark name including the generic type arguments, if any.
+	/// </summary>
+	private static string GetBenchmarkName(Type benchmarkType)
+	{
+		if (!benchmarkType.IsGenericType)
+		{
+			return benchmarkType.Name;
+		}
+
+		var name = benchmarkType.Name.Split('`')[0];
+		var arguments = string.Join(", ", benchmarkType.GetGenericArguments().Select(GetBenchmarkName));
+
+		return $"{name}<{arguments}>";
+	}
+
+	/// <summary>
 	/// Determines whether the process is running under a profiler, CI system, or with BenchmarkDotNet
 	/// command-line arguments, in which case audio feedback and custom reporting should be skipped.
 	/// </summary>
@@ -444,6 +558,7 @@ public static class BenchmarkHelper
 	/// </param>
 	/// <remarks>
 	/// <para>
+	/// Generic definitions are expanded before execution. Closed generic types use separate artifact directories.
 	/// This private helper centralizes the core benchmark execution logic for
 	/// <see cref="RunBenchmarks(IConfig, bool, string, Type[])"/>:
 	/// </para>
@@ -481,6 +596,9 @@ public static class BenchmarkHelper
 	{
 		try
 		{
+			// Expand generic definitions before validating and executing the closed benchmark types.
+			benchmarks = ExpandBenchmarkTypes(benchmarks);
+
 			// Verify all benchmark types inherit from Benchmark and belong to the calling assembly.
 			// Assembly reference comparison is cheaper than IsAssignableFrom, so check it first.
 			var benchmarkBaseType = typeof(Benchmark);
@@ -520,13 +638,14 @@ public static class BenchmarkHelper
 			for (var benchmarkIndex = 0; benchmarkIndex < benchmarkCount; benchmarkIndex++)
 			{
 				var benchmarkType = benchmarks[benchmarkIndex];
-				var benchmarkName = benchmarkType.Name;
+				var benchmarkName = GetBenchmarkName(benchmarkType);
+				var benchmarkConfig = GetBenchmarkConfig(config, benchmarkType);
 
 				ConsoleLogger.Default.WriteLineInfo($"Running benchmark {benchmarkIndex + 1} of {benchmarkCount}: {benchmarkName}");
 
 				ConsoleLogger.Default.WriteLineInfo(string.Empty);
 
-				using var runInfo = BenchmarkConverter.TypeToBenchmarks(benchmarkType, config);
+				using var runInfo = BenchmarkConverter.TypeToBenchmarks(benchmarkType, benchmarkConfig);
 
 				var testCount = runInfo.BenchmarksCases.Length;
 				totalTestCount += testCount;
@@ -535,7 +654,7 @@ public static class BenchmarkHelper
 
 				var startTime = sw.Elapsed;
 
-				var runSummary = BenchmarkRunner.Run(benchmarkType, config);
+				var runSummary = BenchmarkRunner.Run(benchmarkType, benchmarkConfig);
 
 				// BenchmarkDotNet reports "N/A" for failed cases in exported reports instead of
 				// surfacing an exception, so the resulting Summary must be inspected directly to
@@ -627,6 +746,12 @@ public static class BenchmarkHelper
 
 		try
 		{
+			// Preserve the switcher's command-line filtering and generic discovery.
+			if (benchmarks.Any(static type => type.IsGenericType))
+			{
+				config = ManualConfig.Create(config).WithOption(ConfigOptions.DontOverwriteResults, true);
+			}
+
 			var summaries = BenchmarkSwitcher.FromTypes(benchmarks).Run(args, config);
 			var failed = false;
 
@@ -682,7 +807,7 @@ public static class BenchmarkHelper
 	/// <remarks>
 	/// <para>
 	/// The summary is saved as a UTF-8 encoded text file named using the pattern:
-	/// <c>SpargineTimingSummary_{timestamp}.txt</c>.
+	/// <c>BenchmarkTimingSummary_{timestamp}_{uniqueId}.txt</c>.
 	/// </para>
 	/// <para>
 	/// The file is created in the directory specified by <see cref="IConfig.ArtifactsPath"/>. If the directory
@@ -713,14 +838,22 @@ public static class BenchmarkHelper
 	{
 		try
 		{
+			_ = Directory.CreateDirectory(config.ArtifactsPath);
+
 			var timestamp = DateTime.Now;
-			var baseFileName = $"BenchmarkTimingSummary_{timestamp:yyyyMMdd_HHmmss}.txt";
+			var baseFileName = $"BenchmarkTimingSummary_{timestamp:yyyyMMdd_HHmmss_fff}_{Guid.NewGuid():N}.txt";
 			var resultsFileName = string.IsNullOrWhiteSpace(filePrefix)
 				? baseFileName
 				: $"{filePrefix}_{baseFileName}";
 			var resultsPath = Path.Combine(config.ArtifactsPath, resultsFileName);
 
-			File.WriteAllText(resultsPath, summary);
+			using (var stream = new FileStream(resultsPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+			{
+				using (var writer = new StreamWriter(stream))
+				{
+					writer.Write(summary);
+				}
+			}
 
 			ConsoleLogger.Default.WriteLineInfo(string.Empty);
 			ConsoleLogger.Default.WriteLineInfo($"Timing summary saved to: {resultsPath}");

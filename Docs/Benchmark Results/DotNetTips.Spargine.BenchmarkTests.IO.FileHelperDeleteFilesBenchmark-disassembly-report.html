@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDeleteFilesBenchmark-20261003-134137</title>
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDeleteFilesBenchmark-20261209-181344</title>
 
 <style type="text/css">
     table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -14,9 +14,9 @@
 <body>
 <table>
 <thead>
-<tr><th colspan="1">DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDeleteFilesBenchmark-20261003-134137</th></tr>
+<tr><th colspan="1">DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDeleteFilesBenchmark-20261209-181344</th></tr>
 <tr>
-<th>DeleteFiles .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v3</th>
+<th>DeleteFiles .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
 </tr>
 </thead>
 <tbody>
@@ -32,34 +32,18 @@ mov       [rbp+10],rcx
 mov       rax,[rbp+10]
 mov       rcx,[rax+1A8]
 xor       edx,edx
-call      qword ptr [7FFD97FDF120]
+call      qword ptr [7FFDEAC5F390]
 mov       [rbp-8],rax
 mov       rcx,[rbp+10]
 mov       r8,[rbp-8]
-mov       rdx,7FFD98046CC0
-call      qword ptr [7FFD97FDF0F0]
+mov       rdx,7FFDEACCBFB0
+call      qword ptr [7FFDEAC5F360]
 nop
 add       rsp,30
 pop       rbp
 ret
 
 DotNetTips.Spargine.IO.FileHelper.DeleteFiles(System.Collections.ObjectModel.ReadOnlyCollection`1<System.String>, Boolean)
-		files = files.ArgumentNotNull();
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-		var result = new SimpleResult<ReadOnlyCollection<string>>();
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-		var fileCount = files.Count;
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-		var filesDeleted = new List<string>(fileCount);
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-		for (var fileIndex = 0; fileIndex < fileCount; fileIndex++)
-		     ^^^^^^^^^^^^^^^^^
-			if (ProcessFileDeletion(files[fileIndex], result, filesDeleted, stopOnFirstError))
-			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-		result.SetValue(new ReadOnlyCollection<string>(filesDeleted));
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-		return result;
-		^^^^^^^^^^^^^^
 push      rbp
 sub       rsp,0B0
 lea       rbp,[rsp+0B0]
@@ -71,84 +55,100 @@ mov       [rbp-40],rax
 mov       [rbp+10],rcx
 mov       [rbp+18],edx
 mov       dword ptr [rbp-78],3E8
-mov       rax,28C3D0F1050
+		files = files.ArgumentNotNull();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mov       rax,2A6CB7918D0
 mov       [rsp+20],rax
 mov       rdx,[rbp+10]
-mov       rcx,7FFD98046D58
+mov       rcx,7FFDEACCC048
 xor       r8d,r8d
-mov       r9,28C3D0E0008
-call      qword ptr [7FFD97D2E610]
+mov       r9,2A6CB780008
+call      qword ptr [7FFDEA9BE610]
 mov       [rbp+10],rax
+		var result = new SimpleResult<ReadOnlyCollection<string>>();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 mov       rcx,offset MT_DotNetTips.Spargine.Core.SimpleResult<System.Collections.ObjectModel.ReadOnlyCollection<System.String>>
 call      CORINFO_HELP_NEWSFAST
 mov       [rbp-60],rax
 mov       rcx,[rbp-60]
-call      qword ptr [7FFD97FDF150]
+call      qword ptr [7FFDEAC5F3C0]
 mov       rax,[rbp-60]
 mov       [rbp-40],rax
+		var fileCount = files.Count;
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 mov       rcx,[rbp+10]
 cmp       [rcx],ecx
-call      qword ptr [7FFD97DE76A8]
+call      qword ptr [7FFDEAA776A8]
 mov       [rbp-44],eax
+		var filesDeleted = new List<string>(fileCount);
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 mov       rcx,offset MT_System.Collections.Generic.List<System.String>
 call      CORINFO_HELP_NEWSFAST
 mov       [rbp-68],rax
 mov       rcx,[rbp-68]
 mov       edx,[rbp-44]
-call      qword ptr [7FFD97ECF7E0]
+call      qword ptr [7FFDEAB5F7E0]
 mov       rax,[rbp-68]
 mov       [rbp-50],rax
+		for (var fileIndex = 0; fileIndex < fileCount; fileIndex++)
+		     ^^^^^^^^^^^^^^^^^
 xor       eax,eax
 mov       [rbp-54],eax
-jmp       short 00007FFD98105569
+jmp       short 00007FFDEA6BF049
+			if (ProcessFileDeletion(files[fileIndex], result, filesDeleted, stopOnFirstError))
+			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 mov       rcx,[rbp+10]
 mov       edx,[rbp-54]
 cmp       [rcx],ecx
-call      qword ptr [7FFD97DE76B0]
+call      qword ptr [7FFDEAA776B0]
 mov       [rbp-80],rax
 mov       rcx,[rbp-80]
 movzx     r9d,byte ptr [rbp+18]
 mov       rdx,[rbp-40]
 mov       r8,[rbp-50]
-call      qword ptr [7FFD97FDF168]
+call      qword ptr [7FFDEAC5F3D8]
 test      eax,eax
-jne       near ptr 00007FFD981055DA
-mov       rcx,7FFD98046DD0
+jne       near ptr 00007FFDEA6BF0BA
+mov       rcx,7FFDEACCC0C0
 call      CORINFO_HELP_COUNTPROFILE32
 mov       eax,[rbp-54]
 add       eax,1
-jo        near ptr 00007FFD981055EB
+jo        near ptr 00007FFDEA6BF0CB
 mov       [rbp-54],eax
 mov       eax,[rbp-78]
 dec       eax
 mov       [rbp-78],eax
 cmp       dword ptr [rbp-78],0
-jg        short 00007FFD98105585
+jg        short 00007FFDEA6BF065
 lea       rcx,[rbp-78]
 mov       edx,40
 call      CORINFO_HELP_PATCHPOINT
 mov       eax,[rbp-54]
 cmp       eax,[rbp-44]
-jl        short 00007FFD98105519
-mov       rcx,7FFD98046DD4
+jl        short 00007FFDEA6BEFF9
+mov       rcx,7FFDEACCC0C4
 call      CORINFO_HELP_COUNTPROFILE32
+		result.SetValue(new ReadOnlyCollection<string>(filesDeleted));
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 mov       rcx,offset MT_System.Collections.ObjectModel.ReadOnlyCollection<System.String>
 call      CORINFO_HELP_NEWSFAST
 mov       [rbp-70],rax
 mov       rcx,[rbp-70]
 mov       rdx,[rbp-50]
-call      qword ptr [7FFD97DC6A78]
+call      qword ptr [7FFDEAA56A78]
 mov       rcx,[rbp-40]
 mov       rdx,[rbp-70]
 cmp       [rcx],ecx
-call      qword ptr [7FFD97FDF180]
+call      qword ptr [7FFDEAC5F3F0]
+		return result;
+		^^^^^^^^^^^^^^
 mov       rax,[rbp-40]
 add       rsp,0B0
 pop       rbp
 ret
-mov       rcx,7FFD98046DD8
+mov       rcx,7FFDEACCC0C8
 call      CORINFO_HELP_COUNTPROFILE32
-jmp       short 00007FFD9810558D
+jmp       short 00007FFDEA6BF06D
 call      CORINFO_HELP_OVERFLOW
 int       3
 
@@ -167,22 +167,22 @@ mov       rax,[rax+18]
 mov       rax,[rax+10]
 mov       [rbp-20],rax
 cmp       qword ptr [rbp-20],0
-je        short 00007FFD98105851
+je        short 00007FFDEA6BFFF1
 mov       rax,[rbp-20]
 mov       [rbp-10],rax
-jmp       short 00007FFD98105869
+jmp       short 00007FFDEA6C0009
 mov       rcx,[rbp+18]
-mov       rdx,7FFD9802EFD8
-call      qword ptr [7FFD97BC7B58]
+mov       rdx,7FFDEACD8608
+call      qword ptr [7FFDEA847B58]
 mov       [rbp-10],rax
 mov       rcx,[rbp+10]
-call      qword ptr [7FFD97FDF6D8]
+call      qword ptr [7FFDEAC5F948]
 mov       [rbp-18],rax
 mov       rcx,[rbp-18]
 lea       r8,[rbp+20]
 mov       rdx,[rbp-10]
 cmp       [rcx],ecx
-call      qword ptr [7FFD97FDF690]
+call      qword ptr [7FFDEAC5F900]
 nop
 add       rsp,40
 pop       rbp
