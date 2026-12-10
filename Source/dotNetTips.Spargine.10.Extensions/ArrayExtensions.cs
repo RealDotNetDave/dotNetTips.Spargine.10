@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-09-2026
+// Last Modified On : 12-10-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -14,12 +14,13 @@
 // AddIf), removing elements (RemoveFirst, RemoveLast), searching (IndexOf, LastIndexOf), cloning (FastClone),
 // hashing (GenerateHashCode), iterating (FastProcessor, PerformAction), converting (ToDistinct, ToFrozenSet,
 // AsReadOnlySpan, FastSelectItems), checking presence (IsNotEmpty), inserting or updating (Upsert), and
-// byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
+// numeric-array helpers (FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
 // </summary>
 // ***********************************************************************
 using System.Collections.Frozen;
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
@@ -43,6 +44,263 @@ namespace DotNetTips.Spargine.Extensions;
 [Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineArrayExtensions")]
 public static class ArrayExtensions
 {
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static (T Minimum, T Maximum) FastMinMaxFloatingPoint<T>(T[] array)
+		where T : unmanaged, INumber<T>
+	{
+		var width = Vector256<T>.Count;
+		var length = array.Length;
+		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+		var initial = Vector256.LoadUnsafe(ref first);
+		var minimum = initial;
+		var maximum = initial;
+		var index = width;
+
+		if (typeof(T) == typeof(float))
+		{
+			var nanMask = Avx.CompareUnordered(initial.AsSingle(), initial.AsSingle());
+
+			for (; index <= length - width; index += width)
+			{
+				var values = Vector256.LoadUnsafe(ref first, (nuint)index).AsSingle();
+				minimum = Avx.Min(minimum.AsSingle(), values).As<float, T>();
+				maximum = Avx.Max(maximum.AsSingle(), values).As<float, T>();
+				nanMask = nanMask | Avx.CompareUnordered(values, values);
+			}
+
+			if (Avx.MoveMask(nanMask) != 0)
+			{
+				return FastMinMaxScalar(array);
+			}
+		}
+		else
+		{
+			var nanMask = Avx.CompareUnordered(initial.AsDouble(), initial.AsDouble());
+
+			for (; index <= length - width; index += width)
+			{
+				var values = Vector256.LoadUnsafe(ref first, (nuint)index).AsDouble();
+				minimum = Avx.Min(minimum.AsDouble(), values).As<double, T>();
+				maximum = Avx.Max(maximum.AsDouble(), values).As<double, T>();
+				nanMask = nanMask | Avx.CompareUnordered(values, values);
+			}
+
+			if (Avx.MoveMask(nanMask) != 0)
+			{
+				return FastMinMaxScalar(array);
+			}
+		}
+
+		var result = FastMinMaxReduce(array, index, minimum, maximum);
+
+		// Native AVX min/max may select either sign of zero on a tie.
+		// Recompute when zero is an extremum to preserve generic math semantics.
+		return T.IsZero(result.Minimum) || T.IsZero(result.Maximum)
+			? FastMinMaxScalar(array)
+			: result;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static (T Minimum, T Maximum) FastMinMaxInteger<T>(T[] array, int unroll)
+		where T : unmanaged, INumber<T>
+	{
+		var width = Vector256<T>.Count;
+		var length = array.Length;
+		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+		var initial = Vector256.LoadUnsafe(ref first);
+		var min0 = initial;
+		var max0 = initial;
+		var index = width;
+
+		if (unroll == 4)
+		{
+			var min1 = initial;
+			var max1 = initial;
+			var min2 = initial;
+			var max2 = initial;
+			var min3 = initial;
+			var max3 = initial;
+
+			for (; index <= length - (4 * width); index += 4 * width)
+			{
+				var values0 = Vector256.LoadUnsafe(ref first, (nuint)index);
+				min0 = Vector256.Min(min0, values0);
+				max0 = Vector256.Max(max0, values0);
+				var values1 = Vector256.LoadUnsafe(ref first, (nuint)(index + width));
+				min1 = Vector256.Min(min1, values1);
+				max1 = Vector256.Max(max1, values1);
+				var values2 = Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width)));
+				min2 = Vector256.Min(min2, values2);
+				max2 = Vector256.Max(max2, values2);
+				var values3 = Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width)));
+				min3 = Vector256.Min(min3, values3);
+				max3 = Vector256.Max(max3, values3);
+			}
+
+			min0 = Vector256.Min(Vector256.Min(min0, min1), Vector256.Min(min2, min3));
+			max0 = Vector256.Max(Vector256.Max(max0, max1), Vector256.Max(max2, max3));
+		}
+		else if (unroll == 2)
+		{
+			var min1 = initial;
+			var max1 = initial;
+
+			for (; index <= length - (2 * width); index += 2 * width)
+			{
+				var values0 = Vector256.LoadUnsafe(ref first, (nuint)index);
+				min0 = Vector256.Min(min0, values0);
+				max0 = Vector256.Max(max0, values0);
+
+				var values1 = Vector256.LoadUnsafe(ref first, (nuint)(index + width));
+				min1 = Vector256.Min(min1, values1);
+				max1 = Vector256.Max(max1, values1);
+			}
+
+			min0 = Vector256.Min(min0, min1);
+			max0 = Vector256.Max(max0, max1);
+		}
+
+		// Process remaining complete vectors.
+		for (; index <= length - width; index += width)
+		{
+			var values = Vector256.LoadUnsafe(ref first, (nuint)index);
+			min0 = Vector256.Min(min0, values);
+			max0 = Vector256.Max(max0, values);
+		}
+
+		return FastMinMaxReduce(array, index, min0, max0);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static (T Minimum, T Maximum) FastMinMaxReduce<T>(T[] array, int index,
+		Vector256<T> minimumVector, Vector256<T> maximumVector)
+		where T : unmanaged, INumber<T>
+	{
+		// All callers require SSE2. Combine halves, then reduce toward lane zero.
+		var min = Vector128.Min(minimumVector.GetLower(), minimumVector.GetUpper());
+		var max = Vector128.Max(maximumVector.GetLower(), maximumVector.GetUpper());
+		min = Vector128.Min(min, Sse2.ShiftRightLogical128BitLane(min.AsByte(), 8).As<byte, T>());
+		max = Vector128.Max(max, Sse2.ShiftRightLogical128BitLane(max.AsByte(), 8).As<byte, T>());
+
+		if (Unsafe.SizeOf<T>() <= 4)
+		{
+			min = Vector128.Min(min, Sse2.ShiftRightLogical128BitLane(min.AsByte(), 4).As<byte, T>());
+			max = Vector128.Max(max, Sse2.ShiftRightLogical128BitLane(max.AsByte(), 4).As<byte, T>());
+		}
+
+		if (Unsafe.SizeOf<T>() <= 2)
+		{
+			min = Vector128.Min(min, Sse2.ShiftRightLogical128BitLane(min.AsByte(), 2).As<byte, T>());
+			max = Vector128.Max(max, Sse2.ShiftRightLogical128BitLane(max.AsByte(), 2).As<byte, T>());
+		}
+
+		if (Unsafe.SizeOf<T>() == 1)
+		{
+			min = Vector128.Min(min, Sse2.ShiftRightLogical128BitLane(min.AsByte(), 1).As<byte, T>());
+			max = Vector128.Max(max, Sse2.ShiftRightLogical128BitLane(max.AsByte(), 1).As<byte, T>());
+		}
+
+		// Zero-filled upper lanes cannot reach lane zero in this reduction tree.
+		var minimum = min.GetElement(0);
+		var maximum = max.GetElement(0);
+
+		for (; index < array.Length; index++)
+		{
+			minimum = T.Min(minimum, array[index]);
+			maximum = T.Max(maximum, array[index]);
+		}
+
+		return (minimum, maximum);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static (T Minimum, T Maximum) FastMinMaxScalar<T>(T[] array)
+		where T : unmanaged, INumber<T>
+	{
+		var minimum = array[0];
+		var maximum = minimum;
+
+		for (var index = 1; index < array.Length; index++)
+		{
+			var value = array[index];
+			minimum = T.Min(minimum, value);
+			maximum = T.Max(maximum, value);
+		}
+
+		return (minimum, maximum);
+	}
+
+	/// <summary>
+	/// Provides extension methods for arrays of unmanaged numeric types.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="array">The source array.</param>
+	extension<T>([DisallowNull] T[] array) where T : unmanaged, INumber<T>
+	{
+		/// <summary>
+		/// Finds the minimum and maximum values in the array using hardware acceleration when available.
+		/// </summary>
+		/// <returns>A value tuple containing the minimum and maximum values.</returns>
+		/// <remarks>
+		/// <para>Byte and Int32 arrays use AVX2-supported Vector256 operations, optimized horizontal
+		/// reduction, and adaptive loop unrolling. Single and Double arrays use AVX min/max
+		/// instructions with NaN detection and signed-zero correction.</para>
+		/// <para>Other unmanaged numeric types, short arrays, and unsupported hardware use a scalar
+		/// implementation. Floating-point results follow the semantics of generic math Min and Max:
+		/// NaN propagates to both results; negative zero sorts below positive zero.</para>
+		/// <para>Dispatch thresholds are based on algorithm benchmarks and require validation of this
+		/// production implementation. The method does not modify the array or require intermediate
+		/// allocations. Time complexity is O(n), with O(1) auxiliary space.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Thrown when the array is null.</exception>
+		/// <exception cref="ArgumentException">Thrown when the array is empty.</exception>
+		/// <example>
+		/// <code>
+		/// int[] numbers = [10, -5, 30, 42];
+		/// var (minimum, maximum) = numbers.FastMinMax();
+		/// // minimum: -5; maximum: 42
+		/// </code>
+		/// </example>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastMinMax), author: "David McCarter", createdOn: "12/10/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public (T Minimum, T Maximum) FastMinMax()
+		{
+			array = array.ArgumentItemsExists();
+
+			var length = array.Length;
+
+			if (length == 1)
+			{
+				return (array[0], array[0]);
+			}
+
+			if (Avx2.IsSupported && Sse2.IsSupported)
+			{
+				if (typeof(T) == typeof(byte) && length >= 32)
+				{
+					var unroll = length >= 2048 ? 4 : length >= 512 ? 2 : 1;
+					return FastMinMaxInteger(array, unroll);
+				}
+
+				if (typeof(T) == typeof(int) && length >= 8)
+				{
+					var unroll = length >= 256 ? 4 : length >= 24 ? 2 : 1;
+					return FastMinMaxInteger(array, unroll);
+				}
+			}
+
+			if (Avx.IsSupported && Sse2.IsSupported &&
+				((typeof(T) == typeof(float) && length >= 8) ||
+				 (typeof(T) == typeof(double) && length >= 4)))
+			{
+				return FastMinMaxFloatingPoint(array);
+			}
+
+			return FastMinMaxScalar(array);
+		}
+	}
 
 	/// <summary>
 	/// Provides extension methods for arrays of unmanaged types.
@@ -1177,4 +1435,5 @@ public static class ArrayExtensions
 		}
 
 	}
+
 }
