@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-10-2026
+// Last Modified On : 12-11-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -14,7 +14,7 @@
 // AddIf), removing elements (RemoveFirst, RemoveLast), searching (IndexOf, LastIndexOf), cloning (FastClone),
 // hashing (GenerateHashCode), iterating (FastProcessor, PerformAction), converting (ToDistinct, ToFrozenSet,
 // AsReadOnlySpan, FastSelectItems), checking presence (IsNotEmpty), inserting or updating (Upsert), and
-// numeric-array helpers (FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
+// numeric-array helpers (FastCount, FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
 // </summary>
 // ***********************************************************************
 using System.Collections.Frozen;
@@ -44,6 +44,56 @@ namespace DotNetTips.Spargine.Extensions;
 [Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineArrayExtensions")]
 public static class ArrayExtensions
 {
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static int FastCountVector256<T, TCounter>(T[] array, T value)
+		where T : unmanaged, INumber<T>
+		where TCounter : unmanaged, IBinaryInteger<TCounter>
+	{
+		// Called only for Single/Int32 and Double/Int64 pairs on AVX2 hardware.
+		var width = Vector256<T>.Count;
+		var length = array.Length;
+		var target = Vector256.Create(value);
+		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+		var index = 0;
+		var count0 = Vector256<TCounter>.Zero;
+		var count1 = Vector256<TCounter>.Zero;
+		var count2 = Vector256<TCounter>.Zero;
+		var count3 = Vector256<TCounter>.Zero;
+
+		// Matching lanes contain all-one bits (-1 when reinterpreted as integers).
+		// Subtracting the mask increments matching lanes without scalar popcounts.
+		for (; index <= length - (4 * width); index += 4 * width)
+		{
+			var values0 = Vector256.LoadUnsafe(ref first, (nuint)index);
+			count0 -= Vector256.Equals(values0, target).As<T, TCounter>();
+			var values1 = Vector256.LoadUnsafe(ref first, (nuint)(index + width));
+			count1 -= Vector256.Equals(values1, target).As<T, TCounter>();
+			var values2 = Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width)));
+			count2 -= Vector256.Equals(values2, target).As<T, TCounter>();
+			var values3 = Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width)));
+			count3 -= Vector256.Equals(values3, target).As<T, TCounter>();
+		}
+
+		count0 = count0 + count1 + (count2 + count3);
+
+		// Process remaining complete vectors without reading beyond the array.
+		for (; index <= length - width; index += width)
+		{
+			var values = Vector256.LoadUnsafe(ref first, (nuint)index);
+			count0 -= Vector256.Equals(values, target).As<T, TCounter>();
+		}
+
+		// Every lane, partial sum, and final count is bounded by array.Length.
+		var count = int.CreateChecked(Vector256.Sum(count0));
+
+		for (; index < length; index++)
+		{
+			count += array[index].Equals(value) ? 1 : 0;
+		}
+
+		return count;
+	}
 
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static (T Minimum, T Maximum) FastMinMaxFloatingPoint<T>(T[] array)
@@ -238,6 +288,60 @@ public static class ArrayExtensions
 	/// <param name="array">The source array.</param>
 	extension<T>([DisallowNull] T[] array) where T : unmanaged, INumber<T>
 	{
+		/// <summary>
+		/// Counts occurrences of the specified numeric value in the array using
+		/// hardware acceleration when beneficial and available.
+		/// </summary>
+		/// <param name="value">The numeric value to count.</param>
+		/// <returns>The number of matching elements, or zero if the array is empty or no elements match.</returns>
+		/// <remarks>
+		/// <para>Single and Double arrays containing at least 64 elements use four-way
+		/// unrolled 256-bit SIMD comparisons and integer vector accumulators on AVX2
+		/// hardware. Comparison masks are subtracted from Int32 or Int64 accumulators,
+		/// avoiding a population count for each vector. A final horizontal sum and
+		/// scalar remainder loop produce the result.</para>
+		/// <para>Byte, Int32, other unmanaged numeric types, shorter arrays, and
+		/// platforms without AVX2 use the built-in MemoryExtensions.Count method.
+		/// The 64-element threshold is provisional and based on the smallest array
+		/// size tested during algorithm benchmarking.</para>
+		/// <para>Equality follows <see cref="IEquatable{T}.Equals(T)"/> semantics.
+		/// Positive and negative zero compare equal, and a NaN search value matches
+		/// NaN elements through the built-in fallback. Infinity is compared normally.</para>
+		/// <para>The method does not modify the array, requires no intermediate arrays
+		/// or unsafe pointer declarations, and uses O(n) time and O(1) auxiliary space.
+		/// For built-in numeric types, successful calls are designed to avoid managed
+		/// allocations. Actual performance depends on hardware and runtime.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Thrown when the array is null.</exception>
+		/// <example>
+		/// <code>
+		/// int[] numbers = [10, 42, 20, 42, 30, 42];
+		/// var count = numbers.FastCount(42); // 3
+		/// </code>
+		/// </example>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastCount), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public int FastCount(T value)
+		{
+			array = array.ArgumentNotNull();
+
+			if (array.Length >= 64 && Avx2.IsSupported && Vector256.IsHardwareAccelerated)
+			{
+				if (typeof(T) == typeof(float) && !T.IsNaN(value))
+				{
+					return FastCountVector256<T, int>(array, value);
+				}
+
+				if (typeof(T) == typeof(double) && !T.IsNaN(value))
+				{
+					return FastCountVector256<T, long>(array, value);
+				}
+			}
+
+			return System.MemoryExtensions.Count((ReadOnlySpan<T>)array, value);
+		}
+
 		/// <summary>
 		/// Finds the minimum and maximum values in the array using hardware acceleration when available.
 		/// </summary>
