@@ -10,8 +10,8 @@
 //     David McCarter
 // </copyright>
 // <summary>
-// Benchmark Runtime: 3:10 hours
-// Benchmark count: 225 benchmarks.
+// Benchmark Runtime: 3:15 hours
+// Benchmark count: 326 benchmarks.
 // </summary>
 // ***********************************************************************
 

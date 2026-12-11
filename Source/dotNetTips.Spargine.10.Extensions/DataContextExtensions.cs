@@ -4,7 +4,7 @@
 // Created          : 10-08-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-01-2026
+// Last Modified On : 12-10-2026
 // ***********************************************************************
 // <copyright file="DataContextExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -46,7 +46,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// Note: <c>GetTrackedObjects</c> uses reflection to access internal LinqToDB fields and may be subject
 /// to change in future versions of the library.
 /// </remarks>
-[Information(Status = Status.Available, Documentation = "")]
+[Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineDataContextExtensions")]
 public static class DataContextExtensions
 {
 	/// <summary>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Tester.BenchmarkTests.UnitTesterBenchmark-20261211-002332</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7940/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                                            </th><th>Categories   </th><th>Mean   </th><th>Error  </th><th>StdDev </th><th>StdErr</th><th>Median </th><th>Min    </th><th>Q1     </th><th>Q3     </th><th>Max    </th><th>Op/s  </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;MeasureAction: printResult=false (no debug output)&#39;</td><td>MeasureAction,IO</td><td>31.37 ns</td><td>0.065 ns</td><td>0.058 ns</td><td>0.015 ns</td><td>31.38 ns</td><td>31.21 ns</td><td>31.35 ns</td><td>31.40 ns</td><td>31.46 ns</td><td>31,874,067.6</td><td>6.992 ns</td><td>14.00</td><td>No</td><td>-</td><td>349 B</td><td>-</td>
+</tr><tr><td>&#39;MeasureAction: printResult=true (separator allocation)&#39;</td><td>MeasureAction,IO</td><td>30.83 ns</td><td>0.157 ns</td><td>0.147 ns</td><td>0.038 ns</td><td>30.81 ns</td><td>30.60 ns</td><td>30.77 ns</td><td>30.93 ns</td><td>31.07 ns</td><td>32,430,706.7</td><td>7.481 ns</td><td>15.00</td><td>No</td><td>-</td><td>349 B</td><td>-</td>
+</tr><tr><td>&#39;SaveAsJsonToFile: empty method name (random key)&#39;</td><td>SaveAsJsonToFile,IO</td><td>435,388.72 ns</td><td>13,706.621 ns</td><td>39,765.396 ns</td><td>4,037.564 ns</td><td>414,561.72 ns</td><td>393,536.43 ns</td><td>405,869.14 ns</td><td>464,388.18 ns</td><td>532,492.48 ns</td><td>2,296.8</td><td>-1,970.282 ns</td><td>97.00</td><td>No</td><td>-</td><td>10,034 B</td><td>2984 B</td>
+</tr><tr><td>&#39;SaveAsJsonToFile: with method name&#39;</td><td>SaveAsJsonToFile,IO</td><td>352,983.83 ns</td><td>6,847.227 ns</td><td>12,860.754 ns</td><td>1,938.832 ns</td><td>349,764.26 ns</td><td>338,218.97 ns</td><td>343,076.42 ns</td><td>359,239.45 ns</td><td>386,189.09 ns</td><td>2,833.0</td><td>-947.416 ns</td><td>44.00</td><td>No</td><td>-</td><td>18,058 B</td><td>2912 B</td>
+</tr><tr><td>&#39;SaveToFile&lt;T&gt;(IEnumerable&lt;T&gt;): 100 items&#39;</td><td>SaveToFile,IO</td><td>310,046.41 ns</td><td>6,180.201 ns</td><td>15,043.463 ns</td><td>1,798.038 ns</td><td>304,427.93 ns</td><td>290,185.45 ns</td><td>297,645.24 ns</td><td>321,664.48 ns</td><td>344,973.39 ns</td><td>3,225.3</td><td>-864.019 ns</td><td>70.00</td><td>No</td><td>-</td><td>11,302 B</td><td>1688 B</td>
+</tr></tbody></table>
+</body>
+</html>
