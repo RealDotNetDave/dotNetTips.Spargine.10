@@ -4,7 +4,7 @@
 // Created          : 12-17-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-10-2026
+// Last Modified On : 12-11-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -296,6 +296,514 @@ public class ArrayExtensionsTests
 		Assert.IsFalse(people.ContainsAny(new[] { person }));
 
 		Assert.IsTrue(people.ContainsAny(new[] { people.Last() }));
+	}
+
+	[TestMethod]
+	public void FastAverage_AllPossibleByteValues_ReturnsCorrectAverage()
+	{
+		var array = Enumerable.Range(0, 256).Select(static value => (byte)value).ToArray();
+
+		Assert.AreEqual(127.5d, array.FastAverage());
+	}
+
+	[TestMethod]
+	public void FastAverage_DoesNotModifyExceptionalFloatingPointValues()
+	{
+		var singles = new float[65];
+		var doubles = new double[65];
+
+		singles[0] = BitConverter.Int32BitsToSingle(0x7FC00001);
+		singles[1] = BitConverter.Int32BitsToSingle(int.MinValue);
+		singles[^1] = float.PositiveInfinity;
+		Array.Fill(doubles, double.MaxValue);
+
+		var originalSingles = singles.Select(BitConverter.SingleToInt32Bits).ToArray();
+		var originalDoubles = doubles.Select(BitConverter.DoubleToInt64Bits).ToArray();
+
+		_ = singles.FastAverage();
+		_ = doubles.FastAverage();
+
+		CollectionAssert.AreEqual(originalSingles, singles.Select(BitConverter.SingleToInt32Bits).ToArray());
+		CollectionAssert.AreEqual(originalDoubles, doubles.Select(BitConverter.DoubleToInt64Bits).ToArray());
+
+		doubles[0] = BitConverter.Int64BitsToDouble(0x7FF8000000000001L);
+		doubles[1] = BitConverter.Int64BitsToDouble(long.MinValue);
+		doubles[^1] = double.NegativeInfinity;
+		originalDoubles = doubles.Select(BitConverter.DoubleToInt64Bits).ToArray();
+
+		_ = doubles.FastAverage();
+
+		CollectionAssert.AreEqual(originalDoubles, doubles.Select(BitConverter.DoubleToInt64Bits).ToArray());
+	}
+
+	[TestMethod]
+	public void FastAverage_DoesNotModifySourceArrays()
+	{
+		const int count = 8193;
+		var bytes = new byte[count];
+		var integers = new int[count];
+		var singles = new float[count];
+		var doubles = new double[count];
+		var random = new Random(12345);
+		random.NextBytes(bytes);
+
+		for (var index = 0; index < count; index++)
+		{
+			integers[index] = random.Next(-1000, 1001);
+			singles[index] = random.Next(-1000, 1001) * 0.25f;
+			doubles[index] = random.Next(-1000, 1001) * 0.25d;
+		}
+
+		var originalBytes = (byte[])bytes.Clone();
+		var originalIntegers = (int[])integers.Clone();
+		var originalSingles = singles.Select(BitConverter.SingleToInt32Bits).ToArray();
+		var originalDoubles = doubles.Select(BitConverter.DoubleToInt64Bits).ToArray();
+
+		_ = bytes.FastAverage();
+		_ = integers.FastAverage();
+		_ = singles.FastAverage();
+		_ = doubles.FastAverage();
+
+		CollectionAssert.AreEqual(originalBytes, bytes);
+		CollectionAssert.AreEqual(originalIntegers, integers);
+		CollectionAssert.AreEqual(originalSingles, singles.Select(BitConverter.SingleToInt32Bits).ToArray());
+		CollectionAssert.AreEqual(originalDoubles, doubles.Select(BitConverter.DoubleToInt64Bits).ToArray());
+	}
+
+	[TestMethod]
+	[DataRow(2)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(8193)]
+	public void FastAverage_DoubleLimits_RecoversFromIntermediateOverflow(int count)
+	{
+		var array = new double[count];
+		Array.Fill(array, double.MaxValue);
+
+		Assert.AreEqual(double.MaxValue, array.FastAverage());
+
+		Array.Fill(array, double.MinValue);
+
+		Assert.AreEqual(double.MinValue, array.FastAverage());
+	}
+
+	[TestMethod]
+	[DataRow(4)]
+	[DataRow(5)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(256)]
+	[DataRow(257)]
+	public void FastAverage_DoubleMixedExtremes_RecoversFiniteAverage(int count)
+	{
+		var array = new double[count];
+		Array.Fill(array, double.MaxValue);
+
+		for (var index = 0; index < count / 2; index++)
+		{
+			array[index] = -double.MaxValue;
+		}
+
+		// Even lengths cancel exactly; odd lengths leave one maximum value.
+		var expected = count % 2 == 0 ? 0d : double.MaxValue / count;
+		var result = array.FastAverage();
+
+		Assert.IsTrue(double.IsFinite(result));
+		Assert.AreEqual(expected, result, Math.Abs(expected) * 1e-14);
+	}
+
+	[TestMethod]
+	public void FastAverage_EmptyArray_ThrowsArgumentNullException()
+	{
+		byte[] bytes = [];
+		int[] integers = [];
+		float[] singles = [];
+		double[] doubles = [];
+
+		Assert.ThrowsExactly<ArgumentNullException>(() => bytes.FastAverage());
+		Assert.ThrowsExactly<ArgumentNullException>(() => integers.FastAverage());
+		Assert.ThrowsExactly<ArgumentNullException>(() => singles.FastAverage());
+		Assert.ThrowsExactly<ArgumentNullException>(() => doubles.FastAverage());
+	}
+
+	[TestMethod]
+	[DataRow(2)]
+	[DataRow(3)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(8193)]
+	public void FastAverage_InfinityValues_PreservesNonfiniteSemantics(int count)
+	{
+		var singles = new float[count];
+		var doubles = new double[count];
+
+		foreach (var position in new[] { 0, count / 2, count - 1 })
+		{
+			Array.Fill(singles, 42f);
+			Array.Fill(doubles, double.MaxValue);
+			singles[position] = float.PositiveInfinity;
+			doubles[position] = double.PositiveInfinity;
+
+			Assert.IsTrue(float.IsPositiveInfinity(singles.FastAverage()));
+			Assert.IsTrue(double.IsPositiveInfinity(doubles.FastAverage()));
+
+			singles[position] = float.NegativeInfinity;
+			doubles[position] = double.NegativeInfinity;
+
+			Assert.IsTrue(float.IsNegativeInfinity(singles.FastAverage()));
+			Assert.IsTrue(double.IsNegativeInfinity(doubles.FastAverage()));
+
+			var other = (position + 1) % count;
+			singles[other] = float.PositiveInfinity;
+			doubles[other] = double.PositiveInfinity;
+
+			Assert.IsTrue(float.IsNaN(singles.FastAverage()));
+			Assert.IsTrue(double.IsNaN(doubles.FastAverage()));
+
+			singles[position] = float.NaN;
+			doubles[position] = double.NaN;
+
+			Assert.IsTrue(float.IsNaN(singles.FastAverage()));
+			Assert.IsTrue(double.IsNaN(doubles.FastAverage()));
+		}
+	}
+
+	[TestMethod]
+	[DataRow(2)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	[DataRow(1000000)]
+	public void FastAverage_IntegerLimits_DoesNotOverflow(int count)
+	{
+		var bytes = new byte[count];
+		var integers = new int[count];
+
+		Array.Fill(bytes, byte.MaxValue);
+		Array.Fill(integers, int.MaxValue);
+
+		Assert.AreEqual((double)byte.MaxValue, bytes.FastAverage());
+		Assert.AreEqual((double)int.MaxValue, integers.FastAverage());
+
+		Array.Fill(integers, int.MinValue);
+
+		Assert.AreEqual((double)int.MinValue, integers.FastAverage());
+
+		for (var index = 0; index < count; index++)
+		{
+			integers[index] = index % 2 == 0 ? int.MaxValue : int.MinValue;
+		}
+
+		var expected = (double)Enumerable.Sum(integers, static value => (long)value) / count;
+
+		Assert.AreEqual(expected, integers.FastAverage());
+	}
+
+	[TestMethod]
+	public void FastAverage_KnownValues_ReturnsCorrectAverage()
+	{
+		byte[] bytes = [1, 2];
+		int[] integers = [-4, 1];
+		float[] singles = [-1.25f, 2.5f, 3.25f];
+		double[] doubles = [-1.25d, 2.5d, 3.25d];
+
+		double byteResult = bytes.FastAverage();
+		double integerResult = integers.FastAverage();
+		float singleResult = singles.FastAverage();
+		double doubleResult = doubles.FastAverage();
+
+		Assert.AreEqual(1.5d, byteResult);
+		Assert.AreEqual(-1.5d, integerResult);
+		Assert.AreEqual(1.5f, singleResult);
+		Assert.AreEqual(1.5d, doubleResult);
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(3)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(79)]
+	public void FastAverage_NaN_PropagatesInEveryPosition(int count)
+	{
+		var singles = new float[count];
+		var doubles = new double[count];
+
+		for (var index = 0; index < count; index++)
+		{
+			singles[index] = float.NaN;
+			doubles[index] = double.NaN;
+
+			Assert.IsTrue(float.IsNaN(singles.FastAverage()));
+			Assert.IsTrue(double.IsNaN(doubles.FastAverage()));
+
+			singles[index] = 0f;
+			doubles[index] = 0d;
+		}
+	}
+
+	[TestMethod]
+	public void FastAverage_NullArray_ThrowsArgumentNullException()
+	{
+		byte[] bytes = null;
+		int[] integers = null;
+		float[] singles = null;
+		double[] doubles = null;
+
+		Assert.ThrowsExactly<ArgumentNullException>(() => bytes.FastAverage());
+		Assert.ThrowsExactly<ArgumentNullException>(() => integers.FastAverage());
+		Assert.ThrowsExactly<ArgumentNullException>(() => singles.FastAverage());
+		Assert.ThrowsExactly<ArgumentNullException>(() => doubles.FastAverage());
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(3)]
+	[DataRow(4)]
+	[DataRow(5)]
+	[DataRow(7)]
+	[DataRow(8)]
+	[DataRow(9)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(71)]
+	[DataRow(72)]
+	[DataRow(73)]
+	[DataRow(79)]
+	[DataRow(80)]
+	[DataRow(81)]
+	[DataRow(95)]
+	[DataRow(96)]
+	[DataRow(97)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(287)]
+	[DataRow(288)]
+	[DataRow(289)]
+	[DataRow(319)]
+	[DataRow(320)]
+	[DataRow(321)]
+	[DataRow(383)]
+	[DataRow(384)]
+	[DataRow(385)]
+	[DataRow(512)]
+	[DataRow(1024)]
+	[DataRow(2048)]
+	[DataRow(4096)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	[DataRow(65537)]
+	[DataRow(1000000)]
+	public void FastAverage_RandomArrays_MatchesIndependentReference(int count)
+	{
+		var bytes = new byte[count];
+		var integers = new int[count];
+		var singles = new float[count];
+		var doubles = new double[count];
+		var random = new Random(12345);
+
+		random.NextBytes(bytes);
+
+		long byteSum = 0;
+		long integerSum = 0;
+		long singleQuarterSum = 0;
+		long doubleQuarterSum = 0;
+
+		for (var index = 0; index < count; index++)
+		{
+			integers[index] = (int)random.NextInt64(int.MinValue, (long)int.MaxValue + 1);
+			var singleQuarter = random.Next(-400000, 400001);
+			var doubleQuarter = random.Next(-400000, 400001);
+			singles[index] = singleQuarter * 0.25f;
+			doubles[index] = doubleQuarter * 0.25d;
+			byteSum += bytes[index];
+			integerSum += integers[index];
+			singleQuarterSum += singleQuarter;
+			doubleQuarterSum += doubleQuarter;
+		}
+
+		Assert.AreEqual((double)byteSum / count, bytes.FastAverage());
+		Assert.AreEqual((double)integerSum / count, integers.FastAverage());
+		Assert.AreEqual((float)(singleQuarterSum * 0.25d / count), singles.FastAverage());
+		Assert.AreEqual(doubleQuarterSum * 0.25d / count, doubles.FastAverage());
+	}
+
+	[TestMethod]
+	[DataRow(3)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(8193)]
+	public void FastAverage_RepeatedFraction_ReturnsAverageWithinTolerance(int count)
+	{
+		var singles = new float[count];
+		var doubles = new double[count];
+
+		Array.Fill(singles, 0.1f);
+		Array.Fill(doubles, 0.1d);
+
+		Assert.AreEqual(0.1f, singles.FastAverage());
+		Assert.AreEqual(0.1d, doubles.FastAverage(), 1e-12);
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(3)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(8193)]
+	public void FastAverage_SignedZero_ReturnsNumericalZero(int count)
+	{
+		var singles = new float[count];
+		var doubles = new double[count];
+
+		Array.Fill(singles, BitConverter.Int32BitsToSingle(int.MinValue));
+		Array.Fill(doubles, BitConverter.Int64BitsToDouble(long.MinValue));
+
+		Assert.AreEqual(0f, singles.FastAverage());
+		Assert.AreEqual(0d, doubles.FastAverage());
+
+		singles[^1] = 0f;
+		doubles[^1] = 0d;
+
+		Assert.AreEqual(0f, singles.FastAverage());
+		Assert.AreEqual(0d, doubles.FastAverage());
+	}
+
+	[TestMethod]
+	public void FastAverage_SingleElement_ReturnsElement()
+	{
+		byte[] bytes = [255];
+		int[] integers = [int.MinValue];
+		float[] singles = [-42.25f];
+		double[] doubles = [double.MaxValue];
+
+		Assert.AreEqual(255d, bytes.FastAverage());
+		Assert.AreEqual((double)int.MinValue, integers.FastAverage());
+		Assert.AreEqual(-42.25f, singles.FastAverage());
+		Assert.AreEqual(double.MaxValue, doubles.FastAverage());
+	}
+
+	[TestMethod]
+	[DataRow(2)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(8193)]
+	public void FastAverage_SingleLimits_DoesNotOverflow(int count)
+	{
+		var array = new float[count];
+		Array.Fill(array, float.MaxValue);
+
+		Assert.AreEqual(float.MaxValue, array.FastAverage());
+
+		Array.Fill(array, float.MinValue);
+
+		Assert.AreEqual(float.MinValue, array.FastAverage());
+	}
+
+	[TestMethod]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(79)]
+	[DataRow(95)]
+	[DataRow(127)]
+	[DataRow(129)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(287)]
+	[DataRow(319)]
+	[DataRow(383)]
+	public void FastAverage_SingleNonzeroElementInEveryPosition_ReturnsCorrectAverage(int count)
+	{
+		var bytes = new byte[count];
+		var integers = new int[count];
+		var singles = new float[count];
+		var doubles = new double[count];
+
+		for (var index = 0; index < count; index++)
+		{
+			bytes[index] = 255;
+			integers[index] = -42;
+			singles[index] = 42.25f;
+			doubles[index] = -42.25d;
+
+			Assert.AreEqual(255d / count, bytes.FastAverage());
+			Assert.AreEqual(-42d / count, integers.FastAverage());
+			Assert.AreEqual((float)(42.25d / count), singles.FastAverage());
+			Assert.AreEqual(-42.25d / count, doubles.FastAverage());
+
+			bytes[index] = 0;
+			integers[index] = 0;
+			singles[index] = 0f;
+			doubles[index] = 0d;
+		}
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(3)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(8193)]
+	public void FastAverage_SubnormalValues_ReturnsCorrectAverage(int count)
+	{
+		var singles = new float[count];
+		var doubles = new double[count];
+
+		Array.Fill(singles, float.Epsilon);
+		Array.Fill(doubles, double.Epsilon);
+
+		Assert.AreEqual(float.Epsilon, singles.FastAverage());
+		Assert.AreEqual(double.Epsilon, doubles.FastAverage());
+
+		Array.Fill(singles, -float.Epsilon);
+		Array.Fill(doubles, -double.Epsilon);
+
+		Assert.AreEqual(-float.Epsilon, singles.FastAverage());
+		Assert.AreEqual(-double.Epsilon, doubles.FastAverage());
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastAverage_ZeroFilledArrays_ReturnsZero(int count)
+	{
+		var bytes = new byte[count];
+		var integers = new int[count];
+		var singles = new float[count];
+		var doubles = new double[count];
+
+		Assert.AreEqual(0d, bytes.FastAverage());
+		Assert.AreEqual(0d, integers.FastAverage());
+		Assert.AreEqual(0f, singles.FastAverage());
+		Assert.AreEqual(0d, doubles.FastAverage());
 	}
 
 	[TestMethod]

@@ -14,7 +14,7 @@
 // AddIf), removing elements (RemoveFirst, RemoveLast), searching (IndexOf, LastIndexOf), cloning (FastClone),
 // hashing (GenerateHashCode), iterating (FastProcessor, PerformAction), converting (ToDistinct, ToFrozenSet,
 // AsReadOnlySpan, FastSelectItems), checking presence (IsNotEmpty), inserting or updating (Upsert), and
-// numeric-array helpers (FastCount, FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
+// numeric-array helpers (FastAverage, FastCount, FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
 // </summary>
 // ***********************************************************************
 using System.Collections.Frozen;
@@ -44,6 +44,206 @@ namespace DotNetTips.Spargine.Extensions;
 [Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineArrayExtensions")]
 public static class ArrayExtensions
 {
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static double FastAverageDouble(double[] array)
+	{
+		const int width = 4;
+		const int unrollWidth = width * 4;
+
+		var length = array.Length;
+		var index = 0;
+		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+
+		var sum0 = Vector256<double>.Zero;
+		var sum1 = Vector256<double>.Zero;
+		var sum2 = Vector256<double>.Zero;
+		var sum3 = Vector256<double>.Zero;
+
+		for (; index <= length - unrollWidth; index += unrollWidth)
+		{
+			sum0 += Vector256.LoadUnsafe(ref first, (nuint)index);
+			sum1 += Vector256.LoadUnsafe(ref first, (nuint)(index + width));
+			sum2 += Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width)));
+			sum3 += Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width)));
+		}
+
+		sum0 = sum0 + sum1 + (sum2 + sum3);
+
+		for (; index <= length - width; index += width)
+		{
+			sum0 += Vector256.LoadUnsafe(ref first, (nuint)index);
+		}
+
+		var sum = Vector256.Sum(sum0);
+
+		for (; index < length; index++)
+		{
+			sum += array[index];
+		}
+
+		return sum / length;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static double FastAverageDoubleExceptional(double[] array)
+	{
+		var hasPositiveInfinity = false;
+		var hasNegativeInfinity = false;
+		var maximumMagnitude = 0d;
+
+		foreach (var value in array)
+		{
+			if (double.IsNaN(value))
+			{
+				return double.NaN;
+			}
+
+			if (double.IsPositiveInfinity(value))
+			{
+				hasPositiveInfinity = true;
+			}
+			else if (double.IsNegativeInfinity(value))
+			{
+				hasNegativeInfinity = true;
+			}
+			else
+			{
+				maximumMagnitude = Math.Max(maximumMagnitude, Math.Abs(value));
+			}
+		}
+
+		if (hasPositiveInfinity && hasNegativeInfinity)
+		{
+			return double.NaN;
+		}
+
+		if (hasPositiveInfinity)
+		{
+			return double.PositiveInfinity;
+		}
+
+		if (hasNegativeInfinity)
+		{
+			return double.NegativeInfinity;
+		}
+
+		if (maximumMagnitude == 0d)
+		{
+			return 0d;
+		}
+
+		// Scale finite values to avoid intermediate summation overflow.
+		var sum = 0d;
+		var correction = 0d;
+
+		foreach (var value in array)
+		{
+			var scaled = value / maximumMagnitude;
+			var next = sum + scaled;
+
+			// Neumaier compensated summation.
+			correction += Math.Abs(sum) >= Math.Abs(scaled)
+				? sum - next + scaled
+				: scaled - next + sum;
+
+			sum = next;
+		}
+
+		var average = (sum + correction) / array.Length;
+
+		return Math.Clamp(average, -1d, 1d) * maximumMagnitude;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static double FastAverageInt32(int[] array)
+	{
+		const int width = 8;
+		const int unrollWidth = width * 2;
+
+		var length = array.Length;
+		var index = 0;
+		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+
+		var sum0 = Vector256<long>.Zero;
+		var sum1 = Vector256<long>.Zero;
+
+		for (; index <= length - unrollWidth; index += unrollWidth)
+		{
+			sum0 += FastAverageLoadInt32(ref first, index);
+			sum1 += FastAverageLoadInt32(ref first, index + width);
+		}
+
+		sum0 += sum1;
+
+		for (; index <= length - width; index += width)
+		{
+			sum0 += FastAverageLoadInt32(ref first, index);
+		}
+
+		var sum = Vector256.Sum(sum0);
+
+		for (; index < length; index++)
+		{
+			sum += array[index];
+		}
+
+		return (double)sum / length;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static Vector256<long> FastAverageLoadInt32(ref int first, int index)
+	{
+		var values = Vector256.LoadUnsafe(ref first, (nuint)index);
+		var (lower, upper) = Vector256.Widen(values);
+
+		return lower + upper;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static Vector256<double> FastAverageLoadSingle(ref float first, int index)
+	{
+		var values = Vector256.LoadUnsafe(ref first, (nuint)index);
+		var (lower, upper) = Vector256.Widen(values);
+
+		return lower + upper;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static float FastAverageSingle(float[] array)
+	{
+		const int width = 8;
+		const int unrollWidth = width * 2;
+
+		var length = array.Length;
+		var index = 0;
+		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+
+		var sum0 = Vector256<double>.Zero;
+		var sum1 = Vector256<double>.Zero;
+
+		for (; index <= length - unrollWidth; index += unrollWidth)
+		{
+			sum0 += FastAverageLoadSingle(ref first, index);
+			sum1 += FastAverageLoadSingle(ref first, index + width);
+		}
+
+		sum0 += sum1;
+
+		for (; index <= length - width; index += width)
+		{
+			sum0 += FastAverageLoadSingle(ref first, index);
+		}
+
+		var sum = Vector256.Sum(sum0);
+
+		for (; index < length; index++)
+		{
+			sum += array[index];
+		}
+
+		return (float)(sum / length);
+	}
 
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static int FastCountVector256<T, TCounter>(T[] array, T value)
@@ -504,52 +704,53 @@ public static class ArrayExtensions
 		}
 
 		/// <summary>
-		/// Computes the sum of all elements in the byte array using
+		/// Calculates the arithmetic mean of all elements in the byte array.
+		/// </summary>
+		/// <returns>The arithmetic mean as a <see cref="double"/>.</returns>
+		/// <remarks>
+		/// Delegates to <see cref="FastSum"/> for hardware-accelerated summation when available.
+		/// <para>Uses O(n) time and O(1) auxiliary space without modifying the array.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Thrown when the array is null or empty.</exception>
+		/// <example>
+		/// <code>
+		/// byte[] numbers = [10, 20, 30, 40, 50];
+		/// var average = numbers.FastAverage(); // 30
+		/// </code>
+		/// </example>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public double FastAverage()
+		{
+			array = array.ArgumentItemsExists();
+
+			return (double)array.FastSum() / array.Length;
+		}
+
+		/// <summary>
+		/// Calculates the sum of all elements in a byte array using
 		/// hardware-accelerated SIMD instructions when available.
 		/// </summary>
 		/// <returns>
-		/// A <see cref="long"/> containing the sum of all elements,
-		/// or zero if the array is empty.
+		/// The sum of all elements as a 64-bit signed integer.
+		/// Returns zero if the array is empty.
 		/// </returns>
 		/// <remarks>
-		/// This method is optimized for high-performance byte array
-		/// summation using hardware-accelerated SIMD instructions.
 		/// <para>
-		/// When AVX2 is supported, the method uses
-		/// <see cref="Avx2.SumAbsoluteDifferences(Vector256{byte}, Vector256{byte})"/>
-		/// to process 32 bytes per iteration. By calculating the absolute
-		/// differences against a zero vector, the processor directly computes
-		/// four partial sums, each representing eight unsigned bytes.
-		/// This eliminates the need for explicit byte widening and
-		/// significantly reduces arithmetic and loop-control overhead.
+		/// Uses AVX2 with four independent 256-bit vector accumulators
+		/// for larger arrays to improve instruction-level parallelism
+		/// and reduce loop overhead.
 		/// </para>
 		/// <para>
-		/// Benchmark testing across 25 summation implementations with
-		/// collection sizes ranging from 64 to 8,192 elements demonstrated
-		/// that the AVX2 approach was the most performant on the tested
-		/// hardware, achieving speedups of up to 23.29 times compared to
-		/// a traditional managed for-loop and 33.50 times compared to
-		/// Enumerable.Sum() using an integer selector.
+		/// Smaller arrays use a single vector accumulator. On processors
+		/// without AVX2 support, the method uses SSE2 when available,
+		/// otherwise falling back to a managed loop.
 		/// </para>
 		/// <para>
-		/// When AVX2 is unavailable, the method uses
-		/// <see cref="Sse2.SumAbsoluteDifferences(Vector128{byte}, Vector128{byte})"/>
-		/// when supported, processing 16 bytes per iteration.
-		/// A managed scalar loop provides a platform-independent fallback
-		/// and processes any remaining elements.
-		/// </para>
-		/// <para>
-		/// Uses <see cref="MemoryMarshal.GetArrayDataReference{T}(T[])"/>
-		/// and unaligned vector loads to access array elements directly
-		/// without per-element bounds checking in the SIMD loops.
-		/// Explicit loop boundaries ensure that vector reads remain
-		/// within the array.
-		/// </para>
-		/// <para>
-		/// Uses 64-bit accumulators and returns a <see cref="long"/>
-		/// to prevent arithmetic overflow for any valid byte array length.
-		/// The method requires no intermediate arrays, managed heap
-		/// allocations, array pinning, or unsafe pointer declarations.
+		/// Uses 64-bit accumulators to prevent arithmetic overflow.
+		/// This method does not modify the source array or allocate
+		/// managed memory.
 		/// </para>
 		/// <para>
 		/// This is an O(n) operation with O(1) auxiliary space.
@@ -569,7 +770,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastSum), author: "David McCarter", createdOn: "12/9/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		[Information(nameof(FastSum), author: "David McCarter", createdOn: "12/9/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
 		public long FastSum()
 		{
 			array = array.ArgumentNotNull();
@@ -580,17 +781,54 @@ public static class ArrayExtensions
 
 			if (Avx2.IsSupported && length >= Vector256<byte>.Count)
 			{
+				const int width = 32;
+				const int unrollWidth = width * 4;
+				const int unrollThreshold = 256;
+
 				var accumulator = Vector256<ulong>.Zero;
 				var zero = Vector256<byte>.Zero;
 
 				ref var first = ref MemoryMarshal.GetArrayDataReference(array);
 
-				for (; index <= length - Vector256<byte>.Count;
-					index += Vector256<byte>.Count)
+				// Use four independent accumulators for larger arrays.
+				if (length >= unrollThreshold)
+				{
+					var accumulator1 = Vector256<ulong>.Zero;
+					var accumulator2 = Vector256<ulong>.Zero;
+					var accumulator3 = Vector256<ulong>.Zero;
+
+					for (; index <= length - unrollWidth;
+						index += unrollWidth)
+					{
+						accumulator += Avx2.SumAbsoluteDifferences(
+							Vector256.LoadUnsafe(ref first, (nuint)index),
+							zero).AsUInt64();
+
+						accumulator1 += Avx2.SumAbsoluteDifferences(
+							Vector256.LoadUnsafe(ref first, (nuint)(index + width)),
+							zero).AsUInt64();
+
+						accumulator2 += Avx2.SumAbsoluteDifferences(
+							Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width))),
+							zero).AsUInt64();
+
+						accumulator3 += Avx2.SumAbsoluteDifferences(
+							Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width))),
+							zero).AsUInt64();
+					}
+
+					// Combine the four independent accumulators.
+					accumulator = accumulator + accumulator1 +
+						(accumulator2 + accumulator3);
+				}
+
+				// Process any remaining complete 256-bit vectors.
+				for (; index <= length - width; index += width)
 				{
 					var values = Vector256.LoadUnsafe(ref first, (nuint)index);
 
-					accumulator += Avx2.SumAbsoluteDifferences(values, zero).AsUInt64();
+					accumulator += Avx2.SumAbsoluteDifferences(
+						values, zero).AsUInt64();
 				}
 
 				sum = (long)Vector256.Sum(accumulator);
@@ -607,7 +845,8 @@ public static class ArrayExtensions
 				{
 					var values = Vector128.LoadUnsafe(ref first, (nuint)index);
 
-					accumulator += Sse2.SumAbsoluteDifferences(values, zero).AsUInt64();
+					accumulator += Sse2.SumAbsoluteDifferences(
+						values, zero).AsUInt64();
 				}
 
 				sum = (long)Vector128.Sum(accumulator);
@@ -645,6 +884,125 @@ public static class ArrayExtensions
 		public byte[] FastHashData()
 		{
 			return SHA256.HashData(array.ArgumentNotNull());
+		}
+	}
+
+	/// <summary>
+	/// Provides extension methods for <see cref="int"/> arrays.
+	/// </summary>
+	/// <param name="array">The source array.</param>
+	extension([DisallowNull] int[] array)
+	{
+		/// <summary>
+		/// Calculates the arithmetic mean of all elements in the int array.
+		/// </summary>
+		/// <returns>The arithmetic mean as a <see cref="double"/>.</returns>
+		/// <remarks>
+		/// <para>Uses two independent 256-bit vector accumulators with Int64 widening
+		/// to prevent intermediate integer overflow.</para>
+		/// <para>Arrays shorter than 64 elements and unsupported hardware use LINQ
+		/// for the initial calculation. The SIMD threshold is provisional.</para>
+		/// <para>Uses O(n) time and O(1) auxiliary space without modifying the array.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Thrown when the array is null or empty.</exception>
+		/// <example>
+		/// <code>
+		/// int[] numbers = [10, 20, 30, 40, 50];
+		/// var average = numbers.FastAverage(); // 30
+		/// </code>
+		/// </example>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public double FastAverage()
+		{
+			array = array.ArgumentItemsExists();
+
+			return Vector256.IsHardwareAccelerated && array.Length >= 64
+				? FastAverageInt32(array)
+				: Enumerable.Average(array);
+		}
+	}
+
+	/// <summary>
+	/// Provides extension methods for <see cref="float"/> arrays.
+	/// </summary>
+	/// <param name="array">The source array.</param>
+	extension([DisallowNull] float[] array)
+	{
+		/// <summary>
+		/// Calculates the arithmetic mean of all elements in the float array.
+		/// </summary>
+		/// <returns>The arithmetic mean as a <see cref="float"/>.</returns>
+		/// <remarks>
+		/// <para>Uses two independent 256-bit double-precision vector accumulators
+		/// to reduce rounding errors and prevent finite Single summation overflow.</para>
+		/// <para>Arrays shorter than 64 elements and unsupported hardware use LINQ
+		/// for the initial calculation. The SIMD threshold is provisional.</para>
+		/// <para>Floating-point addition is not associative. Results can differ from LINQ;
+		/// correct rounding and elimination of catastrophic cancellation are not guaranteed.</para>
+		/// <para>Uses O(n) time and O(1) auxiliary space without modifying the array.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Thrown when the array is null or empty.</exception>
+		/// <example>
+		/// <code>
+		/// float[] numbers = [10, 20, 30, 40, 50];
+		/// var average = numbers.FastAverage(); // 30
+		/// </code>
+		/// </example>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public float FastAverage()
+		{
+			array = array.ArgumentItemsExists();
+
+			return Vector256.IsHardwareAccelerated && array.Length >= 64
+				? FastAverageSingle(array)
+				: Enumerable.Average(array);
+		}
+	}
+
+	/// <summary>
+	/// Provides extension methods for <see cref="double"/> arrays.
+	/// </summary>
+	/// <param name="array">The source array.</param>
+	extension([DisallowNull] double[] array)
+	{
+		/// <summary>
+		/// Calculates the arithmetic mean of all elements in the double array.
+		/// </summary>
+		/// <returns>The arithmetic mean as a <see cref="double"/>.</returns>
+		/// <remarks>
+		/// <para>Uses four independent 256-bit vector accumulators. Nonfinite intermediate
+		/// results trigger a scaled compensated summation fallback with explicit NaN and
+		/// infinity handling.</para>
+		/// <para>Scaling can lose extremely small contributions during overflow recovery.</para>
+		/// <para>Arrays shorter than 64 elements and unsupported hardware use LINQ
+		/// for the initial calculation. The SIMD threshold is provisional.</para>
+		/// <para>Floating-point addition is not associative. Results can differ from LINQ;
+		/// correct rounding and elimination of catastrophic cancellation are not guaranteed.</para>
+		/// <para>Uses O(n) time and O(1) auxiliary space without modifying the array.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Thrown when the array is null or empty.</exception>
+		/// <example>
+		/// <code>
+		/// double[] numbers = [10, 20, 30, 40, 50];
+		/// var average = numbers.FastAverage(); // 30
+		/// </code>
+		/// </example>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public double FastAverage()
+		{
+			array = array.ArgumentItemsExists();
+
+			var average = Vector256.IsHardwareAccelerated && array.Length >= 64
+				? FastAverageDouble(array)
+				: Enumerable.Average(array);
+
+			return double.IsFinite(average) ? average : FastAverageDoubleExceptional(array);
 		}
 	}
 
