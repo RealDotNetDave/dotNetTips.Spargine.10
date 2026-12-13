@@ -289,4 +289,7 @@
   <data name="EntityStateNotDefined" xml:space="preserve">
     <value>The specified EntityState value is not defined.</value>
   </data>
+  <data name="ErrorMatchingElementsChanged" xml:space="preserve">
+    <value>The number of matching elements changed during index extraction.</value>
+  </data>
 </root>

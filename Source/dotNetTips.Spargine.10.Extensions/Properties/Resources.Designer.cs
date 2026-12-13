@@ -160,6 +160,15 @@ namespace DotNetTips.Spargine.Extensions.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The number of matching elements changed during index extraction..
+        /// </summary>
+        internal static string ErrorMatchingElementsChanged {
+            get {
+                return ResourceManager.GetString("ErrorMatchingElementsChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Failed to set up high priority. Make sure you have the right permissions..
         /// </summary>
         internal static string FailedToSetUpHighPriority {

@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-11-2026
+// Last Modified On : 12-13-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -14,7 +14,7 @@
 // AddIf), removing elements (RemoveFirst, RemoveLast), searching (IndexOf, LastIndexOf), cloning (FastClone),
 // hashing (GenerateHashCode), iterating (FastProcessor, PerformAction), converting (ToDistinct, ToFrozenSet,
 // AsReadOnlySpan, FastSelectItems), checking presence (IsNotEmpty), inserting or updating (Upsert), and
-// numeric-array helpers (FastAverage, FastCount, FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
+// numeric-array helpers (FastAverage, FastCount, FastIndexesOf, FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
 // </summary>
 // ***********************************************************************
 using System.Collections.Frozen;
@@ -28,6 +28,7 @@ using System.Runtime.Intrinsics.X86;
 using System.Security.Cryptography;
 
 using DotNetTips.Spargine.Core;
+using DotNetTips.Spargine.Extensions.Properties;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 namespace DotNetTips.Spargine.Extensions;
@@ -296,6 +297,90 @@ public static class ArrayExtensions
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static void FastIndexesOfSequential(int[] destination)
+	{
+		var length = destination.Length;
+		var index = 0;
+
+		if (Vector256.IsHardwareAccelerated && length >= 64)
+		{
+			var width = Vector256<int>.Count;
+			var indexes = Vector256.Create(0, 1, 2, 3, 4, 5, 6, 7);
+			var increment = Vector256.Create(width);
+			ref var first = ref MemoryMarshal.GetArrayDataReference(destination);
+
+			for (; index <= length - width; index += width)
+			{
+				indexes.StoreUnsafe(ref first, (nuint)index);
+				indexes += increment;
+			}
+		}
+
+		for (; index < length; index++)
+		{
+			destination[index] = index;
+		}
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static int FastIndexesOfVector256<T>(T[] array, T value, int[] destination)
+		where T : unmanaged, INumber<T>
+	{
+		var width = Vector256<T>.Count;
+		var length = array.Length;
+		var target = Vector256.Create(value);
+		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+		var index = 0;
+		var written = 0;
+
+		// Extract four independent comparison masks and write indexes in source order.
+		for (; index <= length - (4 * width); index += 4 * width)
+		{
+			var values0 = Vector256.LoadUnsafe(ref first, (nuint)index);
+			var values1 = Vector256.LoadUnsafe(ref first, (nuint)(index + width));
+			var values2 = Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width)));
+			var values3 = Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width)));
+			var mask0 = Vector256.Equals(values0, target).ExtractMostSignificantBits();
+			var mask1 = Vector256.Equals(values1, target).ExtractMostSignificantBits();
+			var mask2 = Vector256.Equals(values2, target).ExtractMostSignificantBits();
+			var mask3 = Vector256.Equals(values3, target).ExtractMostSignificantBits();
+
+			FastIndexesOfWriteMask(mask0, index, destination, ref written);
+			FastIndexesOfWriteMask(mask1, index + width, destination, ref written);
+			FastIndexesOfWriteMask(mask2, index + (2 * width), destination, ref written);
+			FastIndexesOfWriteMask(mask3, index + (3 * width), destination, ref written);
+		}
+
+		// Process remaining complete vectors without reading beyond the array.
+		for (; index <= length - width; index += width)
+		{
+			var values = Vector256.LoadUnsafe(ref first, (nuint)index);
+			var mask = Vector256.Equals(values, target).ExtractMostSignificantBits();
+			FastIndexesOfWriteMask(mask, index, destination, ref written);
+		}
+
+		for (; index < length; index++)
+		{
+			if (array[index].Equals(value))
+			{
+				destination[written++] = index;
+			}
+		}
+
+		return written;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static void FastIndexesOfWriteMask(uint mask, int offset, int[] destination, ref int written)
+	{
+		while (mask != 0)
+		{
+			destination[written++] = offset + BitOperations.TrailingZeroCount(mask);
+			mask &= mask - 1;
+		}
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static (T Minimum, T Maximum) FastMinMaxFloatingPoint<T>(T[] array)
 		where T : unmanaged, INumber<T>
 	{
@@ -540,6 +625,87 @@ public static class ArrayExtensions
 			}
 
 			return System.MemoryExtensions.Count((ReadOnlySpan<T>)array, value);
+		}
+
+		/// <summary>
+		/// Finds all zero-based indexes of the specified numeric value in the array using hardware acceleration when available.
+		/// </summary>
+		/// <param name="value">The numeric value to locate.</param>
+		/// <returns>An array of matching indexes in ascending order, or an empty array if no elements match.</returns>
+		/// <remarks>
+		/// <para>Uses FastCount to determine the exact result length. When no elements match,
+		/// returns a shared empty array. When all elements match, generates sequential indexes
+		/// using 256-bit SIMD operations when beneficial and available.</para>
+		/// <para>Partially matching Byte, Int32, Single, and Double arrays containing at least
+		/// 64 elements use four-way unrolled 256-bit SIMD comparisons and mask extraction on
+		/// AVX2 hardware. Shorter arrays, other numeric types, unsupported hardware, and NaN
+		/// search values use an equality-aware scalar search. The threshold is provisional.</para>
+		/// <para>Equality follows <see cref="IEquatable{T}.Equals(T)"/> semantics. Positive and
+		/// negative zero compare equal, and a NaN search value matches NaN elements.</para>
+		/// <para>Allocates only the result array for successful nonempty results with built-in
+		/// numeric types. The result may be allocated without zero initialization; every index
+		/// is initialized before it is returned. The method does not modify the source array.
+		/// Time complexity is O(n), with O(k) result space for k matches and O(1) auxiliary space.</para>
+		/// <para>The source array must not be modified concurrently while this method executes.
+		/// The counting and extraction passes require a stable source array.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Thrown when the array is null.</exception>
+		/// <exception cref="InvalidOperationException">Thrown when fewer matches are extracted than were counted.</exception>
+		/// <exception cref="IndexOutOfRangeException">Thrown when more matches are extracted than were counted.</exception>
+		/// <example>
+		/// <code>
+		/// int[] numbers = [10, 42, 20, 42, 30, 42];
+		/// var indexes = numbers.FastIndexesOf(42); // [1, 3, 5]
+		/// </code>
+		/// </example>
+		[Pure]
+		[return: NotNull]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastIndexesOf), author: "David McCarter", createdOn: "12/13/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.New)]
+		public int[] FastIndexesOf(T value)
+		{
+			array = array.ArgumentNotNull();
+
+			var count = array.FastCount(value);
+
+			if (count == 0)
+			{
+				return [];
+			}
+
+			var result = GC.AllocateUninitializedArray<int>(count);
+
+			if (count == array.Length)
+			{
+				FastIndexesOfSequential(result);
+
+				return result;
+			}
+
+			var written = 0;
+
+			if (array.Length >= 64 && Avx2.IsSupported && Vector256.IsHardwareAccelerated && (typeof(T) == typeof(byte) || typeof(T) == typeof(int) || typeof(T) == typeof(float) || typeof(T) == typeof(double)) && !T.IsNaN(value))
+			{
+				written = FastIndexesOfVector256(array, value, result);
+			}
+			else
+			{
+				for (var index = 0; index < array.Length; index++)
+				{
+					if (array[index].Equals(value))
+					{
+						result[written++] = index;
+					}
+				}
+			}
+
+			// Never return a partially initialized result if the match count changed.
+			if (written != count)
+			{
+				throw new InvalidOperationException(Resources.ErrorMatchingElementsChanged);
+			}
+
+			return result;
 		}
 
 		/// <summary>
