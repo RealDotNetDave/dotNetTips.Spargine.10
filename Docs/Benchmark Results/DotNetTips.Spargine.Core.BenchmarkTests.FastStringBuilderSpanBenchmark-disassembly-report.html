@@ -1,0 +1,4978 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.Core.BenchmarkTests.FastStringBuilderSpanBenchmark-20261212-143845</title>
+
+<style type="text/css">
+    table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+    td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: left; }
+    tr { background-color: #fff; border-top: 1px solid #ccc; }
+    tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<table>
+<thead>
+<tr><th colspan="4">DotNetTips.Spargine.Core.BenchmarkTests.FastStringBuilderSpanBenchmark-20261212-143845</th></tr>
+<tr>
+<th>CombineSpan .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>CombineWithSpaceSpan .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>ConcatSpan .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>PerformActionSpan .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Core.BenchmarkTests.FastStringBuilderSpanBenchmark.CombineSpan()
+push      rbp
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,48
+lea       rbp,[rsp+70]
+xor       eax,eax
+mov       [rbp-48],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqa   xmmword ptr [rbp-40],xmm4
+mov       [rbp-30],rax
+mov       [rbp+10],rcx
+mov       r8,[rcx+1A8]
+test      r8,r8
+je        near ptr 00007FFE18ACABFF
+lea       rbx,[r8+10]
+mov       esi,[r8+8]
+test      esi,esi
+je        near ptr 00007FFE18ACACCD
+mov       r8,1BEF8400258
+mov       rdi,[r8]
+mov       r8,[rdi+20]
+mov       [rbp-30],r8
+cmp       qword ptr [rbp-30],0
+je        near ptr 00007FFE18ACACE0
+lea       r8,[rdi+20]
+mov       rdx,[rbp-30]
+test      r8,r8
+je        near ptr 00007FFE18ACACD9
+mov       rcx,r8
+mov       r8,rdx
+xor       edx,edx
+call      00007FFE786557D0
+cmp       rax,[rbp-30]
+jne       near ptr 00007FFE18ACACE0
+mov       rdi,[rbp-30]
+xor       ecx,ecx
+mov       [rbp-30],rcx
+mov       ecx,esi
+xor       edx,edx
+xor       eax,eax
+mov       r8,[rbx+rax*8]
+test      r8,r8
+je        short 00007FFE18ACAC08
+mov       r8d,[r8+8]
+add       edx,r8d
+jo        near ptr 00007FFE18ACAD46
+inc       eax
+cmp       eax,ecx
+jl        short 00007FFE18ACABA0
+mov       r14d,esi
+sub       r14d,1
+jo        near ptr 00007FFE18ACAD46
+add       r14d,edx
+jo        near ptr 00007FFE18ACAD46
+cmp       [rdi],dil
+test      r14d,r14d
+jl        near ptr 00007FFE18ACAD13
+mov       rcx,[rdi+8]
+mov       ecx,[rcx+8]
+add       ecx,[rdi+1C]
+cmp       ecx,r14d
+jl        near ptr 00007FFE18ACAD35
+mov       r8,[rdi+8]
+mov       r8d,[r8+8]
+mov       [rbp-40],rdi
+jmp       short 00007FFE18ACAC0D
+xor       ebx,ebx
+xor       esi,esi
+jmp       near ptr 00007FFE18ACAB40
+xor       r8d,r8d
+jmp       short 00007FFE18ACABAD
+xor       r14d,r14d
+mov       r8,[rbx+r14*8]
+test      r8,r8
+je        short 00007FFE18ACAC58
+lea       rdx,[r8+0C]
+mov       r8d,[r8+8]
+test      r8d,r8d
+je        short 00007FFE18ACAC58
+mov       rdi,[rbp-40]
+mov       rcx,[rdi+8]
+mov       eax,[rdi+18]
+lea       r15d,[rax+r8]
+cmp       r15d,[rcx+8]
+ja        short 00007FFE18ACAC89
+cdqe
+lea       rcx,[rcx+rax*2+10]
+cmp       r8d,2
+jle       short 00007FFE18ACAC73
+mov       r8d,r8d
+add       r8,r8
+call      qword ptr [7FFE18A15818]
+mov       [rdi+18],r15d
+mov       rdi,[rbp-40]
+inc       r14d
+cmp       r14d,esi
+jl        short 00007FFE18ACAC10
+mov       rcx,rdi
+call      qword ptr [7FFE18C02200]
+mov       [rbp-48],rax
+jmp       short 00007FFE18ACAC94
+movzx     eax,word ptr [rdx]
+mov       [rcx],ax
+cmp       r8d,2
+jne       short 00007FFE18ACAC54
+movzx     edx,word ptr [rdx+2]
+mov       [rcx+2],dx
+jmp       short 00007FFE18ACAC54
+mov       rcx,rdi
+call      qword ptr [7FFE18B8F1E0]
+jmp       short 00007FFE18ACAC58
+call      00007FFE18ACAD4C
+nop
+mov       rbx,[rbp-48]
+mov       [rbp-38],rbx
+mov       rcx,[rbp+10]
+mov       rbx,[rcx+90]
+mov       rdx,[rbp-38]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,48
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+pop       rbp
+ret
+mov       rbx,1FF77400008
+jmp       short 00007FFE18ACAC9E
+call      qword ptr [7FFE190D5818]
+int       3
+mov       rcx,[rdi+18]
+lea       rdx,[rbp-30]
+cmp       [rcx],ecx
+call      qword ptr [7FFE190556C8]
+test      eax,eax
+je        short 00007FFE18ACAD00
+add       rdi,2C
+lock dec  dword ptr [rdi]
+jmp       near ptr 00007FFE18ACAB90
+mov       rax,[rdi+8]
+mov       rcx,[rax+8]
+call      qword ptr [rax+18]
+mov       rdi,rax
+jmp       near ptr 00007FFE18ACAB94
+mov       ecx,13CC2
+mov       rdx,7FFE18954000
+call      qword ptr [7FFE18C37798]
+mov       rdx,rax
+mov       ecx,r14d
+call      qword ptr [7FFE190D4F48]
+int       3
+mov       rcx,rdi
+mov       edx,r14d
+call      qword ptr [7FFE1905EDF0]
+jmp       near ptr 00007FFE18ACABF1
+call      CORINFO_HELP_OVERFLOW
+int       3
+sub       rsp,28
+mov       rdi,[rbp-40]
+cmp       dword ptr [rdi+20],0
+jge       short 00007FFE18ACADA2
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,3AD
+mov       rdx,7FFE18954000
+call      qword ptr [7FFE18C37798]
+mov       rsi,rax
+call      qword ptr [7FFE190D5968]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C3DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+cmp       qword ptr [rdi+10],0
+jne       short 00007FFE18ACADB4
+xor       eax,eax
+mov       [rdi+18],rax
+jmp       near ptr 00007FFE18ACAECF
+mov       eax,[rdi+1C]
+add       eax,[rdi+18]
+mov       ebx,eax
+neg       ebx
+test      ebx,ebx
+jle       short 00007FFE18ACAE06
+mov       rdx,[rdi+8]
+mov       ecx,[rdi+18]
+mov       r8d,ecx
+mov       eax,ebx
+add       r8,rax
+mov       eax,[rdx+8]
+cmp       r8,rax
+ja        short 00007FFE18ACADF3
+mov       ecx,ecx
+lea       rcx,[rdx+rcx*2+10]
+mov       edx,ebx
+xor       r8d,r8d
+call      qword ptr [7FFE18E4C120]
+add       [rdi+18],ebx
+jmp       near ptr 00007FFE18ACAECF
+mov       rcx,rdi
+mov       r8d,ebx
+xor       edx,edx
+call      qword ptr [7FFE190D6C70]
+jmp       near ptr 00007FFE18ACAECF
+mov       rbx,rdi
+cmp       dword ptr [rdi+1C],0
+jle       short 00007FFE18ACAE19
+mov       rbx,[rbx+10]
+cmp       dword ptr [rbx+1C],0
+jg        short 00007FFE18ACAE0F
+cmp       rbx,rdi
+je        near ptr 00007FFE18ACAEC7
+mov       rdx,[rdi+8]
+mov       ecx,[rdx+8]
+add       ecx,[rdi+1C]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       r8d,66666667
+mov       eax,r8d
+imul      edx
+mov       eax,edx
+shr       eax,1F
+sar       edx,1
+add       edx,eax
+mov       rax,[rdi+8]
+mov       eax,[rax+8]
+cmp       edx,eax
+cmovl     edx,eax
+cmp       ecx,edx
+cmovg     ecx,edx
+sub       ecx,[rbx+1C]
+mov       rdx,[rbx+8]
+cmp       [rdx+8],ecx
+jge       short 00007FFE18ACAEAB
+cmp       ecx,400
+jge       short 00007FFE18ACAE81
+movsxd    rdx,ecx
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       rsi,rax
+jmp       short 00007FFE18ACAE8C
+xor       edx,edx
+call      qword ptr [7FFE18FBF198]
+mov       rsi,rax
+mov       rcx,[rbx+8]
+mov       r8d,[rbx+18]
+mov       rdx,rsi
+call      qword ptr [7FFE18B85050]
+lea       rcx,[rdi+8]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE18ACAEB4
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rbx+10]
+lea       rcx,[rdi+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rbx+1C]
+mov       [rdi+1C],edx
+mov       edx,[rbx+1C]
+neg       edx
+mov       [rdi+18],edx
+mov       rax,1BEF8400258
+mov       rbx,[rax]
+mov       rsi,[rbx+10]
+mov       rax,offset Microsoft.Extensions.ObjectPool.StringBuilderPooledObjectPolicy.Return(System.Text.StringBuilder)
+cmp       [rsi+18],rax
+jne       near ptr 00007FFE18ACB088
+mov       rax,[rdi+8]
+mov       eax,[rax+8]
+add       eax,[rdi+1C]
+mov       rdx,[rsi+8]
+cmp       eax,[rdx+0C]
+jg        near ptr 00007FFE18ACB0E9
+cmp       dword ptr [rdi+20],0
+jge       short 00007FFE18ACAF59
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       ecx,3AD
+mov       rdx,7FFE18954000
+call      qword ptr [7FFE18C37798]
+mov       rbx,rax
+call      qword ptr [7FFE190D5968]
+mov       r8,rax
+mov       rdx,rbx
+mov       rcx,rdi
+call      qword ptr [7FFE18C3DAD0]
+mov       rcx,rdi
+call      CORINFO_HELP_THROW
+int       3
+cmp       qword ptr [rdi+10],0
+jne       short 00007FFE18ACAF6B
+xor       ecx,ecx
+mov       [rdi+18],rcx
+jmp       near ptr 00007FFE18ACB096
+mov       eax,[rdi+1C]
+add       eax,[rdi+18]
+mov       esi,eax
+neg       esi
+test      esi,esi
+jle       short 00007FFE18ACAFBD
+mov       rdx,[rdi+8]
+mov       ecx,[rdi+18]
+mov       r8d,ecx
+mov       eax,esi
+add       r8,rax
+mov       eax,[rdx+8]
+cmp       r8,rax
+ja        short 00007FFE18ACAFAA
+mov       ecx,ecx
+lea       rcx,[rdx+rcx*2+10]
+mov       edx,esi
+xor       r8d,r8d
+call      qword ptr [7FFE18E4C120]
+add       [rdi+18],esi
+jmp       near ptr 00007FFE18ACB096
+mov       rcx,rdi
+mov       r8d,esi
+xor       edx,edx
+call      qword ptr [7FFE190D6C70]
+jmp       near ptr 00007FFE18ACB096
+mov       rsi,rdi
+cmp       dword ptr [rdi+1C],0
+jle       short 00007FFE18ACAFD0
+mov       rsi,[rsi+10]
+cmp       dword ptr [rsi+1C],0
+jg        short 00007FFE18ACAFC6
+cmp       rsi,rdi
+je        near ptr 00007FFE18ACB07E
+mov       rdx,[rdi+8]
+mov       ecx,[rdx+8]
+add       ecx,[rdi+1C]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       r8d,66666667
+mov       eax,r8d
+imul      edx
+mov       eax,edx
+shr       eax,1F
+sar       edx,1
+add       edx,eax
+mov       rax,[rdi+8]
+mov       eax,[rax+8]
+cmp       edx,eax
+cmovl     edx,eax
+cmp       ecx,edx
+cmovg     ecx,edx
+sub       ecx,[rsi+1C]
+mov       rdx,[rsi+8]
+cmp       [rdx+8],ecx
+jge       short 00007FFE18ACB062
+cmp       ecx,400
+jge       short 00007FFE18ACB038
+movsxd    rdx,ecx
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       r14,rax
+jmp       short 00007FFE18ACB043
+xor       edx,edx
+call      qword ptr [7FFE18FBF198]
+mov       r14,rax
+mov       rcx,[rsi+8]
+mov       r8d,[rsi+18]
+mov       rdx,r14
+call      qword ptr [7FFE18B85050]
+lea       rcx,[rdi+8]
+mov       rdx,r14
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE18ACB06B
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rsi+10]
+lea       rcx,[rdi+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rsi+1C]
+mov       [rdi+1C],edx
+mov       edx,[rsi+1C]
+neg       edx
+mov       [rdi+18],edx
+jmp       short 00007FFE18ACB096
+mov       rdx,rdi
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+je        short 00007FFE18ACB0E9
+cmp       qword ptr [rbx+20],0
+jne       short 00007FFE18ACB0BD
+lea       rcx,[rbx+20]
+test      rcx,rcx
+jne       short 00007FFE18ACB0AD
+call      qword ptr [7FFE190D5818]
+int       3
+mov       rdx,rdi
+xor       r8d,r8d
+call      00007FFE786557D0
+test      rax,rax
+je        short 00007FFE18ACB0E9
+lea       rcx,[rbx+2C]
+mov       edx,1
+lock xadd [rcx],edx
+inc       edx
+cmp       edx,[rbx+28]
+jg        short 00007FFE18ACB0E2
+mov       rcx,[rbx+18]
+mov       rdx,rdi
+cmp       [rcx],ecx
+call      qword ptr [7FFE19055890]
+jmp       short 00007FFE18ACB0E9
+add       rbx,2C
+lock dec  dword ptr [rbx]
+add       rsp,28
+ret
+
+System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
+mov       rax,rcx
+sub       rax,rdx
+cmp       rax,r8
+jb        near ptr 00007FFE18ACA668
+mov       rax,rdx
+sub       rax,rcx
+cmp       rax,r8
+jb        near ptr 00007FFE18ACA668
+lea       rax,[rdx+r8]
+lea       r10,[rcx+r8]
+cmp       r8,10
+jbe       near ptr 00007FFE18ACA612
+cmp       r8,40
+ja        short 00007FFE18ACA577
+vmovups   xmm0,[rdx]
+vmovups   [rcx],xmm0
+cmp       r8,20
+ja        near ptr 00007FFE18ACA5EF
+vmovups   xmm0,[rax-10]
+vmovups   [r10-10],xmm0
+vzeroupper
+ret
+cmp       r8,800
+ja        near ptr 00007FFE18ACA674
+cmp       r8,100
+jb        short 00007FFE18ACA5B6
+mov       r9,rcx
+and       r9,3F
+neg       r9
+add       r9,40
+vmovdqu   ymm0,ymmword ptr [rdx]
+vmovdqu   ymmword ptr [rcx],ymm0
+vmovdqu   ymm0,ymmword ptr [rdx+20]
+vmovdqu   ymmword ptr [rcx+20],ymm0
+add       rdx,r9
+add       rcx,r9
+sub       r8,r9
+mov       r9,r8
+shr       r9,6
+vmovdqu   ymm0,ymmword ptr [rdx]
+vmovdqu   ymmword ptr [rcx],ymm0
+vmovdqu   ymm0,ymmword ptr [rdx+20]
+vmovdqu   ymmword ptr [rcx+20],ymm0
+add       rcx,40
+add       rdx,40
+dec       r9
+jne       short 00007FFE18ACA5BD
+and       r8,3F
+cmp       r8,10
+ja        near ptr 00007FFE18ACA556
+jmp       near ptr 00007FFE18ACA568
+vmovups   xmm0,[rdx+10]
+vmovups   [rcx+10],xmm0
+cmp       r8,30
+jbe       near ptr 00007FFE18ACA568
+vmovups   xmm0,[rdx+20]
+vmovups   [rcx+20],xmm0
+jmp       near ptr 00007FFE18ACA568
+test      r8b,18
+je        short 00007FFE18ACA62B
+mov       r8,[rdx]
+mov       [rcx],r8
+mov       rdx,[rax-8]
+mov       [r10-8],rdx
+jmp       near ptr 00007FFE18ACA573
+test      r8b,4
+je        short 00007FFE18ACA641
+mov       edx,[rdx]
+mov       [rcx],edx
+mov       ecx,[rax-4]
+mov       [r10-4],ecx
+jmp       near ptr 00007FFE18ACA573
+test      r8,r8
+je        near ptr 00007FFE18ACA573
+movzx     edx,byte ptr [rdx]
+mov       [rcx],dl
+test      r8b,2
+je        near ptr 00007FFE18ACA573
+movsx     rcx,word ptr [rax-2]
+mov       [r10-2],cx
+jmp       near ptr 00007FFE18ACA573
+cmp       rcx,rdx
+jne       short 00007FFE18ACA674
+cmp       [rdx],dl
+jmp       near ptr 00007FFE18ACA573
+cmp       [rcx],cl
+cmp       [rdx],dl
+vzeroupper
+jmp       qword ptr [7FFE18A166E8]
+
+System.Text.StringBuilder.ToString()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       edx,[rbx+1C]
+add       edx,[rbx+18]
+je        short 00007FFE18ACA8B0
+movsxd    rdx,edx
+mov       rcx,offset MT_System.String
+call      00007FFE786B4D30
+mov       rsi,rax
+mov       r8d,[rbx+18]
+test      r8d,r8d
+jle       short 00007FFE18ACA89D
+mov       rdx,[rbx+8]
+mov       ecx,[rbx+1C]
+lea       eax,[r8+rcx]
+cmp       eax,[rsi+8]
+ja        short 00007FFE18ACA8C1
+cmp       [rdx+8],r8d
+jb        short 00007FFE18ACA8C1
+movsxd    rcx,ecx
+lea       rcx,[rsi+rcx*2+0C]
+movsxd    r8,r8d
+add       r8,r8
+add       rdx,10
+call      qword ptr [7FFE18A15818]
+mov       rbx,[rbx+10]
+test      rbx,rbx
+jne       short 00007FFE18ACA866
+mov       rax,rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       rax,1FF77400008
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       ecx,19655
+mov       rdx,7FFE18954000
+call      qword ptr [7FFE18C37798]
+mov       rbx,rax
+call      qword ptr [7FFE190D5830]
+mov       r8,rax
+mov       rdx,rbx
+mov       rcx,rsi
+call      qword ptr [7FFE18C3DAD0]
+mov       rcx,rsi
+call      CORINFO_HELP_THROW
+int       3
+
+System.Text.StringBuilder.AppendWithExpansion(Char ByRef, Int32)
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rdi,rdx
+mov       esi,r8d
+mov       eax,[rbx+1C]
+mov       ecx,[rbx+18]
+add       eax,ecx
+add       eax,esi
+cmp       eax,[rbx+20]
+jg        near ptr 00007FFE19153AB9
+cmp       eax,esi
+jl        near ptr 00007FFE19153AB9
+mov       rax,[rbx+8]
+mov       ebp,[rax+8]
+sub       ebp,ecx
+test      ebp,ebp
+jg        short 00007FFE191539BC
+sub       esi,ebp
+mov       ecx,[rbx+1C]
+lea       edx,[rsi+rcx]
+mov       eax,[rbx+18]
+add       edx,eax
+cmp       edx,[rbx+20]
+jg        near ptr 00007FFE19153B15
+cmp       edx,esi
+jl        near ptr 00007FFE19153B15
+add       ecx,eax
+mov       edx,ecx
+mov       eax,1F40
+cmp       edx,1F40
+cmovg     edx,eax
+cmp       esi,edx
+mov       eax,edx
+cmovge    eax,esi
+add       ecx,eax
+cmp       ecx,eax
+jl        near ptr 00007FFE19153B5D
+cmp       eax,400
+jge       short 00007FFE19153A07
+movsxd    rdx,eax
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       r14,rax
+jmp       short 00007FFE19153A14
+mov       rax,[rbx+8]
+test      rax,rax
+je        near ptr 00007FFE19153B01
+mov       edx,[rax+8]
+cmp       edx,ecx
+jb        near ptr 00007FFE19153B0E
+mov       r8d,ecx
+lea       rax,[rax+r8*2+10]
+sub       edx,ecx
+cmp       ebp,edx
+ja        near ptr 00007FFE19153B8B
+mov       r8d,ebp
+add       r8,r8
+mov       rcx,rax
+mov       rdx,rdi
+call      qword ptr [7FFE18A15818]
+mov       rcx,[rbx+8]
+mov       ecx,[rcx+8]
+mov       [rbx+18],ecx
+jmp       near ptr 00007FFE1915395D
+mov       ecx,eax
+xor       edx,edx
+call      qword ptr [7FFE18FBF198]
+mov       r14,rax
+mov       rcx,offset MT_System.Text.StringBuilder
+call      CORINFO_HELP_NEWSFAST
+mov       r15,rax
+mov       ecx,[rbx+18]
+mov       [r15+18],ecx
+mov       ecx,[rbx+1C]
+mov       [r15+1C],ecx
+mov       rdx,[rbx+8]
+lea       rcx,[r15+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rbx+10]
+lea       rcx,[r15+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       ecx,[rbx+20]
+mov       [r15+20],ecx
+lea       rcx,[rbx+10]
+mov       rdx,r15
+call      CORINFO_HELP_ASSIGN_REF
+mov       ecx,[rbx+18]
+add       [rbx+1C],ecx
+xor       ecx,ecx
+mov       [rbx+18],ecx
+lea       rcx,[rbx+8]
+mov       rdx,r14
+call      CORINFO_HELP_ASSIGN_REF
+movsxd    r8,ebp
+lea       rdx,[rdi+r8*2]
+mov       r8,[rbx+8]
+test      r8,r8
+je        near ptr 00007FFE19153B81
+lea       rcx,[r8+10]
+mov       r8d,[r8+8]
+cmp       esi,r8d
+ja        near ptr 00007FFE19153B8B
+mov       r8d,esi
+add       r8,r8
+call      qword ptr [7FFE18A15818]
+mov       [rbx+18],esi
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,19685
+mov       rdx,7FFE18954000
+call      qword ptr [7FFE18C37798]
+mov       rsi,rax
+call      qword ptr [7FFE190D5920]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C3DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+test      ecx,ecx
+jne       short 00007FFE19153B0E
+xor       eax,eax
+xor       edx,edx
+jmp       near ptr 00007FFE191539DE
+call      qword ptr [7FFE18B87198]
+int       3
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,1969B
+mov       rdx,7FFE18954000
+call      qword ptr [7FFE18C37798]
+mov       rsi,rax
+call      qword ptr [7FFE190D5968]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C3DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+mov       rcx,offset MT_System.OutOfMemoryException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       rcx,rbx
+call      qword ptr [7FFE190D5980]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+xor       ecx,ecx
+xor       r8d,r8d
+jmp       near ptr 00007FFE19153A94
+call      qword ptr [7FFE18E4D158]
+int       3
+
+System.Collections.Concurrent.ConcurrentQueue`1[[System.__Canon, System.Private.CoreLib]].TryDequeue(System.__Canon ByRef)
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,20
+mov       rsi,rcx
+mov       rbx,rdx
+mov       rdi,[rsi+18]
+mov       rcx,rdi
+mov       rdx,rbx
+cmp       [rcx],ecx
+call      qword ptr [7FFE6AC6EA60]
+test      eax,eax
+jne       short 00007FFE6A499F6E
+cmp       qword ptr [rdi+10],0
+je        short 00007FFE6A499F61
+mov       rcx,rsi
+mov       rdx,rbx
+lea       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+jmp       qword ptr [rax]
+xor       eax,eax
+mov       [rbx],rax
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+mov       eax,1
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.Text.StringBuilder.set_Capacity(Int32)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       ecx,edx
+test      ecx,ecx
+jl        short 00007FFE6A19734D
+cmp       ecx,[rbx+20]
+jg        short 00007FFE6A19735E
+mov       edx,[rbx+1C]
+mov       eax,edx
+add       eax,[rbx+18]
+cmp       eax,ecx
+jg        near ptr 00007FFE6A19738D
+mov       rax,[rbx+8]
+mov       r8d,edx
+add       r8d,[rax+8]
+cmp       r8d,ecx
+je        short 00007FFE6A197345
+sub       ecx,edx
+cmp       ecx,400
+jl        short 00007FFE6A19731B
+xor       edx,edx
+call      qword ptr [7FFE6AC70B40]
+mov       rsi,rax
+jmp       short 00007FFE6A197327
+movsxd    rcx,ecx
+call      qword ptr [7FFE6AC56B28]
+mov       rsi,rax
+mov       rcx,[rbx+8]
+mov       r8d,[rbx+18]
+mov       rdx,rsi
+call      qword ptr [7FFE6AC5A308]
+lea       rcx,[rbx+8]
+mov       rdx,rsi
+call      qword ptr [7FFE6AC48FE8]
+nop
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       rdx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rdx,[rdx]
+call      qword ptr [7FFE6AC71910]
+int       3
+call      qword ptr [7FFE6AC53560]
+mov       rbx,rax
+call      qword ptr [7FFE6AC5E540]
+mov       r8,rax
+mov       rdx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rdx,[rdx]
+mov       rcx,rbx
+call      qword ptr [7FFE6AC5C220]
+mov       rcx,rbx
+call      qword ptr [7FFE6AC48FC0]
+int       3
+call      qword ptr [7FFE6AC53560]
+mov       rbx,rax
+call      qword ptr [7FFE6AC5E688]
+mov       r8,rax
+mov       rdx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rdx,[rdx]
+mov       rcx,rbx
+call      qword ptr [7FFE6AC5C220]
+mov       rcx,rbx
+call      qword ptr [7FFE6AC48FC0]
+int       3
+
+System.SpanHelpers.Fill[[System.Char, System.Private.CoreLib]](Char ByRef, UIntPtr, Char)
+cmp       rdx,10
+jae       short 00007FFE1915413B
+xor       eax,eax
+cmp       rdx,8
+jae       short 00007FFE19154181
+test      dl,4
+jne       near ptr 00007FFE191541C5
+test      dl,2
+jne       short 00007FFE1915412A
+test      dl,1
+je        short 00007FFE19154126
+mov       [rcx+rax*2],r8w
+vzeroupper
+ret
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+add       rax,2
+jmp       short 00007FFE1915411C
+vmovd     xmm0,r8d
+vpbroadcastw ymm0,xmm0
+lea       rax,[rdx+rdx]
+mov       r8,rax
+and       r8,0FFFFFFFFFFFFFFC0
+xor       r10d,r10d
+cmp       rdx,20
+jb        short 00007FFE1915416F
+vmovups   [rcx+r10],ymm0
+vmovups   [rcx+r10+20],ymm0
+add       r10,40
+cmp       r10,r8
+jb        short 00007FFE19154159
+test      al,20
+je        short 00007FFE19154179
+vmovups   [rcx+r10],ymm0
+vmovups   [rcx+rax-20],ymm0
+jmp       short 00007FFE19154126
+mov       r10,rdx
+and       r10,0FFFFFFFFFFFFFFF8
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+mov       [rcx+rax*2+4],r8w
+mov       [rcx+rax*2+6],r8w
+mov       [rcx+rax*2+8],r8w
+mov       [rcx+rax*2+0A],r8w
+mov       [rcx+rax*2+0C],r8w
+mov       [rcx+rax*2+0E],r8w
+add       rax,8
+cmp       rax,r10
+jb        short 00007FFE19154188
+jmp       near ptr 00007FFE1915410E
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+mov       [rcx+rax*2+4],r8w
+mov       [rcx+rax*2+6],r8w
+add       rax,4
+jmp       near ptr 00007FFE19154117
+
+System.GC.<AllocateUninitializedArray>g__AllocateNewArrayWorker|77_0[[System.Char, System.Private.CoreLib]](Int32, Boolean)
+push      rbp
+push      r15
+push      r14
+push      r13
+push      r12
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,0A8
+lea       rbp,[rsp+0E0]
+xor       eax,eax
+mov       [rbp-48],rax
+mov       r8d,ecx
+mov       ecx,10
+mov       r9d,50
+test      dl,dl
+cmovne    ecx,r9d
+mov       [rbp-3C],ecx
+xor       edx,edx
+mov       [rbp-48],rdx
+mov       rcx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       [rbp-0B0],rcx
+mov       edx,r8d
+mov       [rbp-0A4],edx
+mov       r8d,[rbp-3C]
+mov       [rbp-0A8],r8d
+lea       r9,[rbp-48]
+mov       [rbp-0B8],r9
+lea       rcx,[rbp-0A0]
+call      qword ptr [7FFE6AC49030]
+mov       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rcx,[rbp-0B0]
+mov       edx,[rbp-0A4]
+mov       r8d,[rbp-0A8]
+mov       r9,[rbp-0B8]
+call      qword ptr [rax]
+lea       rcx,[rbp-0A0]
+call      qword ptr [7FFE6AC49038]
+mov       rax,[rbp-48]
+add       rsp,0A8
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r12
+pop       r13
+pop       r14
+pop       r15
+pop       rbp
+ret
+
+System.Array.Copy(System.Array, System.Array, Int32)
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,38
+mov       rsi,rcx
+mov       rbx,rdx
+mov       edi,r8d
+test      rsi,rsi
+jne       short 00007FFE18AB8E82
+xor       ebp,ebp
+xor       r14d,r14d
+test      rbx,rbx
+jne       near ptr 00007FFE18AB8F29
+xor       ebx,ebx
+xor       r15d,r15d
+jmp       near ptr 00007FFE18AB8F49
+test      rbx,rbx
+jne       short 00007FFE18AB8EBB
+mov       rcx,7FFE190E77D4
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,7FFE190E77DC
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,[rsi]
+mov       ecx,[rcx+4]
+add       ecx,0FFFFFFE8
+shr       ecx,3
+jne       short 00007FFE18AB8F1F
+xor       r14d,r14d
+mov       rbp,rsi
+jmp       short 00007FFE18AB8E6F
+mov       r15,[rsi]
+cmp       r15,[rbx]
+je        short 00007FFE18AB8ED4
+mov       rcx,7FFE190E77D0
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AB8E96
+cmp       dword ptr [r15+4],18
+je        short 00007FFE18AB8EEC
+mov       rcx,7FFE190E77CC
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AB8E96
+cmp       edi,[rsi+8]
+jbe       short 00007FFE18AB8F02
+mov       rcx,7FFE190E77C8
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AB8E96
+cmp       edi,[rbx+8]
+jbe       near ptr 00007FFE18AB8F8C
+mov       rcx,7FFE190E77C4
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       near ptr 00007FFE18AB8E96
+movsxd    rcx,ecx
+mov       r14d,[rsi+rcx*4+10]
+jmp       short 00007FFE18AB8EB6
+mov       rcx,7FFE190E77E0
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,[rbx]
+mov       ecx,[rcx+4]
+add       ecx,0FFFFFFE8
+shr       ecx,3
+jne       short 00007FFE18AB8F82
+xor       r15d,r15d
+mov       rcx,7FFE190E77E4
+call      CORINFO_HELP_COUNTPROFILE32
+mov       [rsp+20],edi
+xor       ecx,ecx
+mov       [rsp+28],ecx
+mov       rcx,rbp
+mov       edx,r14d
+mov       r8,rbx
+mov       r9d,r15d
+call      qword ptr [7FFE19056DD8]
+nop
+add       rsp,38
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+ret
+movsxd    rcx,ecx
+mov       r15d,[rbx+rcx*4+10]
+jmp       short 00007FFE18AB8F49
+mov       edi,edi
+movzx     ebp,word ptr [r15]
+imul      rdi,rbp
+add       rsi,10
+add       rbx,10
+test      dword ptr [r15],1000000
+je        short 00007FFE18AB8FF8
+mov       rcx,7FFE190E77C0
+call      CORINFO_HELP_COUNTPROFILE32
+cmp       rdi,4000
+ja        short 00007FFE18AB8FDD
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+call      00007FFE786306F0
+cmp       dword ptr [7FFE78973B10],0
+je        short 00007FFE18AB8F74
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFE18AB8F74
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+add       rsp,38
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+jmp       qword ptr [7FFE18FBEF40]
+mov       rcx,7FFE190E77D8
+call      CORINFO_HELP_COUNTPROFILE32
+cmp       rdi,19
+jne       short 00007FFE18AB9024
+vmovdqu   xmm0,xmmword ptr [rsi]
+vmovdqu   xmm1,xmmword ptr [rsi+9]
+vmovdqu   xmmword ptr [rbx],xmm0
+vmovdqu   xmmword ptr [rbx+9],xmm1
+jmp       near ptr 00007FFE18AB8F74
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+call      qword ptr [7FFE18A15818]
+jmp       near ptr 00007FFE18AB8F74
+
+Microsoft.Extensions.ObjectPool.StringBuilderPooledObjectPolicy.Return(System.Text.StringBuilder)
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,20
+mov       rbx,rdx
+mov       rsi,[rbx+8]
+mov       eax,[rsi+8]
+mov       r8d,[rbx+1C]
+add       eax,r8d
+cmp       eax,[rcx+0C]
+jg        near ptr 00007FFE191406AD
+cmp       dword ptr [rbx+20],0
+jl        near ptr 00007FFE191406B7
+cmp       qword ptr [rbx+10],0
+je        near ptr 00007FFE1914069A
+mov       eax,r8d
+add       eax,[rbx+18]
+mov       edi,eax
+neg       edi
+test      edi,edi
+jg        near ptr 00007FFE1914066B
+mov       rdi,rbx
+test      r8d,r8d
+jle       short 00007FFE191405BA
+mov       rdi,[rdi+10]
+cmp       dword ptr [rdi+1C],0
+jg        short 00007FFE191405B0
+cmp       rdi,rbx
+je        near ptr 00007FFE19140661
+add       r8d,[rsi+8]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       ecx,66666667
+mov       eax,ecx
+imul      edx
+mov       ecx,edx
+shr       ecx,1F
+sar       edx,1
+add       ecx,edx
+mov       edx,[rsi+8]
+cmp       ecx,edx
+cmovl     ecx,edx
+cmp       r8d,ecx
+cmovg     r8d,ecx
+mov       ecx,r8d
+sub       ecx,[rdi+1C]
+mov       rdx,[rdi+8]
+cmp       [rdx+8],ecx
+jge       short 00007FFE1914061B
+cmp       ecx,400
+jge       short 00007FFE19140626
+movsxd    rdx,ecx
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       rsi,rax
+jmp       short 00007FFE19140631
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE1914064E
+xor       edx,edx
+call      qword ptr [7FFE18FBF198]
+mov       rsi,rax
+mov       rcx,[rdi+8]
+mov       r8d,[rdi+18]
+mov       rdx,rsi
+call      qword ptr [7FFE18B85050]
+lea       rcx,[rbx+8]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rdi+10]
+lea       rcx,[rbx+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rdi+1C]
+mov       [rbx+1C],edx
+mov       edx,[rdi+1C]
+neg       edx
+mov       [rbx+18],edx
+jmp       short 00007FFE191406A0
+mov       edx,[rbx+18]
+mov       ecx,edx
+mov       r8d,edi
+add       rcx,r8
+mov       r8d,[rsi+8]
+cmp       rcx,r8
+ja        near ptr 00007FFE191406FF
+mov       edx,edx
+lea       rcx,[rsi+rdx*2+10]
+mov       edx,edi
+xor       r8d,r8d
+call      qword ptr [7FFE18E4C120]
+add       [rbx+18],edi
+jmp       short 00007FFE191406A0
+xor       eax,eax
+mov       [rbx+18],rax
+mov       eax,1
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+xor       eax,eax
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,3AD
+mov       rdx,7FFE18954000
+call      qword ptr [7FFE18C37798]
+mov       rsi,rax
+call      qword ptr [7FFE190D5968]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C3DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+mov       rcx,rbx
+mov       r8d,edi
+xor       edx,edx
+call      qword ptr [7FFE190D6C70]
+jmp       short 00007FFE191406A0
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Core.BenchmarkTests.FastStringBuilderSpanBenchmark.CombineWithSpaceSpan()
+push      rbp
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,48
+lea       rbp,[rsp+70]
+xor       eax,eax
+mov       [rbp-48],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqa   xmmword ptr [rbp-40],xmm4
+mov       [rbp-30],rax
+mov       [rbp+10],rcx
+mov       r8,[rcx+1A8]
+test      r8,r8
+je        near ptr 00007FFE1912221D
+lea       rbx,[r8+10]
+mov       esi,[r8+8]
+test      esi,esi
+je        near ptr 00007FFE191223B8
+mov       r8,18BFE000258
+mov       rdi,[r8]
+mov       r8,[rdi+20]
+mov       [rbp-30],r8
+cmp       qword ptr [rbp-30],0
+je        near ptr 00007FFE191223CB
+lea       r8,[rdi+20]
+mov       rdx,[rbp-30]
+test      r8,r8
+je        near ptr 00007FFE191223C4
+mov       rcx,r8
+mov       r8,rdx
+xor       edx,edx
+call      00007FFE786557D0
+cmp       rax,[rbp-30]
+jne       near ptr 00007FFE191223CB
+mov       rdi,[rbp-30]
+xor       ecx,ecx
+mov       [rbp-30],rcx
+xor       edx,edx
+nop       dword ptr [rax]
+mov       rax,[rbx+rdx*8]
+test      rax,rax
+je        short 00007FFE19122226
+mov       eax,[rax+8]
+add       ecx,eax
+jo        near ptr 00007FFE19122431
+inc       edx
+cmp       edx,esi
+jl        short 00007FFE191221C0
+mov       r14d,esi
+sub       r14d,1
+jo        near ptr 00007FFE19122431
+add       r14d,ecx
+jo        near ptr 00007FFE19122431
+cmp       [rdi],dil
+test      r14d,r14d
+jl        near ptr 00007FFE191223FE
+mov       rcx,[rdi+8]
+mov       ecx,[rcx+8]
+add       ecx,[rdi+1C]
+cmp       ecx,r14d
+jl        near ptr 00007FFE19122420
+mov       r8,[rdi+8]
+mov       ecx,[r8+8]
+mov       [rbp-40],rdi
+jmp       short 00007FFE1912222A
+xor       ebx,ebx
+xor       esi,esi
+jmp       near ptr 00007FFE19122160
+xor       eax,eax
+jmp       short 00007FFE191221CC
+mov       rcx,[rbx]
+test      rcx,rcx
+je        short 00007FFE19122276
+lea       rdx,[rcx+0C]
+mov       r14d,[rcx+8]
+test      r14d,r14d
+je        short 00007FFE19122276
+mov       r15d,[rdi+18]
+lea       ecx,[r15+r14]
+cmp       ecx,[r8+8]
+ja        near ptr 00007FFE19122339
+movsxd    rcx,r15d
+lea       rcx,[r8+rcx*2+10]
+cmp       r14d,2
+jle       near ptr 00007FFE1912231A
+mov       r8d,r14d
+add       r8,r8
+call      qword ptr [7FFE18A05818]
+add       r14d,r15d
+mov       [rdi+18],r14d
+mov       edi,1
+cmp       edi,esi
+jge       short 00007FFE191222F9
+mov       r14,[rbp-40]
+mov       ecx,[r14+18]
+mov       edx,ecx
+mov       rax,[r14+8]
+mov       r8d,[rax+8]
+cmp       r8d,edx
+jbe       near ptr 00007FFE1912234A
+mov       word ptr [rax+rdx*2+10],20
+inc       ecx
+mov       [r14+18],ecx
+mov       r8,[rbx+rdi*8]
+test      r8,r8
+je        short 00007FFE191222F0
+lea       rdx,[r8+0C]
+mov       r8d,[r8+8]
+test      r8d,r8d
+je        short 00007FFE191222F0
+mov       rcx,[r14+8]
+mov       eax,[r14+18]
+lea       r15d,[rax+r8]
+cmp       r15d,[rcx+8]
+ja        near ptr 00007FFE1912236D
+cdqe
+lea       rcx,[rcx+rax*2+10]
+cmp       r8d,2
+jle       short 00007FFE1912230C
+mov       r8d,r8d
+add       r8,r8
+call      qword ptr [7FFE18A05818]
+mov       [r14+18],r15d
+add       edi,1
+jo        short 00007FFE19122367
+cmp       edi,esi
+jl        short 00007FFE1912227F
+mov       r14,[rbp-40]
+mov       rcx,r14
+call      qword ptr [7FFE18BF2200]
+mov       [rbp-48],rax
+jmp       short 00007FFE1912237B
+movzx     eax,word ptr [rdx]
+mov       [rcx],ax
+cmp       r8d,2
+jne       short 00007FFE191222EC
+jmp       short 00007FFE1912235D
+movzx     r8d,word ptr [rdx]
+mov       [rcx],r8w
+cmp       r14d,2
+jne       near ptr 00007FFE1912226F
+movzx     edx,word ptr [rdx+2]
+mov       [rcx+2],dx
+jmp       near ptr 00007FFE1912226F
+mov       rcx,rdi
+mov       r8d,r14d
+call      qword ptr [7FFE18B7F1E0]
+jmp       near ptr 00007FFE19122276
+mov       rcx,r14
+mov       edx,20
+call      qword ptr [7FFE18B7F3A8]
+jmp       near ptr 00007FFE191222A7
+movzx     edx,word ptr [rdx+2]
+mov       [rcx+2],dx
+jmp       short 00007FFE191222EC
+call      CORINFO_HELP_OVERFLOW
+int       3
+mov       rcx,r14
+call      qword ptr [7FFE18B7F1E0]
+jmp       near ptr 00007FFE191222F0
+call      00007FFE19122437
+nop
+mov       r14,[rbp-48]
+mov       [rbp-38],r14
+mov       rcx,[rbp+10]
+mov       rcx,[rcx+90]
+lea       r8,[rbp-38]
+mov       rdx,7FFE190B44B0
+cmp       [rcx],ecx
+call      qword ptr [7FFE1904EDD8]
+nop
+add       rsp,48
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+pop       rbp
+ret
+mov       r14,1CC7CFC0008
+jmp       short 00007FFE19122385
+call      qword ptr [7FFE190C5D70]
+int       3
+mov       rcx,[rdi+18]
+lea       rdx,[rbp-30]
+cmp       [rcx],ecx
+call      qword ptr [7FFE19045FF8]
+test      eax,eax
+je        short 00007FFE191223EB
+add       rdi,2C
+lock dec  dword ptr [rdi]
+jmp       near ptr 00007FFE191221B0
+mov       rax,[rdi+8]
+mov       rcx,[rax+8]
+call      qword ptr [rax+18]
+mov       rdi,rax
+jmp       near ptr 00007FFE191221B4
+mov       ecx,13CC2
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rdx,rax
+mov       ecx,r14d
+call      qword ptr [7FFE190C54A0]
+int       3
+mov       rcx,rdi
+mov       edx,r14d
+call      qword ptr [7FFE1904EDC0]
+jmp       near ptr 00007FFE1912220F
+call      CORINFO_HELP_OVERFLOW
+int       3
+sub       rsp,28
+mov       r14,[rbp-40]
+cmp       dword ptr [r14+20],0
+jge       short 00007FFE1912248E
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       r14,rax
+mov       ecx,3AD
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rbx,rax
+call      qword ptr [7FFE190C5EC0]
+mov       r8,rax
+mov       rdx,rbx
+mov       rcx,r14
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,r14
+call      CORINFO_HELP_THROW
+int       3
+cmp       qword ptr [r14+10],0
+jne       short 00007FFE191224A0
+xor       eax,eax
+mov       [r14+18],rax
+jmp       near ptr 00007FFE191225C3
+mov       eax,[r14+1C]
+add       eax,[r14+18]
+mov       ebx,eax
+neg       ebx
+test      ebx,ebx
+jle       short 00007FFE191224F6
+mov       rdx,[r14+8]
+mov       ecx,[r14+18]
+mov       r8d,ecx
+mov       eax,ebx
+add       r8,rax
+mov       eax,[rdx+8]
+cmp       r8,rax
+ja        short 00007FFE191224E3
+mov       ecx,ecx
+lea       rcx,[rdx+rcx*2+10]
+mov       edx,ebx
+xor       r8d,r8d
+call      qword ptr [7FFE18E3C120]
+add       [r14+18],ebx
+jmp       near ptr 00007FFE191225C3
+mov       rcx,r14
+mov       r8d,ebx
+xor       edx,edx
+call      qword ptr [7FFE190C7078]
+jmp       near ptr 00007FFE191225C3
+mov       rbx,r14
+cmp       dword ptr [r14+1C],0
+jle       short 00007FFE1912250A
+mov       rbx,[rbx+10]
+cmp       dword ptr [rbx+1C],0
+jg        short 00007FFE19122500
+cmp       rbx,r14
+je        near ptr 00007FFE191225BA
+mov       rdx,[r14+8]
+mov       ecx,[rdx+8]
+add       ecx,[r14+1C]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       r8d,66666667
+mov       eax,r8d
+imul      edx
+mov       eax,edx
+shr       eax,1F
+sar       edx,1
+add       edx,eax
+mov       rax,[r14+8]
+mov       eax,[rax+8]
+cmp       edx,eax
+cmovl     edx,eax
+cmp       ecx,edx
+cmovg     ecx,edx
+sub       ecx,[rbx+1C]
+mov       rdx,[rbx+8]
+cmp       [rdx+8],ecx
+jge       short 00007FFE1912259D
+cmp       ecx,400
+jge       short 00007FFE19122573
+movsxd    rdx,ecx
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       rsi,rax
+jmp       short 00007FFE1912257E
+xor       edx,edx
+call      qword ptr [7FFE18FAF198]
+mov       rsi,rax
+mov       rcx,[rbx+8]
+mov       r8d,[rbx+18]
+mov       rdx,rsi
+call      qword ptr [7FFE18B75050]
+lea       rcx,[r14+8]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE191225A6
+lea       rcx,[r14+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rbx+10]
+lea       rcx,[r14+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rbx+1C]
+mov       [r14+1C],edx
+mov       edx,[rbx+1C]
+neg       edx
+mov       [r14+18],edx
+mov       rax,18BFE000258
+mov       rbx,[rax]
+mov       rsi,[rbx+10]
+mov       rax,offset Microsoft.Extensions.ObjectPool.StringBuilderPooledObjectPolicy.Return(System.Text.StringBuilder)
+cmp       [rsi+18],rax
+jne       near ptr 00007FFE19122786
+mov       rax,[r14+8]
+mov       eax,[rax+8]
+add       eax,[r14+1C]
+mov       rdx,[rsi+8]
+cmp       eax,[rdx+0C]
+jg        near ptr 00007FFE191227E7
+cmp       dword ptr [r14+20],0
+jge       short 00007FFE1912264F
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       r14,rax
+mov       ecx,3AD
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rbx,rax
+call      qword ptr [7FFE190C5EC0]
+mov       r8,rax
+mov       rdx,rbx
+mov       rcx,r14
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,r14
+call      CORINFO_HELP_THROW
+int       3
+cmp       qword ptr [r14+10],0
+jne       short 00007FFE19122661
+xor       ecx,ecx
+mov       [r14+18],rcx
+jmp       near ptr 00007FFE19122794
+mov       eax,[r14+1C]
+add       eax,[r14+18]
+mov       esi,eax
+neg       esi
+test      esi,esi
+jle       short 00007FFE191226B7
+mov       rdx,[r14+8]
+mov       ecx,[r14+18]
+mov       r8d,ecx
+mov       eax,esi
+add       r8,rax
+mov       eax,[rdx+8]
+cmp       r8,rax
+ja        short 00007FFE191226A4
+mov       ecx,ecx
+lea       rcx,[rdx+rcx*2+10]
+mov       edx,esi
+xor       r8d,r8d
+call      qword ptr [7FFE18E3C120]
+add       [r14+18],esi
+jmp       near ptr 00007FFE19122794
+mov       rcx,r14
+mov       r8d,esi
+xor       edx,edx
+call      qword ptr [7FFE190C7078]
+jmp       near ptr 00007FFE19122794
+mov       rsi,r14
+cmp       dword ptr [r14+1C],0
+jle       short 00007FFE191226CB
+mov       rsi,[rsi+10]
+cmp       dword ptr [rsi+1C],0
+jg        short 00007FFE191226C1
+cmp       rsi,r14
+je        near ptr 00007FFE1912277B
+mov       rdx,[r14+8]
+mov       ecx,[rdx+8]
+add       ecx,[r14+1C]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       r8d,66666667
+mov       eax,r8d
+imul      edx
+mov       eax,edx
+shr       eax,1F
+sar       edx,1
+add       edx,eax
+mov       rax,[r14+8]
+mov       eax,[rax+8]
+cmp       edx,eax
+cmovl     edx,eax
+cmp       ecx,edx
+cmovg     ecx,edx
+sub       ecx,[rsi+1C]
+mov       rdx,[rsi+8]
+cmp       [rdx+8],ecx
+jge       short 00007FFE1912275E
+cmp       ecx,400
+jge       short 00007FFE19122734
+movsxd    rdx,ecx
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       rdi,rax
+jmp       short 00007FFE1912273F
+xor       edx,edx
+call      qword ptr [7FFE18FAF198]
+mov       rdi,rax
+mov       rcx,[rsi+8]
+mov       r8d,[rsi+18]
+mov       rdx,rdi
+call      qword ptr [7FFE18B75050]
+lea       rcx,[r14+8]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE19122767
+lea       rcx,[r14+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rsi+10]
+lea       rcx,[r14+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rsi+1C]
+mov       [r14+1C],edx
+mov       edx,[rsi+1C]
+neg       edx
+mov       [r14+18],edx
+jmp       short 00007FFE19122794
+mov       rdx,r14
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+je        short 00007FFE191227E7
+cmp       qword ptr [rbx+20],0
+jne       short 00007FFE191227BB
+lea       rcx,[rbx+20]
+test      rcx,rcx
+jne       short 00007FFE191227AB
+call      qword ptr [7FFE190C5D70]
+int       3
+mov       rdx,r14
+xor       r8d,r8d
+call      00007FFE786557D0
+test      rax,rax
+je        short 00007FFE191227E7
+lea       rcx,[rbx+2C]
+mov       edx,1
+lock xadd [rcx],edx
+inc       edx
+cmp       edx,[rbx+28]
+jg        short 00007FFE191227E0
+mov       rcx,[rbx+18]
+mov       rdx,r14
+cmp       [rcx],ecx
+call      qword ptr [7FFE190461C0]
+jmp       short 00007FFE191227E7
+add       rbx,2C
+lock dec  dword ptr [rbx]
+add       rsp,28
+ret
+
+System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
+mov       rax,rcx
+sub       rax,rdx
+cmp       rax,r8
+jb        near ptr 00007FFE19121C48
+mov       rax,rdx
+sub       rax,rcx
+cmp       rax,r8
+jb        near ptr 00007FFE19121C48
+lea       rax,[rdx+r8]
+lea       r10,[rcx+r8]
+cmp       r8,10
+jbe       near ptr 00007FFE19121BF2
+cmp       r8,40
+ja        short 00007FFE19121B57
+vmovups   xmm0,[rdx]
+vmovups   [rcx],xmm0
+cmp       r8,20
+ja        near ptr 00007FFE19121BCF
+vmovups   xmm0,[rax-10]
+vmovups   [r10-10],xmm0
+vzeroupper
+ret
+cmp       r8,800
+ja        near ptr 00007FFE19121C54
+cmp       r8,100
+jb        short 00007FFE19121B96
+mov       r9,rcx
+and       r9,3F
+neg       r9
+add       r9,40
+vmovdqu   ymm0,ymmword ptr [rdx]
+vmovdqu   ymmword ptr [rcx],ymm0
+vmovdqu   ymm0,ymmword ptr [rdx+20]
+vmovdqu   ymmword ptr [rcx+20],ymm0
+add       rdx,r9
+add       rcx,r9
+sub       r8,r9
+mov       r9,r8
+shr       r9,6
+vmovdqu   ymm0,ymmword ptr [rdx]
+vmovdqu   ymmword ptr [rcx],ymm0
+vmovdqu   ymm0,ymmword ptr [rdx+20]
+vmovdqu   ymmword ptr [rcx+20],ymm0
+add       rcx,40
+add       rdx,40
+dec       r9
+jne       short 00007FFE19121B9D
+and       r8,3F
+cmp       r8,10
+ja        near ptr 00007FFE19121B36
+jmp       near ptr 00007FFE19121B48
+vmovups   xmm0,[rdx+10]
+vmovups   [rcx+10],xmm0
+cmp       r8,30
+jbe       near ptr 00007FFE19121B48
+vmovups   xmm0,[rdx+20]
+vmovups   [rcx+20],xmm0
+jmp       near ptr 00007FFE19121B48
+test      r8b,18
+je        short 00007FFE19121C0B
+mov       r8,[rdx]
+mov       [rcx],r8
+mov       rdx,[rax-8]
+mov       [r10-8],rdx
+jmp       near ptr 00007FFE19121B53
+test      r8b,4
+je        short 00007FFE19121C21
+mov       edx,[rdx]
+mov       [rcx],edx
+mov       ecx,[rax-4]
+mov       [r10-4],ecx
+jmp       near ptr 00007FFE19121B53
+test      r8,r8
+je        near ptr 00007FFE19121B53
+movzx     edx,byte ptr [rdx]
+mov       [rcx],dl
+test      r8b,2
+je        near ptr 00007FFE19121B53
+movsx     rcx,word ptr [rax-2]
+mov       [r10-2],cx
+jmp       near ptr 00007FFE19121B53
+cmp       rcx,rdx
+jne       short 00007FFE19121C54
+cmp       [rdx],dl
+jmp       near ptr 00007FFE19121B53
+cmp       [rcx],cl
+cmp       [rdx],dl
+vzeroupper
+jmp       qword ptr [7FFE18A066E8]
+
+System.Text.StringBuilder.ToString()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       edx,[rbx+1C]
+add       edx,[rbx+18]
+je        short 00007FFE19121ED0
+movsxd    rdx,edx
+mov       rcx,offset MT_System.String
+call      00007FFE786B4D30
+mov       rsi,rax
+mov       r8d,[rbx+18]
+test      r8d,r8d
+jle       short 00007FFE19121EBD
+mov       rdx,[rbx+8]
+mov       ecx,[rbx+1C]
+lea       eax,[r8+rcx]
+cmp       eax,[rsi+8]
+ja        short 00007FFE19121EE1
+cmp       [rdx+8],r8d
+jb        short 00007FFE19121EE1
+movsxd    rcx,ecx
+lea       rcx,[rsi+rcx*2+0C]
+movsxd    r8,r8d
+add       r8,r8
+add       rdx,10
+call      qword ptr [7FFE18A05818]
+mov       rbx,[rbx+10]
+test      rbx,rbx
+jne       short 00007FFE19121E86
+mov       rax,rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       rax,1CC7CFC0008
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       ecx,19655
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rbx,rax
+call      qword ptr [7FFE190C5D88]
+mov       r8,rax
+mov       rdx,rbx
+mov       rcx,rsi
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,rsi
+call      CORINFO_HELP_THROW
+int       3
+
+System.Text.StringBuilder.AppendWithExpansion(Char ByRef, Int32)
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rdi,rdx
+mov       esi,r8d
+mov       eax,[rbx+1C]
+mov       ecx,[rbx+18]
+add       eax,ecx
+add       eax,esi
+cmp       eax,[rbx+20]
+jg        near ptr 00007FFE19136DD9
+cmp       eax,esi
+jl        near ptr 00007FFE19136DD9
+mov       rax,[rbx+8]
+mov       ebp,[rax+8]
+sub       ebp,ecx
+test      ebp,ebp
+jg        short 00007FFE19136CDC
+sub       esi,ebp
+mov       ecx,[rbx+1C]
+lea       edx,[rsi+rcx]
+mov       eax,[rbx+18]
+add       edx,eax
+cmp       edx,[rbx+20]
+jg        near ptr 00007FFE19136E35
+cmp       edx,esi
+jl        near ptr 00007FFE19136E35
+add       ecx,eax
+mov       edx,ecx
+mov       eax,1F40
+cmp       edx,1F40
+cmovg     edx,eax
+cmp       esi,edx
+mov       eax,edx
+cmovge    eax,esi
+add       ecx,eax
+cmp       ecx,eax
+jl        near ptr 00007FFE19136E7D
+cmp       eax,400
+jge       short 00007FFE19136D27
+movsxd    rdx,eax
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       r14,rax
+jmp       short 00007FFE19136D34
+mov       rax,[rbx+8]
+test      rax,rax
+je        near ptr 00007FFE19136E21
+mov       edx,[rax+8]
+cmp       edx,ecx
+jb        near ptr 00007FFE19136E2E
+mov       r8d,ecx
+lea       rax,[rax+r8*2+10]
+sub       edx,ecx
+cmp       ebp,edx
+ja        near ptr 00007FFE19136EAB
+mov       r8d,ebp
+add       r8,r8
+mov       rcx,rax
+mov       rdx,rdi
+call      qword ptr [7FFE18A05818]
+mov       rcx,[rbx+8]
+mov       ecx,[rcx+8]
+mov       [rbx+18],ecx
+jmp       near ptr 00007FFE19136C7D
+mov       ecx,eax
+xor       edx,edx
+call      qword ptr [7FFE18FAF198]
+mov       r14,rax
+mov       rcx,offset MT_System.Text.StringBuilder
+call      CORINFO_HELP_NEWSFAST
+mov       r15,rax
+mov       ecx,[rbx+18]
+mov       [r15+18],ecx
+mov       ecx,[rbx+1C]
+mov       [r15+1C],ecx
+mov       rdx,[rbx+8]
+lea       rcx,[r15+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rbx+10]
+lea       rcx,[r15+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       ecx,[rbx+20]
+mov       [r15+20],ecx
+lea       rcx,[rbx+10]
+mov       rdx,r15
+call      CORINFO_HELP_ASSIGN_REF
+mov       ecx,[rbx+18]
+add       [rbx+1C],ecx
+xor       ecx,ecx
+mov       [rbx+18],ecx
+lea       rcx,[rbx+8]
+mov       rdx,r14
+call      CORINFO_HELP_ASSIGN_REF
+movsxd    r8,ebp
+lea       rdx,[rdi+r8*2]
+mov       r8,[rbx+8]
+test      r8,r8
+je        near ptr 00007FFE19136EA1
+lea       rcx,[r8+10]
+mov       r8d,[r8+8]
+cmp       esi,r8d
+ja        near ptr 00007FFE19136EAB
+mov       r8d,esi
+add       r8,r8
+call      qword ptr [7FFE18A05818]
+mov       [rbx+18],esi
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,19685
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rsi,rax
+call      qword ptr [7FFE190C5E78]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+test      ecx,ecx
+jne       short 00007FFE19136E2E
+xor       eax,eax
+xor       edx,edx
+jmp       near ptr 00007FFE19136CFE
+call      qword ptr [7FFE18B77198]
+int       3
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,1969B
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rsi,rax
+call      qword ptr [7FFE190C5EC0]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+mov       rcx,offset MT_System.OutOfMemoryException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       rcx,rbx
+call      qword ptr [7FFE190C5ED8]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+xor       ecx,ecx
+xor       r8d,r8d
+jmp       near ptr 00007FFE19136DB4
+call      qword ptr [7FFE18E3D158]
+int       3
+
+System.Text.StringBuilder.AppendWithExpansion(Char)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       esi,edx
+mov       rcx,rbx
+mov       edx,1
+call      qword ptr [7FFE6AC637E0]
+mov       rax,[rbx+8]
+cmp       dword ptr [rax+8],0
+jbe       short 00007FFE6A1983A1
+mov       [rax+10],si
+inc       dword ptr [rbx+18]
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFE6AC48FD8]
+int       3
+
+BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
+push      rbx
+mov       rbx,rcx
+mov       rdx,[r8]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+pop       rbx
+ret
+
+System.Collections.Concurrent.ConcurrentQueue`1[[System.__Canon, System.Private.CoreLib]].TryDequeue(System.__Canon ByRef)
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,20
+mov       rsi,rcx
+mov       rbx,rdx
+mov       rdi,[rsi+18]
+mov       rcx,rdi
+mov       rdx,rbx
+cmp       [rcx],ecx
+call      qword ptr [7FFE6AC6EA60]
+test      eax,eax
+jne       short 00007FFE6A499F6E
+cmp       qword ptr [rdi+10],0
+je        short 00007FFE6A499F61
+mov       rcx,rsi
+mov       rdx,rbx
+lea       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+jmp       qword ptr [rax]
+xor       eax,eax
+mov       [rbx],rax
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+mov       eax,1
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.Text.StringBuilder.set_Capacity(Int32)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       ecx,edx
+test      ecx,ecx
+jl        short 00007FFE6A19734D
+cmp       ecx,[rbx+20]
+jg        short 00007FFE6A19735E
+mov       edx,[rbx+1C]
+mov       eax,edx
+add       eax,[rbx+18]
+cmp       eax,ecx
+jg        near ptr 00007FFE6A19738D
+mov       rax,[rbx+8]
+mov       r8d,edx
+add       r8d,[rax+8]
+cmp       r8d,ecx
+je        short 00007FFE6A197345
+sub       ecx,edx
+cmp       ecx,400
+jl        short 00007FFE6A19731B
+xor       edx,edx
+call      qword ptr [7FFE6AC70B40]
+mov       rsi,rax
+jmp       short 00007FFE6A197327
+movsxd    rcx,ecx
+call      qword ptr [7FFE6AC56B28]
+mov       rsi,rax
+mov       rcx,[rbx+8]
+mov       r8d,[rbx+18]
+mov       rdx,rsi
+call      qword ptr [7FFE6AC5A308]
+lea       rcx,[rbx+8]
+mov       rdx,rsi
+call      qword ptr [7FFE6AC48FE8]
+nop
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       rdx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rdx,[rdx]
+call      qword ptr [7FFE6AC71910]
+int       3
+call      qword ptr [7FFE6AC53560]
+mov       rbx,rax
+call      qword ptr [7FFE6AC5E540]
+mov       r8,rax
+mov       rdx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rdx,[rdx]
+mov       rcx,rbx
+call      qword ptr [7FFE6AC5C220]
+mov       rcx,rbx
+call      qword ptr [7FFE6AC48FC0]
+int       3
+call      qword ptr [7FFE6AC53560]
+mov       rbx,rax
+call      qword ptr [7FFE6AC5E688]
+mov       r8,rax
+mov       rdx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rdx,[rdx]
+mov       rcx,rbx
+call      qword ptr [7FFE6AC5C220]
+mov       rcx,rbx
+call      qword ptr [7FFE6AC48FC0]
+int       3
+
+System.SpanHelpers.Fill[[System.Char, System.Private.CoreLib]](Char ByRef, UIntPtr, Char)
+cmp       rdx,10
+jae       short 00007FFE1913767B
+xor       eax,eax
+cmp       rdx,8
+jae       short 00007FFE191376C1
+test      dl,4
+jne       near ptr 00007FFE19137705
+test      dl,2
+jne       short 00007FFE1913766A
+test      dl,1
+je        short 00007FFE19137666
+mov       [rcx+rax*2],r8w
+vzeroupper
+ret
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+add       rax,2
+jmp       short 00007FFE1913765C
+vmovd     xmm0,r8d
+vpbroadcastw ymm0,xmm0
+lea       rax,[rdx+rdx]
+mov       r8,rax
+and       r8,0FFFFFFFFFFFFFFC0
+xor       r10d,r10d
+cmp       rdx,20
+jb        short 00007FFE191376AF
+vmovups   [rcx+r10],ymm0
+vmovups   [rcx+r10+20],ymm0
+add       r10,40
+cmp       r10,r8
+jb        short 00007FFE19137699
+test      al,20
+je        short 00007FFE191376B9
+vmovups   [rcx+r10],ymm0
+vmovups   [rcx+rax-20],ymm0
+jmp       short 00007FFE19137666
+mov       r10,rdx
+and       r10,0FFFFFFFFFFFFFFF8
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+mov       [rcx+rax*2+4],r8w
+mov       [rcx+rax*2+6],r8w
+mov       [rcx+rax*2+8],r8w
+mov       [rcx+rax*2+0A],r8w
+mov       [rcx+rax*2+0C],r8w
+mov       [rcx+rax*2+0E],r8w
+add       rax,8
+cmp       rax,r10
+jb        short 00007FFE191376C8
+jmp       near ptr 00007FFE1913764E
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+mov       [rcx+rax*2+4],r8w
+mov       [rcx+rax*2+6],r8w
+add       rax,4
+jmp       near ptr 00007FFE19137657
+
+System.GC.<AllocateUninitializedArray>g__AllocateNewArrayWorker|77_0[[System.Char, System.Private.CoreLib]](Int32, Boolean)
+push      rbp
+push      r15
+push      r14
+push      r13
+push      r12
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,0A8
+lea       rbp,[rsp+0E0]
+xor       eax,eax
+mov       [rbp-48],rax
+mov       r8d,ecx
+mov       ecx,10
+mov       r9d,50
+test      dl,dl
+cmovne    ecx,r9d
+mov       [rbp-3C],ecx
+xor       edx,edx
+mov       [rbp-48],rdx
+mov       rcx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       [rbp-0B0],rcx
+mov       edx,r8d
+mov       [rbp-0A4],edx
+mov       r8d,[rbp-3C]
+mov       [rbp-0A8],r8d
+lea       r9,[rbp-48]
+mov       [rbp-0B8],r9
+lea       rcx,[rbp-0A0]
+call      qword ptr [7FFE6AC49030]
+mov       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rcx,[rbp-0B0]
+mov       edx,[rbp-0A4]
+mov       r8d,[rbp-0A8]
+mov       r9,[rbp-0B8]
+call      qword ptr [rax]
+lea       rcx,[rbp-0A0]
+call      qword ptr [7FFE6AC49038]
+mov       rax,[rbp-48]
+add       rsp,0A8
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r12
+pop       r13
+pop       r14
+pop       r15
+pop       rbp
+ret
+
+System.Array.Copy(System.Array, System.Array, Int32)
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,38
+mov       rsi,rcx
+mov       rbx,rdx
+mov       edi,r8d
+test      rsi,rsi
+jne       short 00007FFE18AA89E2
+xor       ebp,ebp
+xor       r14d,r14d
+test      rbx,rbx
+jne       near ptr 00007FFE18AA8A89
+xor       ebx,ebx
+xor       r15d,r15d
+jmp       near ptr 00007FFE18AA8AA9
+test      rbx,rbx
+jne       short 00007FFE18AA8A1B
+mov       rcx,7FFE190D77D4
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,7FFE190D77DC
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,[rsi]
+mov       ecx,[rcx+4]
+add       ecx,0FFFFFFE8
+shr       ecx,3
+jne       short 00007FFE18AA8A7F
+xor       r14d,r14d
+mov       rbp,rsi
+jmp       short 00007FFE18AA89CF
+mov       r15,[rsi]
+cmp       r15,[rbx]
+je        short 00007FFE18AA8A34
+mov       rcx,7FFE190D77D0
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AA89F6
+cmp       dword ptr [r15+4],18
+je        short 00007FFE18AA8A4C
+mov       rcx,7FFE190D77CC
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AA89F6
+cmp       edi,[rsi+8]
+jbe       short 00007FFE18AA8A62
+mov       rcx,7FFE190D77C8
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AA89F6
+cmp       edi,[rbx+8]
+jbe       near ptr 00007FFE18AA8AEC
+mov       rcx,7FFE190D77C4
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       near ptr 00007FFE18AA89F6
+movsxd    rcx,ecx
+mov       r14d,[rsi+rcx*4+10]
+jmp       short 00007FFE18AA8A16
+mov       rcx,7FFE190D77E0
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,[rbx]
+mov       ecx,[rcx+4]
+add       ecx,0FFFFFFE8
+shr       ecx,3
+jne       short 00007FFE18AA8AE2
+xor       r15d,r15d
+mov       rcx,7FFE190D77E4
+call      CORINFO_HELP_COUNTPROFILE32
+mov       [rsp+20],edi
+xor       ecx,ecx
+mov       [rsp+28],ecx
+mov       rcx,rbp
+mov       edx,r14d
+mov       r8,rbx
+mov       r9d,r15d
+call      qword ptr [7FFE19046DD8]
+nop
+add       rsp,38
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+ret
+movsxd    rcx,ecx
+mov       r15d,[rbx+rcx*4+10]
+jmp       short 00007FFE18AA8AA9
+mov       edi,edi
+movzx     ebp,word ptr [r15]
+imul      rdi,rbp
+add       rsi,10
+add       rbx,10
+test      dword ptr [r15],1000000
+je        short 00007FFE18AA8B58
+mov       rcx,7FFE190D77C0
+call      CORINFO_HELP_COUNTPROFILE32
+cmp       rdi,4000
+ja        short 00007FFE18AA8B3D
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+call      00007FFE786306F0
+cmp       dword ptr [7FFE78973B10],0
+je        short 00007FFE18AA8AD4
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFE18AA8AD4
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+add       rsp,38
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+jmp       qword ptr [7FFE18FAEA90]
+mov       rcx,7FFE190D77D8
+call      CORINFO_HELP_COUNTPROFILE32
+cmp       rdi,19
+jne       short 00007FFE18AA8B84
+vmovdqu   xmm0,xmmword ptr [rsi]
+vmovdqu   xmm1,xmmword ptr [rsi+9]
+vmovdqu   xmmword ptr [rbx],xmm0
+vmovdqu   xmmword ptr [rbx+9],xmm1
+jmp       near ptr 00007FFE18AA8AD4
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+call      qword ptr [7FFE18A05818]
+jmp       near ptr 00007FFE18AA8AD4
+
+Microsoft.Extensions.ObjectPool.StringBuilderPooledObjectPolicy.Return(System.Text.StringBuilder)
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,20
+mov       rbx,rdx
+mov       rsi,[rbx+8]
+mov       eax,[rsi+8]
+mov       r8d,[rbx+1C]
+add       eax,r8d
+cmp       eax,[rcx+0C]
+jg        near ptr 00007FFE1912374D
+cmp       dword ptr [rbx+20],0
+jl        near ptr 00007FFE19123757
+cmp       qword ptr [rbx+10],0
+je        near ptr 00007FFE1912373A
+mov       eax,r8d
+add       eax,[rbx+18]
+mov       edi,eax
+neg       edi
+test      edi,edi
+jg        near ptr 00007FFE1912370B
+mov       rdi,rbx
+test      r8d,r8d
+jle       short 00007FFE1912365A
+mov       rdi,[rdi+10]
+cmp       dword ptr [rdi+1C],0
+jg        short 00007FFE19123650
+cmp       rdi,rbx
+je        near ptr 00007FFE19123701
+add       r8d,[rsi+8]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       ecx,66666667
+mov       eax,ecx
+imul      edx
+mov       ecx,edx
+shr       ecx,1F
+sar       edx,1
+add       ecx,edx
+mov       edx,[rsi+8]
+cmp       ecx,edx
+cmovl     ecx,edx
+cmp       r8d,ecx
+cmovg     r8d,ecx
+mov       ecx,r8d
+sub       ecx,[rdi+1C]
+mov       rdx,[rdi+8]
+cmp       [rdx+8],ecx
+jge       short 00007FFE191236BB
+cmp       ecx,400
+jge       short 00007FFE191236C6
+movsxd    rdx,ecx
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       rsi,rax
+jmp       short 00007FFE191236D1
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE191236EE
+xor       edx,edx
+call      qword ptr [7FFE18FAF198]
+mov       rsi,rax
+mov       rcx,[rdi+8]
+mov       r8d,[rdi+18]
+mov       rdx,rsi
+call      qword ptr [7FFE18B75050]
+lea       rcx,[rbx+8]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rdi+10]
+lea       rcx,[rbx+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rdi+1C]
+mov       [rbx+1C],edx
+mov       edx,[rdi+1C]
+neg       edx
+mov       [rbx+18],edx
+jmp       short 00007FFE19123740
+mov       edx,[rbx+18]
+mov       ecx,edx
+mov       r8d,edi
+add       rcx,r8
+mov       r8d,[rsi+8]
+cmp       rcx,r8
+ja        near ptr 00007FFE1912379F
+mov       edx,edx
+lea       rcx,[rsi+rdx*2+10]
+mov       edx,edi
+xor       r8d,r8d
+call      qword ptr [7FFE18E3C120]
+add       [rbx+18],edi
+jmp       short 00007FFE19123740
+xor       eax,eax
+mov       [rbx+18],rax
+mov       eax,1
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+xor       eax,eax
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,3AD
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rsi,rax
+call      qword ptr [7FFE190C5EC0]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+mov       rcx,rbx
+mov       r8d,edi
+xor       edx,edx
+call      qword ptr [7FFE190C7078]
+jmp       short 00007FFE19123740
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Core.BenchmarkTests.FastStringBuilderSpanBenchmark.ConcatSpan()
+push      rbp
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,48
+lea       rbp,[rsp+70]
+xor       eax,eax
+mov       [rbp-48],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqa   xmmword ptr [rbp-40],xmm4
+mov       [rbp-30],rax
+mov       [rbp+10],rcx
+mov       r8,[rcx+1A8]
+test      r8,r8
+je        near ptr 00007FFE19152956
+lea       rbx,[r8+10]
+mov       esi,[r8+8]
+test      esi,esi
+je        near ptr 00007FFE1915295F
+mov       r8,19FD5C00258
+mov       rdi,[r8]
+mov       r8,[rdi+20]
+mov       [rbp-30],r8
+cmp       qword ptr [rbp-30],0
+je        near ptr 00007FFE19152972
+lea       r8,[rdi+20]
+mov       rdx,[rbp-30]
+test      r8,r8
+je        near ptr 00007FFE1915296B
+mov       rcx,r8
+mov       r8,rdx
+xor       edx,edx
+call      00007FFE786557D0
+cmp       rax,[rbp-30]
+jne       near ptr 00007FFE19152972
+mov       rdi,[rbp-30]
+xor       r8d,r8d
+mov       [rbp-30],r8
+mov       [rbp-40],rdi
+xor       edi,edi
+cmp       edi,esi
+jge       near ptr 00007FFE191528D1
+mov       r8,[rbx+rdi*8]
+mov       r14,[rbp-40]
+cmp       [r14],r14b
+test      r8,r8
+je        short 00007FFE19152899
+lea       rdx,[r8+0C]
+mov       r8d,[r8+8]
+test      r8d,r8d
+je        short 00007FFE19152899
+mov       rcx,[r14+8]
+mov       eax,[r14+18]
+lea       r15d,[rax+r8]
+cmp       r15d,[rcx+8]
+ja        near ptr 00007FFE19152902
+cdqe
+lea       rcx,[rcx+rax*2+10]
+cmp       r8d,2
+jle       short 00007FFE191528E6
+mov       r8d,r8d
+add       r8,r8
+call      qword ptr [7FFE18A35818]
+mov       [r14+18],r15d
+mov       ecx,esi
+sub       ecx,1
+jo        short 00007FFE191528FC
+cmp       edi,ecx
+jge       short 00007FFE191528C4
+mov       ecx,[r14+18]
+mov       edx,ecx
+mov       rax,[r14+8]
+mov       r8d,[rax+8]
+cmp       r8d,edx
+jbe       short 00007FFE1915290D
+mov       word ptr [rax+rdx*2+10],2C
+inc       ecx
+mov       [r14+18],ecx
+add       edi,1
+jo        short 00007FFE191528FC
+cmp       edi,esi
+jl        near ptr 00007FFE19152849
+mov       r14,[rbp-40]
+mov       rcx,r14
+cmp       [rcx],ecx
+call      qword ptr [7FFE18C22200]
+mov       [rbp-48],rax
+jmp       short 00007FFE1915291D
+movzx     eax,word ptr [rdx]
+mov       [rcx],ax
+cmp       r8d,2
+jne       short 00007FFE19152895
+movzx     edx,word ptr [rdx+2]
+mov       [rcx+2],dx
+jmp       short 00007FFE19152895
+call      CORINFO_HELP_OVERFLOW
+int       3
+mov       rcx,r14
+call      qword ptr [7FFE18BAF1E0]
+jmp       short 00007FFE19152899
+mov       rcx,r14
+mov       edx,2C
+call      qword ptr [7FFE18BAF3A8]
+jmp       short 00007FFE191528C4
+call      00007FFE191529A5
+nop
+mov       r14,[rbp-48]
+mov       [rbp-38],r14
+mov       rcx,[rbp+10]
+mov       rbx,[rcx+90]
+mov       rdx,[rbp-38]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,48
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+pop       rbp
+ret
+xor       ebx,ebx
+xor       esi,esi
+jmp       near ptr 00007FFE191527E0
+mov       r14,1E0549F0008
+jmp       short 00007FFE19152927
+call      qword ptr [7FFE190F5DD0]
+int       3
+mov       rcx,[rdi+18]
+lea       rdx,[rbp-30]
+cmp       [rcx],ecx
+call      qword ptr [7FFE190756F8]
+test      eax,eax
+je        short 00007FFE19152992
+add       rdi,2C
+lock dec  dword ptr [rdi]
+jmp       near ptr 00007FFE19152830
+mov       rax,[rdi+8]
+mov       rcx,[rax+8]
+call      qword ptr [rax+18]
+mov       rdi,rax
+jmp       near ptr 00007FFE19152834
+sub       rsp,28
+mov       r14,[rbp-40]
+cmp       dword ptr [r14+20],0
+jge       short 00007FFE191529FC
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       r14,rax
+mov       ecx,3AD
+mov       rdx,7FFE18974000
+call      qword ptr [7FFE18C57798]
+mov       rbx,rax
+call      qword ptr [7FFE190F5F20]
+mov       r8,rax
+mov       rdx,rbx
+mov       rcx,r14
+call      qword ptr [7FFE18C5DAD0]
+mov       rcx,r14
+call      CORINFO_HELP_THROW
+int       3
+cmp       qword ptr [r14+10],0
+jne       short 00007FFE19152A0E
+xor       eax,eax
+mov       [r14+18],rax
+jmp       near ptr 00007FFE19152B31
+mov       eax,[r14+1C]
+add       eax,[r14+18]
+mov       ebx,eax
+neg       ebx
+test      ebx,ebx
+jle       short 00007FFE19152A64
+mov       rdx,[r14+8]
+mov       ecx,[r14+18]
+mov       r8d,ecx
+mov       eax,ebx
+add       r8,rax
+mov       eax,[rdx+8]
+cmp       r8,rax
+ja        short 00007FFE19152A51
+mov       ecx,ecx
+lea       rcx,[rdx+rcx*2+10]
+mov       edx,ebx
+xor       r8d,r8d
+call      qword ptr [7FFE18E6C120]
+add       [r14+18],ebx
+jmp       near ptr 00007FFE19152B31
+mov       rcx,r14
+mov       r8d,ebx
+xor       edx,edx
+call      qword ptr [7FFE190F70D8]
+jmp       near ptr 00007FFE19152B31
+mov       rbx,r14
+cmp       dword ptr [r14+1C],0
+jle       short 00007FFE19152A78
+mov       rbx,[rbx+10]
+cmp       dword ptr [rbx+1C],0
+jg        short 00007FFE19152A6E
+cmp       rbx,r14
+je        near ptr 00007FFE19152B28
+mov       rdx,[r14+8]
+mov       ecx,[rdx+8]
+add       ecx,[r14+1C]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       r8d,66666667
+mov       eax,r8d
+imul      edx
+mov       eax,edx
+shr       eax,1F
+sar       edx,1
+add       edx,eax
+mov       rax,[r14+8]
+mov       eax,[rax+8]
+cmp       edx,eax
+cmovl     edx,eax
+cmp       ecx,edx
+cmovg     ecx,edx
+sub       ecx,[rbx+1C]
+mov       rdx,[rbx+8]
+cmp       [rdx+8],ecx
+jge       short 00007FFE19152B0B
+cmp       ecx,400
+jge       short 00007FFE19152AE1
+movsxd    rdx,ecx
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       rsi,rax
+jmp       short 00007FFE19152AEC
+xor       edx,edx
+call      qword ptr [7FFE18FDF1F8]
+mov       rsi,rax
+mov       rcx,[rbx+8]
+mov       r8d,[rbx+18]
+mov       rdx,rsi
+call      qword ptr [7FFE18BA5050]
+lea       rcx,[r14+8]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE19152B14
+lea       rcx,[r14+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rbx+10]
+lea       rcx,[r14+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rbx+1C]
+mov       [r14+1C],edx
+mov       edx,[rbx+1C]
+neg       edx
+mov       [r14+18],edx
+mov       rax,19FD5C00258
+mov       rbx,[rax]
+mov       rsi,[rbx+10]
+mov       rax,offset Microsoft.Extensions.ObjectPool.StringBuilderPooledObjectPolicy.Return(System.Text.StringBuilder)
+cmp       [rsi+18],rax
+jne       near ptr 00007FFE19152CF4
+mov       rax,[r14+8]
+mov       eax,[rax+8]
+add       eax,[r14+1C]
+mov       rdx,[rsi+8]
+cmp       eax,[rdx+0C]
+jg        near ptr 00007FFE19152D55
+cmp       dword ptr [r14+20],0
+jge       short 00007FFE19152BBD
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       r14,rax
+mov       ecx,3AD
+mov       rdx,7FFE18974000
+call      qword ptr [7FFE18C57798]
+mov       rbx,rax
+call      qword ptr [7FFE190F5F20]
+mov       r8,rax
+mov       rdx,rbx
+mov       rcx,r14
+call      qword ptr [7FFE18C5DAD0]
+mov       rcx,r14
+call      CORINFO_HELP_THROW
+int       3
+cmp       qword ptr [r14+10],0
+jne       short 00007FFE19152BCF
+xor       ecx,ecx
+mov       [r14+18],rcx
+jmp       near ptr 00007FFE19152D02
+mov       eax,[r14+1C]
+add       eax,[r14+18]
+mov       esi,eax
+neg       esi
+test      esi,esi
+jle       short 00007FFE19152C25
+mov       rdx,[r14+8]
+mov       ecx,[r14+18]
+mov       r8d,ecx
+mov       eax,esi
+add       r8,rax
+mov       eax,[rdx+8]
+cmp       r8,rax
+ja        short 00007FFE19152C12
+mov       ecx,ecx
+lea       rcx,[rdx+rcx*2+10]
+mov       edx,esi
+xor       r8d,r8d
+call      qword ptr [7FFE18E6C120]
+add       [r14+18],esi
+jmp       near ptr 00007FFE19152D02
+mov       rcx,r14
+mov       r8d,esi
+xor       edx,edx
+call      qword ptr [7FFE190F70D8]
+jmp       near ptr 00007FFE19152D02
+mov       rsi,r14
+cmp       dword ptr [r14+1C],0
+jle       short 00007FFE19152C39
+mov       rsi,[rsi+10]
+cmp       dword ptr [rsi+1C],0
+jg        short 00007FFE19152C2F
+cmp       rsi,r14
+je        near ptr 00007FFE19152CE9
+mov       rdx,[r14+8]
+mov       ecx,[rdx+8]
+add       ecx,[r14+1C]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       r8d,66666667
+mov       eax,r8d
+imul      edx
+mov       eax,edx
+shr       eax,1F
+sar       edx,1
+add       edx,eax
+mov       rax,[r14+8]
+mov       eax,[rax+8]
+cmp       edx,eax
+cmovl     edx,eax
+cmp       ecx,edx
+cmovg     ecx,edx
+sub       ecx,[rsi+1C]
+mov       rdx,[rsi+8]
+cmp       [rdx+8],ecx
+jge       short 00007FFE19152CCC
+cmp       ecx,400
+jge       short 00007FFE19152CA2
+movsxd    rdx,ecx
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       rdi,rax
+jmp       short 00007FFE19152CAD
+xor       edx,edx
+call      qword ptr [7FFE18FDF1F8]
+mov       rdi,rax
+mov       rcx,[rsi+8]
+mov       r8d,[rsi+18]
+mov       rdx,rdi
+call      qword ptr [7FFE18BA5050]
+lea       rcx,[r14+8]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE19152CD5
+lea       rcx,[r14+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rsi+10]
+lea       rcx,[r14+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rsi+1C]
+mov       [r14+1C],edx
+mov       edx,[rsi+1C]
+neg       edx
+mov       [r14+18],edx
+jmp       short 00007FFE19152D02
+mov       rdx,r14
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+je        short 00007FFE19152D55
+cmp       qword ptr [rbx+20],0
+jne       short 00007FFE19152D29
+lea       rcx,[rbx+20]
+test      rcx,rcx
+jne       short 00007FFE19152D19
+call      qword ptr [7FFE190F5DD0]
+int       3
+mov       rdx,r14
+xor       r8d,r8d
+call      00007FFE786557D0
+test      rax,rax
+je        short 00007FFE19152D55
+lea       rcx,[rbx+2C]
+mov       edx,1
+lock xadd [rcx],edx
+inc       edx
+cmp       edx,[rbx+28]
+jg        short 00007FFE19152D4E
+mov       rcx,[rbx+18]
+mov       rdx,r14
+cmp       [rcx],ecx
+call      qword ptr [7FFE19075890]
+jmp       short 00007FFE19152D55
+add       rbx,2C
+lock dec  dword ptr [rbx]
+add       rsp,28
+ret
+
+System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
+mov       rax,rcx
+sub       rax,rdx
+cmp       rax,r8
+jb        near ptr 00007FFE191522CA
+mov       rax,rdx
+sub       rax,rcx
+cmp       rax,r8
+jb        near ptr 00007FFE191522CA
+lea       rax,[rdx+r8]
+lea       r10,[rcx+r8]
+cmp       r8,10
+jbe       near ptr 00007FFE19152272
+cmp       r8,40
+ja        short 00007FFE191521D7
+vmovups   xmm0,[rdx]
+vmovups   [rcx],xmm0
+cmp       r8,20
+ja        near ptr 00007FFE1915224F
+vmovups   xmm0,[rax-10]
+vmovups   [r10-10],xmm0
+vzeroupper
+ret
+cmp       r8,800
+ja        near ptr 00007FFE191522D6
+cmp       r8,100
+jb        short 00007FFE19152216
+mov       r9,rcx
+and       r9,3F
+neg       r9
+add       r9,40
+vmovdqu   ymm0,ymmword ptr [rdx]
+vmovdqu   ymmword ptr [rcx],ymm0
+vmovdqu   ymm0,ymmword ptr [rdx+20]
+vmovdqu   ymmword ptr [rcx+20],ymm0
+add       rdx,r9
+add       rcx,r9
+sub       r8,r9
+mov       r9,r8
+shr       r9,6
+vmovdqu   ymm0,ymmword ptr [rdx]
+vmovdqu   ymmword ptr [rcx],ymm0
+vmovdqu   ymm0,ymmword ptr [rdx+20]
+vmovdqu   ymmword ptr [rcx+20],ymm0
+add       rcx,40
+add       rdx,40
+dec       r9
+jne       short 00007FFE1915221D
+and       r8,3F
+cmp       r8,10
+ja        near ptr 00007FFE191521B6
+jmp       near ptr 00007FFE191521C8
+vmovups   xmm0,[rdx+10]
+vmovups   [rcx+10],xmm0
+cmp       r8,30
+jbe       near ptr 00007FFE191521C8
+vmovups   xmm0,[rdx+20]
+vmovups   [rcx+20],xmm0
+jmp       near ptr 00007FFE191521C8
+test      r8b,18
+je        short 00007FFE1915228B
+mov       r8,[rdx]
+mov       [rcx],r8
+mov       rdx,[rax-8]
+mov       [r10-8],rdx
+jmp       near ptr 00007FFE191521D3
+test      r8b,4
+je        short 00007FFE191522A3
+mov       r8d,[rdx]
+mov       [rcx],r8d
+mov       edx,[rax-4]
+mov       [r10-4],edx
+jmp       near ptr 00007FFE191521D3
+test      r8,r8
+je        near ptr 00007FFE191521D3
+movzx     edx,byte ptr [rdx]
+mov       [rcx],dl
+test      r8b,2
+je        near ptr 00007FFE191521D3
+movsx     rcx,word ptr [rax-2]
+mov       [r10-2],cx
+jmp       near ptr 00007FFE191521D3
+cmp       rcx,rdx
+jne       short 00007FFE191522D6
+cmp       [rdx],dl
+jmp       near ptr 00007FFE191521D3
+cmp       [rcx],cl
+cmp       [rdx],dl
+vzeroupper
+jmp       qword ptr [7FFE18A366E8]
+
+System.Text.StringBuilder.ToString()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       edx,[rbx+1C]
+add       edx,[rbx+18]
+je        short 00007FFE19152550
+movsxd    rdx,edx
+mov       rcx,offset MT_System.String
+call      00007FFE786B4D30
+mov       rsi,rax
+mov       r8d,[rbx+18]
+test      r8d,r8d
+jle       short 00007FFE1915253D
+mov       rdx,[rbx+8]
+mov       ecx,[rbx+1C]
+lea       eax,[r8+rcx]
+cmp       eax,[rsi+8]
+ja        short 00007FFE19152561
+cmp       [rdx+8],r8d
+jb        short 00007FFE19152561
+movsxd    rcx,ecx
+lea       rcx,[rsi+rcx*2+0C]
+movsxd    r8,r8d
+add       r8,r8
+add       rdx,10
+call      qword ptr [7FFE18A35818]
+mov       rbx,[rbx+10]
+test      rbx,rbx
+jne       short 00007FFE19152506
+mov       rax,rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       rax,1E0549F0008
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       ecx,19655
+mov       rdx,7FFE18974000
+call      qword ptr [7FFE18C57798]
+mov       rbx,rax
+call      qword ptr [7FFE190F5DE8]
+mov       r8,rax
+mov       rdx,rbx
+mov       rcx,rsi
+call      qword ptr [7FFE18C5DAD0]
+mov       rcx,rsi
+call      CORINFO_HELP_THROW
+int       3
+
+System.Text.StringBuilder.AppendWithExpansion(Char ByRef, Int32)
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rdi,rdx
+mov       esi,r8d
+mov       eax,[rbx+1C]
+mov       ecx,[rbx+18]
+add       eax,ecx
+add       eax,esi
+cmp       eax,[rbx+20]
+jg        near ptr 00007FFE191675E9
+cmp       eax,esi
+jl        near ptr 00007FFE191675E9
+mov       rax,[rbx+8]
+mov       ebp,[rax+8]
+sub       ebp,ecx
+test      ebp,ebp
+jg        short 00007FFE191674EC
+sub       esi,ebp
+mov       ecx,[rbx+1C]
+lea       edx,[rsi+rcx]
+mov       eax,[rbx+18]
+add       edx,eax
+cmp       edx,[rbx+20]
+jg        near ptr 00007FFE19167645
+cmp       edx,esi
+jl        near ptr 00007FFE19167645
+add       ecx,eax
+mov       edx,ecx
+mov       eax,1F40
+cmp       edx,1F40
+cmovg     edx,eax
+cmp       esi,edx
+mov       eax,edx
+cmovge    eax,esi
+add       ecx,eax
+cmp       ecx,eax
+jl        near ptr 00007FFE1916768D
+cmp       eax,400
+jge       short 00007FFE19167537
+movsxd    rdx,eax
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       r14,rax
+jmp       short 00007FFE19167544
+mov       rax,[rbx+8]
+test      rax,rax
+je        near ptr 00007FFE19167631
+mov       edx,[rax+8]
+cmp       edx,ecx
+jb        near ptr 00007FFE1916763E
+mov       r8d,ecx
+lea       rax,[rax+r8*2+10]
+sub       edx,ecx
+cmp       ebp,edx
+ja        near ptr 00007FFE191676BB
+mov       r8d,ebp
+add       r8,r8
+mov       rcx,rax
+mov       rdx,rdi
+call      qword ptr [7FFE18A35818]
+mov       rcx,[rbx+8]
+mov       ecx,[rcx+8]
+mov       [rbx+18],ecx
+jmp       near ptr 00007FFE1916748D
+mov       ecx,eax
+xor       edx,edx
+call      qword ptr [7FFE18FDF1F8]
+mov       r14,rax
+mov       rcx,offset MT_System.Text.StringBuilder
+call      CORINFO_HELP_NEWSFAST
+mov       r15,rax
+mov       ecx,[rbx+18]
+mov       [r15+18],ecx
+mov       ecx,[rbx+1C]
+mov       [r15+1C],ecx
+mov       rdx,[rbx+8]
+lea       rcx,[r15+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rbx+10]
+lea       rcx,[r15+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       ecx,[rbx+20]
+mov       [r15+20],ecx
+lea       rcx,[rbx+10]
+mov       rdx,r15
+call      CORINFO_HELP_ASSIGN_REF
+mov       ecx,[rbx+18]
+add       [rbx+1C],ecx
+xor       ecx,ecx
+mov       [rbx+18],ecx
+lea       rcx,[rbx+8]
+mov       rdx,r14
+call      CORINFO_HELP_ASSIGN_REF
+movsxd    r8,ebp
+lea       rdx,[rdi+r8*2]
+mov       r8,[rbx+8]
+test      r8,r8
+je        near ptr 00007FFE191676B1
+lea       rcx,[r8+10]
+mov       r8d,[r8+8]
+cmp       esi,r8d
+ja        near ptr 00007FFE191676BB
+mov       r8d,esi
+add       r8,r8
+call      qword ptr [7FFE18A35818]
+mov       [rbx+18],esi
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,19685
+mov       rdx,7FFE18974000
+call      qword ptr [7FFE18C57798]
+mov       rsi,rax
+call      qword ptr [7FFE190F5ED8]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C5DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+test      ecx,ecx
+jne       short 00007FFE1916763E
+xor       eax,eax
+xor       edx,edx
+jmp       near ptr 00007FFE1916750E
+call      qword ptr [7FFE18BA7198]
+int       3
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,1969B
+mov       rdx,7FFE18974000
+call      qword ptr [7FFE18C57798]
+mov       rsi,rax
+call      qword ptr [7FFE190F5F20]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C5DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+mov       rcx,offset MT_System.OutOfMemoryException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       rcx,rbx
+call      qword ptr [7FFE190F5F38]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+xor       ecx,ecx
+xor       r8d,r8d
+jmp       near ptr 00007FFE191675C4
+call      qword ptr [7FFE18E6D158]
+int       3
+
+System.Text.StringBuilder.AppendWithExpansion(Char)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       esi,edx
+mov       rcx,rbx
+mov       edx,1
+call      qword ptr [7FFE6AC637E0]
+mov       rax,[rbx+8]
+cmp       dword ptr [rax+8],0
+jbe       short 00007FFE6A1983A1
+mov       [rax+10],si
+inc       dword ptr [rbx+18]
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFE6AC48FD8]
+int       3
+
+System.Collections.Concurrent.ConcurrentQueue`1[[System.__Canon, System.Private.CoreLib]].TryDequeue(System.__Canon ByRef)
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,20
+mov       rsi,rcx
+mov       rbx,rdx
+mov       rdi,[rsi+18]
+mov       rcx,rdi
+mov       rdx,rbx
+cmp       [rcx],ecx
+call      qword ptr [7FFE6AC6EA60]
+test      eax,eax
+jne       short 00007FFE6A499F6E
+cmp       qword ptr [rdi+10],0
+je        short 00007FFE6A499F61
+mov       rcx,rsi
+mov       rdx,rbx
+lea       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+jmp       qword ptr [rax]
+xor       eax,eax
+mov       [rbx],rax
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+mov       eax,1
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.SpanHelpers.Fill[[System.Char, System.Private.CoreLib]](Char ByRef, UIntPtr, Char)
+cmp       rdx,10
+jae       short 00007FFE19167CDB
+xor       eax,eax
+cmp       rdx,8
+jae       short 00007FFE19167D21
+test      dl,4
+jne       near ptr 00007FFE19167D65
+test      dl,2
+jne       short 00007FFE19167CCA
+test      dl,1
+je        short 00007FFE19167CC6
+mov       [rcx+rax*2],r8w
+vzeroupper
+ret
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+add       rax,2
+jmp       short 00007FFE19167CBC
+vmovd     xmm0,r8d
+vpbroadcastw ymm0,xmm0
+lea       rax,[rdx+rdx]
+mov       r8,rax
+and       r8,0FFFFFFFFFFFFFFC0
+xor       r10d,r10d
+cmp       rdx,20
+jb        short 00007FFE19167D0F
+vmovups   [rcx+r10],ymm0
+vmovups   [rcx+r10+20],ymm0
+add       r10,40
+cmp       r10,r8
+jb        short 00007FFE19167CF9
+test      al,20
+je        short 00007FFE19167D19
+vmovups   [rcx+r10],ymm0
+vmovups   [rcx+rax-20],ymm0
+jmp       short 00007FFE19167CC6
+mov       r10,rdx
+and       r10,0FFFFFFFFFFFFFFF8
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+mov       [rcx+rax*2+4],r8w
+mov       [rcx+rax*2+6],r8w
+mov       [rcx+rax*2+8],r8w
+mov       [rcx+rax*2+0A],r8w
+mov       [rcx+rax*2+0C],r8w
+mov       [rcx+rax*2+0E],r8w
+add       rax,8
+cmp       rax,r10
+jb        short 00007FFE19167D28
+jmp       near ptr 00007FFE19167CAE
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+mov       [rcx+rax*2+4],r8w
+mov       [rcx+rax*2+6],r8w
+add       rax,4
+jmp       near ptr 00007FFE19167CB7
+
+System.GC.<AllocateUninitializedArray>g__AllocateNewArrayWorker|77_0[[System.Char, System.Private.CoreLib]](Int32, Boolean)
+push      rbp
+push      r15
+push      r14
+push      r13
+push      r12
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,0A8
+lea       rbp,[rsp+0E0]
+xor       eax,eax
+mov       [rbp-48],rax
+mov       r8d,ecx
+mov       ecx,10
+mov       r9d,50
+test      dl,dl
+cmovne    ecx,r9d
+mov       [rbp-3C],ecx
+xor       edx,edx
+mov       [rbp-48],rdx
+mov       rcx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       [rbp-0B0],rcx
+mov       edx,r8d
+mov       [rbp-0A4],edx
+mov       r8d,[rbp-3C]
+mov       [rbp-0A8],r8d
+lea       r9,[rbp-48]
+mov       [rbp-0B8],r9
+lea       rcx,[rbp-0A0]
+call      qword ptr [7FFE6AC49030]
+mov       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rcx,[rbp-0B0]
+mov       edx,[rbp-0A4]
+mov       r8d,[rbp-0A8]
+mov       r9,[rbp-0B8]
+call      qword ptr [rax]
+lea       rcx,[rbp-0A0]
+call      qword ptr [7FFE6AC49038]
+mov       rax,[rbp-48]
+add       rsp,0A8
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r12
+pop       r13
+pop       r14
+pop       r15
+pop       rbp
+ret
+
+System.Array.Copy(System.Array, System.Array, Int32)
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,38
+mov       rsi,rcx
+mov       rbx,rdx
+mov       edi,r8d
+test      rsi,rsi
+jne       short 00007FFE18AD8822
+xor       ebp,ebp
+xor       r14d,r14d
+test      rbx,rbx
+jne       near ptr 00007FFE18AD88C9
+xor       ebx,ebx
+xor       r15d,r15d
+jmp       near ptr 00007FFE18AD88E9
+test      rbx,rbx
+jne       short 00007FFE18AD885B
+mov       rcx,7FFE191077D4
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,7FFE191077DC
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,[rsi]
+mov       ecx,[rcx+4]
+add       ecx,0FFFFFFE8
+shr       ecx,3
+jne       short 00007FFE18AD88BF
+xor       r14d,r14d
+mov       rbp,rsi
+jmp       short 00007FFE18AD880F
+mov       r15,[rsi]
+cmp       r15,[rbx]
+je        short 00007FFE18AD8874
+mov       rcx,7FFE191077D0
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AD8836
+cmp       dword ptr [r15+4],18
+je        short 00007FFE18AD888C
+mov       rcx,7FFE191077CC
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AD8836
+cmp       edi,[rsi+8]
+jbe       short 00007FFE18AD88A2
+mov       rcx,7FFE191077C8
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AD8836
+cmp       edi,[rbx+8]
+jbe       near ptr 00007FFE18AD892C
+mov       rcx,7FFE191077C4
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       near ptr 00007FFE18AD8836
+movsxd    rcx,ecx
+mov       r14d,[rsi+rcx*4+10]
+jmp       short 00007FFE18AD8856
+mov       rcx,7FFE191077E0
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,[rbx]
+mov       ecx,[rcx+4]
+add       ecx,0FFFFFFE8
+shr       ecx,3
+jne       short 00007FFE18AD8922
+xor       r15d,r15d
+mov       rcx,7FFE191077E4
+call      CORINFO_HELP_COUNTPROFILE32
+mov       [rsp+20],edi
+xor       ecx,ecx
+mov       [rsp+28],ecx
+mov       rcx,rbp
+mov       edx,r14d
+mov       r8,rbx
+mov       r9d,r15d
+call      qword ptr [7FFE19076E50]
+nop
+add       rsp,38
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+ret
+movsxd    rcx,ecx
+mov       r15d,[rbx+rcx*4+10]
+jmp       short 00007FFE18AD88E9
+mov       edi,edi
+movzx     ebp,word ptr [r15]
+imul      rdi,rbp
+add       rsi,10
+add       rbx,10
+test      dword ptr [r15],1000000
+je        short 00007FFE18AD8998
+mov       rcx,7FFE191077C0
+call      CORINFO_HELP_COUNTPROFILE32
+cmp       rdi,4000
+ja        short 00007FFE18AD897D
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+call      00007FFE786306F0
+cmp       dword ptr [7FFE78973B10],0
+je        short 00007FFE18AD8914
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFE18AD8914
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+add       rsp,38
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+jmp       qword ptr [7FFE18FDEF40]
+mov       rcx,7FFE191077D8
+call      CORINFO_HELP_COUNTPROFILE32
+cmp       rdi,19
+jne       short 00007FFE18AD89C4
+vmovdqu   xmm0,xmmword ptr [rsi]
+vmovdqu   xmm1,xmmword ptr [rsi+9]
+vmovdqu   xmmword ptr [rbx],xmm0
+vmovdqu   xmmword ptr [rbx+9],xmm1
+jmp       near ptr 00007FFE18AD8914
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+call      qword ptr [7FFE18A35818]
+jmp       near ptr 00007FFE18AD8914
+
+Microsoft.Extensions.ObjectPool.StringBuilderPooledObjectPolicy.Return(System.Text.StringBuilder)
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,20
+mov       rbx,rdx
+mov       rsi,[rbx+8]
+mov       eax,[rsi+8]
+mov       r8d,[rbx+1C]
+add       eax,r8d
+cmp       eax,[rcx+0C]
+jg        near ptr 00007FFE19153A6D
+cmp       dword ptr [rbx+20],0
+jl        near ptr 00007FFE19153A77
+cmp       qword ptr [rbx+10],0
+je        near ptr 00007FFE19153A5A
+mov       eax,r8d
+add       eax,[rbx+18]
+mov       edi,eax
+neg       edi
+test      edi,edi
+jg        near ptr 00007FFE19153A2B
+mov       rdi,rbx
+test      r8d,r8d
+jle       short 00007FFE1915397A
+mov       rdi,[rdi+10]
+cmp       dword ptr [rdi+1C],0
+jg        short 00007FFE19153970
+cmp       rdi,rbx
+je        near ptr 00007FFE19153A21
+add       r8d,[rsi+8]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       ecx,66666667
+mov       eax,ecx
+imul      edx
+mov       ecx,edx
+shr       ecx,1F
+sar       edx,1
+add       ecx,edx
+mov       edx,[rsi+8]
+cmp       ecx,edx
+cmovl     ecx,edx
+cmp       r8d,ecx
+cmovg     r8d,ecx
+mov       ecx,r8d
+sub       ecx,[rdi+1C]
+mov       rdx,[rdi+8]
+cmp       [rdx+8],ecx
+jge       short 00007FFE191539DB
+cmp       ecx,400
+jge       short 00007FFE191539E6
+movsxd    rdx,ecx
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       rsi,rax
+jmp       short 00007FFE191539F1
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE19153A0E
+xor       edx,edx
+call      qword ptr [7FFE18FDF1F8]
+mov       rsi,rax
+mov       rcx,[rdi+8]
+mov       r8d,[rdi+18]
+mov       rdx,rsi
+call      qword ptr [7FFE18BA5050]
+lea       rcx,[rbx+8]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rdi+10]
+lea       rcx,[rbx+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rdi+1C]
+mov       [rbx+1C],edx
+mov       edx,[rdi+1C]
+neg       edx
+mov       [rbx+18],edx
+jmp       short 00007FFE19153A60
+mov       edx,[rbx+18]
+mov       ecx,edx
+mov       r8d,edi
+add       rcx,r8
+mov       r8d,[rsi+8]
+cmp       rcx,r8
+ja        near ptr 00007FFE19153ABF
+mov       edx,edx
+lea       rcx,[rsi+rdx*2+10]
+mov       edx,edi
+xor       r8d,r8d
+call      qword ptr [7FFE18E6C120]
+add       [rbx+18],edi
+jmp       short 00007FFE19153A60
+xor       eax,eax
+mov       [rbx+18],rax
+mov       eax,1
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+xor       eax,eax
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,3AD
+mov       rdx,7FFE18974000
+call      qword ptr [7FFE18C57798]
+mov       rsi,rax
+call      qword ptr [7FFE190F5F20]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C5DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+mov       rcx,rbx
+mov       r8d,edi
+xor       edx,edx
+call      qword ptr [7FFE190F70D8]
+jmp       short 00007FFE19153A60
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Core.BenchmarkTests.FastStringBuilderSpanBenchmark.PerformActionSpan()
+push      rbp
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,48
+lea       rbp,[rsp+60]
+xor       eax,eax
+mov       [rbp-38],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqa   xmmword ptr [rbp-30],xmm4
+mov       [rbp-20],rax
+mov       [rbp+10],rcx
+mov       rcx,offset MT_System.Action<System.Text.StringBuilder>
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+cmp       qword ptr [rbp+10],0
+je        near ptr 00007FFE19122F31
+lea       rcx,[rbx+8]
+mov       rdx,[rbp+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset DotNetTips.Spargine.Core.BenchmarkTests.FastStringBuilderSpanBenchmark.<PerformActionSpan>b__4_0(System.Text.StringBuilder)
+mov       [rbx+18],rcx
+mov       rcx,1A89CC02250
+mov       rsi,[rcx]
+mov       rcx,[rsi+20]
+mov       [rbp-20],rcx
+cmp       qword ptr [rbp-20],0
+je        near ptr 00007FFE19122F3F
+lea       rcx,[rsi+20]
+mov       r8,[rbp-20]
+test      rcx,rcx
+je        near ptr 00007FFE19122F38
+xor       edx,edx
+call      00007FFE786557D0
+cmp       rax,[rbp-20]
+jne       near ptr 00007FFE19122F3F
+mov       rdx,[rbp-20]
+xor       r8d,r8d
+mov       [rbp-20],r8
+mov       [rbp-30],rdx
+mov       r8,offset DotNetTips.Spargine.Core.BenchmarkTests.FastStringBuilderSpanBenchmark.<PerformActionSpan>b__4_0(System.Text.StringBuilder)
+cmp       [rbx+18],r8
+jne       near ptr 00007FFE19122EF3
+mov       rbx,[rbx+8]
+xor       esi,esi
+jmp       short 00007FFE19122DEB
+inc       esi
+mov       r8,[rbx+1A8]
+cmp       [r8+8],esi
+jle       near ptr 00007FFE19122EA4
+cmp       esi,[r8+8]
+jae       near ptr 00007FFE19122EC0
+mov       r8,[r8+rsi*8+10]
+mov       rdx,[rbp-30]
+cmp       [rdx],dl
+test      r8,r8
+je        short 00007FFE19122E5C
+lea       rax,[r8+0C]
+mov       r8d,[r8+8]
+test      r8d,r8d
+je        short 00007FFE19122E5C
+mov       rcx,[rdx+8]
+mov       r10d,[rdx+18]
+lea       edi,[r10+r8]
+cmp       edi,[rcx+8]
+ja        near ptr 00007FFE19122EC6
+movsxd    r10,r10d
+lea       rcx,[rcx+r10*2+10]
+cmp       r8d,2
+jle       short 00007FFE19122E94
+mov       r8d,r8d
+add       r8,r8
+mov       rdx,rax
+call      qword ptr [7FFE18A05818]
+mov       rdx,[rbp-30]
+mov       [rdx+18],edi
+mov       rcx,[rbx+1A8]
+mov       ecx,[rcx+8]
+dec       ecx
+cmp       ecx,esi
+jle       near ptr 00007FFE19122DE9
+mov       ecx,[rdx+18]
+mov       eax,ecx
+mov       r8,[rdx+8]
+mov       r10d,[r8+8]
+cmp       r10d,eax
+jbe       short 00007FFE19122EDC
+mov       word ptr [r8+rax*2+10],20
+inc       ecx
+mov       [rdx+18],ecx
+jmp       near ptr 00007FFE19122DE9
+movzx     r10d,word ptr [rax]
+mov       [rcx],r10w
+cmp       r8d,2
+jne       short 00007FFE19122E55
+jmp       short 00007FFE19122EB6
+mov       rcx,[rbp-30]
+cmp       [rcx],ecx
+call      qword ptr [7FFE18BF2200]
+mov       [rbp-38],rax
+jmp       short 00007FFE19122EFC
+movzx     eax,word ptr [rax+2]
+mov       [rcx+2],ax
+jmp       short 00007FFE19122E55
+call      CORINFO_HELP_RNGCHKFAIL
+int       3
+mov       rdx,[rbp-30]
+mov       rcx,rdx
+mov       rdx,rax
+call      qword ptr [7FFE18B7F1E0]
+mov       rdx,[rbp-30]
+jmp       short 00007FFE19122E5C
+mov       rcx,rdx
+mov       edx,20
+call      qword ptr [7FFE18B7F3A8]
+mov       rdx,[rbp-30]
+jmp       near ptr 00007FFE19122DE9
+mov       rcx,[rbx+8]
+call      qword ptr [rbx+18]
+jmp       short 00007FFE19122EA4
+call      00007FFE19122F72
+nop
+mov       r8,[rbp-38]
+mov       [rbp-28],r8
+mov       rdx,[rbp+10]
+mov       rbx,[rdx+90]
+mov       rdx,[rbp-28]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rbx+8],rcx
+add       rsp,48
+pop       rbx
+pop       rsi
+pop       rdi
+pop       rbp
+ret
+call      qword ptr [7FFE190C5968]
+int       3
+call      qword ptr [7FFE190C5DD0]
+int       3
+mov       rcx,[rsi+18]
+lea       rdx,[rbp-20]
+cmp       [rcx],ecx
+call      qword ptr [7FFE190456F8]
+test      eax,eax
+je        short 00007FFE19122F5F
+add       rsi,2C
+lock dec  dword ptr [rsi]
+jmp       near ptr 00007FFE19122DBE
+mov       rax,[rsi+8]
+mov       rcx,[rax+8]
+call      qword ptr [rax+18]
+mov       rdx,rax
+jmp       near ptr 00007FFE19122DC2
+sub       rsp,28
+mov       rcx,[rbp-30]
+cmp       dword ptr [rcx+20],0
+jge       short 00007FFE19122FC8
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,3AD
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rsi,rax
+call      qword ptr [7FFE190C5F20]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+cmp       qword ptr [rcx+10],0
+jne       short 00007FFE19122FDA
+xor       eax,eax
+mov       [rcx+18],rax
+jmp       near ptr 00007FFE1912311B
+mov       eax,[rcx+1C]
+add       eax,[rcx+18]
+mov       ebx,eax
+neg       ebx
+test      ebx,ebx
+jle       short 00007FFE1912303C
+mov       rdx,[rcx+8]
+mov       r8d,[rcx+18]
+mov       eax,r8d
+mov       r10d,ebx
+add       rax,r10
+mov       r10d,[rdx+8]
+cmp       rax,r10
+ja        short 00007FFE19123024
+mov       r8d,r8d
+lea       r8,[rdx+r8*2+10]
+mov       edx,ebx
+mov       rcx,r8
+xor       r8d,r8d
+call      qword ptr [7FFE18E3C120]
+mov       rcx,[rbp-30]
+add       [rcx+18],ebx
+jmp       near ptr 00007FFE1912311B
+mov       rcx,[rbp-30]
+mov       r8d,ebx
+xor       edx,edx
+call      qword ptr [7FFE190C71E0]
+mov       rcx,[rbp-30]
+jmp       near ptr 00007FFE1912311B
+mov       rbx,rcx
+cmp       dword ptr [rcx+1C],0
+jle       short 00007FFE1912304F
+mov       rbx,[rbx+10]
+cmp       dword ptr [rbx+1C],0
+jg        short 00007FFE19123045
+cmp       rbx,rcx
+je        near ptr 00007FFE19123113
+mov       rdx,[rcx+8]
+mov       r8d,[rdx+8]
+add       r8d,[rcx+1C]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       r10d,66666667
+mov       eax,r10d
+imul      edx
+mov       eax,edx
+shr       eax,1F
+sar       edx,1
+add       edx,eax
+mov       rax,[rcx+8]
+mov       eax,[rax+8]
+cmp       edx,eax
+cmovl     edx,eax
+cmp       r8d,edx
+cmovg     r8d,edx
+sub       r8d,[rbx+1C]
+mov       rdx,[rbx+8]
+cmp       [rdx+8],r8d
+jge       short 00007FFE191230EF
+cmp       r8d,400
+jge       short 00007FFE191230BE
+movsxd    rdx,r8d
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       rsi,rax
+jmp       short 00007FFE191230CC
+mov       ecx,r8d
+xor       edx,edx
+call      qword ptr [7FFE18FAF1F8]
+mov       rsi,rax
+mov       rcx,[rbx+8]
+mov       r8d,[rbx+18]
+mov       rdx,rsi
+call      qword ptr [7FFE18B75050]
+mov       rcx,[rbp-30]
+lea       rcx,[rcx+8]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE191230F8
+lea       rcx,[rcx+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rbx+10]
+mov       rcx,[rbp-30]
+lea       rcx,[rcx+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rbx+1C]
+mov       rcx,[rbp-30]
+mov       [rcx+1C],edx
+mov       edx,[rbx+1C]
+neg       edx
+mov       [rcx+18],edx
+mov       rax,1A89CC02250
+mov       rbx,[rax]
+mov       rsi,[rbx+10]
+mov       rax,offset Microsoft.Extensions.ObjectPool.StringBuilderPooledObjectPolicy.Return(System.Text.StringBuilder)
+cmp       [rsi+18],rax
+jne       near ptr 00007FFE191232FA
+mov       rax,[rcx+8]
+mov       eax,[rax+8]
+add       eax,[rcx+1C]
+mov       rdx,[rsi+8]
+cmp       eax,[rdx+0C]
+jg        near ptr 00007FFE19123368
+cmp       dword ptr [rcx+20],0
+jge       short 00007FFE191231A5
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,3AD
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rsi,rax
+call      qword ptr [7FFE190C5F20]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+cmp       qword ptr [rcx+10],0
+jne       short 00007FFE191231B7
+xor       eax,eax
+mov       [rcx+18],rax
+jmp       near ptr 00007FFE1912330C
+mov       eax,[rcx+1C]
+add       eax,[rcx+18]
+mov       esi,eax
+neg       esi
+test      esi,esi
+jle       short 00007FFE19123219
+mov       rdx,[rcx+8]
+mov       r8d,[rcx+18]
+mov       eax,r8d
+mov       r10d,esi
+add       rax,r10
+mov       r10d,[rdx+8]
+cmp       rax,r10
+ja        short 00007FFE19123201
+mov       r8d,r8d
+lea       r8,[rdx+r8*2+10]
+mov       edx,esi
+mov       rcx,r8
+xor       r8d,r8d
+call      qword ptr [7FFE18E3C120]
+mov       rcx,[rbp-30]
+add       [rcx+18],esi
+jmp       near ptr 00007FFE1912330C
+mov       rcx,[rbp-30]
+mov       r8d,esi
+xor       edx,edx
+call      qword ptr [7FFE190C71E0]
+mov       rcx,[rbp-30]
+jmp       near ptr 00007FFE1912330C
+mov       rsi,rcx
+cmp       dword ptr [rcx+1C],0
+jle       short 00007FFE1912322C
+mov       rsi,[rsi+10]
+cmp       dword ptr [rsi+1C],0
+jg        short 00007FFE19123222
+cmp       rsi,rcx
+je        near ptr 00007FFE191232F0
+mov       rdx,[rcx+8]
+mov       r8d,[rdx+8]
+add       r8d,[rcx+1C]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       r10d,66666667
+mov       eax,r10d
+imul      edx
+mov       eax,edx
+shr       eax,1F
+sar       edx,1
+add       edx,eax
+mov       rax,[rcx+8]
+mov       eax,[rax+8]
+cmp       edx,eax
+cmovl     edx,eax
+cmp       r8d,edx
+cmovg     r8d,edx
+sub       r8d,[rsi+1C]
+mov       rdx,[rsi+8]
+cmp       [rdx+8],r8d
+jge       short 00007FFE191232CC
+cmp       r8d,400
+jge       short 00007FFE1912329B
+movsxd    rdx,r8d
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       rdi,rax
+jmp       short 00007FFE191232A9
+mov       ecx,r8d
+xor       edx,edx
+call      qword ptr [7FFE18FAF1F8]
+mov       rdi,rax
+mov       rcx,[rsi+8]
+mov       r8d,[rsi+18]
+mov       rdx,rdi
+call      qword ptr [7FFE18B75050]
+mov       rcx,[rbp-30]
+lea       rcx,[rcx+8]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE191232D5
+lea       rcx,[rcx+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rsi+10]
+mov       rcx,[rbp-30]
+lea       rcx,[rcx+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rsi+1C]
+mov       rcx,[rbp-30]
+mov       [rcx+1C],edx
+mov       edx,[rsi+1C]
+neg       edx
+mov       [rcx+18],edx
+jmp       short 00007FFE1912330C
+mov       rdx,rcx
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+mov       rcx,[rbp-30]
+je        short 00007FFE19123368
+cmp       qword ptr [rbx+20],0
+jne       short 00007FFE1912333B
+lea       rdx,[rbx+20]
+test      rdx,rdx
+jne       short 00007FFE19123323
+call      qword ptr [7FFE190C5DD0]
+int       3
+mov       rcx,rdx
+mov       rdx,[rbp-30]
+xor       r8d,r8d
+call      00007FFE786557D0
+test      rax,rax
+mov       rcx,[rbp-30]
+je        short 00007FFE19123368
+lea       rdx,[rbx+2C]
+mov       eax,1
+lock xadd [rdx],eax
+inc       eax
+cmp       eax,[rbx+28]
+jg        short 00007FFE19123361
+mov       rcx,[rbx+18]
+mov       rdx,[rbp-30]
+cmp       [rcx],ecx
+call      qword ptr [7FFE19045890]
+jmp       short 00007FFE19123368
+add       rbx,2C
+lock dec  dword ptr [rbx]
+add       rsp,28
+ret
+
+DotNetTips.Spargine.Core.BenchmarkTests.FastStringBuilderSpanBenchmark.<PerformActionSpan>b__4_0(System.Text.StringBuilder)
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+mov       rsi,rcx
+mov       rbx,rdx
+xor       edi,edi
+jmp       short 00007FFE19123A74
+inc       edi
+mov       r8,[rsi+1A8]
+cmp       [r8+8],edi
+jle       near ptr 00007FFE19123B15
+cmp       edi,[r8+8]
+jae       near ptr 00007FFE19123B46
+mov       r8,[r8+rdi*8+10]
+cmp       [rbx],bl
+test      r8,r8
+je        short 00007FFE19123AD4
+lea       rdx,[r8+0C]
+mov       r8d,[r8+8]
+test      r8d,r8d
+je        short 00007FFE19123AD4
+mov       rcx,[rbx+8]
+mov       eax,[rbx+18]
+lea       ebp,[rax+r8]
+cmp       ebp,[rcx+8]
+ja        short 00007FFE19123B28
+cdqe
+lea       rcx,[rcx+rax*2+10]
+cmp       r8d,2
+jle       short 00007FFE19123B07
+mov       r8d,r8d
+add       r8,r8
+call      qword ptr [7FFE18A05818]
+mov       [rbx+18],ebp
+mov       rcx,[rsi+1A8]
+mov       ecx,[rcx+8]
+dec       ecx
+cmp       ecx,edi
+jle       short 00007FFE19123A72
+mov       ecx,[rbx+18]
+mov       edx,ecx
+mov       rax,[rbx+8]
+mov       r8d,[rax+8]
+cmp       r8d,edx
+jbe       short 00007FFE19123B33
+mov       word ptr [rax+rdx*2+10],20
+inc       ecx
+mov       [rbx+18],ecx
+jmp       near ptr 00007FFE19123A72
+movzx     eax,word ptr [rdx]
+mov       [rcx],ax
+cmp       r8d,2
+jne       short 00007FFE19123AD1
+jmp       short 00007FFE19123B1E
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+movzx     edx,word ptr [rdx+2]
+mov       [rcx+2],dx
+jmp       short 00007FFE19123AD1
+mov       rcx,rbx
+call      qword ptr [7FFE18B7F1E0]
+jmp       short 00007FFE19123AD4
+mov       rcx,rbx
+mov       edx,20
+call      qword ptr [7FFE18B7F3A8]
+jmp       near ptr 00007FFE19123A72
+call      CORINFO_HELP_RNGCHKFAIL
+int       3
+
+System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
+mov       rax,rcx
+sub       rax,rdx
+cmp       rax,r8
+jb        near ptr 00007FFE191227EA
+mov       rax,rdx
+sub       rax,rcx
+cmp       rax,r8
+jb        near ptr 00007FFE191227EA
+lea       rax,[rdx+r8]
+lea       r10,[rcx+r8]
+cmp       r8,10
+jbe       near ptr 00007FFE19122792
+cmp       r8,40
+ja        short 00007FFE191226F7
+vmovups   xmm0,[rdx]
+vmovups   [rcx],xmm0
+cmp       r8,20
+ja        near ptr 00007FFE1912276F
+vmovups   xmm0,[rax-10]
+vmovups   [r10-10],xmm0
+vzeroupper
+ret
+cmp       r8,800
+ja        near ptr 00007FFE191227F6
+cmp       r8,100
+jb        short 00007FFE19122736
+mov       r9,rcx
+and       r9,3F
+neg       r9
+add       r9,40
+vmovdqu   ymm0,ymmword ptr [rdx]
+vmovdqu   ymmword ptr [rcx],ymm0
+vmovdqu   ymm0,ymmword ptr [rdx+20]
+vmovdqu   ymmword ptr [rcx+20],ymm0
+add       rdx,r9
+add       rcx,r9
+sub       r8,r9
+mov       r9,r8
+shr       r9,6
+vmovdqu   ymm0,ymmword ptr [rdx]
+vmovdqu   ymmword ptr [rcx],ymm0
+vmovdqu   ymm0,ymmword ptr [rdx+20]
+vmovdqu   ymmword ptr [rcx+20],ymm0
+add       rcx,40
+add       rdx,40
+dec       r9
+jne       short 00007FFE1912273D
+and       r8,3F
+cmp       r8,10
+ja        near ptr 00007FFE191226D6
+jmp       near ptr 00007FFE191226E8
+vmovups   xmm0,[rdx+10]
+vmovups   [rcx+10],xmm0
+cmp       r8,30
+jbe       near ptr 00007FFE191226E8
+vmovups   xmm0,[rdx+20]
+vmovups   [rcx+20],xmm0
+jmp       near ptr 00007FFE191226E8
+test      r8b,18
+je        short 00007FFE191227AB
+mov       r8,[rdx]
+mov       [rcx],r8
+mov       rdx,[rax-8]
+mov       [r10-8],rdx
+jmp       near ptr 00007FFE191226F3
+test      r8b,4
+je        short 00007FFE191227C3
+mov       r8d,[rdx]
+mov       [rcx],r8d
+mov       edx,[rax-4]
+mov       [r10-4],edx
+jmp       near ptr 00007FFE191226F3
+test      r8,r8
+je        near ptr 00007FFE191226F3
+movzx     edx,byte ptr [rdx]
+mov       [rcx],dl
+test      r8b,2
+je        near ptr 00007FFE191226F3
+movsx     rcx,word ptr [rax-2]
+mov       [r10-2],cx
+jmp       near ptr 00007FFE191226F3
+cmp       rcx,rdx
+jne       short 00007FFE191227F6
+cmp       [rdx],dl
+jmp       near ptr 00007FFE191226F3
+cmp       [rcx],cl
+cmp       [rdx],dl
+vzeroupper
+jmp       qword ptr [7FFE18A066E8]
+
+System.Text.StringBuilder.ToString()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       edx,[rbx+1C]
+add       edx,[rbx+18]
+je        short 00007FFE19122AD0
+movsxd    rdx,edx
+mov       rcx,offset MT_System.String
+call      00007FFE786B4D30
+mov       rsi,rax
+mov       r8d,[rbx+18]
+test      r8d,r8d
+jle       short 00007FFE19122ABD
+mov       rdx,[rbx+8]
+mov       ecx,[rbx+1C]
+lea       eax,[r8+rcx]
+cmp       eax,[rsi+8]
+ja        short 00007FFE19122AE1
+cmp       [rdx+8],r8d
+jb        short 00007FFE19122AE1
+movsxd    rcx,ecx
+lea       rcx,[rsi+rcx*2+0C]
+movsxd    r8,r8d
+add       r8,r8
+add       rdx,10
+call      qword ptr [7FFE18A05818]
+mov       rbx,[rbx+10]
+test      rbx,rbx
+jne       short 00007FFE19122A86
+mov       rax,rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       rax,1E931A60008
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       ecx,19655
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rbx,rax
+call      qword ptr [7FFE190C5DE8]
+mov       r8,rax
+mov       rdx,rbx
+mov       rcx,rsi
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,rsi
+call      CORINFO_HELP_THROW
+int       3
+
+System.Text.StringBuilder.AppendWithExpansion(Char ByRef, Int32)
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rdi,rdx
+mov       esi,r8d
+mov       eax,[rbx+1C]
+mov       ecx,[rbx+18]
+add       eax,ecx
+add       eax,esi
+cmp       eax,[rbx+20]
+jg        near ptr 00007FFE19134B69
+cmp       eax,esi
+jl        near ptr 00007FFE19134B69
+mov       rax,[rbx+8]
+mov       ebp,[rax+8]
+sub       ebp,ecx
+test      ebp,ebp
+jg        short 00007FFE19134A6C
+sub       esi,ebp
+mov       ecx,[rbx+1C]
+lea       edx,[rsi+rcx]
+mov       eax,[rbx+18]
+add       edx,eax
+cmp       edx,[rbx+20]
+jg        near ptr 00007FFE19134BC5
+cmp       edx,esi
+jl        near ptr 00007FFE19134BC5
+add       ecx,eax
+mov       edx,ecx
+mov       eax,1F40
+cmp       edx,1F40
+cmovg     edx,eax
+cmp       esi,edx
+mov       eax,edx
+cmovge    eax,esi
+add       ecx,eax
+cmp       ecx,eax
+jl        near ptr 00007FFE19134C0D
+cmp       eax,400
+jge       short 00007FFE19134AB7
+movsxd    rdx,eax
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       r14,rax
+jmp       short 00007FFE19134AC4
+mov       rax,[rbx+8]
+test      rax,rax
+je        near ptr 00007FFE19134BB1
+mov       edx,[rax+8]
+cmp       edx,ecx
+jb        near ptr 00007FFE19134BBE
+mov       r8d,ecx
+lea       rax,[rax+r8*2+10]
+sub       edx,ecx
+cmp       ebp,edx
+ja        near ptr 00007FFE19134C3B
+mov       r8d,ebp
+add       r8,r8
+mov       rcx,rax
+mov       rdx,rdi
+call      qword ptr [7FFE18A05818]
+mov       rcx,[rbx+8]
+mov       ecx,[rcx+8]
+mov       [rbx+18],ecx
+jmp       near ptr 00007FFE19134A0D
+mov       ecx,eax
+xor       edx,edx
+call      qword ptr [7FFE18FAF1F8]
+mov       r14,rax
+mov       rcx,offset MT_System.Text.StringBuilder
+call      CORINFO_HELP_NEWSFAST
+mov       r15,rax
+mov       ecx,[rbx+18]
+mov       [r15+18],ecx
+mov       ecx,[rbx+1C]
+mov       [r15+1C],ecx
+mov       rdx,[rbx+8]
+lea       rcx,[r15+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rbx+10]
+lea       rcx,[r15+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       ecx,[rbx+20]
+mov       [r15+20],ecx
+lea       rcx,[rbx+10]
+mov       rdx,r15
+call      CORINFO_HELP_ASSIGN_REF
+mov       ecx,[rbx+18]
+add       [rbx+1C],ecx
+xor       ecx,ecx
+mov       [rbx+18],ecx
+lea       rcx,[rbx+8]
+mov       rdx,r14
+call      CORINFO_HELP_ASSIGN_REF
+movsxd    r8,ebp
+lea       rdx,[rdi+r8*2]
+mov       r8,[rbx+8]
+test      r8,r8
+je        near ptr 00007FFE19134C31
+lea       rcx,[r8+10]
+mov       r8d,[r8+8]
+cmp       esi,r8d
+ja        near ptr 00007FFE19134C3B
+mov       r8d,esi
+add       r8,r8
+call      qword ptr [7FFE18A05818]
+mov       [rbx+18],esi
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,19685
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rsi,rax
+call      qword ptr [7FFE190C5ED8]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+test      ecx,ecx
+jne       short 00007FFE19134BBE
+xor       eax,eax
+xor       edx,edx
+jmp       near ptr 00007FFE19134A8E
+call      qword ptr [7FFE18B77198]
+int       3
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,1969B
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rsi,rax
+call      qword ptr [7FFE190C5F20]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+mov       rcx,offset MT_System.OutOfMemoryException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       rcx,rbx
+call      qword ptr [7FFE190C5F38]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+xor       ecx,ecx
+xor       r8d,r8d
+jmp       near ptr 00007FFE19134B44
+call      qword ptr [7FFE18E3D158]
+int       3
+
+System.Text.StringBuilder.AppendWithExpansion(Char)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       esi,edx
+mov       rcx,rbx
+mov       edx,1
+call      qword ptr [7FFE6AC637E0]
+mov       rax,[rbx+8]
+cmp       dword ptr [rax+8],0
+jbe       short 00007FFE6A1983A1
+mov       [rax+10],si
+inc       dword ptr [rbx+18]
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFE6AC48FD8]
+int       3
+
+System.Collections.Concurrent.ConcurrentQueue`1[[System.__Canon, System.Private.CoreLib]].TryDequeue(System.__Canon ByRef)
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,20
+mov       rsi,rcx
+mov       rbx,rdx
+mov       rdi,[rsi+18]
+mov       rcx,rdi
+mov       rdx,rbx
+cmp       [rcx],ecx
+call      qword ptr [7FFE6AC6EA60]
+test      eax,eax
+jne       short 00007FFE6A499F6E
+cmp       qword ptr [rdi+10],0
+je        short 00007FFE6A499F61
+mov       rcx,rsi
+mov       rdx,rbx
+lea       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+jmp       qword ptr [rax]
+xor       eax,eax
+mov       [rbx],rax
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+mov       eax,1
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.SpanHelpers.Fill[[System.Char, System.Private.CoreLib]](Char ByRef, UIntPtr, Char)
+cmp       rdx,10
+jae       short 00007FFE19137E3B
+xor       eax,eax
+cmp       rdx,8
+jae       short 00007FFE19137E81
+test      dl,4
+jne       near ptr 00007FFE19137EC5
+test      dl,2
+jne       short 00007FFE19137E2A
+test      dl,1
+je        short 00007FFE19137E26
+mov       [rcx+rax*2],r8w
+vzeroupper
+ret
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+add       rax,2
+jmp       short 00007FFE19137E1C
+vmovd     xmm0,r8d
+vpbroadcastw ymm0,xmm0
+lea       rax,[rdx+rdx]
+mov       r8,rax
+and       r8,0FFFFFFFFFFFFFFC0
+xor       r10d,r10d
+cmp       rdx,20
+jb        short 00007FFE19137E6F
+vmovups   [rcx+r10],ymm0
+vmovups   [rcx+r10+20],ymm0
+add       r10,40
+cmp       r10,r8
+jb        short 00007FFE19137E59
+test      al,20
+je        short 00007FFE19137E79
+vmovups   [rcx+r10],ymm0
+vmovups   [rcx+rax-20],ymm0
+jmp       short 00007FFE19137E26
+mov       r10,rdx
+and       r10,0FFFFFFFFFFFFFFF8
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+mov       [rcx+rax*2+4],r8w
+mov       [rcx+rax*2+6],r8w
+mov       [rcx+rax*2+8],r8w
+mov       [rcx+rax*2+0A],r8w
+mov       [rcx+rax*2+0C],r8w
+mov       [rcx+rax*2+0E],r8w
+add       rax,8
+cmp       rax,r10
+jb        short 00007FFE19137E88
+jmp       near ptr 00007FFE19137E0E
+mov       [rcx+rax*2],r8w
+mov       [rcx+rax*2+2],r8w
+mov       [rcx+rax*2+4],r8w
+mov       [rcx+rax*2+6],r8w
+add       rax,4
+jmp       near ptr 00007FFE19137E17
+
+System.GC.<AllocateUninitializedArray>g__AllocateNewArrayWorker|77_0[[System.Char, System.Private.CoreLib]](Int32, Boolean)
+push      rbp
+push      r15
+push      r14
+push      r13
+push      r12
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,0A8
+lea       rbp,[rsp+0E0]
+xor       eax,eax
+mov       [rbp-48],rax
+mov       r8d,ecx
+mov       ecx,10
+mov       r9d,50
+test      dl,dl
+cmovne    ecx,r9d
+mov       [rbp-3C],ecx
+xor       edx,edx
+mov       [rbp-48],rdx
+mov       rcx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       [rbp-0B0],rcx
+mov       edx,r8d
+mov       [rbp-0A4],edx
+mov       r8d,[rbp-3C]
+mov       [rbp-0A8],r8d
+lea       r9,[rbp-48]
+mov       [rbp-0B8],r9
+lea       rcx,[rbp-0A0]
+call      qword ptr [7FFE6AC49030]
+mov       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rcx,[rbp-0B0]
+mov       edx,[rbp-0A4]
+mov       r8d,[rbp-0A8]
+mov       r9,[rbp-0B8]
+call      qword ptr [rax]
+lea       rcx,[rbp-0A0]
+call      qword ptr [7FFE6AC49038]
+mov       rax,[rbp-48]
+add       rsp,0A8
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r12
+pop       r13
+pop       r14
+pop       r15
+pop       rbp
+ret
+
+System.Array.Copy(System.Array, System.Array, Int32)
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,38
+mov       rsi,rcx
+mov       rbx,rdx
+mov       edi,r8d
+test      rsi,rsi
+jne       short 00007FFE18AA87C2
+xor       ebp,ebp
+xor       r14d,r14d
+test      rbx,rbx
+jne       near ptr 00007FFE18AA8869
+xor       ebx,ebx
+xor       r15d,r15d
+jmp       near ptr 00007FFE18AA8889
+test      rbx,rbx
+jne       short 00007FFE18AA87FB
+mov       rcx,7FFE190D77D4
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,7FFE190D77DC
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,[rsi]
+mov       ecx,[rcx+4]
+add       ecx,0FFFFFFE8
+shr       ecx,3
+jne       short 00007FFE18AA885F
+xor       r14d,r14d
+mov       rbp,rsi
+jmp       short 00007FFE18AA87AF
+mov       r15,[rsi]
+cmp       r15,[rbx]
+je        short 00007FFE18AA8814
+mov       rcx,7FFE190D77D0
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AA87D6
+cmp       dword ptr [r15+4],18
+je        short 00007FFE18AA882C
+mov       rcx,7FFE190D77CC
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AA87D6
+cmp       edi,[rsi+8]
+jbe       short 00007FFE18AA8842
+mov       rcx,7FFE190D77C8
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       short 00007FFE18AA87D6
+cmp       edi,[rbx+8]
+jbe       near ptr 00007FFE18AA88CC
+mov       rcx,7FFE190D77C4
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       near ptr 00007FFE18AA87D6
+movsxd    rcx,ecx
+mov       r14d,[rsi+rcx*4+10]
+jmp       short 00007FFE18AA87F6
+mov       rcx,7FFE190D77E0
+call      CORINFO_HELP_COUNTPROFILE32
+mov       rcx,[rbx]
+mov       ecx,[rcx+4]
+add       ecx,0FFFFFFE8
+shr       ecx,3
+jne       short 00007FFE18AA88C2
+xor       r15d,r15d
+mov       rcx,7FFE190D77E4
+call      CORINFO_HELP_COUNTPROFILE32
+mov       [rsp+20],edi
+xor       ecx,ecx
+mov       [rsp+28],ecx
+mov       rcx,rbp
+mov       edx,r14d
+mov       r8,rbx
+mov       r9d,r15d
+call      qword ptr [7FFE19046E50]
+nop
+add       rsp,38
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+ret
+movsxd    rcx,ecx
+mov       r15d,[rbx+rcx*4+10]
+jmp       short 00007FFE18AA8889
+mov       edi,edi
+movzx     ebp,word ptr [r15]
+imul      rdi,rbp
+add       rsi,10
+add       rbx,10
+test      dword ptr [r15],1000000
+je        short 00007FFE18AA8938
+mov       rcx,7FFE190D77C0
+call      CORINFO_HELP_COUNTPROFILE32
+cmp       rdi,4000
+ja        short 00007FFE18AA891D
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+call      00007FFE786306F0
+cmp       dword ptr [7FFE78973B10],0
+je        short 00007FFE18AA88B4
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFE18AA88B4
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+add       rsp,38
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+jmp       qword ptr [7FFE18FAEF40]
+mov       rcx,7FFE190D77D8
+call      CORINFO_HELP_COUNTPROFILE32
+cmp       rdi,19
+jne       short 00007FFE18AA8964
+vmovdqu   xmm0,xmmword ptr [rsi]
+vmovdqu   xmm1,xmmword ptr [rsi+9]
+vmovdqu   xmmword ptr [rbx],xmm0
+vmovdqu   xmmword ptr [rbx+9],xmm1
+jmp       near ptr 00007FFE18AA88B4
+mov       rcx,rbx
+mov       rdx,rsi
+mov       r8,rdi
+call      qword ptr [7FFE18A05818]
+jmp       near ptr 00007FFE18AA88B4
+
+Microsoft.Extensions.ObjectPool.StringBuilderPooledObjectPolicy.Return(System.Text.StringBuilder)
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,20
+mov       rbx,rdx
+mov       rsi,[rbx+8]
+mov       eax,[rsi+8]
+mov       r8d,[rbx+1C]
+add       eax,r8d
+cmp       eax,[rcx+0C]
+jg        near ptr 00007FFE1912418D
+cmp       dword ptr [rbx+20],0
+jl        near ptr 00007FFE19124197
+cmp       qword ptr [rbx+10],0
+je        near ptr 00007FFE1912417A
+mov       eax,r8d
+add       eax,[rbx+18]
+mov       edi,eax
+neg       edi
+test      edi,edi
+jg        near ptr 00007FFE1912414B
+mov       rdi,rbx
+test      r8d,r8d
+jle       short 00007FFE1912409A
+mov       rdi,[rdi+10]
+cmp       dword ptr [rdi+1C],0
+jg        short 00007FFE19124090
+cmp       rdi,rbx
+je        near ptr 00007FFE19124141
+add       r8d,[rsi+8]
+lea       edx,[rax+rax*2]
+add       edx,edx
+mov       ecx,66666667
+mov       eax,ecx
+imul      edx
+mov       ecx,edx
+shr       ecx,1F
+sar       edx,1
+add       ecx,edx
+mov       edx,[rsi+8]
+cmp       ecx,edx
+cmovl     ecx,edx
+cmp       r8d,ecx
+cmovg     r8d,ecx
+mov       ecx,r8d
+sub       ecx,[rdi+1C]
+mov       rdx,[rdi+8]
+cmp       [rdx+8],ecx
+jge       short 00007FFE191240FB
+cmp       ecx,400
+jge       short 00007FFE19124106
+movsxd    rdx,ecx
+mov       rcx,offset MT_System.Char[]
+call      CORINFO_HELP_NEWARR_1_VC
+mov       rsi,rax
+jmp       short 00007FFE19124111
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFE1912412E
+xor       edx,edx
+call      qword ptr [7FFE18FAF1F8]
+mov       rsi,rax
+mov       rcx,[rdi+8]
+mov       r8d,[rdi+18]
+mov       rdx,rsi
+call      qword ptr [7FFE18B75050]
+lea       rcx,[rbx+8]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rdx,[rdi+10]
+lea       rcx,[rbx+10]
+call      CORINFO_HELP_ASSIGN_REF
+mov       edx,[rdi+1C]
+mov       [rbx+1C],edx
+mov       edx,[rdi+1C]
+neg       edx
+mov       [rbx+18],edx
+jmp       short 00007FFE19124180
+mov       edx,[rbx+18]
+mov       ecx,edx
+mov       r8d,edi
+add       rcx,r8
+mov       r8d,[rsi+8]
+cmp       rcx,r8
+ja        near ptr 00007FFE191241DF
+mov       edx,edx
+lea       rcx,[rsi+rdx*2+10]
+mov       edx,edi
+xor       r8d,r8d
+call      qword ptr [7FFE18E3C120]
+add       [rbx+18],edi
+jmp       short 00007FFE19124180
+xor       eax,eax
+mov       [rbx+18],rax
+mov       eax,1
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+xor       eax,eax
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+mov       rcx,offset MT_System.ArgumentOutOfRangeException
+call      CORINFO_HELP_NEWSFAST
+mov       rbx,rax
+mov       ecx,3AD
+mov       rdx,7FFE18944000
+call      qword ptr [7FFE18C27798]
+mov       rsi,rax
+call      qword ptr [7FFE190C5F20]
+mov       r8,rax
+mov       rdx,rsi
+mov       rcx,rbx
+call      qword ptr [7FFE18C2DAD0]
+mov       rcx,rbx
+call      CORINFO_HELP_THROW
+int       3
+mov       rcx,rbx
+mov       r8d,edi
+xor       edx,edx
+call      qword ptr [7FFE190C71E0]
+jmp       short 00007FFE19124180
+
+</code></pre></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

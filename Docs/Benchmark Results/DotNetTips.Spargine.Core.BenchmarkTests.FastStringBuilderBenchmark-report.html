@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Core.BenchmarkTests.FastStringBuilderBenchmark-20261212-125525</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                                           </th><th>Categories          </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median</th><th>Min</th><th>Q1 </th><th>Q3 </th><th>Max</th><th>Op/s  </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Gen0</th><th>Code Size</th><th>Exceptions</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;Format: SB.AppendFormat() for Comparison&#39;</td><td>Strings,**FOR COMPARISON**</td><td>137.80 ns</td><td>2.773 ns</td><td>6.144 ns</td><td>0.800 ns</td><td>134.60 ns</td><td>129.54 ns</td><td>132.18 ns</td><td>143.86 ns</td><td>147.65 ns</td><td>7,256,943.5</td><td>29.100 ns</td><td>59.00</td><td>No</td><td>0.0119</td><td>4,188 B</td><td>-</td><td>0.0002</td><td>0.0002</td><td>-</td>
+</tr><tr><td>&#39;FormatCurrentCulture: inline argument&#39;</td><td>Strings,Globalization</td><td>181.27 ns</td><td>0.511 ns</td><td>0.453 ns</td><td>0.121 ns</td><td>181.18 ns</td><td>180.67 ns</td><td>180.86 ns</td><td>181.63 ns</td><td>182.08 ns</td><td>5,516,676.5</td><td>6.939 ns</td><td>14.00</td><td>No</td><td>0.0026</td><td>6,225 B</td><td>-</td><td>-</td><td>-</td><td>80 B</td>
+</tr><tr><td>&#39;FormatInvariant: inline argument&#39;</td><td>Strings,Globalization</td><td>180.39 ns</td><td>0.596 ns</td><td>0.529 ns</td><td>0.141 ns</td><td>180.45 ns</td><td>179.65 ns</td><td>179.94 ns</td><td>180.92 ns</td><td>181.03 ns</td><td>5,543,511.3</td><td>6.929 ns</td><td>14.00</td><td>No</td><td>0.0026</td><td>5,936 B</td><td>-</td><td>-</td><td>-</td><td>80 B</td>
+</tr><tr><td>&#39;Remove: SB.Replace() with string.Empty for Comparison&#39;</td><td>Strings,**FOR COMPARISON**</td><td>566.69 ns</td><td>4.928 ns</td><td>4.609 ns</td><td>1.190 ns</td><td>565.59 ns</td><td>560.29 ns</td><td>563.37 ns</td><td>568.73 ns</td><td>574.86 ns</td><td>1,764,628.4</td><td>6.905 ns</td><td>15.00</td><td>No</td><td>0.1316</td><td>4,379 B</td><td>-</td><td>-</td><td>-</td><td>3968 B</td>
+</tr><tr><td>Format</td><td>Strings</td><td>90.25 ns</td><td>0.359 ns</td><td>0.336 ns</td><td>0.087 ns</td><td>90.23 ns</td><td>89.70 ns</td><td>90.10 ns</td><td>90.57 ns</td><td>90.74 ns</td><td>11,079,811.5</td><td>7.457 ns</td><td>15.00</td><td>No</td><td>0.0044</td><td>5,561 B</td><td>-</td><td>0.0002</td><td>0.0002</td><td>128 B</td>
+</tr><tr><td>FormatCurrentCulture</td><td>Strings,Globalization</td><td>85.79 ns</td><td>0.348 ns</td><td>0.325 ns</td><td>0.084 ns</td><td>85.74 ns</td><td>85.32 ns</td><td>85.52 ns</td><td>86.11 ns</td><td>86.22 ns</td><td>11,656,743.1</td><td>7.458 ns</td><td>15.00</td><td>No</td><td>0.0044</td><td>5,023 B</td><td>-</td><td>0.0002</td><td>0.0002</td><td>128 B</td>
+</tr><tr><td>FormatInvariant</td><td>Strings,Globalization</td><td>86.43 ns</td><td>0.829 ns</td><td>0.735 ns</td><td>0.196 ns</td><td>86.53 ns</td><td>85.16 ns</td><td>85.80 ns</td><td>86.97 ns</td><td>87.67 ns</td><td>11,569,651.5</td><td>6.902 ns</td><td>14.00</td><td>No</td><td>0.0044</td><td>5,555 B</td><td>-</td><td>0.0002</td><td>0.0002</td><td>128 B</td>
+</tr><tr><td>Remove</td><td>Strings</td><td>366.41 ns</td><td>4.642 ns</td><td>4.342 ns</td><td>1.121 ns</td><td>366.60 ns</td><td>359.26 ns</td><td>363.09 ns</td><td>369.43 ns</td><td>373.23 ns</td><td>2,729,190.4</td><td>6.939 ns</td><td>15.00</td><td>No</td><td>0.0448</td><td>5,350 B</td><td>-</td><td>0.0010</td><td>0.0010</td><td>1952 B</td>
+</tr></tbody></table>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Core.BenchmarkTests.KeyGeneratorBenchmark-20261212-144229</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=Strings  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                      </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min</th><th>Q1 </th><th>Median</th><th>Q3 </th><th>Max</th><th>Op/s  </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Gen0</th><th>Code Size</th><th>Exceptions</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;GenerateKey: With Prefix&#39;</td><td>85.03 ns</td><td>0.748 ns</td><td>0.700 ns</td><td>0.181 ns</td><td>84.01 ns</td><td>84.64 ns</td><td>84.96 ns</td><td>85.37 ns</td><td>86.40 ns</td><td>11,760,354.2</td><td>7.410 ns</td><td>15.00</td><td>No</td><td>0.0031</td><td>1,615 B</td><td>-</td><td>-</td><td>-</td><td>96 B</td>
+</tr><tr><td>&#39;GenerateSortableKey: With Prefix&#39;</td><td>123.01 ns</td><td>1.202 ns</td><td>1.125 ns</td><td>0.290 ns</td><td>121.26 ns</td><td>122.07 ns</td><td>123.42 ns</td><td>123.64 ns</td><td>124.79 ns</td><td>8,129,616.8</td><td>7.355 ns</td><td>15.00</td><td>No</td><td>0.0057</td><td>2,186 B</td><td>-</td><td>0.0002</td><td>0.0002</td><td>1156 B</td>
+</tr><tr><td>GenerateKey</td><td>86.32 ns</td><td>0.807 ns</td><td>0.755 ns</td><td>0.195 ns</td><td>85.43 ns</td><td>85.77 ns</td><td>86.09 ns</td><td>86.80 ns</td><td>88.07 ns</td><td>11,584,626.8</td><td>7.403 ns</td><td>15.00</td><td>No</td><td>0.0032</td><td>805 B</td><td>-</td><td>0.0001</td><td>0.0001</td><td>-</td>
+</tr><tr><td>GenerateSortableKey</td><td>107.19 ns</td><td>0.931 ns</td><td>0.871 ns</td><td>0.225 ns</td><td>105.97 ns</td><td>106.31 ns</td><td>107.31 ns</td><td>107.68 ns</td><td>108.88 ns</td><td>9,329,579.8</td><td>7.388 ns</td><td>15.00</td><td>No</td><td>0.0029</td><td>1,483 B</td><td>-</td><td>-</td><td>-</td><td>88 B</td>
+</tr></tbody></table>
+</body>
+</html>

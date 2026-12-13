@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerExtensionsBenchmark-20261212-153129</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=Threading  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                </th><th>Mean </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median</th><th>Min  </th><th>Q1   </th><th>Q3   </th><th>Max  </th><th>Op/s </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Gen0</th><th>Exceptions</th><th>Code Size</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>RegisterItemWithTracker</td><td>1,581.5 ns</td><td>76.03 ns</td><td>215.70 ns</td><td>22.37 ns</td><td>1,652.2 ns</td><td>949.8 ns</td><td>1,642.0 ns</td><td>1,661.1 ns</td><td>1,696.4 ns</td><td>632,314.9</td><td>35.317 ns</td><td>93.00</td><td>No</td><td>0.0048</td><td>-</td><td>6,525 B</td><td>528 B</td>
+</tr><tr><td>RegisterItemWithTrackerAsync</td><td>977.5 ns</td><td>18.80 ns</td><td>17.58 ns</td><td>4.54 ns</td><td>982.7 ns</td><td>950.8 ns</td><td>961.7 ns</td><td>994.0 ns</td><td>998.7 ns</td><td>1,022,978.9</td><td>5.230 ns</td><td>15.00</td><td>No</td><td>0.0057</td><td>-</td><td>8,753 B</td><td>608 B</td>
+</tr><tr><td>RegisterManyWithTracker</td><td>27,866.6 ns</td><td>1,339.35 ns</td><td>3,842.84 ns</td><td>394.27 ns</td><td>28,799.0 ns</td><td>11,616.7 ns</td><td>28,745.3 ns</td><td>28,849.1 ns</td><td>29,024.3 ns</td><td>35,885.3</td><td>-149.633 ns</td><td>95.00</td><td>No</td><td>0.1984</td><td>-</td><td>7,028 B</td><td>6104 B</td>
+</tr><tr><td>RegisterManyWithTrackerAsync</td><td>12,463.0 ns</td><td>247.47 ns</td><td>729.67 ns</td><td>72.97 ns</td><td>12,647.2 ns</td><td>9,951.6 ns</td><td>12,552.7 ns</td><td>12,778.6 ns</td><td>13,096.0 ns</td><td>80,237.7</td><td>13.517 ns</td><td>100.00</td><td>No</td><td>0.1984</td><td>-</td><td>NA</td><td>6264 B</td>
+</tr></tbody></table>
+</body>
+</html>

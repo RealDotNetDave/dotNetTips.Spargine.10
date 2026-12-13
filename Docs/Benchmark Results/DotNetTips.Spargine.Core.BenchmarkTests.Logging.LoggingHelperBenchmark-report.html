@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingHelperBenchmark-20261212-170025</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=LOGGING  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median</th><th>Min </th><th>Q1  </th><th>Q3  </th><th>Max </th><th>Op/s   </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Completed Work Items</th><th>Lock Contentions</th><th>Gen0</th><th>Code Size</th><th>Exceptions</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>LogApplicationInformation</td><td>6.155 ns</td><td>0.0425 ns</td><td>0.0397 ns</td><td>0.0103 ns</td><td>6.172 ns</td><td>6.081 ns</td><td>6.149 ns</td><td>6.180 ns</td><td>6.204 ns</td><td>162,465,498.0</td><td>7.495 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>4,271 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>LogComputerInformation</td><td>1.606 ns</td><td>0.0099 ns</td><td>0.0082 ns</td><td>0.0023 ns</td><td>1.609 ns</td><td>1.595 ns</td><td>1.598 ns</td><td>1.610 ns</td><td>1.621 ns</td><td>622,704,378.1</td><td>6.499 ns</td><td>13.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>2,018 B</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>RetrieveAllExceptionMessages</td><td>128.477 ns</td><td>2.6086 ns</td><td>7.6915 ns</td><td>0.7691 ns</td><td>125.309 ns</td><td>118.404 ns</td><td>121.076 ns</td><td>135.836 ns</td><td>144.090 ns</td><td>7,783,496.3</td><td>49.615 ns</td><td>100.00</td><td>No</td><td>-</td><td>-</td><td>0.0069</td><td>3,413 B</td><td>-</td><td>0.0002</td><td>0.0002</td><td>-</td>
+</tr><tr><td>RetrieveAllExceptions</td><td>65.884 ns</td><td>1.6941 ns</td><td>4.9951 ns</td><td>0.4995 ns</td><td>64.140 ns</td><td>58.056 ns</td><td>62.431 ns</td><td>71.646 ns</td><td>74.663 ns</td><td>15,178,261.8</td><td>49.750 ns</td><td>100.00</td><td>No</td><td>-</td><td>-</td><td>0.0205</td><td>698 B</td><td>-</td><td>-</td><td>-</td><td>360 B</td>
+</tr></tbody></table>
+</body>
+</html>

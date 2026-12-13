@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Core.BenchmarkTests.Serialization.SerializationBenchmark-20261212-154424</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                                                 </th><th>Categories                 </th><th>Mean  </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median</th><th>Min   </th><th>Q1    </th><th>Q3    </th><th>Max   </th><th>Op/s </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Gen0</th><th>Exceptions</th><th>Code Size</th><th>Completed Work Items</th><th>Lock Contentions</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;CreateDefaultOptions: Indented + DateOnly Converters&#39;</td><td>JSON,Serialization</td><td>352.4 ns</td><td>6.70 ns</td><td>6.88 ns</td><td>1.67 ns</td><td>352.6 ns</td><td>341.4 ns</td><td>349.3 ns</td><td>356.0 ns</td><td>365.9 ns</td><td>2,837,748.2</td><td>7.6654 ns</td><td>17.00</td><td>No</td><td>0.0157</td><td>-</td><td>4,083 B</td><td>-</td><td>0.0000</td><td>0.0014</td><td>0.0014</td><td>475 B</td>
+</tr><tr><td>&#39;Deserialize JSON: JsonSerializer + Generator - List&lt;Person&gt;&#39;</td><td>JSON,JsonSerializer,Serialization</td><td>637,627.4 ns</td><td>4,235.17 ns</td><td>3,961.58 ns</td><td>1,022.87 ns</td><td>637,153.7 ns</td><td>631,824.8 ns</td><td>634,976.8 ns</td><td>640,165.6 ns</td><td>644,812.3 ns</td><td>1,568.3</td><td>-503.9374 ns</td><td>15.00</td><td>No</td><td>3.9063</td><td>-</td><td>5,630 B</td><td>-</td><td>-</td><td>-</td><td>-</td><td>209816 B</td>
+</tr><tr><td>&#39;Deserialize JSON: JsonSerializer + Generator - Person&#39;</td><td>JSON,JsonSerializer,Serialization</td><td>6,030.3 ns</td><td>63.38 ns</td><td>59.28 ns</td><td>15.31 ns</td><td>6,009.2 ns</td><td>5,963.4 ns</td><td>5,982.5 ns</td><td>6,066.2 ns</td><td>6,131.0 ns</td><td>165,829.6</td><td>-0.1533 ns</td><td>15.00</td><td>No</td><td>0.0763</td><td>-</td><td>7,828 B</td><td>-</td><td>-</td><td>-</td><td>-</td><td>2496 B</td>
+</tr><tr><td>&#39;Deserialize: JSON-PersonRecord&#39;</td><td>JSON,Serialization</td><td>5,384.0 ns</td><td>15.13 ns</td><td>12.63 ns</td><td>3.50 ns</td><td>5,390.8 ns</td><td>5,359.2 ns</td><td>5,377.5 ns</td><td>5,394.5 ns</td><td>5,395.7 ns</td><td>185,736.0</td><td>4.7482 ns</td><td>13.00</td><td>No</td><td>0.0839</td><td>-</td><td>6,258 B</td><td>-</td><td>-</td><td>-</td><td>-</td><td>2592 B</td>
+</tr><tr><td>&#39;Deserialize: List&lt;Person&gt;&#39;</td><td>JSON,Serialization</td><td>646,985.3 ns</td><td>2,630.83 ns</td><td>2,460.88 ns</td><td>635.40 ns</td><td>647,168.5 ns</td><td>643,846.2 ns</td><td>644,871.5 ns</td><td>647,856.3 ns</td><td>651,498.3 ns</td><td>1,545.6</td><td>-310.1983 ns</td><td>15.00</td><td>No</td><td>5.8594</td><td>-</td><td>6,258 B</td><td>-</td><td>-</td><td>-</td><td>-</td><td>223288 B</td>
+</tr><tr><td>&#39;Deserialize: XML=Person&#39;</td><td>XML,Serialization</td><td>9,880.4 ns</td><td>57.00 ns</td><td>50.53 ns</td><td>13.51 ns</td><td>9,876.2 ns</td><td>9,781.8 ns</td><td>9,856.3 ns</td><td>9,892.0 ns</td><td>9,969.9 ns</td><td>101,210.1</td><td>0.2475 ns</td><td>14.00</td><td>No</td><td>0.4883</td><td>-</td><td>8,659 B</td><td>-</td><td>-</td><td>-</td><td>-</td><td>16256 B</td>
+</tr><tr><td>&#39;Deserialize: XML=PersonRecord&#39;</td><td>XML,Serialization</td><td>9,376.9 ns</td><td>63.43 ns</td><td>56.23 ns</td><td>15.03 ns</td><td>9,364.1 ns</td><td>9,281.7 ns</td><td>9,341.7 ns</td><td>9,393.9 ns</td><td>9,507.8 ns</td><td>106,645.0</td><td>-0.5145 ns</td><td>14.00</td><td>No</td><td>0.4883</td><td>-</td><td>8,700 B</td><td>-</td><td>-</td><td>-</td><td>-</td><td>16416 B</td>
+</tr><tr><td>&#39;LoadCollectionFromJson: JSON=People, SerializerContext&#39;</td><td>JSON,Serialization</td><td>778,932.8 ns</td><td>5,899.37 ns</td><td>5,229.64 ns</td><td>1,397.68 ns</td><td>779,946.7 ns</td><td>770,935.2 ns</td><td>774,917.0 ns</td><td>780,961.0 ns</td><td>788,861.3 ns</td><td>1,283.8</td><td>-691.8395 ns</td><td>14.00</td><td>No</td><td>7.8125</td><td>-</td><td>9,559 B</td><td>-</td><td>-</td><td>-</td><td>-</td><td>253488 B</td>
+</tr><tr><td>&#39;LoadCollectionFromJson: JSON=People&#39;</td><td>JSON,Serialization</td><td>773,137.2 ns</td><td>3,584.27 ns</td><td>3,177.36 ns</td><td>849.18 ns</td><td>773,294.9 ns</td><td>769,294.5 ns</td><td>770,344.8 ns</td><td>774,508.7 ns</td><td>779,627.1 ns</td><td>1,293.4</td><td>-417.5924 ns</td><td>14.00</td><td>No</td><td>7.8125</td><td>-</td><td>NA</td><td>-</td><td>-</td><td>-</td><td>-</td><td>269552 B</td>
+</tr><tr><td>&#39;Serialize JSON: JsonSerializer + Generator - List&lt;Person&gt;&#39;</td><td>JSON,JsonSerializer,Serialization</td><td>218,652.3 ns</td><td>5,428.05 ns</td><td>15,919.54 ns</td><td>1,599.97 ns</td><td>218,219.5 ns</td><td>184,879.8 ns</td><td>203,409.0 ns</td><td>231,586.6 ns</td><td>252,366.1 ns</td><td>4,573.5</td><td>-750.4868 ns</td><td>99.00</td><td>No</td><td>2.9297</td><td>-</td><td>11,361 B</td><td>-</td><td>-</td><td>2.9297</td><td>2.9297</td><td>151477 B</td>
+</tr><tr><td>&#39;Serialize JSON: JsonSerializer + Generator - Person&#39;</td><td>JSON,JsonSerializer,Serialization</td><td>1,065.8 ns</td><td>9.71 ns</td><td>9.08 ns</td><td>2.34 ns</td><td>1,064.3 ns</td><td>1,049.1 ns</td><td>1,061.5 ns</td><td>1,071.5 ns</td><td>1,079.1 ns</td><td>938,266.5</td><td>6.3275 ns</td><td>15.00</td><td>No</td><td>0.0534</td><td>-</td><td>11,692 B</td><td>-</td><td>-</td><td>0.0019</td><td>0.0019</td><td>-</td>
+</tr><tr><td>&#39;Serialize: JSON=Person&#39;</td><td>JSON,Serialization</td><td>1,333.7 ns</td><td>14.55 ns</td><td>13.61 ns</td><td>3.52 ns</td><td>1,331.0 ns</td><td>1,312.1 ns</td><td>1,323.1 ns</td><td>1,345.1 ns</td><td>1,352.8 ns</td><td>749,783.3</td><td>5.7424 ns</td><td>15.00</td><td>No</td><td>0.0668</td><td>-</td><td>13,593 B</td><td>-</td><td>-</td><td>0.0038</td><td>0.0038</td><td>1896 B</td>
+</tr><tr><td>&#39;Serialize: JSON=PersonRecord&#39;</td><td>JSON,Serialization</td><td>1,327.8 ns</td><td>13.79 ns</td><td>12.90 ns</td><td>3.33 ns</td><td>1,328.5 ns</td><td>1,305.1 ns</td><td>1,318.7 ns</td><td>1,338.8 ns</td><td>1,349.7 ns</td><td>753,113.0</td><td>5.8346 ns</td><td>15.00</td><td>No</td><td>0.0648</td><td>-</td><td>12,687 B</td><td>-</td><td>-</td><td>0.0038</td><td>0.0038</td><td>1872 B</td>
+</tr><tr><td>&#39;Serialize: List&lt;Person&gt;&#39;</td><td>JSON,Serialization</td><td>273,070.8 ns</td><td>5,321.12 ns</td><td>8,439.87 ns</td><td>1,469.19 ns</td><td>274,112.3 ns</td><td>255,285.4 ns</td><td>266,134.0 ns</td><td>278,367.9 ns</td><td>292,360.6 ns</td><td>3,662.1</td><td>-718.0962 ns</td><td>33.00</td><td>No</td><td>5.8594</td><td>-</td><td>12,911 B</td><td>-</td><td>-</td><td>5.8594</td><td>5.8594</td><td>156752 B</td>
+</tr><tr><td>&#39;Serialize: XML=Person&#39;</td><td>XML,Serialization</td><td>5,707.7 ns</td><td>112.51 ns</td><td>219.44 ns</td><td>32.01 ns</td><td>5,804.8 ns</td><td>5,383.9 ns</td><td>5,457.4 ns</td><td>5,890.3 ns</td><td>6,023.4 ns</td><td>175,200.6</td><td>7.4959 ns</td><td>47.00</td><td>No</td><td>0.2975</td><td>-</td><td>9,006 B</td><td>-</td><td>-</td><td>0.0153</td><td>0.0153</td><td>19728 B</td>
+</tr><tr><td>&#39;SerializeToFile: JSON=Person, TypeInfo&#39;</td><td>JSON,Serialization</td><td>320,272.3 ns</td><td>4,363.51 ns</td><td>4,081.63 ns</td><td>1,053.87 ns</td><td>320,020.8 ns</td><td>313,567.5 ns</td><td>317,119.5 ns</td><td>322,364.8 ns</td><td>327,370.5 ns</td><td>3,122.3</td><td>-519.4367 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>NA</td><td>-</td><td>-</td><td>-</td><td>-</td><td>4448 B</td>
+</tr><tr><td>&#39;SerializeToFile: XML=Person&#39;</td><td>XML,Serialization</td><td>325,268.1 ns</td><td>4,835.08 ns</td><td>4,522.73 ns</td><td>1,167.76 ns</td><td>324,678.6 ns</td><td>318,871.4 ns</td><td>322,495.1 ns</td><td>327,581.6 ns</td><td>334,261.5 ns</td><td>3,074.4</td><td>-576.3824 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>11,322 B</td><td>-</td><td>-</td><td>-</td><td>-</td><td>13184 B</td>
+</tr><tr><td>CreateDefaultOptions</td><td>JSON,Serialization</td><td>268.7 ns</td><td>5.31 ns</td><td>9.44 ns</td><td>1.49 ns</td><td>268.8 ns</td><td>250.1 ns</td><td>261.9 ns</td><td>276.4 ns</td><td>287.1 ns</td><td>3,721,838.6</td><td>19.2535 ns</td><td>40.00</td><td>No</td><td>0.0114</td><td>-</td><td>2,194 B</td><td>-</td><td>0.0000</td><td>0.0048</td><td>0.0048</td><td>233 B</td>
+</tr><tr><td>JsonEqual</td><td>JSON,Serialization</td><td>790.9 ns</td><td>3.22 ns</td><td>3.01 ns</td><td>0.78 ns</td><td>789.9 ns</td><td>787.6 ns</td><td>788.5 ns</td><td>794.1 ns</td><td>796.6 ns</td><td>1,264,393.4</td><td>7.1111 ns</td><td>15.00</td><td>No</td><td>0.0095</td><td>-</td><td>NA</td><td>-</td><td>-</td><td>-</td><td>-</td><td>288 B</td>
+</tr></tbody></table>
+</body>
+</html>

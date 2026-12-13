@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark-20261212-164748</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=LOGGING  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                    </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min</th><th>Q1 </th><th>Median</th><th>Q3 </th><th>Max</th><th>Op/s   </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Completed Work Items</th><th>Lock Contentions</th><th>Code Size</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;LogErrorMessage: Error Message&#39;</td><td>1.424 ns</td><td>0.0169 ns</td><td>0.0158 ns</td><td>0.0041 ns</td><td>1.396 ns</td><td>1.414 ns</td><td>1.427 ns</td><td>1.433 ns</td><td>1.462 ns</td><td>702,007,018.1</td><td>7.498 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>659 B</td><td>-</td>
+</tr><tr><td>ILogger.LogCritical</td><td>14.876 ns</td><td>0.0709 ns</td><td>0.0664 ns</td><td>0.0171 ns</td><td>14.801 ns</td><td>14.817 ns</td><td>14.878 ns</td><td>14.902 ns</td><td>15.011 ns</td><td>67,221,444.7</td><td>7.491 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>463 B</td><td>-</td>
+</tr><tr><td>ILogger.LogDebug</td><td>14.281 ns</td><td>0.0620 ns</td><td>0.0580 ns</td><td>0.0150 ns</td><td>14.198 ns</td><td>14.237 ns</td><td>14.272 ns</td><td>14.322 ns</td><td>14.394 ns</td><td>70,025,164.7</td><td>7.493 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>442 B</td><td>-</td>
+</tr><tr><td>ILogger.LogError</td><td>14.658 ns</td><td>0.0611 ns</td><td>0.0542 ns</td><td>0.0145 ns</td><td>14.566 ns</td><td>14.642 ns</td><td>14.648 ns</td><td>14.703 ns</td><td>14.738 ns</td><td>68,222,274.9</td><td>6.993 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>460 B</td><td>-</td>
+</tr><tr><td>ILogger.LogInformation</td><td>14.643 ns</td><td>0.0636 ns</td><td>0.0497 ns</td><td>0.0143 ns</td><td>14.578 ns</td><td>14.609 ns</td><td>14.622 ns</td><td>14.687 ns</td><td>14.739 ns</td><td>68,293,346.1</td><td>5.993 ns</td><td>12.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>463 B</td><td>-</td>
+</tr><tr><td>ILogger.LogTrace</td><td>15.036 ns</td><td>0.0445 ns</td><td>0.0372 ns</td><td>0.0103 ns</td><td>15.006 ns</td><td>15.013 ns</td><td>15.017 ns</td><td>15.051 ns</td><td>15.137 ns</td><td>66,507,862.1</td><td>6.495 ns</td><td>13.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>460 B</td><td>-</td>
+</tr><tr><td>ILogger.LogWarning</td><td>15.241 ns</td><td>0.0777 ns</td><td>0.0727 ns</td><td>0.0188 ns</td><td>15.138 ns</td><td>15.197 ns</td><td>15.232 ns</td><td>15.284 ns</td><td>15.400 ns</td><td>65,611,385.6</td><td>7.491 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>463 B</td><td>-</td>
+</tr><tr><td>LogCriticalMessage</td><td>1.640 ns</td><td>0.0180 ns</td><td>0.0159 ns</td><td>0.0043 ns</td><td>1.622 ns</td><td>1.627 ns</td><td>1.638 ns</td><td>1.648 ns</td><td>1.671 ns</td><td>609,753,641.0</td><td>6.998 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>746 B</td><td>-</td>
+</tr><tr><td>LogCriticalMessage</td><td>1.775 ns</td><td>0.0120 ns</td><td>0.0106 ns</td><td>0.0028 ns</td><td>1.762 ns</td><td>1.767 ns</td><td>1.773 ns</td><td>1.783 ns</td><td>1.796 ns</td><td>563,296,494.4</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>746 B</td><td>-</td>
+</tr><tr><td>LogDebugMessage</td><td>1.502 ns</td><td>0.0134 ns</td><td>0.0125 ns</td><td>0.0032 ns</td><td>1.488 ns</td><td>1.491 ns</td><td>1.499 ns</td><td>1.513 ns</td><td>1.522 ns</td><td>665,578,966.2</td><td>7.498 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>730 B</td><td>-</td>
+</tr><tr><td>LogDebugMessage</td><td>1.414 ns</td><td>0.0079 ns</td><td>0.0074 ns</td><td>0.0019 ns</td><td>1.406 ns</td><td>1.407 ns</td><td>1.415 ns</td><td>1.418 ns</td><td>1.432 ns</td><td>707,101,533.2</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>730 B</td><td>-</td>
+</tr><tr><td>LogErrorMessage</td><td>1.348 ns</td><td>0.0089 ns</td><td>0.0079 ns</td><td>0.0021 ns</td><td>1.336 ns</td><td>1.343 ns</td><td>1.348 ns</td><td>1.351 ns</td><td>1.366 ns</td><td>741,776,540.0</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>730 B</td><td>-</td>
+</tr><tr><td>LogExceptionMessage</td><td>1.623 ns</td><td>0.0107 ns</td><td>0.0100 ns</td><td>0.0026 ns</td><td>1.610 ns</td><td>1.615 ns</td><td>1.620 ns</td><td>1.632 ns</td><td>1.642 ns</td><td>616,105,317.0</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>746 B</td><td>-</td>
+</tr><tr><td>LogExceptionMessage</td><td>1.643 ns</td><td>0.0067 ns</td><td>0.0063 ns</td><td>0.0016 ns</td><td>1.635 ns</td><td>1.638 ns</td><td>1.644 ns</td><td>1.647 ns</td><td>1.658 ns</td><td>608,585,039.4</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>746 B</td><td>-</td>
+</tr><tr><td>LogInformationMessage</td><td>1.369 ns</td><td>0.0147 ns</td><td>0.0138 ns</td><td>0.0036 ns</td><td>1.352 ns</td><td>1.359 ns</td><td>1.366 ns</td><td>1.375 ns</td><td>1.395 ns</td><td>730,323,472.8</td><td>7.498 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>730 B</td><td>-</td>
+</tr><tr><td>LogInformationMessage</td><td>1.494 ns</td><td>0.0178 ns</td><td>0.0166 ns</td><td>0.0043 ns</td><td>1.464 ns</td><td>1.485 ns</td><td>1.494 ns</td><td>1.504 ns</td><td>1.522 ns</td><td>669,302,205.5</td><td>7.498 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>730 B</td><td>-</td>
+</tr><tr><td>LogStoredProcedureError</td><td>1.633 ns</td><td>0.0159 ns</td><td>0.0141 ns</td><td>0.0038 ns</td><td>1.616 ns</td><td>1.623 ns</td><td>1.631 ns</td><td>1.642 ns</td><td>1.665 ns</td><td>612,296,518.7</td><td>6.998 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>746 B</td><td>-</td>
+</tr><tr><td>LogStoredProcedureNoRecordsFound</td><td>1.367 ns</td><td>0.0124 ns</td><td>0.0116 ns</td><td>0.0030 ns</td><td>1.355 ns</td><td>1.359 ns</td><td>1.363 ns</td><td>1.374 ns</td><td>1.392 ns</td><td>731,315,121.8</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>730 B</td><td>-</td>
+</tr><tr><td>LogTraceMessage</td><td>1.357 ns</td><td>0.0073 ns</td><td>0.0069 ns</td><td>0.0018 ns</td><td>1.349 ns</td><td>1.351 ns</td><td>1.356 ns</td><td>1.364 ns</td><td>1.371 ns</td><td>736,651,440.8</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>715 B</td><td>-</td>
+</tr><tr><td>LogTraceMessage</td><td>1.502 ns</td><td>0.0147 ns</td><td>0.0130 ns</td><td>0.0035 ns</td><td>1.479 ns</td><td>1.491 ns</td><td>1.504 ns</td><td>1.513 ns</td><td>1.517 ns</td><td>665,869,578.0</td><td>6.998 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>715 B</td><td>-</td>
+</tr><tr><td>LogWarningMessage</td><td>1.362 ns</td><td>0.0081 ns</td><td>0.0075 ns</td><td>0.0019 ns</td><td>1.353 ns</td><td>1.356 ns</td><td>1.359 ns</td><td>1.368 ns</td><td>1.377 ns</td><td>734,368,299.6</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>730 B</td><td>-</td>
+</tr><tr><td>LogWarningMessage</td><td>1.349 ns</td><td>0.0081 ns</td><td>0.0076 ns</td><td>0.0020 ns</td><td>1.340 ns</td><td>1.342 ns</td><td>1.348 ns</td><td>1.355 ns</td><td>1.362 ns</td><td>741,282,673.1</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>730 B</td><td>-</td>
+</tr></tbody></table>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Core.BenchmarkTests.Threading.ThreadPoolHelperBenchmark-20261212-154051</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=Threading  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                   </th><th>Mean </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min  </th><th>Q1   </th><th>Median</th><th>Q3   </th><th>Max  </th><th>Op/s  </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Gen0</th><th>Gen1</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;RunAsync: Action&#39;</td><td>1,072.73 ns</td><td>6.645 ns</td><td>6.215 ns</td><td>1.605 ns</td><td>1,061.26 ns</td><td>1,069.04 ns</td><td>1,072.13 ns</td><td>1,077.17 ns</td><td>1,083.05 ns</td><td>932,201.5</td><td>6.698 ns</td><td>15.00</td><td>No</td><td>-</td><td>1,731 B</td><td>0.0229</td><td>-</td><td>678 B</td>
+</tr><tr><td>&#39;RunAsync: Bounded Parallelism&#39;</td><td>3,083.34 ns</td><td>9.247 ns</td><td>8.650 ns</td><td>2.233 ns</td><td>3,072.67 ns</td><td>3,077.14 ns</td><td>3,080.19 ns</td><td>3,089.84 ns</td><td>3,101.94 ns</td><td>324,323.9</td><td>6.383 ns</td><td>15.00</td><td>No</td><td>-</td><td>2,020 B</td><td>0.0687</td><td>-</td><td>2162 B</td>
+</tr><tr><td>&#39;RunAsync: Func&lt;Task&lt;TResult&gt;&gt;&#39;</td><td>1,093.80 ns</td><td>5.868 ns</td><td>5.489 ns</td><td>1.417 ns</td><td>1,085.95 ns</td><td>1,089.31 ns</td><td>1,093.21 ns</td><td>1,098.27 ns</td><td>1,103.81 ns</td><td>914,244.3</td><td>6.791 ns</td><td>15.00</td><td>No</td><td>-</td><td>1,884 B</td><td>0.0229</td><td>-</td><td>669 B</td>
+</tr><tr><td>&#39;RunAsync: Func&lt;TResult&gt;&#39;</td><td>1,027.85 ns</td><td>7.620 ns</td><td>6.755 ns</td><td>1.805 ns</td><td>1,011.08 ns</td><td>1,024.39 ns</td><td>1,028.52 ns</td><td>1,032.66 ns</td><td>1,037.40 ns</td><td>972,905.4</td><td>6.097 ns</td><td>14.00</td><td>No</td><td>-</td><td>1,881 B</td><td>0.0191</td><td>-</td><td>590 B</td>
+</tr><tr><td>&#39;RunAsync: Multiple Results&#39;</td><td>1,677.73 ns</td><td>5.814 ns</td><td>5.438 ns</td><td>1.404 ns</td><td>1,669.47 ns</td><td>1,673.59 ns</td><td>1,675.07 ns</td><td>1,682.91 ns</td><td>1,687.85 ns</td><td>596,043.9</td><td>6.798 ns</td><td>15.00</td><td>No</td><td>-</td><td>1,945 B</td><td>0.0381</td><td>-</td><td>1196 B</td>
+</tr><tr><td>GetStatistics</td><td>22.44 ns</td><td>0.065 ns</td><td>0.061 ns</td><td>0.016 ns</td><td>22.36 ns</td><td>22.38 ns</td><td>22.43 ns</td><td>22.47 ns</td><td>22.57 ns</td><td>44,572,550.8</td><td>7.492 ns</td><td>15.00</td><td>No</td><td>-</td><td>234 B</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>RunWhenAnyAsync</td><td>1,330.97 ns</td><td>5.868 ns</td><td>5.489 ns</td><td>1.417 ns</td><td>1,320.13 ns</td><td>1,326.74 ns</td><td>1,332.29 ns</td><td>1,334.48 ns</td><td>1,338.68 ns</td><td>751,333.7</td><td>6.791 ns</td><td>15.00</td><td>No</td><td>-</td><td>1,864 B</td><td>0.0305</td><td>-</td><td>878 B</td>
+</tr><tr><td>TryRunAsync</td><td>1,927.19 ns</td><td>9.563 ns</td><td>7.985 ns</td><td>2.215 ns</td><td>1,915.74 ns</td><td>1,923.05 ns</td><td>1,925.30 ns</td><td>1,932.25 ns</td><td>1,942.65 ns</td><td>518,891.5</td><td>5.393 ns</td><td>13.00</td><td>No</td><td>-</td><td>1,949 B</td><td>0.0916</td><td>0.0420</td><td>2760 B</td>
+</tr></tbody></table>
+</body>
+</html>

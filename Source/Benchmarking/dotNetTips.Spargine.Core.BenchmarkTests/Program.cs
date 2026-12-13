@@ -11,8 +11,8 @@
 // </copyright>
 // <summary>
 // Core benchmark runner with an optional TaskTracker threading selection.
-// Benchmark Runtime: 11:00
-// Benchmark count: 1,540 benchmarks.
+// Benchmark Runtime: 14:00
+// Benchmark count: 1,543 benchmarks.
 // </summary>
 // ***********************************************************************
 

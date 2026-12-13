@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Core.BenchmarkTests.AppBenchmark-20261212-123223</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+</code></pre>
+
+<table>
+<thead><tr><th>Method           </th><th>Mean    </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min     </th><th>Q1      </th><th>Median  </th><th>Q3      </th><th>Max     </th><th>Op/s     </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Gen0</th><th>Code Size</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>AppInfo</td><td>2.0710 ns</td><td>0.0112 ns</td><td>0.0105 ns</td><td>0.0027 ns</td><td>2.0564 ns</td><td>2.0618 ns</td><td>2.0722 ns</td><td>2.0764 ns</td><td>2.0961 ns</td><td>482,856,365.0</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>359 B</td><td>-</td>
+</tr><tr><td>CurrentCulture</td><td>2.5085 ns</td><td>0.0253 ns</td><td>0.0237 ns</td><td>0.0061 ns</td><td>2.4747 ns</td><td>2.4896 ns</td><td>2.5062 ns</td><td>2.5211 ns</td><td>2.5527 ns</td><td>398,651,970.0</td><td>7.497 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>348 B</td><td>-</td>
+</tr><tr><td>CurrentThreadId</td><td>2.8494 ns</td><td>0.0024 ns</td><td>0.0019 ns</td><td>0.0006 ns</td><td>2.8461 ns</td><td>2.8483 ns</td><td>2.8495 ns</td><td>2.8507 ns</td><td>2.8521 ns</td><td>350,953,519.2</td><td>6.000 ns</td><td>12.00</td><td>No</td><td>-</td><td>-</td><td>338 B</td><td>-</td>
+</tr><tr><td>CurrentUICulture</td><td>2.5930 ns</td><td>0.0099 ns</td><td>0.0088 ns</td><td>0.0024 ns</td><td>2.5757 ns</td><td>2.5878 ns</td><td>2.5959 ns</td><td>2.5989 ns</td><td>2.6040 ns</td><td>385,649,397.9</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>348 B</td><td>-</td>
+</tr><tr><td>ExecutingFolder</td><td>2.0129 ns</td><td>0.0081 ns</td><td>0.0068 ns</td><td>0.0019 ns</td><td>2.0048 ns</td><td>2.0084 ns</td><td>2.0117 ns</td><td>2.0150 ns</td><td>2.0296 ns</td><td>496,800,560.9</td><td>6.499 ns</td><td>13.00</td><td>No</td><td>-</td><td>-</td><td>182 B</td><td>-</td>
+</tr><tr><td>GetCultureNames</td><td>2.0310 ns</td><td>0.0105 ns</td><td>0.0098 ns</td><td>0.0025 ns</td><td>2.0190 ns</td><td>2.0238 ns</td><td>2.0285 ns</td><td>2.0355 ns</td><td>2.0505 ns</td><td>492,376,580.2</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>182 B</td><td>-</td>
+</tr><tr><td>GetEnvironmentVariables</td><td>2.0366 ns</td><td>0.0066 ns</td><td>0.0058 ns</td><td>0.0016 ns</td><td>2.0280 ns</td><td>2.0320 ns</td><td>2.0371 ns</td><td>2.0401 ns</td><td>2.0467 ns</td><td>491,024,539.9</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>182 B</td><td>-</td>
+</tr><tr><td>GetProcessorInformation</td><td>2.1568 ns</td><td>0.0130 ns</td><td>0.0115 ns</td><td>0.0031 ns</td><td>2.1452 ns</td><td>2.1477 ns</td><td>2.1536 ns</td><td>2.1627 ns</td><td>2.1810 ns</td><td>463,646,801.7</td><td>6.998 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>182 B</td><td>-</td>
+</tr><tr><td>InstalledUICulture</td><td>2.0143 ns</td><td>0.0112 ns</td><td>0.0100 ns</td><td>0.0027 ns</td><td>2.0019 ns</td><td>2.0072 ns</td><td>2.0122 ns</td><td>2.0195 ns</td><td>2.0359 ns</td><td>496,448,395.7</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>140 B</td><td>-</td>
+</tr><tr><td>IsRunning</td><td>2.0435 ns</td><td>0.0072 ns</td><td>0.0064 ns</td><td>0.0017 ns</td><td>2.0321 ns</td><td>2.0420 ns</td><td>2.0436 ns</td><td>2.0477 ns</td><td>2.0519 ns</td><td>489,354,652.2</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>182 B</td><td>-</td>
+</tr><tr><td>IsRunningFromAspNet</td><td>2.0095 ns</td><td>0.0066 ns</td><td>0.0052 ns</td><td>0.0015 ns</td><td>2.0032 ns</td><td>2.0047 ns</td><td>2.0098 ns</td><td>2.0128 ns</td><td>2.0178 ns</td><td>497,627,847.3</td><td>5.999 ns</td><td>12.00</td><td>No</td><td>-</td><td>-</td><td>182 B</td><td>-</td>
+</tr><tr><td>IsUserAdministrator</td><td>2.0301 ns</td><td>0.0069 ns</td><td>0.0065 ns</td><td>0.0017 ns</td><td>2.0219 ns</td><td>2.0251 ns</td><td>2.0290 ns</td><td>2.0344 ns</td><td>2.0428 ns</td><td>492,580,991.3</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>182 B</td><td>-</td>
+</tr><tr><td>MaxDegreeOfParallelism</td><td>2.0424 ns</td><td>0.0063 ns</td><td>0.0059 ns</td><td>0.0015 ns</td><td>2.0317 ns</td><td>2.0378 ns</td><td>2.0432 ns</td><td>2.0457 ns</td><td>2.0523 ns</td><td>489,628,058.5</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>182 B</td><td>-</td>
+</tr><tr><td>OSArchitecture</td><td>2.1018 ns</td><td>0.0085 ns</td><td>0.0075 ns</td><td>0.0020 ns</td><td>2.0878 ns</td><td>2.0971 ns</td><td>2.1019 ns</td><td>2.1063 ns</td><td>2.1179 ns</td><td>475,784,100.9</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>222 B</td><td>-</td>
+</tr><tr><td>OSDescription</td><td>3.6404 ns</td><td>0.0180 ns</td><td>0.0141 ns</td><td>0.0041 ns</td><td>3.6161 ns</td><td>3.6323 ns</td><td>3.6392 ns</td><td>3.6500 ns</td><td>3.6638 ns</td><td>274,697,998.1</td><td>5.998 ns</td><td>12.00</td><td>No</td><td>-</td><td>-</td><td>963 B</td><td>-</td>
+</tr><tr><td>ProcessArchitecture</td><td>0.9214 ns</td><td>0.0096 ns</td><td>0.0085 ns</td><td>0.0023 ns</td><td>0.9109 ns</td><td>0.9144 ns</td><td>0.9215 ns</td><td>0.9242 ns</td><td>0.9383 ns</td><td>1,085,263,853.3</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>39 B</td><td>-</td>
+</tr><tr><td>ProcessId</td><td>0.2532 ns</td><td>0.0036 ns</td><td>0.0032 ns</td><td>0.0008 ns</td><td>0.2479 ns</td><td>0.2509 ns</td><td>0.2528 ns</td><td>0.2557 ns</td><td>0.2589 ns</td><td>3,949,165,294.2</td><td>7.000 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>132 B</td><td>-</td>
+</tr><tr><td>ProcessName</td><td>24,779.0208 ns</td><td>219.2153 ns</td><td>205.0541 ns</td><td>52.9448 ns</td><td>24,534.1858 ns</td><td>24,579.2175 ns</td><td>24,760.3210 ns</td><td>24,962.6450 ns</td><td>25,102.8137 ns</td><td>40,356.7</td><td>-18.972 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>4,166 B</td><td>456 B</td>
+</tr><tr><td>ProcessPath</td><td>2.2758 ns</td><td>0.0158 ns</td><td>0.0148 ns</td><td>0.0038 ns</td><td>2.2540 ns</td><td>2.2662 ns</td><td>2.2763 ns</td><td>2.2831 ns</td><td>2.3017 ns</td><td>439,398,431.5</td><td>7.498 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>517 B</td><td>-</td>
+</tr><tr><td>ReferencedAssemblies</td><td>2.0135 ns</td><td>0.0065 ns</td><td>0.0061 ns</td><td>0.0016 ns</td><td>2.0022 ns</td><td>2.0084 ns</td><td>2.0144 ns</td><td>2.0163 ns</td><td>2.0250 ns</td><td>496,656,116.6</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>182 B</td><td>-</td>
+</tr><tr><td>StackTrace</td><td>21,210.0332 ns</td><td>138.3855 ns</td><td>129.4459 ns</td><td>33.4228 ns</td><td>21,004.8248 ns</td><td>21,110.2325 ns</td><td>21,228.3295 ns</td><td>21,303.3142 ns</td><td>21,486.0260 ns</td><td>47,147.5</td><td>-9.211 ns</td><td>15.00</td><td>No</td><td>-</td><td>0.6104</td><td>185 B</td><td>19179 B</td>
+</tr><tr><td>WorkingSet</td><td>197.3472 ns</td><td>2.8995 ns</td><td>2.7122 ns</td><td>0.7003 ns</td><td>191.7410 ns</td><td>196.2327 ns</td><td>197.7768 ns</td><td>199.3500 ns</td><td>201.6167 ns</td><td>5,067,210.3</td><td>7.150 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>341 B</td><td>-</td>
+</tr></tbody></table>
+</body>
+</html>

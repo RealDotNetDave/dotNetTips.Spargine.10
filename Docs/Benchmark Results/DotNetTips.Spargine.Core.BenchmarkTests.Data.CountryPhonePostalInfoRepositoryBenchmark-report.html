@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Core.BenchmarkTests.Data.CountryPhonePostalInfoRepositoryBenchmark-20261212-170520</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                 </th><th>Mean </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min  </th><th>Q1   </th><th>Median</th><th>Q3   </th><th>Max  </th><th>Op/s  </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Gen0</th><th>Code Size</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;ValidatePhoneNumber: US&#39;</td><td>1,301.53 ns</td><td>10.355 ns</td><td>9.686 ns</td><td>2.501 ns</td><td>1,283.15 ns</td><td>1,295.95 ns</td><td>1,298.74 ns</td><td>1,307.39 ns</td><td>1,318.22 ns</td><td>768,326.8</td><td>6.249 ns</td><td>15.00</td><td>No</td><td>-</td><td>0.0553</td><td>NA</td><td>1712 B</td>
+</tr><tr><td>&#39;ValidatePostalCode: US-Full&#39;</td><td>701.75 ns</td><td>4.353 ns</td><td>3.859 ns</td><td>1.031 ns</td><td>694.27 ns</td><td>700.36 ns</td><td>701.01 ns</td><td>702.85 ns</td><td>710.13 ns</td><td>1,424,999.2</td><td>6.484 ns</td><td>14.00</td><td>No</td><td>-</td><td>0.0010</td><td>6,803 B</td><td>56 B</td>
+</tr><tr><td>GetCountryPhonePostalInfo</td><td>18.65 ns</td><td>0.111 ns</td><td>0.098 ns</td><td>0.026 ns</td><td>18.53 ns</td><td>18.57 ns</td><td>18.64 ns</td><td>18.70 ns</td><td>18.88 ns</td><td>53,608,100.4</td><td>6.987 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>194 B</td><td>-</td>
+</tr></tbody></table>
+</body>
+</html>

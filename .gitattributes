@@ -795,3 +795,5 @@ Docs/Benchmark[[:space:]]Results/DotNetTips.Spargine.Extensions.BenchmarkTests.A
 /Source/Benchmarking/dotNetTips.Spargine.10.Benchmarking/Properties/Resources.resx filter=lfs diff=lfs merge=lfs -text
 /Source/Unit[[:space:]]Tests/dotNetTips.Spargine.Tester.Tests/Properties/Resources.resx filter=lfs diff=lfs merge=lfs -text
 /Docs/Benchmark[[:space:]]Results/DotNetTips.Spargine.Tester.BenchmarkTests.RandomDataBenchmark-asm.md filter=lfs diff=lfs merge=lfs -text
+/Docs/Benchmark[[:space:]]Results/DotNetTips.Spargine.Core.BenchmarkTests.Collections.Generic.Concurrent.DistinctBlockingCollectionMutatingCollectionBenchmark-disassembly-report.html filter=lfs diff=lfs merge=lfs -text
+/Docs/Benchmark[[:space:]]Results/DotNetTips.Spargine.Core.BenchmarkTests.FastStringBuilderBenchmark-asm.html filter=lfs diff=lfs merge=lfs -text
