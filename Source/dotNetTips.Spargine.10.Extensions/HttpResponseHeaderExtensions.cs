@@ -36,7 +36,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// The <see cref="HttpResponseHeader"/> extension converts enumeration values to their corresponding string names, which is useful for logging and debugging.
 /// The <see cref="HttpResponseHeaders"/> extensions add, read, and inspect headers such as X-Request-UUID, ETag, and Retry-After.
 /// </remarks>
-[Information(nameof(HttpResponseHeaderExtensions), author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "ADD URL")]
+[Information(nameof(HttpResponseHeaderExtensions), author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available, Documentation = "https://bit.ly/SpargineHttpResponseHeaderExtensions")]
 public static class HttpResponseHeaderExtensions
 {
 	private const string RequestId = "X-Request-UUID";

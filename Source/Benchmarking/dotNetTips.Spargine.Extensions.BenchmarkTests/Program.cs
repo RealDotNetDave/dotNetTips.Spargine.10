@@ -51,8 +51,13 @@ internal sealed class Program
 
 		// Group 1: A–D - 9:49 hours, 1,007 benchmarks
 		BenchmarkHelper.RunBenchmarks(config, true,
-		 typeof(ArrayExtensionsCollectionBenchmark),
-		 typeof(ArrayExtensionsSliceBenchmark),
+			typeof(ArrayExtensionsCollectionBenchmark),
+			typeof(ArrayExtensionsFastAverageBenchmark),
+			typeof(ArrayExtensionsFastCountBenchmark),
+			typeof(ArrayExtensionsFastIndexesOfBenchmark),
+			typeof(ArrayExtensionsFastMinMaxBenchmark),
+			typeof(ArrayExtensionsFastSumBenchmark),
+			typeof(ArrayExtensionsSliceBenchmark),
 			typeof(ArrayExtensionsMutatingCollectionBenchmark),
 			typeof(AssemblyExtensionsBenchmark),
 			typeof(CharacterExtensionsBenchmark),
