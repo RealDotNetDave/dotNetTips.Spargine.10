@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-14-2026
+// Last Modified On : 12-15-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -14,7 +14,7 @@
 // AddIf), removing elements (RemoveFirst, RemoveLast), searching (IndexOf, LastIndexOf), cloning (FastClone),
 // hashing (GenerateHashCode), iterating (FastProcessor, PerformAction), converting (ToDistinct, ToFrozenSet,
 // AsReadOnlySpan, FastSelectItems), checking presence (IsNotEmpty), inserting or updating (Upsert), and
-// numeric-array helpers (FastAverage, FastCount, FastCountDifferences, FastIndexesOf, FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
+// numeric-array helpers (FastAverage, FastCount, FastCountDifferences, FastDotProduct, FastIndexesOf, FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
 // </summary>
 // ***********************************************************************
 using System.Collections.Frozen;
@@ -46,6 +46,11 @@ namespace DotNetTips.Spargine.Extensions;
 public static class ArrayExtensions
 {
 
+	/// <summary>
+	/// Calculates the average of a nonempty Double array using four vector accumulators.
+	/// </summary>
+	/// <param name="array">The source array.</param>
+	/// <returns>The arithmetic mean.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static double FastAverageDouble(double[] array)
 	{
@@ -86,6 +91,11 @@ public static class ArrayExtensions
 		return sum / length;
 	}
 
+	/// <summary>
+	/// Recalculates an exceptional Double average using scaling and compensated summation.
+	/// </summary>
+	/// <param name="array">The source array.</param>
+	/// <returns>The arithmetic mean, or the appropriate NaN or infinity result.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static double FastAverageDoubleExceptional(double[] array)
 	{
@@ -156,6 +166,11 @@ public static class ArrayExtensions
 		return Math.Clamp(average, -1d, 1d) * maximumMagnitude;
 	}
 
+	/// <summary>
+	/// Calculates the average of a nonempty Int32 array using widened vector accumulators.
+	/// </summary>
+	/// <param name="array">The source array.</param>
+	/// <returns>The arithmetic mean as a Double.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static double FastAverageInt32(int[] array)
 	{
@@ -192,6 +207,12 @@ public static class ArrayExtensions
 		return (double)sum / length;
 	}
 
+	/// <summary>
+	/// Loads eight Int32 elements and combines the widened vector halves.
+	/// </summary>
+	/// <param name="first">A reference to the first element of the source array.</param>
+	/// <param name="index">The zero-based index at which processing begins.</param>
+	/// <returns>Four Int64 lanes containing pairwise sums.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static Vector256<long> FastAverageLoadInt32(ref int first, int index)
 	{
@@ -201,6 +222,12 @@ public static class ArrayExtensions
 		return lower + upper;
 	}
 
+	/// <summary>
+	/// Loads eight Single elements and combines the widened vector halves.
+	/// </summary>
+	/// <param name="first">A reference to the first element of the source array.</param>
+	/// <param name="index">The zero-based index at which processing begins.</param>
+	/// <returns>Four Double lanes containing pairwise sums.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static Vector256<double> FastAverageLoadSingle(ref float first, int index)
 	{
@@ -210,6 +237,11 @@ public static class ArrayExtensions
 		return lower + upper;
 	}
 
+	/// <summary>
+	/// Calculates the average of a nonempty Single array using Double vector accumulators.
+	/// </summary>
+	/// <param name="array">The source array.</param>
+	/// <returns>The arithmetic mean rounded to Single precision.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static float FastAverageSingle(float[] array)
 	{
@@ -246,6 +278,13 @@ public static class ArrayExtensions
 		return (float)(sum / length);
 	}
 
+	/// <summary>
+	/// Counts differing Byte elements using periodic vector counter reductions.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <returns>The number of differing element pairs.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static int FastCountDifferencesBytePeriodic<T>(T[] left, T[] right)
 		where T : unmanaged, INumber<T>
@@ -301,6 +340,13 @@ public static class ArrayExtensions
 		return index - int.CreateChecked(Vector256.Sum(total)) + FastCountDifferencesScalar(left, right, index);
 	}
 
+	/// <summary>
+	/// Counts differing Byte elements using vector equality masks and population counts.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <returns>The number of differing element pairs.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static int FastCountDifferencesBytePopCount<T>(T[] left, T[] right)
 		where T : unmanaged, INumber<T>
@@ -321,6 +367,13 @@ public static class ArrayExtensions
 		return count + FastCountDifferencesScalar(left, right, index);
 	}
 
+	/// <summary>
+	/// Counts differing Byte elements using vector masks and sums of absolute differences.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <returns>The number of differing element pairs.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static int FastCountDifferencesByteSad<T>(T[] left, T[] right)
 		where T : unmanaged, INumber<T>
@@ -364,6 +417,13 @@ public static class ArrayExtensions
 		return int.CreateChecked(Vector256.Sum(count0)) + FastCountDifferencesScalar(left, right, index);
 	}
 
+	/// <summary>
+	/// Counts differing Int32 elements using explicit AVX2 comparisons and vector accumulation.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <returns>The number of differing element pairs.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static int FastCountDifferencesInt32Explicit<T>(T[] left, T[] right)
 		where T : unmanaged, INumber<T>
@@ -405,6 +465,13 @@ public static class ArrayExtensions
 		return index - Vector256.Sum(count0) + FastCountDifferencesScalar(left, right, index);
 	}
 
+	/// <summary>
+	/// Counts differing Int32 elements using eight independent vector accumulators.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <returns>The number of differing element pairs.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static int FastCountDifferencesInt32Unrolled8<T>(T[] left, T[] right)
 		where T : unmanaged, INumber<T>
@@ -463,6 +530,13 @@ public static class ArrayExtensions
 		return Vector256.Sum(count0) + FastCountDifferencesScalar(left, right, index);
 	}
 
+	/// <summary>
+	/// Creates a floating-point inequality mask that treats two NaN values as equal.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first floating-point vector.</param>
+	/// <param name="right">The second floating-point vector.</param>
+	/// <returns>A vector with all bits set in differing lanes and zero in equal lanes.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static Vector256<T> FastCountDifferencesMask<T>(Vector256<T> left, Vector256<T> right)
 		where T : unmanaged, INumber<T>
@@ -485,6 +559,14 @@ public static class ArrayExtensions
 		return (differentDouble | (leftDoubleNaN ^ rightDoubleNaN)).As<double, T>();
 	}
 
+	/// <summary>
+	/// Counts differing floating-point elements using ordered comparisons and NaN masks.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <typeparam name="TCounter">The signed integer accumulator type with the same lane width as the input.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <returns>The number of differing element pairs.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static int FastCountDifferencesOrderedNaN<T, TCounter>(T[] left, T[] right)
 		where T : unmanaged, INumber<T>
@@ -528,6 +610,14 @@ public static class ArrayExtensions
 		return int.CreateChecked(Vector256.Sum(count0)) + FastCountDifferencesScalar(left, right, index);
 	}
 
+	/// <summary>
+	/// Counts differing element pairs from the specified index using numeric equality.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <param name="index">The zero-based index at which processing begins.</param>
+	/// <returns>The number of differing pairs in the remaining elements.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static int FastCountDifferencesScalar<T>(T[] left, T[] right, int index)
 		where T : unmanaged, INumber<T>
@@ -542,6 +632,14 @@ public static class ArrayExtensions
 		return count;
 	}
 
+	/// <summary>
+	/// Counts occurrences of a floating-point value using vector comparison masks and integer accumulators.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <typeparam name="TCounter">The signed integer accumulator type with the same lane width as the input.</typeparam>
+	/// <param name="array">The source array.</param>
+	/// <param name="value">The value to locate or count.</param>
+	/// <returns>The number of matching elements.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static int FastCountVector256<T, TCounter>(T[] array, T value)
 		where T : unmanaged, INumber<T>
@@ -592,6 +690,292 @@ public static class ArrayExtensions
 		return count;
 	}
 
+	/// <summary>
+	/// Calculates a Byte dot product using AVX2 and periodic Int32 accumulator reduction.
+	/// </summary>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <returns>The exact dot product as an Int64 value.</returns>
+	/// <remarks>Requires AVX2 support. Each block is limited to 32,768 elements, and accumulators are widened before horizontal reduction.</remarks>
+	private static long FastDotProductByte(byte[] left, byte[] right)
+	{
+		ref var a = ref MemoryMarshal.GetArrayDataReference(left);
+		ref var b = ref MemoryMarshal.GetArrayDataReference(right);
+		var index = 0;
+		long sum = 0;
+		// Each lane receives four byte products per vector pair (260,100 maximum).
+		// Limit each block to 1024 vectors, keeping each individual Int32 lane safe.
+		const int blockVectors = 1024;
+
+		while (index <= left.Length - 32)
+		{
+			var vectors = Math.Min(blockVectors, (left.Length - index) / 32);
+			var end = index + (vectors * 32);
+			var accumulator = Vector256<int>.Zero;
+
+			for (; index < end; index += 32)
+			{
+				accumulator += FastDotProductByteProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index));
+			}
+
+			// Widen before horizontal reduction: a full block can exceed Int32.MaxValue.
+			var (low, high) = Vector256.Widen(accumulator);
+			sum += Vector256.Sum(low + high);
+		}
+
+		return FastDotProductScalarInteger<byte>(left, right, index, sum);
+	}
+
+	/// <summary>
+	/// Multiplies 32 pairs of Byte elements and combines their products into eight Int32 lanes.
+	/// </summary>
+	/// <param name="left">A reference to the first element of the first vector-sized input block.</param>
+	/// <param name="right">A reference to the first element of the second vector-sized input block.</param>
+	/// <returns>Eight Int32 lanes, each containing the sum of four products.</returns>
+	/// <remarks>Requires AVX2 support and a complete vector-sized block in both inputs.</remarks>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static Vector256<int> FastDotProductByteProducts(ref byte left, ref byte right)
+	{
+		var a = Vector256.LoadUnsafe(ref left);
+		var b = Vector256.LoadUnsafe(ref right);
+		var lo = Avx2.MultiplyAddAdjacent(Avx2.ConvertToVector256Int16(a.GetLower()), Avx2.ConvertToVector256Int16(b.GetLower()));
+		var hi = Avx2.MultiplyAddAdjacent(Avx2.ConvertToVector256Int16(a.GetUpper()), Avx2.ConvertToVector256Int16(b.GetUpper()));
+		return lo + hi;
+	}
+
+	/// <summary>
+	/// Calculates a native-precision dot product using two independent FMA vector accumulators.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <returns>The dot product in the original floating-point precision.</returns>
+	/// <remarks>Requires FMA support and Single or Double operands. Floating-point accumulation is not guaranteed to match sequential arithmetic bit for bit.</remarks>
+	private static T FastDotProductFma2<T>(T[] left, T[] right)
+		where T : unmanaged, IFloatingPointIeee754<T>
+	{
+		ref var a = ref MemoryMarshal.GetArrayDataReference(left);
+		ref var b = ref MemoryMarshal.GetArrayDataReference(right);
+		var width = Vector256<T>.Count;
+		var index = 0;
+		var sum0 = Vector256<T>.Zero;
+		var sum1 = Vector256<T>.Zero;
+
+		for (; index <= left.Length - (width * 2); index += width * 2)
+		{
+			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+			sum1 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + width), ref Unsafe.Add(ref b, index + width), sum1);
+		}
+
+		for (; index <= left.Length - width; index += width)
+		{
+			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+		}
+
+		return FastDotProductScalarFloating(left, right, index, Vector256.Sum(sum0 + sum1));
+	}
+
+	/// <summary>
+	/// Calculates a native-precision dot product using four independent FMA vector accumulators.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <returns>The dot product in the original floating-point precision.</returns>
+	/// <remarks>Requires FMA support and Single or Double operands. Floating-point accumulation is not guaranteed to match sequential arithmetic bit for bit.</remarks>
+	private static T FastDotProductFma4<T>(T[] left, T[] right)
+		where T : unmanaged, IFloatingPointIeee754<T>
+	{
+		ref var a = ref MemoryMarshal.GetArrayDataReference(left);
+		ref var b = ref MemoryMarshal.GetArrayDataReference(right);
+		var width = Vector256<T>.Count;
+		var index = 0;
+		var sum0 = Vector256<T>.Zero;
+		var sum1 = Vector256<T>.Zero;
+		var sum2 = Vector256<T>.Zero;
+		var sum3 = Vector256<T>.Zero;
+
+		for (; index <= left.Length - (width * 4); index += width * 4)
+		{
+			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+			sum1 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + width), ref Unsafe.Add(ref b, index + width), sum1);
+			sum2 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 2)), ref Unsafe.Add(ref b, index + (width * 2)), sum2);
+			sum3 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 3)), ref Unsafe.Add(ref b, index + (width * 3)), sum3);
+		}
+
+		for (; index <= left.Length - width; index += width)
+		{
+			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+		}
+
+		return FastDotProductScalarFloating(left, right, index, Vector256.Sum(sum0 + sum1 + (sum2 + sum3)));
+	}
+
+	/// <summary>
+	/// Calculates a native-precision dot product using eight independent FMA vector accumulators.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <returns>The dot product in the original floating-point precision.</returns>
+	/// <remarks>Requires FMA support and Single or Double operands. Floating-point accumulation is not guaranteed to match sequential arithmetic bit for bit.</remarks>
+	private static T FastDotProductFma8<T>(T[] left, T[] right)
+		where T : unmanaged, IFloatingPointIeee754<T>
+	{
+		ref var a = ref MemoryMarshal.GetArrayDataReference(left);
+		ref var b = ref MemoryMarshal.GetArrayDataReference(right);
+		var width = Vector256<T>.Count;
+		var index = 0;
+		var sum0 = Vector256<T>.Zero;
+		var sum1 = Vector256<T>.Zero;
+		var sum2 = Vector256<T>.Zero;
+		var sum3 = Vector256<T>.Zero;
+		var sum4 = Vector256<T>.Zero;
+		var sum5 = Vector256<T>.Zero;
+		var sum6 = Vector256<T>.Zero;
+		var sum7 = Vector256<T>.Zero;
+
+		for (; index <= left.Length - (width * 8); index += width * 8)
+		{
+			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+			sum1 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + width), ref Unsafe.Add(ref b, index + width), sum1);
+			sum2 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 2)), ref Unsafe.Add(ref b, index + (width * 2)), sum2);
+			sum3 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 3)), ref Unsafe.Add(ref b, index + (width * 3)), sum3);
+			sum4 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 4)), ref Unsafe.Add(ref b, index + (width * 4)), sum4);
+			sum5 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 5)), ref Unsafe.Add(ref b, index + (width * 5)), sum5);
+			sum6 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 6)), ref Unsafe.Add(ref b, index + (width * 6)), sum6);
+			sum7 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 7)), ref Unsafe.Add(ref b, index + (width * 7)), sum7);
+		}
+
+		for (; index <= left.Length - width; index += width)
+		{
+			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+		}
+
+		return FastDotProductScalarFloating(left, right, index, Vector256.Sum(sum0 + sum1 + (sum2 + sum3) + (sum4 + sum5 + (sum6 + sum7))));
+	}
+
+	/// <summary>
+	/// Loads corresponding floating-point vectors and accumulates their products using fused multiply-add.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">A reference to the first element of the first vector-sized input block.</param>
+	/// <param name="right">A reference to the first element of the second vector-sized input block.</param>
+	/// <param name="accumulator">The current vector accumulator.</param>
+	/// <returns>The updated native-precision vector accumulator.</returns>
+	/// <remarks>Requires FMA support and Single or Double operands. Floating-point accumulation is not guaranteed to match sequential arithmetic bit for bit.</remarks>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static Vector256<T> FastDotProductFusedProducts<T>(ref T left, ref T right, Vector256<T> accumulator)
+		where T : unmanaged, IFloatingPointIeee754<T>
+	{
+		if (typeof(T) == typeof(float))
+		{
+			var result = Fma.MultiplyAdd(Vector256.LoadUnsafe(ref Unsafe.As<T, float>(ref left)), Vector256.LoadUnsafe(ref Unsafe.As<T, float>(ref right)), Unsafe.As<Vector256<T>, Vector256<float>>(ref accumulator));
+			return Unsafe.As<Vector256<float>, Vector256<T>>(ref result);
+		}
+
+		var doubleResult = Fma.MultiplyAdd(Vector256.LoadUnsafe(ref Unsafe.As<T, double>(ref left)), Vector256.LoadUnsafe(ref Unsafe.As<T, double>(ref right)), Unsafe.As<Vector256<T>, Vector256<double>>(ref accumulator));
+		return Unsafe.As<Vector256<double>, Vector256<T>>(ref doubleResult);
+	}
+
+	/// <summary>
+	/// Calculates an Int32 dot product using AVX2 widening multiplication and optional four-way unrolling.
+	/// </summary>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <param name="unroll">True to use four independent accumulators; otherwise, false.</param>
+	/// <returns>The dot product as an Int64 value, with wraparound on overflow.</returns>
+	/// <remarks>Requires AVX2 support. The input arrays must have equal lengths.</remarks>
+	private static long FastDotProductInt32(int[] left, int[] right, bool unroll)
+	{
+		ref var a = ref MemoryMarshal.GetArrayDataReference(left);
+		ref var b = ref MemoryMarshal.GetArrayDataReference(right);
+		var index = 0;
+		var sum0 = Vector256<long>.Zero;
+		var sum1 = Vector256<long>.Zero;
+		var sum2 = Vector256<long>.Zero;
+		var sum3 = Vector256<long>.Zero;
+
+		if (unroll)
+		{
+			for (; index <= left.Length - 32; index += 32)
+			{
+				sum0 += FastDotProductInt32Products(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index));
+				sum1 += FastDotProductInt32Products(ref Unsafe.Add(ref a, index + 8), ref Unsafe.Add(ref b, index + 8));
+				sum2 += FastDotProductInt32Products(ref Unsafe.Add(ref a, index + 16), ref Unsafe.Add(ref b, index + 16));
+				sum3 += FastDotProductInt32Products(ref Unsafe.Add(ref a, index + 24), ref Unsafe.Add(ref b, index + 24));
+			}
+		}
+
+		for (; index <= left.Length - 8; index += 8)
+		{
+			sum0 += FastDotProductInt32Products(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index));
+		}
+
+		return FastDotProductScalarInteger(left, right, index, Vector256.Sum(sum0 + sum1 + sum2 + sum3));
+	}
+
+	/// <summary>
+	/// Multiplies eight corresponding Int32 elements using widening multiplication of even and odd lanes.
+	/// </summary>
+	/// <param name="left">A reference to the first element of the first vector-sized input block.</param>
+	/// <param name="right">A reference to the first element of the second vector-sized input block.</param>
+	/// <returns>Four Int64 lanes containing pairwise product sums, with wraparound on overflow.</returns>
+	/// <remarks>Requires AVX2 support and a complete vector-sized block in both inputs.</remarks>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static Vector256<long> FastDotProductInt32Products(ref int left, ref int right)
+	{
+		var a = Vector256.LoadUnsafe(ref left);
+		var b = Vector256.LoadUnsafe(ref right);
+		var even = Avx2.Multiply(a, b);
+		var odd = Avx2.Multiply(((a.AsUInt64()) >>> 32).AsInt32(), ((b.AsUInt64()) >>> 32).AsInt32());
+		return even + odd;
+	}
+
+	/// <summary>
+	/// Accumulates the remaining floating-point products using native-precision scalar arithmetic.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <param name="index">The zero-based index at which processing begins.</param>
+	/// <param name="sum">The sum accumulated before processing the remaining elements.</param>
+	/// <returns>The updated floating-point dot product.</returns>
+	private static T FastDotProductScalarFloating<T>(T[] left, T[] right, int index, T sum)
+		where T : unmanaged, IFloatingPointIeee754<T>
+	{
+		for (; index < left.Length; index++)
+		{
+			sum += left[index] * right[index];
+		}
+
+		return sum;
+	}
+
+	/// <summary>
+	/// Accumulates remaining integer products after widening operands to Int64.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="left">The first input array.</param>
+	/// <param name="right">The second input array, with the same length as the first.</param>
+	/// <param name="index">The zero-based index at which processing begins.</param>
+	/// <param name="sum">The sum accumulated before processing the remaining elements.</param>
+	/// <returns>The updated Int64 dot product, with wraparound on overflow.</returns>
+	private static long FastDotProductScalarInteger<T>(T[] left, T[] right, int index, long sum)
+		where T : unmanaged, INumber<T>
+	{
+		for (; index < left.Length; index++)
+		{
+			sum = unchecked(sum + (long.CreateChecked(left[index]) * long.CreateChecked(right[index])));
+		}
+
+		return sum;
+	}
+
+	/// <summary>
+	/// Fills the destination with consecutive zero-based indexes.
+	/// </summary>
+	/// <param name="destination">The destination array for the indexes.</param>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static void FastIndexesOfSequential(int[] destination)
 	{
@@ -618,6 +1002,14 @@ public static class ArrayExtensions
 		}
 	}
 
+	/// <summary>
+	/// Finds matching element indexes using vector comparison masks and scalar remainder processing.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="array">The source array.</param>
+	/// <param name="value">The value to locate or count.</param>
+	/// <param name="destination">The destination array for the indexes.</param>
+	/// <returns>The number of indexes written to the destination.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static int FastIndexesOfVector256<T>(T[] array, T value, int[] destination)
 		where T : unmanaged, INumber<T>
@@ -666,6 +1058,13 @@ public static class ArrayExtensions
 		return written;
 	}
 
+	/// <summary>
+	/// Writes indexes represented by set bits in a comparison mask in ascending order.
+	/// </summary>
+	/// <param name="mask">The bit mask identifying matching elements.</param>
+	/// <param name="offset">The source index corresponding to the lowest bit of the mask.</param>
+	/// <param name="destination">The destination array for the indexes.</param>
+	/// <param name="written">The number of indexes already written; updated as indexes are appended.</param>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static void FastIndexesOfWriteMask(uint mask, int offset, int[] destination, ref int written)
 	{
@@ -676,6 +1075,12 @@ public static class ArrayExtensions
 		}
 	}
 
+	/// <summary>
+	/// Finds the minimum and maximum floating-point values using AVX comparisons.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="array">The source array.</param>
+	/// <returns>The minimum and maximum values.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static (T Minimum, T Maximum) FastMinMaxFloatingPoint<T>(T[] array)
 		where T : unmanaged, INumber<T>
@@ -732,6 +1137,13 @@ public static class ArrayExtensions
 			: result;
 	}
 
+	/// <summary>
+	/// Finds the minimum and maximum integer values using vector comparisons and loop unrolling.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="array">The source array.</param>
+	/// <param name="unroll">The number of independent vector accumulator groups to use.</param>
+	/// <returns>The minimum and maximum values.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static (T Minimum, T Maximum) FastMinMaxInteger<T>(T[] array, int unroll)
 		where T : unmanaged, INumber<T>
@@ -803,6 +1215,15 @@ public static class ArrayExtensions
 		return FastMinMaxReduce(array, index, min0, max0);
 	}
 
+	/// <summary>
+	/// Reduces the accumulated vector minimum and maximum values and processes any remaining scalar elements.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="array">The source array.</param>
+	/// <param name="index">The zero-based index of the first remaining unprocessed element.</param>
+	/// <param name="minimumVector">The vector containing the accumulated minimum values.</param>
+	/// <param name="maximumVector">The vector containing the accumulated maximum values.</param>
+	/// <returns>A tuple containing the minimum and maximum values in the array.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static (T Minimum, T Maximum) FastMinMaxReduce<T>(T[] array, int index,
 		Vector256<T> minimumVector, Vector256<T> maximumVector)
@@ -845,6 +1266,12 @@ public static class ArrayExtensions
 		return (minimum, maximum);
 	}
 
+	/// <summary>
+	/// Finds the minimum and maximum values of a nonempty array using scalar comparisons.
+	/// </summary>
+	/// <typeparam name="T">The numeric element type.</typeparam>
+	/// <param name="array">The source array.</param>
+	/// <returns>The minimum and maximum values.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static (T Minimum, T Maximum) FastMinMaxScalar<T>(T[] array)
 		where T : unmanaged, INumber<T>
@@ -1270,6 +1697,35 @@ public static class ArrayExtensions
 		}
 
 		/// <summary>
+		/// Calculates the dot product of two byte arrays using hardware acceleration when available.
+		/// </summary>
+		/// <param name="other">The second array, with the same length as the source array.</param>
+		/// <returns>The sum of corresponding element products, or zero for empty arrays.</returns>
+		/// <remarks>
+		/// <para>Products are accumulated using bounded Int32 vector blocks and reduced into Int64 values; all possible byte-array dot products fit in Int64.</para>
+		/// <para>Uses O(n) time and O(1) auxiliary space without modifying either array.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Either array is null.</exception>
+		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.New)]
+		public long FastDotProduct([DisallowNull] byte[] other)
+		{
+			array = array.ArgumentNotNull();
+			other = other.ArgumentNotNull();
+
+			if (array.Length != other.Length)
+			{
+				throw new ArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
+			}
+
+			return Avx2.IsSupported && array.Length >= 64
+				? FastDotProductByte(array, other)
+				: FastDotProductScalarInteger(array, other, 0, 0);
+		}
+
+		/// <summary>
 		/// Calculates the sum of all elements in a byte array using
 		/// hardware-accelerated SIMD instructions when available.
 		/// </summary>
@@ -1463,6 +1919,35 @@ public static class ArrayExtensions
 				? FastAverageInt32(array)
 				: Enumerable.Average(array);
 		}
+
+		/// <summary>
+		/// Calculates the dot product of two int arrays using hardware acceleration when available.
+		/// </summary>
+		/// <param name="other">The second array, with the same length as the source array.</param>
+		/// <returns>The sum of corresponding element products, or zero for empty arrays.</returns>
+		/// <remarks>
+		/// <para>Integer products are widened before multiplication. Int64 accumulation wraps on overflow.</para>
+		/// <para>Uses O(n) time and O(1) auxiliary space without modifying either array.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Either array is null.</exception>
+		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.New)]
+		public long FastDotProduct([DisallowNull] int[] other)
+		{
+			array = array.ArgumentNotNull();
+			other = other.ArgumentNotNull();
+
+			if (array.Length != other.Length)
+			{
+				throw new ArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
+			}
+
+			return Avx2.IsSupported && array.Length >= 64
+				? FastDotProductInt32(array, other, array.Length >= 128)
+				: FastDotProductScalarInteger(array, other, 0, 0);
+		}
 	}
 
 	/// <summary>
@@ -1501,6 +1986,36 @@ public static class ArrayExtensions
 			return Vector256.IsHardwareAccelerated && array.Length >= 64
 				? FastAverageSingle(array)
 				: Enumerable.Average(array);
+		}
+
+		/// <summary>
+		/// Calculates the dot product of two float arrays using hardware acceleration when available.
+		/// </summary>
+		/// <param name="other">The second array, with the same length as the source array.</param>
+		/// <returns>The sum of corresponding element products, or zero for empty arrays.</returns>
+		/// <remarks>
+		/// <para>Uses native-precision SIMD fused multiply-add when available. Rounding, cancellation, overflow, underflow, and special-value results can differ from sequential multiplication and summation. Results are not guaranteed to be correctly rounded or bitwise identical across hardware architectures or array lengths.</para>
+		/// <para>Uses O(n) time and O(1) auxiliary space without modifying either array.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Either array is null.</exception>
+		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.New)]
+		public float FastDotProduct([DisallowNull] float[] other)
+		{
+			array = array.ArgumentNotNull();
+			other = other.ArgumentNotNull();
+
+			if (array.Length != other.Length)
+			{
+				throw new ArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
+			}
+
+			return !Fma.IsSupported || array.Length < 64
+				? FastDotProductScalarFloating(array, other, 0, 0f)
+				: array.Length < 256 ? FastDotProductFma2(array, other)
+				: array.Length < 8192 ? FastDotProductFma4(array, other) : FastDotProductFma8(array, other);
 		}
 	}
 
@@ -1544,6 +2059,35 @@ public static class ArrayExtensions
 				: Enumerable.Average(array);
 
 			return double.IsFinite(average) ? average : FastAverageDoubleExceptional(array);
+		}
+
+		/// <summary>
+		/// Calculates the dot product of two double arrays using hardware acceleration when available.
+		/// </summary>
+		/// <param name="other">The second array, with the same length as the source array.</param>
+		/// <returns>The sum of corresponding element products, or zero for empty arrays.</returns>
+		/// <remarks>
+		/// <para>Uses native-precision SIMD fused multiply-add when available. Rounding, cancellation, overflow, underflow, and special-value results can differ from sequential multiplication and summation. Results are not guaranteed to be correctly rounded or bitwise identical across hardware architectures or array lengths.</para>
+		/// <para>Uses O(n) time and O(1) auxiliary space without modifying either array.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Either array is null.</exception>
+		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.New)]
+		public double FastDotProduct([DisallowNull] double[] other)
+		{
+			array = array.ArgumentNotNull();
+			other = other.ArgumentNotNull();
+
+			if (array.Length != other.Length)
+			{
+				throw new ArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
+			}
+
+			return !Fma.IsSupported || array.Length < 64
+				? FastDotProductScalarFloating(array, other, 0, 0d)
+				: array.Length < 256 ? FastDotProductFma2(array, other) : FastDotProductFma8(array, other);
 		}
 	}
 
@@ -1617,7 +2161,7 @@ public static class ArrayExtensions
 		/// int[] numbers = { 10, 20, 30, 40, 50 };
 		/// int index = numbers.IndexOf(30);
 		/// Console.WriteLine(index); // Output: 2
-		/// 
+		///
 		/// int notFound = numbers.IndexOf(99);
 		/// Console.WriteLine(notFound); // Output: -1
 		/// </code>
@@ -1995,11 +2539,11 @@ public static class ArrayExtensions
 		/// int[] numbers = { 1, 2, 3 };
 		/// bool hasItems = numbers.IsNotEmpty();
 		/// Console.WriteLine(hasItems); // Output: True
-		/// 
+		///
 		/// int[] emptyArray = Array.Empty&lt;int&gt;();
 		/// bool isEmpty = emptyArray.IsNotEmpty();
 		/// Console.WriteLine(isEmpty); // Output: False
-		/// 
+		///
 		/// int[] nullArray = null;
 		/// bool isNull = nullArray.IsNotEmpty();
 		/// Console.WriteLine(isNull); // Output: False
@@ -2079,10 +2623,10 @@ public static class ArrayExtensions
 		/// int[] numbers = { 1, 2, 3 };
 		/// bool hasThreeItems = numbers.IsNotEmpty(3);
 		/// Console.WriteLine(hasThreeItems); // Output: True
-		/// 
+		///
 		/// bool hasFiveItems = numbers.IsNotEmpty(5);
 		/// Console.WriteLine(hasFiveItems); // Output: False
-		/// 
+		///
 		/// int[] nullArray = null;
 		/// bool result = nullArray.IsNotEmpty(3);
 		/// Console.WriteLine(result); // Output: False

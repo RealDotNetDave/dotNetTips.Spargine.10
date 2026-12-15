@@ -4,7 +4,7 @@
 // Created          : 12-17-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-14-2026
+// Last Modified On : 12-15-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -14,6 +14,7 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 
 using DotNetTips.Spargine.Core;
@@ -2591,6 +2592,1196 @@ public class ArrayExtensionsTests
 		var doubles = new double[firstCount];
 		var otherDoubles = new double[secondCount];
 		Assert.ThrowsExactly<ArgumentNullException>(() => doubles.FastCountDifferences(otherDoubles));
+	}
+
+	[TestMethod]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(32767)]
+	[DataRow(32768)]
+	[DataRow(32769)]
+	[DataRow(33025)]
+	[DataRow(65535)]
+	[DataRow(65536)]
+	[DataRow(65537)]
+	[DataRow(98303)]
+	[DataRow(98304)]
+	[DataRow(98305)]
+	[DataRow(1000000)]
+	public void FastDotProduct_Byte_AccumulatorBoundaries_ReturnExactResult(int count)
+	{
+		var left = new byte[count];
+		var right = new byte[count];
+		Array.Fill(left, byte.MaxValue);
+		Array.Fill(right, byte.MaxValue);
+		var expected = count * 65025L;
+
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+
+		right[^1] = 1;
+		Assert.AreEqual(expected - 64770L, left.FastDotProduct(right));
+		Assert.AreEqual(expected - 64770L, right.FastDotProduct(left));
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Byte_AllPossibleOperandValues_ReturnExactResult()
+	{
+		var left = new byte[65536];
+		var right = new byte[left.Length];
+
+		for (var index = 0; index < left.Length; index++)
+		{
+			left[index] = (byte)(index / 256);
+			right[index] = (byte)(index % 256);
+		}
+
+		// Every ordered pair of Byte values occurs once: (0 + ... + 255)^2.
+		const long Expected = 32640L * 32640L;
+		Assert.AreEqual(Expected, left.FastDotProduct(right));
+		Assert.AreEqual(Expected, right.FastDotProduct(left));
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(1)]
+	[DataRow(3)]
+	[DataRow(4)]
+	[DataRow(5)]
+	[DataRow(7)]
+	[DataRow(8)]
+	[DataRow(9)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(95)]
+	[DataRow(96)]
+	[DataRow(97)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(287)]
+	[DataRow(288)]
+	[DataRow(289)]
+	[DataRow(1024)]
+	[DataRow(1025)]
+	[DataRow(4095)]
+	[DataRow(4096)]
+	[DataRow(4097)]
+	[DataRow(8191)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	[DataRow(8223)]
+	[DataRow(8224)]
+	[DataRow(8225)]
+	[DataRow(8255)]
+	[DataRow(8256)]
+	[DataRow(8257)]
+	public void FastDotProduct_Byte_DispatchBoundaries_ReturnCorrectResult(int count)
+	{
+		var left = new byte[count];
+		var right = new byte[count];
+		var expected = 0L;
+
+		for (var index = 0; index < count; index++)
+		{
+			left[index] = (byte)(((index * 17) + 3) % 256);
+			right[index] = (byte)(((index * 29) + 11) % 256);
+			expected += (long)left[index] * right[index];
+		}
+
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(expected, right.FastDotProduct(left));
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Byte_EmptyArrays_ReturnZero()
+	{
+		byte[] left = [];
+		byte[] right = [];
+
+		Assert.AreEqual(0L, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(17)]
+	[DataRow(64)]
+	[DataRow(129)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	[DataRow(32769)]
+	public void FastDotProduct_Byte_ManagedAllocation_AllocatesNothing(int count)
+	{
+		const int Iterations = 32;
+		var left = new byte[count];
+		var right = new byte[count];
+		Array.Fill(left, (byte)2);
+		Array.Fill(right, (byte)3);
+		var expected = count * 6L;
+		var total = 0L;
+
+		for (var iteration = 0; iteration < 128; iteration++)
+		{
+			total += left.FastDotProduct(right);
+		}
+
+		Assert.AreEqual(expected * 128, total);
+		total = 0L;
+		var before = GC.GetAllocatedBytesForCurrentThread();
+
+		for (var iteration = 0; iteration < Iterations; iteration++)
+		{
+			total += left.FastDotProduct(right);
+		}
+
+		var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+		Assert.AreEqual(expected * Iterations, total);
+		Assert.AreEqual(0L, allocated);
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Byte_NullArrays_ThrowArgumentNullException()
+	{
+		byte[] missing = null;
+		byte[] valid = [3];
+
+		Assert.ThrowsExactly<ArgumentNullException>(() => missing.FastDotProduct(valid));
+		Assert.ThrowsExactly<ArgumentNullException>(() => valid.FastDotProduct(missing));
+		Assert.ThrowsExactly<ArgumentNullException>(() => missing.FastDotProduct(missing));
+	}
+
+	[TestMethod]
+	[DataRow(17)]
+	[DataRow(65)]
+	[DataRow(129)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Byte_RepeatedAndAliasedInputs_PreserveArrays(int count)
+	{
+		var left = new byte[count];
+		var right = new byte[count];
+		var expected = 0L;
+		var selfExpected = 0L;
+
+		for (var index = 0; index < count; index++)
+		{
+			left[index] = (byte)(index % 17);
+			right[index] = (byte)(index % 19);
+			expected += (long)left[index] * right[index];
+			selfExpected += (long)left[index] * left[index];
+		}
+
+		var originalLeft = left.ToArray();
+		var originalRight = right.ToArray();
+
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(selfExpected, left.FastDotProduct(left));
+		CollectionAssert.AreEqual(originalLeft, left);
+		CollectionAssert.AreEqual(originalRight, right);
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Byte_SingleElement_ReturnsProduct()
+	{
+		byte[] left = [3];
+		byte[] right = [4];
+
+		Assert.AreEqual(12L, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(0, 1)]
+	[DataRow(1, 0)]
+	[DataRow(1, 2)]
+	[DataRow(2, 1)]
+	[DataRow(64, 65)]
+	[DataRow(8193, 8192)]
+	public void FastDotProduct_Byte_UnequalLengths_ThrowArgumentException(int firstCount, int secondCount)
+	{
+		var left = new byte[firstCount];
+		var right = new byte[secondCount];
+
+		Assert.ThrowsExactly<ArgumentException>(() => left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(8193)]
+	public void FastDotProduct_Byte_ZeroFilledArray_ReturnsZero(int count)
+	{
+		var left = new byte[count];
+		var right = new byte[count];
+		Array.Fill(right, (byte)2);
+
+		Assert.AreEqual(0L, left.FastDotProduct(right));
+		Assert.AreEqual(0L, right.FastDotProduct(left));
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(1)]
+	[DataRow(3)]
+	[DataRow(4)]
+	[DataRow(5)]
+	[DataRow(7)]
+	[DataRow(8)]
+	[DataRow(9)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(95)]
+	[DataRow(96)]
+	[DataRow(97)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(287)]
+	[DataRow(288)]
+	[DataRow(289)]
+	[DataRow(1024)]
+	[DataRow(1025)]
+	[DataRow(4095)]
+	[DataRow(4096)]
+	[DataRow(4097)]
+	[DataRow(8191)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	[DataRow(8223)]
+	[DataRow(8224)]
+	[DataRow(8225)]
+	[DataRow(8255)]
+	[DataRow(8256)]
+	[DataRow(8257)]
+	public void FastDotProduct_Double_DispatchBoundaries_ReturnCorrectResult(int count)
+	{
+		var left = new double[count];
+		var right = new double[count];
+		var expected = 0d;
+
+		for (var index = 0; index < count; index++)
+		{
+			left[index] = ((index % 17) - 8) * 0.25d;
+			right[index] = ((index % 19) - 9) * 0.5d;
+			expected += left[index] * right[index];
+		}
+
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(expected, right.FastDotProduct(left));
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Double_EmptyArrays_ReturnZero()
+	{
+		double[] left = [];
+		double[] right = [];
+
+		Assert.AreEqual(0d, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Double_FiniteOverflow_ProducesInfinity(int count)
+	{
+		var left = new double[count];
+		var right = new double[count];
+		left[^1] = double.MaxValue;
+		right[^1] = 2d;
+
+		Assert.AreEqual(double.PositiveInfinity, left.FastDotProduct(right));
+
+		right[^1] = -2d;
+		Assert.AreEqual(double.NegativeInfinity, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(17)]
+	[DataRow(64)]
+	[DataRow(129)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Double_ManagedAllocation_AllocatesNothing(int count)
+	{
+		const int Iterations = 32;
+		var left = new double[count];
+		var right = new double[count];
+		Array.Fill(left, 2d);
+		Array.Fill(right, 3d);
+		var expected = count * 6d;
+		var total = 0d;
+
+		for (var iteration = 0; iteration < 128; iteration++)
+		{
+			total += left.FastDotProduct(right);
+		}
+
+		Assert.AreEqual(expected * 128, total);
+		total = 0d;
+		var before = GC.GetAllocatedBytesForCurrentThread();
+
+		for (var iteration = 0; iteration < Iterations; iteration++)
+		{
+			total += left.FastDotProduct(right);
+		}
+
+		var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+		Assert.AreEqual(expected * Iterations, total);
+		Assert.AreEqual(0L, allocated);
+	}
+
+	[TestMethod]
+	[DataRow(3, false)]
+	[DataRow(3, true)]
+	[DataRow(64, false)]
+	[DataRow(64, true)]
+	[DataRow(65, false)]
+	[DataRow(65, true)]
+	[DataRow(257, false)]
+	[DataRow(257, true)]
+	[DataRow(8193, false)]
+	[DataRow(8193, true)]
+	public void FastDotProduct_Double_NonFiniteValues_FollowIeeeArithmetic(int count, bool useLastPosition)
+	{
+		var left = new double[count];
+		var right = new double[count];
+		Array.Fill(right, 1d);
+		var index = useLastPosition ? count - 1 : 0;
+		left[index] = double.NaN;
+
+		Assert.IsTrue(double.IsNaN(left.FastDotProduct(right)));
+
+		left[index] = double.PositiveInfinity;
+		Assert.AreEqual(double.PositiveInfinity, left.FastDotProduct(right));
+
+		left[index] = double.NegativeInfinity;
+		Assert.AreEqual(double.NegativeInfinity, left.FastDotProduct(right));
+
+		right[index] = 0d;
+		Assert.IsTrue(double.IsNaN(left.FastDotProduct(right)));
+
+		right[index] = 1d;
+		left[index == 0 ? count - 1 : 0] = double.PositiveInfinity;
+		Assert.IsTrue(double.IsNaN(left.FastDotProduct(right)));
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Double_NullArrays_ThrowArgumentNullException()
+	{
+		double[] missing = null;
+		double[] valid = [-3d];
+
+		Assert.ThrowsExactly<ArgumentNullException>(() => missing.FastDotProduct(valid));
+		Assert.ThrowsExactly<ArgumentNullException>(() => valid.FastDotProduct(missing));
+		Assert.ThrowsExactly<ArgumentNullException>(() => missing.FastDotProduct(missing));
+	}
+
+	[TestMethod]
+	[DataRow(3)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(128)]
+	[DataRow(256)]
+	[DataRow(1025)]
+	[DataRow(4096)]
+	[DataRow(8193)]
+	public void FastDotProduct_Double_RandomFractions_AgreeWithinRoundingTolerance(int count)
+	{
+		var left = new double[count];
+		var right = new double[count];
+		var random = new Random(12345);
+		var expected = 0d;
+		var absoluteProducts = 0d;
+		var compensation = 0d;
+
+		for (var index = 0; index < count; index++)
+		{
+			left[index] = (random.NextDouble() * 2d) - 1d;
+			right[index] = (random.NextDouble() * 2d) - 1d;
+			var product = left[index] * right[index];
+			// Compensated reference accumulation in Double precision.
+			var corrected = product - compensation;
+			var next = expected + corrected;
+			compensation = (next - expected) - corrected;
+			expected = next;
+			absoluteProducts += Math.Abs(product);
+		}
+
+		// Conservative bound that allows sequential accumulation as well as SIMD/FMA.
+		const double UnitRoundoff = 1.1102230246251565e-16;
+		var errorFactor = (count + 2) * UnitRoundoff;
+		var tolerance = 2d * (errorFactor / (1d - errorFactor)) * absoluteProducts;
+		var actual = left.FastDotProduct(right);
+
+		Assert.IsTrue(double.IsFinite(actual));
+		Assert.AreEqual(expected, actual, tolerance);
+	}
+
+	[TestMethod]
+	[DataRow(17)]
+	[DataRow(65)]
+	[DataRow(129)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Double_RepeatedAndAliasedInputs_PreserveArrays(int count)
+	{
+		var left = new double[count];
+		var right = new double[count];
+		var expected = 0d;
+		var selfExpected = 0d;
+
+		for (var index = 0; index < count; index++)
+		{
+			left[index] = ((index % 17) - 8) * 0.25d;
+			right[index] = ((index % 19) - 9) * 0.5d;
+			expected += left[index] * right[index];
+			selfExpected += left[index] * left[index];
+		}
+
+		var originalLeft = left.ToArray();
+		var originalRight = right.ToArray();
+
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(selfExpected, left.FastDotProduct(left));
+		CollectionAssert.AreEqual(originalLeft, left);
+		CollectionAssert.AreEqual(originalRight, right);
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Double_SingleElement_ReturnsProduct()
+	{
+		double[] left = [-3d];
+		double[] right = [4d];
+
+		Assert.AreEqual(-12d, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(3)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Double_SubnormalAndSignedZeroValues_ReturnExpectedResult(int count)
+	{
+		var left = new double[count];
+		var right = new double[count];
+		Array.Fill(left, -0d);
+		Array.Fill(right, 1d);
+
+		// The sign of a zero result is not part of the public contract.
+		Assert.AreEqual(0d, left.FastDotProduct(right));
+
+		left[0] = double.Epsilon;
+		Assert.AreEqual(double.Epsilon, left.FastDotProduct(right));
+
+		left[0] = 0d;
+		left[^1] = -double.Epsilon;
+		Assert.AreEqual(-double.Epsilon, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(0, 1)]
+	[DataRow(1, 0)]
+	[DataRow(1, 2)]
+	[DataRow(2, 1)]
+	[DataRow(64, 65)]
+	[DataRow(8193, 8192)]
+	public void FastDotProduct_Double_UnequalLengths_ThrowArgumentException(int firstCount, int secondCount)
+	{
+		var left = new double[firstCount];
+		var right = new double[secondCount];
+
+		Assert.ThrowsExactly<ArgumentException>(() => left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(8193)]
+	public void FastDotProduct_Double_ZeroFilledArray_ReturnsZero(int count)
+	{
+		var left = new double[count];
+		var right = new double[count];
+		Array.Fill(right, 2d);
+
+		Assert.AreEqual(0d, left.FastDotProduct(right));
+		Assert.AreEqual(0d, right.FastDotProduct(left));
+	}
+
+	[TestMethod]
+	[DataRow(3)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(128)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_FloatingPoint_ExactCancellation_ReturnsZero(int count)
+	{
+		var singles = new float[count];
+		var otherSingles = new float[count];
+		var doubles = new double[count];
+		var otherDoubles = new double[count];
+
+		for (var index = 0; index < count - 1; index += 2)
+		{
+			singles[index] = 1024f;
+			singles[index + 1] = -1024f;
+			otherSingles[index] = 0.5f;
+			otherSingles[index + 1] = 0.5f;
+			doubles[index] = 1024d;
+			doubles[index + 1] = -1024d;
+			otherDoubles[index] = 0.5d;
+			otherDoubles[index + 1] = 0.5d;
+		}
+
+		Assert.AreEqual(0f, singles.FastDotProduct(otherSingles));
+		Assert.AreEqual(0d, doubles.FastDotProduct(otherDoubles));
+	}
+
+	[TestMethod]
+	[DataRow(3)]
+	[DataRow(65)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_FloatingPoint_SpecialValues_PreserveInputBits(int count)
+	{
+		float[] singlePattern = [BitConverter.Int32BitsToSingle(0x7FC00001), BitConverter.Int32BitsToSingle(int.MinValue), float.PositiveInfinity, float.NegativeInfinity, float.Epsilon, 1f];
+		double[] doublePattern = [BitConverter.Int64BitsToDouble(0x7FF8000000000001L), BitConverter.Int64BitsToDouble(long.MinValue), double.PositiveInfinity, double.NegativeInfinity, double.Epsilon, 1d];
+		var singles = new float[count];
+		var otherSingles = new float[count];
+		var doubles = new double[count];
+		var otherDoubles = new double[count];
+
+		for (var index = 0; index < count; index++)
+		{
+			singles[index] = singlePattern[index % singlePattern.Length];
+			otherSingles[index] = singlePattern[(index + 1) % singlePattern.Length];
+			doubles[index] = doublePattern[index % doublePattern.Length];
+			otherDoubles[index] = doublePattern[(index + 1) % doublePattern.Length];
+		}
+
+		var singleBits = singles.Select(static value => BitConverter.SingleToInt32Bits(value)).ToArray();
+		var otherSingleBits = otherSingles.Select(static value => BitConverter.SingleToInt32Bits(value)).ToArray();
+		var doubleBits = doubles.Select(static value => BitConverter.DoubleToInt64Bits(value)).ToArray();
+		var otherDoubleBits = otherDoubles.Select(static value => BitConverter.DoubleToInt64Bits(value)).ToArray();
+
+		Assert.IsTrue(float.IsNaN(singles.FastDotProduct(otherSingles)));
+		Assert.IsTrue(double.IsNaN(doubles.FastDotProduct(otherDoubles)));
+		CollectionAssert.AreEqual(singleBits, singles.Select(static value => BitConverter.SingleToInt32Bits(value)).ToArray());
+		CollectionAssert.AreEqual(otherSingleBits, otherSingles.Select(static value => BitConverter.SingleToInt32Bits(value)).ToArray());
+		CollectionAssert.AreEqual(doubleBits, doubles.Select(static value => BitConverter.DoubleToInt64Bits(value)).ToArray());
+		CollectionAssert.AreEqual(otherDoubleBits, otherDoubles.Select(static value => BitConverter.DoubleToInt64Bits(value)).ToArray());
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(1)]
+	[DataRow(3)]
+	[DataRow(4)]
+	[DataRow(5)]
+	[DataRow(7)]
+	[DataRow(8)]
+	[DataRow(9)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(95)]
+	[DataRow(96)]
+	[DataRow(97)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(287)]
+	[DataRow(288)]
+	[DataRow(289)]
+	[DataRow(1024)]
+	[DataRow(1025)]
+	[DataRow(4095)]
+	[DataRow(4096)]
+	[DataRow(4097)]
+	[DataRow(8191)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	[DataRow(8223)]
+	[DataRow(8224)]
+	[DataRow(8225)]
+	[DataRow(8255)]
+	[DataRow(8256)]
+	[DataRow(8257)]
+	public void FastDotProduct_Int32_DispatchBoundaries_ReturnCorrectResult(int count)
+	{
+		var left = new int[count];
+		var right = new int[count];
+		var expected = 0L;
+
+		for (var index = 0; index < count; index++)
+		{
+			left[index] = ((index % 17) - 8) * 100003;
+			right[index] = ((index % 19) - 9) * 200003;
+			expected += (long)left[index] * right[index];
+		}
+
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(expected, right.FastDotProduct(left));
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Int32_EmptyArrays_ReturnZero()
+	{
+		int[] left = [];
+		int[] right = [];
+
+		Assert.AreEqual(0L, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(3)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(1025)]
+	[DataRow(8193)]
+	public void FastDotProduct_Int32_ExtremeOperands_MatchExactModuloReference(int count)
+	{
+		int[] values = [int.MinValue, int.MaxValue, -1, 0, 1, -100003, 200003];
+		var left = new int[count];
+		var right = new int[count];
+		var random = new Random(12345);
+		var exact = BigInteger.Zero;
+
+		for (var index = 0; index < count; index++)
+		{
+			left[index] = values[random.Next(values.Length)];
+			right[index] = values[random.Next(values.Length)];
+			exact += (BigInteger)left[index] * right[index];
+		}
+
+		var modulus = BigInteger.One << 64;
+		var wrapped = exact & (modulus - 1);
+
+		if (wrapped > long.MaxValue)
+		{
+			wrapped -= modulus;
+		}
+
+		var expected = (long)wrapped;
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(expected, right.FastDotProduct(left));
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(17)]
+	[DataRow(64)]
+	[DataRow(129)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Int32_ManagedAllocation_AllocatesNothing(int count)
+	{
+		const int Iterations = 32;
+		var left = new int[count];
+		var right = new int[count];
+		Array.Fill(left, 2);
+		Array.Fill(right, 3);
+		var expected = count * 6L;
+		var total = 0L;
+
+		for (var iteration = 0; iteration < 128; iteration++)
+		{
+			total += left.FastDotProduct(right);
+		}
+
+		Assert.AreEqual(expected * 128, total);
+		total = 0L;
+		var before = GC.GetAllocatedBytesForCurrentThread();
+
+		for (var iteration = 0; iteration < Iterations; iteration++)
+		{
+			total += left.FastDotProduct(right);
+		}
+
+		var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+		Assert.AreEqual(expected * Iterations, total);
+		Assert.AreEqual(0L, allocated);
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Int32_NullArrays_ThrowArgumentNullException()
+	{
+		int[] missing = null;
+		int[] valid = [-3];
+
+		Assert.ThrowsExactly<ArgumentNullException>(() => missing.FastDotProduct(valid));
+		Assert.ThrowsExactly<ArgumentNullException>(() => valid.FastDotProduct(missing));
+		Assert.ThrowsExactly<ArgumentNullException>(() => missing.FastDotProduct(missing));
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(2)]
+	[DataRow(3)]
+	[DataRow(4)]
+	[DataRow(5)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Int32_Overflow_WrapsInBothDirections(int count)
+	{
+		var left = new int[count];
+		var right = new int[count];
+		Array.Fill(left, int.MinValue);
+		Array.Fill(right, int.MinValue);
+		var expected = unchecked(count * (1L << 62));
+
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+
+		Array.Fill(right, int.MaxValue);
+		expected = unchecked(count * ((long)int.MinValue * int.MaxValue));
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(expected, right.FastDotProduct(left));
+	}
+
+	[TestMethod]
+	[DataRow(17)]
+	[DataRow(65)]
+	[DataRow(129)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Int32_RepeatedAndAliasedInputs_PreserveArrays(int count)
+	{
+		var left = new int[count];
+		var right = new int[count];
+		var expected = 0L;
+		var selfExpected = 0L;
+
+		for (var index = 0; index < count; index++)
+		{
+			left[index] = (index % 17) - 8;
+			right[index] = (index % 19) - 9;
+			expected += (long)left[index] * right[index];
+			selfExpected += (long)left[index] * left[index];
+		}
+
+		var originalLeft = left.ToArray();
+		var originalRight = right.ToArray();
+
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(selfExpected, left.FastDotProduct(left));
+		CollectionAssert.AreEqual(originalLeft, left);
+		CollectionAssert.AreEqual(originalRight, right);
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Int32_SingleElement_ReturnsProduct()
+	{
+		int[] left = [-3];
+		int[] right = [4];
+
+		Assert.AreEqual(-12L, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(0, 1)]
+	[DataRow(1, 0)]
+	[DataRow(1, 2)]
+	[DataRow(2, 1)]
+	[DataRow(64, 65)]
+	[DataRow(8193, 8192)]
+	public void FastDotProduct_Int32_UnequalLengths_ThrowArgumentException(int firstCount, int secondCount)
+	{
+		var left = new int[firstCount];
+		var right = new int[secondCount];
+
+		Assert.ThrowsExactly<ArgumentException>(() => left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Int32_WidenedMultiplication_ReturnsInt64Result()
+	{
+		int[] left = [100000, 200000];
+		int[] right = [200000, 300000];
+
+		Assert.AreEqual(80000000000L, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(8193)]
+	public void FastDotProduct_Int32_ZeroFilledArray_ReturnsZero(int count)
+	{
+		var left = new int[count];
+		var right = new int[count];
+		Array.Fill(right, 2);
+
+		Assert.AreEqual(0L, left.FastDotProduct(right));
+		Assert.AreEqual(0L, right.FastDotProduct(left));
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(1)]
+	[DataRow(3)]
+	[DataRow(4)]
+	[DataRow(5)]
+	[DataRow(7)]
+	[DataRow(8)]
+	[DataRow(9)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(95)]
+	[DataRow(96)]
+	[DataRow(97)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(287)]
+	[DataRow(288)]
+	[DataRow(289)]
+	[DataRow(1024)]
+	[DataRow(1025)]
+	[DataRow(4095)]
+	[DataRow(4096)]
+	[DataRow(4097)]
+	[DataRow(8191)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	[DataRow(8223)]
+	[DataRow(8224)]
+	[DataRow(8225)]
+	[DataRow(8255)]
+	[DataRow(8256)]
+	[DataRow(8257)]
+	public void FastDotProduct_Single_DispatchBoundaries_ReturnCorrectResult(int count)
+	{
+		var left = new float[count];
+		var right = new float[count];
+		var expected = 0f;
+
+		for (var index = 0; index < count; index++)
+		{
+			left[index] = ((index % 17) - 8) * 0.25f;
+			right[index] = ((index % 19) - 9) * 0.5f;
+			expected += left[index] * right[index];
+		}
+
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(expected, right.FastDotProduct(left));
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Single_EmptyArrays_ReturnZero()
+	{
+		float[] left = [];
+		float[] right = [];
+
+		Assert.AreEqual(0f, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Single_FiniteOverflow_ProducesInfinity(int count)
+	{
+		var left = new float[count];
+		var right = new float[count];
+		left[^1] = float.MaxValue;
+		right[^1] = 2f;
+
+		Assert.AreEqual(float.PositiveInfinity, left.FastDotProduct(right));
+
+		right[^1] = -2f;
+		Assert.AreEqual(float.NegativeInfinity, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(17)]
+	[DataRow(64)]
+	[DataRow(129)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Single_ManagedAllocation_AllocatesNothing(int count)
+	{
+		const int Iterations = 32;
+		var left = new float[count];
+		var right = new float[count];
+		Array.Fill(left, 2f);
+		Array.Fill(right, 3f);
+		var expected = count * 6f;
+		var total = 0f;
+
+		for (var iteration = 0; iteration < 128; iteration++)
+		{
+			total += left.FastDotProduct(right);
+		}
+
+		Assert.AreEqual(expected * 128, total);
+		total = 0f;
+		var before = GC.GetAllocatedBytesForCurrentThread();
+
+		for (var iteration = 0; iteration < Iterations; iteration++)
+		{
+			total += left.FastDotProduct(right);
+		}
+
+		var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+		Assert.AreEqual(expected * Iterations, total);
+		Assert.AreEqual(0L, allocated);
+	}
+
+	[TestMethod]
+	[DataRow(3, false)]
+	[DataRow(3, true)]
+	[DataRow(64, false)]
+	[DataRow(64, true)]
+	[DataRow(65, false)]
+	[DataRow(65, true)]
+	[DataRow(257, false)]
+	[DataRow(257, true)]
+	[DataRow(8193, false)]
+	[DataRow(8193, true)]
+	public void FastDotProduct_Single_NonFiniteValues_FollowIeeeArithmetic(int count, bool useLastPosition)
+	{
+		var left = new float[count];
+		var right = new float[count];
+		Array.Fill(right, 1f);
+		var index = useLastPosition ? count - 1 : 0;
+		left[index] = float.NaN;
+
+		Assert.IsTrue(float.IsNaN(left.FastDotProduct(right)));
+
+		left[index] = float.PositiveInfinity;
+		Assert.AreEqual(float.PositiveInfinity, left.FastDotProduct(right));
+
+		left[index] = float.NegativeInfinity;
+		Assert.AreEqual(float.NegativeInfinity, left.FastDotProduct(right));
+
+		right[index] = 0f;
+		Assert.IsTrue(float.IsNaN(left.FastDotProduct(right)));
+
+		right[index] = 1f;
+		left[index == 0 ? count - 1 : 0] = float.PositiveInfinity;
+		Assert.IsTrue(float.IsNaN(left.FastDotProduct(right)));
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Single_NullArrays_ThrowArgumentNullException()
+	{
+		float[] missing = null;
+		float[] valid = [-3f];
+
+		Assert.ThrowsExactly<ArgumentNullException>(() => missing.FastDotProduct(valid));
+		Assert.ThrowsExactly<ArgumentNullException>(() => valid.FastDotProduct(missing));
+		Assert.ThrowsExactly<ArgumentNullException>(() => missing.FastDotProduct(missing));
+	}
+
+	[TestMethod]
+	[DataRow(3)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(128)]
+	[DataRow(256)]
+	[DataRow(1025)]
+	[DataRow(4096)]
+	[DataRow(8193)]
+	public void FastDotProduct_Single_RandomFractions_AgreeWithinRoundingTolerance(int count)
+	{
+		var left = new float[count];
+		var right = new float[count];
+		var random = new Random(12345);
+		var expected = 0d;
+		var absoluteProducts = 0d;
+		var compensation = 0d;
+
+		for (var index = 0; index < count; index++)
+		{
+			left[index] = (float)((random.NextDouble() * 2d) - 1d);
+			right[index] = (float)((random.NextDouble() * 2d) - 1d);
+			var product = (double)left[index] * right[index];
+			// Compensated reference accumulation in Double precision.
+			var corrected = product - compensation;
+			var next = expected + corrected;
+			compensation = (next - expected) - corrected;
+			expected = next;
+			absoluteProducts += Math.Abs(product);
+		}
+
+		// Conservative bound that allows sequential accumulation as well as SIMD/FMA.
+		const double UnitRoundoff = 5.960464477539063e-8;
+		var errorFactor = (count + 2) * UnitRoundoff;
+		var tolerance = 2d * (errorFactor / (1d - errorFactor)) * absoluteProducts;
+		var actual = left.FastDotProduct(right);
+
+		Assert.IsTrue(float.IsFinite(actual));
+		Assert.AreEqual(expected, actual, tolerance);
+	}
+
+	[TestMethod]
+	[DataRow(17)]
+	[DataRow(65)]
+	[DataRow(129)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Single_RepeatedAndAliasedInputs_PreserveArrays(int count)
+	{
+		var left = new float[count];
+		var right = new float[count];
+		var expected = 0f;
+		var selfExpected = 0f;
+
+		for (var index = 0; index < count; index++)
+		{
+			left[index] = ((index % 17) - 8) * 0.25f;
+			right[index] = ((index % 19) - 9) * 0.5f;
+			expected += left[index] * right[index];
+			selfExpected += left[index] * left[index];
+		}
+
+		var originalLeft = left.ToArray();
+		var originalRight = right.ToArray();
+
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(expected, left.FastDotProduct(right));
+		Assert.AreEqual(selfExpected, left.FastDotProduct(left));
+		CollectionAssert.AreEqual(originalLeft, left);
+		CollectionAssert.AreEqual(originalRight, right);
+	}
+
+	[TestMethod]
+	public void FastDotProduct_Single_SingleElement_ReturnsProduct()
+	{
+		float[] left = [-3f];
+		float[] right = [4f];
+
+		Assert.AreEqual(-12f, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(3)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(257)]
+	[DataRow(8193)]
+	public void FastDotProduct_Single_SubnormalAndSignedZeroValues_ReturnExpectedResult(int count)
+	{
+		var left = new float[count];
+		var right = new float[count];
+		Array.Fill(left, -0f);
+		Array.Fill(right, 1f);
+
+		// The sign of a zero result is not part of the public contract.
+		Assert.AreEqual(0f, left.FastDotProduct(right));
+
+		left[0] = float.Epsilon;
+		Assert.AreEqual(float.Epsilon, left.FastDotProduct(right));
+
+		left[0] = 0f;
+		left[^1] = -float.Epsilon;
+		Assert.AreEqual(-float.Epsilon, left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(0, 1)]
+	[DataRow(1, 0)]
+	[DataRow(1, 2)]
+	[DataRow(2, 1)]
+	[DataRow(64, 65)]
+	[DataRow(8193, 8192)]
+	public void FastDotProduct_Single_UnequalLengths_ThrowArgumentException(int firstCount, int secondCount)
+	{
+		var left = new float[firstCount];
+		var right = new float[secondCount];
+
+		Assert.ThrowsExactly<ArgumentException>(() => left.FastDotProduct(right));
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(8193)]
+	public void FastDotProduct_Single_ZeroFilledArray_ReturnsZero(int count)
+	{
+		var left = new float[count];
+		var right = new float[count];
+		Array.Fill(right, 2f);
+
+		Assert.AreEqual(0f, left.FastDotProduct(right));
+		Assert.AreEqual(0f, right.FastDotProduct(left));
 	}
 
 	[TestMethod]

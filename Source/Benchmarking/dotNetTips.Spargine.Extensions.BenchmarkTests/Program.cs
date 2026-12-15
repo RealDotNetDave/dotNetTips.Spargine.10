@@ -44,14 +44,14 @@ internal sealed class Program
 		//BenchmarkHelper.RunAllBenchmarks(config);
 
 		// Temp tests
-		//		BenchmarkHelper.RunBenchmarks(config, true,
-		//typeof(ObjectExtensionsBenchmark),
-		//typeof(ArrayExtensionsCollectionBenchmark)
-		//		);
+		BenchmarkHelper.RunBenchmarks(config, true,
+typeof(ArrayExtensionsFastDotProductBenchmark)
+		);
 
 		// Group 1: ArrayExtensions: ?? hours - ?? benchmarks
 		//BenchmarkHelper.RunBenchmarks(config, true,
 		//	typeof(ArrayExtensionsCollectionBenchmark),
+		//  typeof(ArrayExtensionsFastDotProductBenchmark),
 		//	typeof(ArrayExtensionsFastAverageBenchmark),
 		//	typeof(ArrayExtensionsFastCountBenchmark),
 		//	typeof(ArrayExtensionsFastCountDifferencesBenchmark)
