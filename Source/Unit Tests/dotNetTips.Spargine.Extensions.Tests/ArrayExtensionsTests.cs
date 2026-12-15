@@ -4,7 +4,7 @@
 // Created          : 12-17-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-13-2026
+// Last Modified On : 12-14-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -1963,6 +1963,635 @@ public class ArrayExtensionsTests
 		Assert.AreEqual(count, doubles.FastCount(0d));
 	}
 
+
+	[TestMethod]
+	public void FastCountDifferences_AllPossibleByteValues_ReturnsCorrectCount()
+	{
+		var left = Enumerable.Range(0, 256).Select(static value => (byte)value).ToArray();
+		var right = new byte[left.Length];
+
+		for (var value = 0; value <= byte.MaxValue; value++)
+		{
+			Array.Fill(right, (byte)value);
+			Assert.AreEqual(255, left.FastCountDifferences(right));
+		}
+
+		Array.Reverse(left);
+		Assert.AreEqual(255, left.FastCountDifferences(right));
+	}
+
+	[TestMethod]
+	[DataRow(32639)]
+	[DataRow(32640)]
+	[DataRow(32641)]
+	[DataRow(32767)]
+	[DataRow(32768)]
+	[DataRow(32769)]
+	[DataRow(65279)]
+	[DataRow(65280)]
+	[DataRow(65281)]
+	[DataRow(97921)]
+	[DataRow(1000000)]
+	public void FastCountDifferences_ByteAccumulatorBoundaries_DoesNotOverflow(int count)
+	{
+		var left = new byte[count];
+		var right = new byte[count];
+		Array.Fill(left, byte.MaxValue);
+		Array.Fill(right, byte.MaxValue);
+
+		Assert.AreEqual(0, left.FastCountDifferences(right));
+
+		right[^1] = 0;
+		Assert.AreEqual(1, left.FastCountDifferences(right));
+
+		var expected = 0;
+		for (var index = 0; index < count; index++)
+		{
+			right[index] = index % 3 == 0 ? byte.MinValue : byte.MaxValue;
+			expected += index % 3 == 0 ? 1 : 0;
+		}
+
+		Assert.AreEqual(expected, left.FastCountDifferences(right));
+		Assert.AreEqual(expected, right.FastCountDifferences(left));
+
+		Array.Fill(right, byte.MinValue);
+		Assert.AreEqual(count, left.FastCountDifferences(right));
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(1)]
+	[DataRow(3)]
+	[DataRow(4)]
+	[DataRow(7)]
+	[DataRow(8)]
+	[DataRow(9)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(95)]
+	[DataRow(96)]
+	[DataRow(97)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(383)]
+	[DataRow(384)]
+	[DataRow(385)]
+	[DataRow(511)]
+	[DataRow(512)]
+	[DataRow(513)]
+	[DataRow(543)]
+	[DataRow(544)]
+	[DataRow(545)]
+	[DataRow(8191)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	[DataRow(8223)]
+	[DataRow(8224)]
+	[DataRow(8225)]
+	[DataRow(8255)]
+	[DataRow(8256)]
+	[DataRow(8257)]
+	public void FastCountDifferences_DispatchBoundaries_IdenticalAndDifferentArrays_ReturnCorrectCount(int count)
+	{
+		var bytes = new byte[count];
+		var otherBytes = new byte[count];
+		Array.Fill(bytes, byte.MaxValue);
+		Array.Fill(otherBytes, byte.MaxValue);
+		Assert.AreEqual(0, bytes.FastCountDifferences(otherBytes));
+		Array.Fill(otherBytes, byte.MinValue);
+		Assert.AreEqual(count, bytes.FastCountDifferences(otherBytes));
+		Assert.AreEqual(count, otherBytes.FastCountDifferences(bytes));
+
+		var integers = new int[count];
+		var otherIntegers = new int[count];
+		Array.Fill(integers, int.MaxValue);
+		Array.Fill(otherIntegers, int.MaxValue);
+		Assert.AreEqual(0, integers.FastCountDifferences(otherIntegers));
+		Array.Fill(otherIntegers, int.MinValue);
+		Assert.AreEqual(count, integers.FastCountDifferences(otherIntegers));
+		Assert.AreEqual(count, otherIntegers.FastCountDifferences(integers));
+
+		var singles = new float[count];
+		var otherSingles = new float[count];
+		Array.Fill(singles, float.MaxValue);
+		Array.Fill(otherSingles, float.MaxValue);
+		Assert.AreEqual(0, singles.FastCountDifferences(otherSingles));
+		Array.Fill(otherSingles, float.MinValue);
+		Assert.AreEqual(count, singles.FastCountDifferences(otherSingles));
+		Assert.AreEqual(count, otherSingles.FastCountDifferences(singles));
+
+		var doubles = new double[count];
+		var otherDoubles = new double[count];
+		Array.Fill(doubles, double.MaxValue);
+		Array.Fill(otherDoubles, double.MaxValue);
+		Assert.AreEqual(0, doubles.FastCountDifferences(otherDoubles));
+		Array.Fill(otherDoubles, double.MinValue);
+		Assert.AreEqual(count, doubles.FastCountDifferences(otherDoubles));
+		Assert.AreEqual(count, otherDoubles.FastCountDifferences(doubles));
+	}
+
+	[TestMethod]
+	public void FastCountDifferences_EmptyArrays_ReturnZero()
+	{
+		byte[] bytes = [];
+		int[] integers = [];
+		float[] singles = [];
+		double[] doubles = [];
+
+		Assert.AreEqual(0, bytes.FastCountDifferences(Array.Empty<byte>()));
+		Assert.AreEqual(0, integers.FastCountDifferences(Array.Empty<int>()));
+		Assert.AreEqual(0, singles.FastCountDifferences(Array.Empty<float>()));
+		Assert.AreEqual(0, doubles.FastCountDifferences(Array.Empty<double>()));
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(13)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(95)]
+	[DataRow(96)]
+	[DataRow(97)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(8193)]
+	public void FastCountDifferences_FloatingPointSpecialValues_PreserveEqualitySemantics(int count)
+	{
+		var singleNaN = BitConverter.Int32BitsToSingle(0x7FC00001);
+		var doubleNaN = BitConverter.Int64BitsToDouble(0x7FF8000000000001L);
+		var negativeSingleNaN = BitConverter.Int32BitsToSingle(unchecked((int)0xFFC00002));
+		var negativeDoubleNaN = BitConverter.Int64BitsToDouble(unchecked((long)0xFFF8000000000002UL));
+		var negativeSingleZero = BitConverter.Int32BitsToSingle(int.MinValue);
+		var negativeDoubleZero = BitConverter.Int64BitsToDouble(long.MinValue);
+		float[] singleLeft = [singleNaN, float.NaN, 1f, 0f, negativeSingleZero, float.PositiveInfinity, float.NegativeInfinity, float.PositiveInfinity, float.Epsilon, 1f, 1f, negativeSingleNaN, float.NegativeInfinity];
+		float[] singleRight = [negativeSingleNaN, 1f, singleNaN, negativeSingleZero, 0f, float.PositiveInfinity, float.NegativeInfinity, float.NegativeInfinity, 0f, MathF.BitIncrement(1f), MathF.BitDecrement(1f), singleNaN, 1f];
+		double[] doubleLeft = [doubleNaN, double.NaN, 1d, 0d, negativeDoubleZero, double.PositiveInfinity, double.NegativeInfinity, double.PositiveInfinity, double.Epsilon, 1d, 1d, negativeDoubleNaN, double.NegativeInfinity];
+		double[] doubleRight = [negativeDoubleNaN, 1d, doubleNaN, negativeDoubleZero, 0d, double.PositiveInfinity, double.NegativeInfinity, double.NegativeInfinity, 0d, Math.BitIncrement(1d), Math.BitDecrement(1d), doubleNaN, 1d];
+		var singles = new float[count];
+		var otherSingles = new float[count];
+		var doubles = new double[count];
+		var otherDoubles = new double[count];
+		var expected = 0;
+
+		for (var index = 0; index < count; index++)
+		{
+			var pattern = index % singleLeft.Length;
+			singles[index] = singleLeft[pattern];
+			otherSingles[index] = singleRight[pattern];
+			doubles[index] = doubleLeft[pattern];
+			otherDoubles[index] = doubleRight[pattern];
+			expected += pattern is 1 or 2 or 7 or 8 or 9 or 10 or 12 ? 1 : 0;
+		}
+
+		var originalSingles = singles.Select(static value => BitConverter.SingleToInt32Bits(value)).ToArray();
+		var originalOtherSingles = otherSingles.Select(static value => BitConverter.SingleToInt32Bits(value)).ToArray();
+		var originalDoubles = doubles.Select(static value => BitConverter.DoubleToInt64Bits(value)).ToArray();
+		var originalOtherDoubles = otherDoubles.Select(static value => BitConverter.DoubleToInt64Bits(value)).ToArray();
+
+		Assert.AreEqual(expected, singles.FastCountDifferences(otherSingles));
+		Assert.AreEqual(expected, otherSingles.FastCountDifferences(singles));
+		Assert.AreEqual(expected, doubles.FastCountDifferences(otherDoubles));
+		Assert.AreEqual(expected, otherDoubles.FastCountDifferences(doubles));
+
+		CollectionAssert.AreEqual(originalSingles, singles.Select(static value => BitConverter.SingleToInt32Bits(value)).ToArray());
+		CollectionAssert.AreEqual(originalOtherSingles, otherSingles.Select(static value => BitConverter.SingleToInt32Bits(value)).ToArray());
+		CollectionAssert.AreEqual(originalDoubles, doubles.Select(static value => BitConverter.DoubleToInt64Bits(value)).ToArray());
+		CollectionAssert.AreEqual(originalOtherDoubles, otherDoubles.Select(static value => BitConverter.DoubleToInt64Bits(value)).ToArray());
+	}
+
+	[TestMethod]
+	public void FastCountDifferences_KnownValues_ReturnCorrectCount()
+	{
+		byte[] bytes = [0, 255, 42, 7];
+		byte[] otherBytes = [255, 255, 42, 0];
+		int[] integers = [int.MinValue, -42, 0, int.MaxValue];
+		int[] otherIntegers = [int.MaxValue, -42, 1, int.MaxValue];
+		float[] singles = [1.5f, -2.5f, 0f, 4f];
+		float[] otherSingles = [1.5f, 2.5f, 0f, 5f];
+		double[] doubles = [1.25d, -2.25d, 0d, 4d];
+		double[] otherDoubles = [1.25d, 2.25d, 0d, 5d];
+
+		Assert.AreEqual(2, bytes.FastCountDifferences(otherBytes));
+		Assert.AreEqual(2, integers.FastCountDifferences(otherIntegers));
+		Assert.AreEqual(2, singles.FastCountDifferences(otherSingles));
+		Assert.AreEqual(2, doubles.FastCountDifferences(otherDoubles));
+	}
+
+	[TestMethod]
+	[DataRow(17, 50)]
+	[DataRow(64, 50)]
+	[DataRow(129, 50)]
+	[DataRow(8193, 0)]
+	[DataRow(8193, 10)]
+	[DataRow(8193, 50)]
+	[DataRow(8193, 100)]
+	public void FastCountDifferences_ManagedAllocation_Byte_AllocatesNothing(int count, int differencePercent)
+	{
+		const int iterations = 32;
+		var left = new byte[count];
+		var right = new byte[count];
+		Array.Fill(left, byte.MaxValue);
+		Array.Fill(right, byte.MaxValue);
+		var expected = count * differencePercent / 100;
+		Array.Fill(right, byte.MinValue, 0, expected);
+		var total = 0;
+
+		for (var iteration = 0; iteration < 128; iteration++)
+		{
+			total += left.FastCountDifferences(right);
+		}
+
+		Assert.AreEqual(expected * 128, total);
+		total = 0;
+		var before = GC.GetAllocatedBytesForCurrentThread();
+
+		for (var iteration = 0; iteration < iterations; iteration++)
+		{
+			total += left.FastCountDifferences(right);
+		}
+
+		var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+		Assert.AreEqual(expected * iterations, total);
+		Assert.AreEqual(0L, allocated);
+	}
+
+	[TestMethod]
+	[DataRow(17, 50)]
+	[DataRow(64, 50)]
+	[DataRow(129, 50)]
+	[DataRow(8193, 0)]
+	[DataRow(8193, 10)]
+	[DataRow(8193, 50)]
+	[DataRow(8193, 100)]
+	public void FastCountDifferences_ManagedAllocation_Double_AllocatesNothing(int count, int differencePercent)
+	{
+		const int iterations = 32;
+		var left = new double[count];
+		var right = new double[count];
+		Array.Fill(left, double.MaxValue);
+		Array.Fill(right, double.MaxValue);
+		var expected = count * differencePercent / 100;
+		Array.Fill(right, double.MinValue, 0, expected);
+		var total = 0;
+
+		for (var iteration = 0; iteration < 128; iteration++)
+		{
+			total += left.FastCountDifferences(right);
+		}
+
+		Assert.AreEqual(expected * 128, total);
+		total = 0;
+		var before = GC.GetAllocatedBytesForCurrentThread();
+
+		for (var iteration = 0; iteration < iterations; iteration++)
+		{
+			total += left.FastCountDifferences(right);
+		}
+
+		var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+		Assert.AreEqual(expected * iterations, total);
+		Assert.AreEqual(0L, allocated);
+	}
+
+	[TestMethod]
+	[DataRow(17, 50)]
+	[DataRow(64, 50)]
+	[DataRow(129, 50)]
+	[DataRow(8193, 0)]
+	[DataRow(8193, 10)]
+	[DataRow(8193, 50)]
+	[DataRow(8193, 100)]
+	public void FastCountDifferences_ManagedAllocation_Int32_AllocatesNothing(int count, int differencePercent)
+	{
+		const int iterations = 32;
+		var left = new int[count];
+		var right = new int[count];
+		Array.Fill(left, int.MaxValue);
+		Array.Fill(right, int.MaxValue);
+		var expected = count * differencePercent / 100;
+		Array.Fill(right, int.MinValue, 0, expected);
+		var total = 0;
+
+		for (var iteration = 0; iteration < 128; iteration++)
+		{
+			total += left.FastCountDifferences(right);
+		}
+
+		Assert.AreEqual(expected * 128, total);
+		total = 0;
+		var before = GC.GetAllocatedBytesForCurrentThread();
+
+		for (var iteration = 0; iteration < iterations; iteration++)
+		{
+			total += left.FastCountDifferences(right);
+		}
+
+		var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+		Assert.AreEqual(expected * iterations, total);
+		Assert.AreEqual(0L, allocated);
+	}
+
+	[TestMethod]
+	[DataRow(17, 50)]
+	[DataRow(64, 50)]
+	[DataRow(129, 50)]
+	[DataRow(8193, 0)]
+	[DataRow(8193, 10)]
+	[DataRow(8193, 50)]
+	[DataRow(8193, 100)]
+	public void FastCountDifferences_ManagedAllocation_Single_AllocatesNothing(int count, int differencePercent)
+	{
+		const int iterations = 32;
+		var left = new float[count];
+		var right = new float[count];
+		Array.Fill(left, float.MaxValue);
+		Array.Fill(right, float.MaxValue);
+		var expected = count * differencePercent / 100;
+		Array.Fill(right, float.MinValue, 0, expected);
+		var total = 0;
+
+		for (var iteration = 0; iteration < 128; iteration++)
+		{
+			total += left.FastCountDifferences(right);
+		}
+
+		Assert.AreEqual(expected * 128, total);
+		total = 0;
+		var before = GC.GetAllocatedBytesForCurrentThread();
+
+		for (var iteration = 0; iteration < iterations; iteration++)
+		{
+			total += left.FastCountDifferences(right);
+		}
+
+		var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+		Assert.AreEqual(expected * iterations, total);
+		Assert.AreEqual(0L, allocated);
+	}
+
+	[TestMethod]
+	public void FastCountDifferences_NullArrays_ThrowArgumentNullException()
+	{
+		byte[] bytes = null;
+		byte[] validBytes = [byte.MaxValue];
+		Assert.ThrowsExactly<ArgumentNullException>(() => bytes.FastCountDifferences(validBytes));
+		Assert.ThrowsExactly<ArgumentNullException>(() => validBytes.FastCountDifferences(bytes));
+		Assert.ThrowsExactly<ArgumentNullException>(() => bytes.FastCountDifferences(bytes));
+
+		int[] integers = null;
+		int[] validIntegers = [int.MaxValue];
+		Assert.ThrowsExactly<ArgumentNullException>(() => integers.FastCountDifferences(validIntegers));
+		Assert.ThrowsExactly<ArgumentNullException>(() => validIntegers.FastCountDifferences(integers));
+		Assert.ThrowsExactly<ArgumentNullException>(() => integers.FastCountDifferences(integers));
+
+		float[] singles = null;
+		float[] validSingles = [float.MaxValue];
+		Assert.ThrowsExactly<ArgumentNullException>(() => singles.FastCountDifferences(validSingles));
+		Assert.ThrowsExactly<ArgumentNullException>(() => validSingles.FastCountDifferences(singles));
+		Assert.ThrowsExactly<ArgumentNullException>(() => singles.FastCountDifferences(singles));
+
+		double[] doubles = null;
+		double[] validDoubles = [double.MaxValue];
+		Assert.ThrowsExactly<ArgumentNullException>(() => doubles.FastCountDifferences(validDoubles));
+		Assert.ThrowsExactly<ArgumentNullException>(() => validDoubles.FastCountDifferences(doubles));
+		Assert.ThrowsExactly<ArgumentNullException>(() => doubles.FastCountDifferences(doubles));
+	}
+
+	[TestMethod]
+	public void FastCountDifferences_OtherNumericTypes_ReturnCorrectCount()
+	{
+		short[] shorts = [short.MinValue, 1, short.MaxValue];
+		short[] otherShorts = [short.MaxValue, 1, short.MinValue];
+		long[] longs = [long.MinValue, 1, long.MaxValue];
+		long[] otherLongs = [long.MaxValue, 1, long.MinValue];
+		uint[] unsignedIntegers = [uint.MinValue, 1, uint.MaxValue];
+		uint[] otherUnsignedIntegers = [uint.MaxValue, 1, uint.MinValue];
+		decimal[] decimals = [1.0m, 2m, 3m];
+		decimal[] otherDecimals = [1.000m, 2m, 4m];
+		Half[] halves = [Half.NaN, Half.Zero, Half.PositiveInfinity, Half.NegativeInfinity];
+		Half[] otherHalves = [Half.NaN, -Half.Zero, Half.NegativeInfinity, Half.PositiveInfinity];
+
+		Assert.AreEqual(2, shorts.FastCountDifferences(otherShorts));
+		Assert.AreEqual(2, longs.FastCountDifferences(otherLongs));
+		Assert.AreEqual(2, unsignedIntegers.FastCountDifferences(otherUnsignedIntegers));
+		Assert.AreEqual(1, decimals.FastCountDifferences(otherDecimals));
+		Assert.AreEqual(2, halves.FastCountDifferences(otherHalves));
+
+		var largeDecimals = Enumerable.Repeat(1.0m, 8193).ToArray();
+		var otherLargeDecimals = Enumerable.Repeat(1.000m, 8193).ToArray();
+		otherLargeDecimals[^1] = 2m;
+		Assert.AreEqual(1, largeDecimals.FastCountDifferences(otherLargeDecimals));
+	}
+
+	[TestMethod]
+	[DataRow(64, 0)]
+	[DataRow(64, 10)]
+	[DataRow(64, 50)]
+	[DataRow(64, 100)]
+	[DataRow(129, 0)]
+	[DataRow(129, 10)]
+	[DataRow(129, 50)]
+	[DataRow(129, 100)]
+	[DataRow(513, 0)]
+	[DataRow(513, 10)]
+	[DataRow(513, 50)]
+	[DataRow(513, 100)]
+	[DataRow(8193, 0)]
+	[DataRow(8193, 10)]
+	[DataRow(8193, 50)]
+	[DataRow(8193, 100)]
+	[DataRow(1000000, 0)]
+	[DataRow(1000000, 10)]
+	[DataRow(1000000, 50)]
+	[DataRow(1000000, 100)]
+	public void FastCountDifferences_RandomArrays_MatchIndependentReferenceAndRemainUnchanged(int count, int differencePercent)
+	{
+		var random = new Random(12345);
+		var bytes = new byte[count];
+		var otherBytes = new byte[count];
+		var integers = new int[count];
+		var otherIntegers = new int[count];
+		var singles = new float[count];
+		var otherSingles = new float[count];
+		var doubles = new double[count];
+		var otherDoubles = new double[count];
+		var expected = count * differencePercent / 100;
+		var positions = Enumerable.Range(0, count).ToArray();
+
+		for (var index = 0; index < count; index++)
+		{
+			bytes[index] = (byte)random.Next(0, 256);
+			integers[index] = random.Next(int.MinValue, int.MaxValue);
+			singles[index] = random.Next(-10000, 10001) / 4f;
+			doubles[index] = random.Next(-10000, 10001) / 4d;
+			otherBytes[index] = bytes[index];
+			otherIntegers[index] = integers[index];
+			otherSingles[index] = singles[index];
+			otherDoubles[index] = doubles[index];
+		}
+
+		for (var index = count - 1; index > 0; index--)
+		{
+			var swap = random.Next(index + 1);
+			(positions[index], positions[swap]) = (positions[swap], positions[index]);
+		}
+
+		for (var index = 0; index < expected; index++)
+		{
+			var position = positions[index];
+			otherBytes[position] = bytes[position] == byte.MaxValue ? byte.MinValue : (byte)(bytes[position] + 1);
+			otherIntegers[position] = integers[position] == int.MaxValue ? int.MinValue : integers[position] + 1;
+			otherSingles[position] = MathF.BitIncrement(singles[position]);
+			otherDoubles[position] = Math.BitIncrement(doubles[position]);
+		}
+
+		var originalBytes = bytes.ToArray();
+		var originalOtherBytes = otherBytes.ToArray();
+		Assert.AreEqual(expected, Enumerable.Count(Enumerable.Zip(bytes, otherBytes), static pair => !pair.First.Equals(pair.Second)));
+		Assert.AreEqual(expected, bytes.FastCountDifferences(otherBytes));
+		Assert.AreEqual(expected, otherBytes.FastCountDifferences(bytes));
+		CollectionAssert.AreEqual(originalBytes, bytes);
+		CollectionAssert.AreEqual(originalOtherBytes, otherBytes);
+
+		var originalIntegers = integers.ToArray();
+		var originalOtherIntegers = otherIntegers.ToArray();
+		Assert.AreEqual(expected, Enumerable.Count(Enumerable.Zip(integers, otherIntegers), static pair => !pair.First.Equals(pair.Second)));
+		Assert.AreEqual(expected, integers.FastCountDifferences(otherIntegers));
+		Assert.AreEqual(expected, otherIntegers.FastCountDifferences(integers));
+		CollectionAssert.AreEqual(originalIntegers, integers);
+		CollectionAssert.AreEqual(originalOtherIntegers, otherIntegers);
+
+		var originalSingles = singles.ToArray();
+		var originalOtherSingles = otherSingles.ToArray();
+		Assert.AreEqual(expected, Enumerable.Count(Enumerable.Zip(singles, otherSingles), static pair => !pair.First.Equals(pair.Second)));
+		Assert.AreEqual(expected, singles.FastCountDifferences(otherSingles));
+		Assert.AreEqual(expected, otherSingles.FastCountDifferences(singles));
+		CollectionAssert.AreEqual(originalSingles, singles);
+		CollectionAssert.AreEqual(originalOtherSingles, otherSingles);
+
+		var originalDoubles = doubles.ToArray();
+		var originalOtherDoubles = otherDoubles.ToArray();
+		Assert.AreEqual(expected, Enumerable.Count(Enumerable.Zip(doubles, otherDoubles), static pair => !pair.First.Equals(pair.Second)));
+		Assert.AreEqual(expected, doubles.FastCountDifferences(otherDoubles));
+		Assert.AreEqual(expected, otherDoubles.FastCountDifferences(doubles));
+		CollectionAssert.AreEqual(originalDoubles, doubles);
+		CollectionAssert.AreEqual(originalOtherDoubles, otherDoubles);
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(1)]
+	[DataRow(64)]
+	[DataRow(512)]
+	[DataRow(8193)]
+	public void FastCountDifferences_SameReference_ReturnsZero(int count)
+	{
+		var bytes = new byte[count];
+		Assert.AreEqual(0, bytes.FastCountDifferences(bytes));
+		var integers = new int[count];
+		Assert.AreEqual(0, integers.FastCountDifferences(integers));
+		var singles = new float[count];
+		Assert.AreEqual(0, singles.FastCountDifferences(singles));
+		var doubles = new double[count];
+		Assert.AreEqual(0, doubles.FastCountDifferences(doubles));
+		Array.Fill(singles, float.NaN);
+		Array.Fill(doubles, double.NaN);
+		Assert.AreEqual(0, singles.FastCountDifferences(singles));
+		Assert.AreEqual(0, doubles.FastCountDifferences(doubles));
+	}
+
+	[TestMethod]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(511)]
+	[DataRow(512)]
+	[DataRow(513)]
+	[DataRow(8193)]
+	public void FastCountDifferences_SingleDifferenceAtEveryPosition_ReturnsOne(int count)
+	{
+		var bytes = new byte[count];
+		var otherBytes = new byte[count];
+
+		var integers = new int[count];
+		var otherIntegers = new int[count];
+
+		var singles = new float[count];
+		var otherSingles = new float[count];
+
+		var doubles = new double[count];
+		var otherDoubles = new double[count];
+
+		for (var index = 0; index < count; index++)
+		{
+			otherBytes[index] = byte.MaxValue;
+			Assert.AreEqual(1, bytes.FastCountDifferences(otherBytes));
+			otherBytes[index] = 0;
+
+			otherIntegers[index] = int.MaxValue;
+			Assert.AreEqual(1, integers.FastCountDifferences(otherIntegers));
+			otherIntegers[index] = 0;
+
+			otherSingles[index] = float.MaxValue;
+			Assert.AreEqual(1, singles.FastCountDifferences(otherSingles));
+			otherSingles[index] = 0;
+
+			otherDoubles[index] = double.MaxValue;
+			Assert.AreEqual(1, doubles.FastCountDifferences(otherDoubles));
+			otherDoubles[index] = 0;
+		}
+	}
+
+	[TestMethod]
+	[DataRow(0, 1)]
+	[DataRow(1, 0)]
+	[DataRow(1, 2)]
+	[DataRow(2, 1)]
+	[DataRow(64, 65)]
+	[DataRow(8193, 8192)]
+	public void FastCountDifferences_UnequalLengths_ThrowArgumentException(int firstCount, int secondCount)
+	{
+		var bytes = new byte[firstCount];
+		var otherBytes = new byte[secondCount];
+		Assert.ThrowsExactly<ArgumentNullException>(() => bytes.FastCountDifferences(otherBytes));
+
+		var integers = new int[firstCount];
+		var otherIntegers = new int[secondCount];
+		Assert.ThrowsExactly<ArgumentNullException>(() => integers.FastCountDifferences(otherIntegers));
+
+		var singles = new float[firstCount];
+		var otherSingles = new float[secondCount];
+		Assert.ThrowsExactly<ArgumentNullException>(() => singles.FastCountDifferences(otherSingles));
+
+		var doubles = new double[firstCount];
+		var otherDoubles = new double[secondCount];
+		Assert.ThrowsExactly<ArgumentNullException>(() => doubles.FastCountDifferences(otherDoubles));
+	}
 
 	[TestMethod]
 	public void FastHashData_ValidData_ReturnsHash()

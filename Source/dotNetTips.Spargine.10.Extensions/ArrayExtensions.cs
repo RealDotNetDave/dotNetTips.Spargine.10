@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-13-2026
+// Last Modified On : 12-14-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -14,7 +14,7 @@
 // AddIf), removing elements (RemoveFirst, RemoveLast), searching (IndexOf, LastIndexOf), cloning (FastClone),
 // hashing (GenerateHashCode), iterating (FastProcessor, PerformAction), converting (ToDistinct, ToFrozenSet,
 // AsReadOnlySpan, FastSelectItems), checking presence (IsNotEmpty), inserting or updating (Upsert), and
-// numeric-array helpers (FastAverage, FastCount, FastIndexesOf, FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
+// numeric-array helpers (FastAverage, FastCount, FastCountDifferences, FastIndexesOf, FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
 // </summary>
 // ***********************************************************************
 using System.Collections.Frozen;
@@ -244,6 +244,302 @@ public static class ArrayExtensions
 		}
 
 		return (float)(sum / length);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static int FastCountDifferencesBytePeriodic<T>(T[] left, T[] right)
+		where T : unmanaged, INumber<T>
+	{
+		const int width = 32;
+		const int maxGroups = 255;
+		ref var firstLeft = ref MemoryMarshal.GetArrayDataReference(left);
+		ref var firstRight = ref MemoryMarshal.GetArrayDataReference(right);
+		var index = 0;
+		var total = Vector256<ulong>.Zero;
+
+		// Each byte lane accumulates at most 255 equality masks before widening.
+		for (; index <= left.Length - (4 * width);)
+		{
+			var groups = Math.Min(maxGroups, (left.Length - index) / (4 * width));
+			var end = index + (groups * 4 * width);
+			var count0 = Vector256<byte>.Zero;
+			var count1 = Vector256<byte>.Zero;
+			var count2 = Vector256<byte>.Zero;
+			var count3 = Vector256<byte>.Zero;
+
+			for (; index < end; index += 4 * width)
+			{
+				var a0 = Vector256.LoadUnsafe(ref firstLeft, (nuint)index).AsByte();
+				var b0 = Vector256.LoadUnsafe(ref firstRight, (nuint)index).AsByte();
+				count0 = count0 - Avx2.CompareEqual(a0, b0);
+				var a1 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + width)).AsByte();
+				var b1 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + width)).AsByte();
+				count1 = count1 - Avx2.CompareEqual(a1, b1);
+				var a2 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (2 * width))).AsByte();
+				var b2 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (2 * width))).AsByte();
+				count2 = count2 - Avx2.CompareEqual(a2, b2);
+				var a3 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (3 * width))).AsByte();
+				var b3 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (3 * width))).AsByte();
+				count3 = count3 - Avx2.CompareEqual(a3, b3);
+			}
+
+			// Reduce each accumulator separately: adding byte vectors could overflow.
+			total = total + Avx2.SumAbsoluteDifferences(count0, Vector256<byte>.Zero).AsUInt64();
+			total = total + Avx2.SumAbsoluteDifferences(count1, Vector256<byte>.Zero).AsUInt64();
+			total = total + Avx2.SumAbsoluteDifferences(count2, Vector256<byte>.Zero).AsUInt64();
+			total = total + Avx2.SumAbsoluteDifferences(count3, Vector256<byte>.Zero).AsUInt64();
+		}
+
+		for (; index <= left.Length - width; index += width)
+		{
+			var a = Vector256.LoadUnsafe(ref firstLeft, (nuint)index).AsByte();
+			var b = Vector256.LoadUnsafe(ref firstRight, (nuint)index).AsByte();
+			var equal = Vector256<byte>.Zero - Avx2.CompareEqual(a, b);
+			total = total + Avx2.SumAbsoluteDifferences(equal, Vector256<byte>.Zero).AsUInt64();
+		}
+
+		return index - int.CreateChecked(Vector256.Sum(total)) + FastCountDifferencesScalar(left, right, index);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static int FastCountDifferencesBytePopCount<T>(T[] left, T[] right)
+		where T : unmanaged, INumber<T>
+	{
+		const int width = 32;
+		ref var firstLeft = ref MemoryMarshal.GetArrayDataReference(left);
+		ref var firstRight = ref MemoryMarshal.GetArrayDataReference(right);
+		var index = 0;
+		var count = 0;
+
+		for (; index <= left.Length - width; index += width)
+		{
+			var a = Vector256.LoadUnsafe(ref firstLeft, (nuint)index).AsByte();
+			var b = Vector256.LoadUnsafe(ref firstRight, (nuint)index).AsByte();
+			count += width - BitOperations.PopCount(Vector256.Equals(a, b).ExtractMostSignificantBits());
+		}
+
+		return count + FastCountDifferencesScalar(left, right, index);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static int FastCountDifferencesByteSad<T>(T[] left, T[] right)
+		where T : unmanaged, INumber<T>
+	{
+		// Called only for Byte on AVX2. SAD sums 0/1 lanes into 64-bit groups.
+		const int width = 32;
+		ref var firstLeft = ref MemoryMarshal.GetArrayDataReference(left);
+		ref var firstRight = ref MemoryMarshal.GetArrayDataReference(right);
+		var index = 0;
+		var count0 = Vector256<ulong>.Zero;
+		var count1 = Vector256<ulong>.Zero;
+		var count2 = Vector256<ulong>.Zero;
+		var count3 = Vector256<ulong>.Zero;
+		var one = Vector256.Create<byte>(1);
+
+		for (; index <= left.Length - (4 * width); index += 4 * width)
+		{
+			var a0 = Vector256.LoadUnsafe(ref firstLeft, (nuint)index).AsByte();
+			var b0 = Vector256.LoadUnsafe(ref firstRight, (nuint)index).AsByte();
+			count0 += Avx2.SumAbsoluteDifferences(~Vector256.Equals(a0, b0) & one, Vector256<byte>.Zero).AsUInt64();
+			var a1 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + width)).AsByte();
+			var b1 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + width)).AsByte();
+			count1 += Avx2.SumAbsoluteDifferences(~Vector256.Equals(a1, b1) & one, Vector256<byte>.Zero).AsUInt64();
+			var a2 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (2 * width))).AsByte();
+			var b2 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (2 * width))).AsByte();
+			count2 += Avx2.SumAbsoluteDifferences(~Vector256.Equals(a2, b2) & one, Vector256<byte>.Zero).AsUInt64();
+			var a3 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (3 * width))).AsByte();
+			var b3 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (3 * width))).AsByte();
+			count3 += Avx2.SumAbsoluteDifferences(~Vector256.Equals(a3, b3) & one, Vector256<byte>.Zero).AsUInt64();
+		}
+
+		count0 = count0 + count1 + (count2 + count3);
+
+		for (; index <= left.Length - width; index += width)
+		{
+			var a = Vector256.LoadUnsafe(ref firstLeft, (nuint)index).AsByte();
+			var b = Vector256.LoadUnsafe(ref firstRight, (nuint)index).AsByte();
+			count0 += Avx2.SumAbsoluteDifferences(~Vector256.Equals(a, b) & one, Vector256<byte>.Zero).AsUInt64();
+		}
+
+		return int.CreateChecked(Vector256.Sum(count0)) + FastCountDifferencesScalar(left, right, index);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static int FastCountDifferencesInt32Explicit<T>(T[] left, T[] right)
+		where T : unmanaged, INumber<T>
+	{
+		const int width = 8;
+		ref var firstLeft = ref MemoryMarshal.GetArrayDataReference(left);
+		ref var firstRight = ref MemoryMarshal.GetArrayDataReference(right);
+		var index = 0;
+		var count0 = Vector256<int>.Zero;
+		var count1 = Vector256<int>.Zero;
+		var count2 = Vector256<int>.Zero;
+		var count3 = Vector256<int>.Zero;
+
+		for (; index <= left.Length - (4 * width); index += 4 * width)
+		{
+			var a0 = Vector256.LoadUnsafe(ref firstLeft, (nuint)index).AsInt32();
+			var b0 = Vector256.LoadUnsafe(ref firstRight, (nuint)index).AsInt32();
+			count0 = count0 - Avx2.CompareEqual(a0, b0);
+			var a1 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + width)).AsInt32();
+			var b1 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + width)).AsInt32();
+			count1 = count1 - Avx2.CompareEqual(a1, b1);
+			var a2 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (2 * width))).AsInt32();
+			var b2 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (2 * width))).AsInt32();
+			count2 = count2 - Avx2.CompareEqual(a2, b2);
+			var a3 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (3 * width))).AsInt32();
+			var b3 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (3 * width))).AsInt32();
+			count3 = count3 - Avx2.CompareEqual(a3, b3);
+		}
+
+		count0 = count0 + count1 + (count2 + count3);
+
+		for (; index <= left.Length - width; index += width)
+		{
+			var a0 = Vector256.LoadUnsafe(ref firstLeft, (nuint)index).AsInt32();
+			var b0 = Vector256.LoadUnsafe(ref firstRight, (nuint)index).AsInt32();
+			count0 = count0 - Avx2.CompareEqual(a0, b0);
+		}
+
+		return index - Vector256.Sum(count0) + FastCountDifferencesScalar(left, right, index);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static int FastCountDifferencesInt32Unrolled8<T>(T[] left, T[] right)
+		where T : unmanaged, INumber<T>
+	{
+		var width = Vector256<T>.Count;
+		ref var firstLeft = ref MemoryMarshal.GetArrayDataReference(left);
+		ref var firstRight = ref MemoryMarshal.GetArrayDataReference(right);
+		var index = 0;
+		var count0 = Vector256<int>.Zero;
+		var count1 = Vector256<int>.Zero;
+		var count2 = Vector256<int>.Zero;
+		var count3 = Vector256<int>.Zero;
+		var count4 = Vector256<int>.Zero;
+		var count5 = Vector256<int>.Zero;
+		var count6 = Vector256<int>.Zero;
+		var count7 = Vector256<int>.Zero;
+
+		// Unequal lanes become all-one integer masks. Subtract to increment.
+		for (; index <= left.Length - (8 * width); index += 8 * width)
+		{
+			var a0 = Vector256.LoadUnsafe(ref firstLeft, (nuint)index);
+			var b0 = Vector256.LoadUnsafe(ref firstRight, (nuint)index);
+			count0 -= (~Vector256.Equals(a0, b0)).AsInt32();
+			var a1 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + width));
+			var b1 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + width));
+			count1 -= (~Vector256.Equals(a1, b1)).AsInt32();
+			var a2 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (2 * width)));
+			var b2 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (2 * width)));
+			count2 -= (~Vector256.Equals(a2, b2)).AsInt32();
+			var a3 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (3 * width)));
+			var b3 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (3 * width)));
+			count3 -= (~Vector256.Equals(a3, b3)).AsInt32();
+			var a4 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (4 * width)));
+			var b4 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (4 * width)));
+			count4 -= (~Vector256.Equals(a4, b4)).AsInt32();
+			var a5 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (5 * width)));
+			var b5 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (5 * width)));
+			count5 -= (~Vector256.Equals(a5, b5)).AsInt32();
+			var a6 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (6 * width)));
+			var b6 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (6 * width)));
+			count6 -= (~Vector256.Equals(a6, b6)).AsInt32();
+			var a7 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (7 * width)));
+			var b7 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (7 * width)));
+			count7 -= (~Vector256.Equals(a7, b7)).AsInt32();
+		}
+
+		count0 = count0 + count1 + (count2 + count3) + (count4 + count5 + (count6 + count7));
+
+		for (; index <= left.Length - width; index += width)
+		{
+			var a = Vector256.LoadUnsafe(ref firstLeft, (nuint)index);
+			var b = Vector256.LoadUnsafe(ref firstRight, (nuint)index);
+			count0 -= (~Vector256.Equals(a, b)).AsInt32();
+		}
+
+		return Vector256.Sum(count0) + FastCountDifferencesScalar(left, right, index);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static Vector256<T> FastCountDifferencesMask<T>(Vector256<T> left, Vector256<T> right)
+		where T : unmanaged, INumber<T>
+	{
+		if (typeof(T) == typeof(float))
+		{
+			var a = left.AsSingle();
+			var b = right.AsSingle();
+			var different = Avx.Compare(a, b, FloatComparisonMode.OrderedNotEqualNonSignaling);
+			var leftNaN = Avx.Compare(a, a, FloatComparisonMode.UnorderedNonSignaling);
+			var rightNaN = Avx.Compare(b, b, FloatComparisonMode.UnorderedNonSignaling);
+			return (different | (leftNaN ^ rightNaN)).As<float, T>();
+		}
+
+		var leftDouble = left.AsDouble();
+		var rightDouble = right.AsDouble();
+		var differentDouble = Avx.Compare(leftDouble, rightDouble, FloatComparisonMode.OrderedNotEqualNonSignaling);
+		var leftDoubleNaN = Avx.Compare(leftDouble, leftDouble, FloatComparisonMode.UnorderedNonSignaling);
+		var rightDoubleNaN = Avx.Compare(rightDouble, rightDouble, FloatComparisonMode.UnorderedNonSignaling);
+		return (differentDouble | (leftDoubleNaN ^ rightDoubleNaN)).As<double, T>();
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static int FastCountDifferencesOrderedNaN<T, TCounter>(T[] left, T[] right)
+		where T : unmanaged, INumber<T>
+		where TCounter : unmanaged, IBinaryInteger<TCounter>
+	{
+		var width = Vector256<T>.Count;
+		ref var firstLeft = ref MemoryMarshal.GetArrayDataReference(left);
+		ref var firstRight = ref MemoryMarshal.GetArrayDataReference(right);
+		var index = 0;
+		var count0 = Vector256<TCounter>.Zero;
+		var count1 = Vector256<TCounter>.Zero;
+		var count2 = Vector256<TCounter>.Zero;
+		var count3 = Vector256<TCounter>.Zero;
+
+		// Ordered inequality includes finite/infinite differences; XOR includes exactly one NaN.
+		for (; index <= left.Length - (4 * width); index += 4 * width)
+		{
+			var a0 = Vector256.LoadUnsafe(ref firstLeft, (nuint)index);
+			var b0 = Vector256.LoadUnsafe(ref firstRight, (nuint)index);
+			count0 -= FastCountDifferencesMask(a0, b0).As<T, TCounter>();
+			var a1 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + width));
+			var b1 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + width));
+			count1 -= FastCountDifferencesMask(a1, b1).As<T, TCounter>();
+			var a2 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (2 * width)));
+			var b2 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (2 * width)));
+			count2 -= FastCountDifferencesMask(a2, b2).As<T, TCounter>();
+			var a3 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (3 * width)));
+			var b3 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (3 * width)));
+			count3 -= FastCountDifferencesMask(a3, b3).As<T, TCounter>();
+		}
+
+		count0 = count0 + count1 + (count2 + count3);
+
+		for (; index <= left.Length - width; index += width)
+		{
+			var a = Vector256.LoadUnsafe(ref firstLeft, (nuint)index);
+			var b = Vector256.LoadUnsafe(ref firstRight, (nuint)index);
+			count0 -= FastCountDifferencesMask(a, b).As<T, TCounter>();
+		}
+
+		return int.CreateChecked(Vector256.Sum(count0)) + FastCountDifferencesScalar(left, right, index);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static int FastCountDifferencesScalar<T>(T[] left, T[] right, int index)
+		where T : unmanaged, INumber<T>
+	{
+		var count = 0;
+
+		for (; index < left.Length; index++)
+		{
+			count += left[index].Equals(right[index]) ? 0 : 1;
+		}
+
+		return count;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
@@ -628,6 +924,85 @@ public static class ArrayExtensions
 		}
 
 		/// <summary>
+		/// Counts the elements that differ at corresponding indexes in two numeric arrays using hardware acceleration when available.
+		/// </summary>
+		/// <param name="other">The numeric array to compare with this array.</param>
+		/// <returns>The number of differing elements, or zero if both arrays are equal.</returns>
+		/// <remarks>
+		/// <para>Both arrays must have the same length. Empty arrays and identical array references return zero.</para>
+		/// <para>On AVX2 hardware, Byte arrays use population counting, four-way SAD accumulation, or periodic
+		/// Byte accumulation depending on their length. Int32 arrays use explicit AVX2 or eight-way vector
+		/// accumulation. Single and Double arrays use ordered inequality and NaN-aware vector accumulation.</para>
+		/// <para>Equality follows <see cref="IEquatable{T}.Equals(T)"/> semantics: NaN equals NaN and positive
+		/// and negative zero compare equal. Floating-point comparisons do not use a tolerance.</para>
+		/// <para>Short arrays, unsupported hardware, and other unmanaged numeric types use a managed loop.
+		/// The SIMD thresholds are based on benchmark results and may vary in effectiveness across processors.</para>
+		/// <para>Neither array is modified. Callers must not modify either array concurrently. The method uses
+		/// O(n) time and O(1) auxiliary space and is designed to avoid managed allocations for valid built-in numeric inputs.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Thrown when either array is null.</exception>
+		/// <exception cref="ArgumentException">Thrown when the arrays have different lengths.</exception>
+		/// <example>
+		/// <code>
+		/// int[] first = [10, 20, 30, 40, 50];
+		/// int[] second = [10, 25, 30, 45, 50];
+		/// var differences = first.FastCountDifferences(second); // 2
+		/// </code>
+		/// </example>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastCountDifferences), author: "David McCarter", createdOn: "12/14/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public int FastCountDifferences([DisallowNull] T[] other)
+		{
+			array = array.ArgumentNotNull();
+			other = other.ArgumentNotNull();
+
+			if (array.Length != other.Length)
+			{
+
+				ExceptionThrower.ThrowArgumentNullException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
+			}
+
+			if (array.Length == 0 || ReferenceEquals(array, other))
+			{
+				return 0;
+			}
+
+			if (Avx2.IsSupported && Vector256.IsHardwareAccelerated)
+			{
+				if (typeof(T) == typeof(byte) && array.Length >= 32)
+				{
+					if (array.Length >= 512)
+					{
+						return FastCountDifferencesBytePeriodic(array, other);
+					}
+
+					return array.Length >= 128 ? FastCountDifferencesByteSad(array, other) : FastCountDifferencesBytePopCount(array, other);
+				}
+
+				if (array.Length >= 64)
+				{
+					if (typeof(T) == typeof(int))
+					{
+						return array.Length >= 8192 ? FastCountDifferencesInt32Unrolled8(array, other) : FastCountDifferencesInt32Explicit(array, other);
+					}
+
+					if (typeof(T) == typeof(float))
+					{
+						return FastCountDifferencesOrderedNaN<T, int>(array, other);
+					}
+
+					if (typeof(T) == typeof(double))
+					{
+						return FastCountDifferencesOrderedNaN<T, long>(array, other);
+					}
+				}
+			}
+
+			return FastCountDifferencesScalar(array, other, 0);
+		}
+
+		/// <summary>
 		/// Finds all zero-based indexes of the specified numeric value in the array using hardware acceleration when available.
 		/// </summary>
 		/// <param name="value">The numeric value to locate.</param>
@@ -702,7 +1077,7 @@ public static class ArrayExtensions
 			// Never return a partially initialized result if the match count changed.
 			if (written != count)
 			{
-				throw new InvalidOperationException(Resources.ErrorMatchingElementsChanged);
+				ExceptionThrower.ThrowInvalidOperationException(Resources.ErrorMatchingElementsChanged);
 			}
 
 			return result;

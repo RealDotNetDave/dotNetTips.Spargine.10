@@ -292,4 +292,7 @@
   <data name="ErrorMatchingElementsChanged" xml:space="preserve">
     <value>The number of matching elements changed during index extraction.</value>
   </data>
+  <data name="ErrorArraysMustHaveSameLength" xml:space="preserve">
+    <value>The arrays must have the same length.</value>
+  </data>
 </root>

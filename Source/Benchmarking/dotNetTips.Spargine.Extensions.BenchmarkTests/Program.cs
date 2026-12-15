@@ -49,11 +49,16 @@ internal sealed class Program
 		//typeof(ArrayExtensionsCollectionBenchmark)
 		//		);
 
-		// Group 1: A–D - 9:49 hours, 1,007 benchmarks
+		// Group 1: ArrayExtensions: ?? hours - ?? benchmarks
+		//BenchmarkHelper.RunBenchmarks(config, true,
+		//	typeof(ArrayExtensionsCollectionBenchmark),
+		//	typeof(ArrayExtensionsFastAverageBenchmark),
+		//	typeof(ArrayExtensionsFastCountBenchmark),
+		//	typeof(ArrayExtensionsFastCountDifferencesBenchmark)
+		//	);
+
+		// Group 1: ArrayExtensions-D: ?? hours - ?? benchmarks
 		BenchmarkHelper.RunBenchmarks(config, true,
-			typeof(ArrayExtensionsCollectionBenchmark),
-			typeof(ArrayExtensionsFastAverageBenchmark),
-			typeof(ArrayExtensionsFastCountBenchmark),
 			typeof(ArrayExtensionsFastIndexesOfBenchmark),
 			typeof(ArrayExtensionsFastMinMaxBenchmark),
 			typeof(ArrayExtensionsFastSumBenchmark),

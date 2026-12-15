@@ -160,6 +160,15 @@ namespace DotNetTips.Spargine.Extensions.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The arrays must have the same length..
+        /// </summary>
+        internal static string ErrorArraysMustHaveSameLength {
+            get {
+                return ResourceManager.GetString("ErrorArraysMustHaveSameLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The number of matching elements changed during index extraction..
         /// </summary>
         internal static string ErrorMatchingElementsChanged {

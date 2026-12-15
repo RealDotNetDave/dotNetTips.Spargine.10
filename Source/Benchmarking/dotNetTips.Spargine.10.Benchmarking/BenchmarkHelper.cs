@@ -19,8 +19,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.Versioning;
-using System.Security.Cryptography;
-using System.Text;
 
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
@@ -446,30 +444,13 @@ public static class BenchmarkHelper
 	}
 
 	/// <summary>
-	/// Creates a separate artifacts directory for each closed generic benchmark type.
+	/// Creates a benchmark configuration that preserves existing reports.
 	/// </summary>
-	/// <remarks>
-	/// A readable name and a hash of the assembly-qualified identity distinguish types with identical
-	/// simple names, including nested generic types. Existing reports are preserved on subsequent runs.
-	/// </remarks>
 	private static IConfig GetBenchmarkConfig(IConfig config, Type benchmarkType)
 	{
-		if (!benchmarkType.IsGenericType)
-		{
-			return config;
-		}
-
-		var name = GetBenchmarkName(benchmarkType);
-		var safeName = new string(name.Select(static character =>
-			char.IsAsciiLetterOrDigit(character) || character == '_' ? character : '_').ToArray()).TrimEnd('_');
-		var identity = benchmarkType.AssemblyQualifiedName ?? benchmarkType.ToString();
-		var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity)))[..16];
-		var directoryName = $"{safeName[..Math.Min(safeName.Length, 80)]}_{hash}";
-		var artifactsPath = Path.Combine(config.ArtifactsPath, "generic", directoryName);
-
-		return ManualConfig.Create(config)
-			.WithArtifactsPath(artifactsPath)
-			.WithOption(ConfigOptions.DontOverwriteResults, true);
+		return benchmarkType.IsGenericType
+			? ManualConfig.Create(config).WithOption(ConfigOptions.DontOverwriteResults, true)
+			: config;
 	}
 
 	/// <summary>
