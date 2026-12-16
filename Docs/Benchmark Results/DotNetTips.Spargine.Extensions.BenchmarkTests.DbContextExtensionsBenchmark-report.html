@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Extensions.BenchmarkTests.DbContextExtensionsBenchmark-20261216-012429</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-JZFTPE : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+InvocationCount=1  UnrollFactor=1  Categories=Database  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                         </th><th>Mean    </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median  </th><th>Min     </th><th>Q1      </th><th>Q3      </th><th>Max     </th><th>Op/s</th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Code Size</th><th>Exceptions</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;GetRecordCountAsync: no predicate&#39;</td><td>265,848.8 ns</td><td>7,271.0 ns</td><td>19,781.3 ns</td><td>2,133.1 ns</td><td>265,800.0 ns</td><td>218,750.0 ns</td><td>256,700.0 ns</td><td>278,175.0 ns</td><td>320,850.0 ns</td><td>3,761.5</td><td>-1,023.5 ns</td><td>86.00</td><td>No</td><td>230 B</td><td>-</td><td>7.23 KB</td>
+</tr><tr><td>&#39;GetRecordCountAsync: with predicate&#39;</td><td>365,007.1 ns</td><td>12,403.2 ns</td><td>33,532.9 ns</td><td>3,637.2 ns</td><td>371,700.0 ns</td><td>302,100.0 ns</td><td>349,200.0 ns</td><td>386,600.0 ns</td><td>450,800.0 ns</td><td>2,739.7</td><td>-1,776.1 ns</td><td>85.00</td><td>No</td><td>230 B</td><td>-</td><td>6.27 KB</td>
+</tr><tr><td>&#39;HasRecordsAsync: no predicate&#39;</td><td>293,363.3 ns</td><td>9,807.7 ns</td><td>27,339.8 ns</td><td>2,881.9 ns</td><td>298,650.0 ns</td><td>235,500.0 ns</td><td>278,750.0 ns</td><td>309,675.0 ns</td><td>352,400.0 ns</td><td>3,408.7</td><td>-1,395.9 ns</td><td>90.00</td><td>No</td><td>230 B</td><td>-</td><td>4.73 KB</td>
+</tr><tr><td>&#39;HasRecordsAsync: with predicate&#39;</td><td>364,358.0 ns</td><td>12,392.6 ns</td><td>34,132.7 ns</td><td>3,638.6 ns</td><td>368,850.0 ns</td><td>299,100.0 ns</td><td>349,700.0 ns</td><td>381,875.0 ns</td><td>466,900.0 ns</td><td>2,744.6</td><td>-1,775.3 ns</td><td>88.00</td><td>No</td><td>230 B</td><td>-</td><td>6.29 KB</td>
+</tr><tr><td>AddAndSaveAsync</td><td>2,124,387.1 ns</td><td>76,342.3 ns</td><td>211,544.0 ns</td><td>22,423.6 ns</td><td>2,047,350.0 ns</td><td>1,875,650.0 ns</td><td>1,994,550.0 ns</td><td>2,140,550.0 ns</td><td>2,827,350.0 ns</td><td>470.7</td><td>-11,167.3 ns</td><td>89.00</td><td>No</td><td>230 B</td><td>-</td><td>122.92 KB</td>
+</tr><tr><td>DeleteAndSaveAsync</td><td>1,441,303.3 ns</td><td>66,296.6 ns</td><td>186,990.8 ns</td><td>19,495.1 ns</td><td>1,366,450.0 ns</td><td>1,266,650.0 ns</td><td>1,322,225.0 ns</td><td>1,439,975.0 ns</td><td>1,943,750.0 ns</td><td>693.8</td><td>-9,701.6 ns</td><td>92.00</td><td>No</td><td>230 B</td><td>-</td><td>91.43 KB</td>
+</tr><tr><td>ExecuteInTransactionAsync</td><td>659,894.5 ns</td><td>37,543.4 ns</td><td>105,275.6 ns</td><td>11,035.9 ns</td><td>626,300.0 ns</td><td>509,800.0 ns</td><td>584,450.0 ns</td><td>698,150.0 ns</td><td>1,028,800.0 ns</td><td>1,515.4</td><td>-5,472.4 ns</td><td>91.00</td><td>No</td><td>230 B</td><td>-</td><td>14.4 KB</td>
+</tr><tr><td>GetChangedEntities</td><td>158,580.2 ns</td><td>5,327.8 ns</td><td>14,494.8 ns</td><td>1,563.0 ns</td><td>159,100.0 ns</td><td>126,400.0 ns</td><td>149,600.0 ns</td><td>167,325.0 ns</td><td>203,400.0 ns</td><td>6,306.0</td><td>-738.5 ns</td><td>86.00</td><td>No</td><td>NA</td><td>-</td><td>1.8 KB</td>
+</tr><tr><td>HasChanges</td><td>127,392.0 ns</td><td>3,888.9 ns</td><td>10,645.9 ns</td><td>1,141.4 ns</td><td>129,800.0 ns</td><td>100,000.0 ns</td><td>123,800.0 ns</td><td>133,800.0 ns</td><td>152,000.0 ns</td><td>7,849.8</td><td>-527.2 ns</td><td>87.00</td><td>No</td><td>347 B</td><td>-</td><td>1.05 KB</td>
+</tr></tbody></table>
+</body>
+</html>

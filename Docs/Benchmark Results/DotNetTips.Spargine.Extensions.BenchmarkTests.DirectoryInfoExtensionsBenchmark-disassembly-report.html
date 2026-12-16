@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.Extensions.BenchmarkTests.DirectoryInfoExtensionsBenchmark-20261216-024712</title>
+
+<style type="text/css">
+    table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+    td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: left; }
+    tr { background-color: #fff; border-top: 1px solid #ccc; }
+    tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<table>
+<thead>
+<tr><th colspan="3">DotNetTips.Spargine.Extensions.BenchmarkTests.DirectoryInfoExtensionsBenchmark-20261216-024712</th></tr>
+<tr>
+<th>CreateTempFileThenMove .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>ReadAllTextSafe .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>WriteAllTextAtomic .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.DirectoryInfoExtensionsBenchmark.CreateTempFileThenMove()
+push      rbp
+sub       rsp,30
+lea       rbp,[rsp+30]
+xor       eax,eax
+mov       [rbp-8],rax
+mov       [rbp+10],rcx
+mov       rax,[rbp+10]
+mov       rcx,[rax+1A8]
+mov       rdx,279CF5314F0
+mov       r8,279CF531550
+xor       r9d,r9d
+call      qword ptr [7FFB9655EF88]
+mov       [rbp-8],rax
+mov       rcx,[rbp+10]
+mov       r8,[rbp-8]
+mov       rdx,7FFB965C40E0
+call      qword ptr [7FFB9655EF58]
+nop
+add       rsp,30
+pop       rbp
+ret
+
+DotNetTips.Spargine.Extensions.DirectoryInfoExtensions.CreateTempFileThenMove(System.IO.DirectoryInfo, System.String, System.String, System.Text.Encoding)
+		directory = directory.ArgumentNotNull();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		destinationFileName = destinationFileName.ArgumentNotNullOrEmpty();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		content = content.ArgumentNotNull();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		directory.Create();
+		^^^^^^^^^^^^^^^^^^^
+		var destinationPath = Path.Combine(directory.FullName, destinationFileName);
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		destinationFile.WriteAllTextAtomic(content, encoding);
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		destinationFile.Refresh();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^
+		return destinationFile;
+		^^^^^^^^^^^^^^^^^^^^^^^
+push      rbp
+sub       rsp,50
+lea       rbp,[rsp+50]
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rbp-20],ymm4
+mov       [rbp+10],rcx
+mov       [rbp+18],rdx
+mov       [rbp+20],r8
+mov       [rbp+28],r9
+mov       rax,279CF5315D8
+mov       [rsp+20],rax
+mov       rdx,[rbp+10]
+mov       rcx,7FFB965C4178
+xor       r8d,r8d
+mov       r9,279CF520008
+call      qword ptr [7FFB9629E670]
+mov       [rbp+10],rax
+mov       rax,279CF531600
+mov       [rsp+20],rax
+mov       rcx,[rbp+18]
+mov       edx,1
+xor       r8d,r8d
+mov       r9,279CF520008
+call      qword ptr [7FFB96344C18]
+mov       [rbp+18],rax
+mov       rax,279CF531640
+mov       [rsp+20],rax
+mov       rdx,[rbp+20]
+mov       rcx,7FFB96300BA8
+xor       r8d,r8d
+mov       r9,279CF520008
+call      qword ptr [7FFB9629E670]
+mov       [rbp+20],rax
+mov       rcx,[rbp+10]
+cmp       [rcx],ecx
+call      qword ptr [7FFB9629E838]
+mov       rcx,offset MT_System.IO.FileInfo
+call      CORINFO_HELP_NEWSFAST
+mov       [rbp-8],rax
+mov       rax,[rbp+10]
+mov       [rbp-10],rax
+mov       rcx,[rbp-10]
+mov       rdx,7FFB967678E0
+call      CORINFO_HELP_CLASSPROFILE32
+mov       rcx,[rbp-10]
+mov       rax,[rbp-10]
+mov       rax,[rax]
+mov       rax,[rax+40]
+call      qword ptr [rax+30]
+mov       [rbp-18],rax
+mov       rcx,[rbp-18]
+mov       rdx,[rbp+18]
+call      qword ptr [7FFB9655EE68]
+mov       [rbp-20],rax
+mov       rdx,[rbp-20]
+mov       rcx,[rbp-8]
+call      qword ptr [7FFB9655EE80]
+mov       rcx,[rbp-8]
+mov       rdx,[rbp+20]
+mov       r8,[rbp+28]
+call      qword ptr [7FFB9655EFB8]
+mov       rcx,[rbp-8]
+cmp       [rcx],ecx
+call      qword ptr [7FFB9655EFD0]
+mov       rax,[rbp-8]
+add       rsp,50
+pop       rbp
+ret
+
+DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
+push      rbp
+sub       rsp,40
+lea       rbp,[rsp+40]
+xor       eax,eax
+mov       [rbp-18],rax
+mov       [rbp-8],rdx
+mov       [rbp+10],rcx
+mov       [rbp+18],rdx
+mov       [rbp+20],r8
+mov       rax,[rbp+18]
+mov       rax,[rax+18]
+mov       rax,[rax+10]
+mov       [rbp-20],rax
+cmp       qword ptr [rbp-20],0
+je        short 00007FFB9664E461
+mov       rax,[rbp-20]
+mov       [rbp-10],rax
+jmp       short 00007FFB9664E479
+mov       rcx,[rbp+18]
+mov       rdx,7FFB965A6990
+call      qword ptr [7FFB96137B58]
+mov       [rbp-10],rax
+mov       rcx,[rbp+10]
+call      qword ptr [7FFB9655F408]
+mov       [rbp-18],rax
+mov       rcx,[rbp-18]
+lea       r8,[rbp+20]
+mov       rdx,[rbp-10]
+cmp       [rcx],ecx
+call      qword ptr [7FFB9655F3C0]
+nop
+add       rsp,40
+pop       rbp
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.DirectoryInfoExtensionsBenchmark.ReadAllTextSafe()
+push      rbp
+sub       rsp,30
+lea       rbp,[rsp+30]
+xor       eax,eax
+mov       [rbp-8],rax
+mov       [rbp+10],rcx
+mov       rax,[rbp+10]
+mov       rcx,[rax+1A8]
+mov       rdx,2470C4214F0
+mov       r8,2470C410008
+xor       r9d,r9d
+call      qword ptr [7FFB965273C0]
+mov       [rbp-8],rax
+mov       rcx,[rbp+10]
+mov       r8,[rbp-8]
+mov       rdx,7FFB9655F288
+call      qword ptr [7FFB96527390]
+nop
+add       rsp,30
+pop       rbp
+ret
+
+DotNetTips.Spargine.Extensions.DirectoryInfoExtensions.ReadAllTextSafe(System.IO.DirectoryInfo, System.String, System.String, System.Text.Encoding)
+		directory = directory.ArgumentNotNull();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		fileName = fileName.ArgumentNotNullOrEmpty();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		var file = new FileInfo(Path.Combine(directory.FullName, fileName));
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		return file.ReadAllTextSafe(fallback, encoding);
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+push      rbp
+sub       rsp,50
+lea       rbp,[rsp+50]
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rbp-20],ymm4
+mov       [rbp+10],rcx
+mov       [rbp+18],rdx
+mov       [rbp+20],r8
+mov       [rbp+28],r9
+mov       rax,2470C421710
+mov       [rsp+20],rax
+mov       rdx,[rbp+10]
+mov       rcx,7FFB9655F320
+xor       r8d,r8d
+mov       r9,2470C410008
+call      qword ptr [7FFB9628E670]
+mov       [rbp+10],rax
+mov       rax,2470C421738
+mov       [rsp+20],rax
+mov       rcx,[rbp+18]
+mov       edx,1
+xor       r8d,r8d
+mov       r9,2470C410008
+call      qword ptr [7FFB96334C18]
+mov       [rbp+18],rax
+mov       rcx,offset MT_System.IO.FileInfo
+call      CORINFO_HELP_NEWSFAST
+mov       [rbp-8],rax
+mov       rax,[rbp+10]
+mov       [rbp-10],rax
+mov       rcx,[rbp-10]
+mov       rdx,7FFB967393A8
+call      CORINFO_HELP_CLASSPROFILE32
+mov       rcx,[rbp-10]
+mov       rax,[rbp-10]
+mov       rax,[rax]
+mov       rax,[rax+40]
+call      qword ptr [rax+30]
+mov       [rbp-18],rax
+mov       rcx,[rbp-18]
+mov       rdx,[rbp+18]
+call      qword ptr [7FFB965270F0]
+mov       [rbp-20],rax
+mov       rdx,[rbp-20]
+mov       rcx,[rbp-8]
+call      qword ptr [7FFB96527438]
+mov       rcx,[rbp-8]
+mov       rdx,[rbp+20]
+mov       r8,[rbp+28]
+call      qword ptr [7FFB96527450]
+nop
+add       rsp,50
+pop       rbp
+ret
+
+DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
+push      rbp
+sub       rsp,40
+lea       rbp,[rsp+40]
+xor       eax,eax
+mov       [rbp-18],rax
+mov       [rbp-8],rdx
+mov       [rbp+10],rcx
+mov       [rbp+18],rdx
+mov       [rbp+20],r8
+mov       rax,[rbp+18]
+mov       rax,[rax+18]
+mov       rax,[rax+10]
+mov       [rbp-20],rax
+cmp       qword ptr [rbp-20],0
+je        short 00007FFB96670291
+mov       rax,[rbp-20]
+mov       [rbp-10],rax
+jmp       short 00007FFB966702A9
+mov       rcx,[rbp+18]
+mov       rdx,7FFB9654B3D8
+call      qword ptr [7FFB96127B58]
+mov       [rbp-10],rax
+mov       rcx,[rbp+10]
+call      qword ptr [7FFB96527A20]
+mov       [rbp-18],rax
+mov       rcx,[rbp-18]
+lea       r8,[rbp+20]
+mov       rdx,[rbp-10]
+cmp       [rcx],ecx
+call      qword ptr [7FFB965279D8]
+nop
+add       rsp,40
+pop       rbp
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.DirectoryInfoExtensionsBenchmark.WriteAllTextAtomic()
+push      rbp
+sub       rsp,30
+lea       rbp,[rsp+30]
+xor       eax,eax
+mov       [rbp-8],rax
+mov       [rbp+10],rcx
+mov       rax,[rbp+10]
+mov       rcx,[rax+1A8]
+mov       rdx,1EB97B114F0
+mov       r8,1EB97B11550
+xor       r9d,r9d
+call      qword ptr [7FFB9653E628]
+mov       [rbp-8],rax
+mov       rcx,[rbp+10]
+mov       r8,[rbp-8]
+mov       rdx,7FFB965AEB70
+call      qword ptr [7FFB9653E5F8]
+nop
+add       rsp,30
+pop       rbp
+ret
+
+DotNetTips.Spargine.Extensions.DirectoryInfoExtensions.WriteAllTextAtomic(System.IO.DirectoryInfo, System.String, System.String, System.Text.Encoding)
+		return directory.CreateTempFileThenMove(fileName, content, encoding);
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+push      rbp
+sub       rsp,20
+lea       rbp,[rsp+20]
+mov       [rbp+10],rcx
+mov       [rbp+18],rdx
+mov       [rbp+20],r8
+mov       [rbp+28],r9
+mov       rcx,[rbp+10]
+mov       rdx,[rbp+18]
+mov       r8,[rbp+20]
+mov       r9,[rbp+28]
+call      qword ptr [7FFB9653E640]
+nop
+add       rsp,20
+pop       rbp
+ret
+
+DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
+push      rbp
+sub       rsp,40
+lea       rbp,[rsp+40]
+xor       eax,eax
+mov       [rbp-18],rax
+mov       [rbp-8],rdx
+mov       [rbp+10],rcx
+mov       [rbp+18],rdx
+mov       [rbp+20],r8
+mov       rax,[rbp+18]
+mov       rax,[rax+18]
+mov       rax,[rax+10]
+mov       [rbp-20],rax
+cmp       qword ptr [rbp-20],0
+je        short 00007FFB96666841
+mov       rax,[rbp-20]
+mov       [rbp-10],rax
+jmp       short 00007FFB96666859
+mov       rcx,[rbp+18]
+mov       rdx,7FFB9659AE60
+call      qword ptr [7FFB96147B58]
+mov       [rbp-10],rax
+mov       rcx,[rbp+10]
+call      qword ptr [7FFB9653EAC0]
+mov       [rbp-18],rax
+mov       rcx,[rbp-18]
+lea       r8,[rbp+20]
+mov       rdx,[rbp-10]
+cmp       [rcx],ecx
+call      qword ptr [7FFB9653EA78]
+nop
+add       rsp,40
+pop       rbp
+ret
+
+</code></pre></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

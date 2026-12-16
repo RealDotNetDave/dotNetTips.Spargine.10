@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Extensions.BenchmarkTests.DataContextExtensionsBenchmark-20261216-010534</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-JZFTPE : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+InvocationCount=1  UnrollFactor=1  Categories=IO  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                         </th><th>Mean      </th><th>Error   </th><th>StdDev  </th><th>StdErr</th><th>Median    </th><th>Min       </th><th>Q1        </th><th>Q3        </th><th>Max       </th><th>Op/s</th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Completed Work Items</th><th>Lock Contentions</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;GetRecordCountAsync: no predicate&#39;</td><td>1,238,064.2 ns</td><td>60,277.6 ns</td><td>172,947.6 ns</td><td>17,744.1 ns</td><td>1,175,500.0 ns</td><td>1,052,200.0 ns</td><td>1,097,700.0 ns</td><td>1,326,900.0 ns</td><td>1,788,100.0 ns</td><td>807.713</td><td>-8,824.5 ns</td><td>95.00</td><td>No</td><td>-</td><td>8,255 B</td><td>-</td><td>-</td><td>68.76 KB</td>
+</tr><tr><td>&#39;GetRecordCountAsync: with predicate&#39;</td><td>3,426,939.6 ns</td><td>159,981.0 ns</td><td>448,603.9 ns</td><td>47,026.5 ns</td><td>3,224,700.0 ns</td><td>3,043,200.0 ns</td><td>3,133,800.0 ns</td><td>3,504,850.0 ns</td><td>4,738,500.0 ns</td><td>291.806</td><td>-23,467.7 ns</td><td>91.00</td><td>No</td><td>-</td><td>7,425 B</td><td>-</td><td>-</td><td>220.2 KB</td>
+</tr><tr><td>&#39;HasRecordsAsync: no predicate&#39;</td><td>1,122,519.5 ns</td><td>72,042.2 ns</td><td>206,702.6 ns</td><td>21,207.2 ns</td><td>1,053,550.0 ns</td><td>930,150.0 ns</td><td>966,400.0 ns</td><td>1,200,900.0 ns</td><td>1,697,150.0 ns</td><td>890.853</td><td>-10,556.1 ns</td><td>95.00</td><td>No</td><td>-</td><td>8,653 B</td><td>-</td><td>-</td><td>91.27 KB</td>
+</tr><tr><td>&#39;HasRecordsAsync: with predicate&#39;</td><td>3,038,034.4 ns</td><td>94,137.8 ns</td><td>267,053.3 ns</td><td>27,692.1 ns</td><td>2,935,200.0 ns</td><td>2,715,600.0 ns</td><td>2,835,800.0 ns</td><td>3,210,000.0 ns</td><td>3,899,500.0 ns</td><td>329.160</td><td>-13,799.6 ns</td><td>93.00</td><td>No</td><td>-</td><td>7,437 B</td><td>-</td><td>-</td><td>145.23 KB</td>
+</tr><tr><td>DeleteCollectionAsync</td><td>137,709,180.8 ns</td><td>2,615,362.5 ns</td><td>2,183,946.1 ns</td><td>605,717.7 ns</td><td>137,214,350.0 ns</td><td>133,316,350.0 ns</td><td>136,651,650.0 ns</td><td>138,874,850.0 ns</td><td>141,952,750.0 ns</td><td>7.262</td><td>-302,852.3 ns</td><td>13.00</td><td>No</td><td>-</td><td>226 B</td><td>-</td><td>-</td><td>147.48 KB</td>
+</tr><tr><td>ExecuteInTransactionAsync</td><td>291,580.9 ns</td><td>19,266.9 ns</td><td>54,969.4 ns</td><td>5,669.7 ns</td><td>270,750.0 ns</td><td>232,500.0 ns</td><td>251,925.0 ns</td><td>330,525.0 ns</td><td>450,100.0 ns</td><td>3,429.580</td><td>-2,787.8 ns</td><td>94.00</td><td>No</td><td>-</td><td>666 B</td><td>-</td><td>-</td><td>5.54 KB</td>
+</tr><tr><td>InsertCollectionAsync</td><td>139,358,854.8 ns</td><td>2,369,254.2 ns</td><td>2,820,428.8 ns</td><td>615,468.0 ns</td><td>138,751,050.0 ns</td><td>135,276,850.0 ns</td><td>137,666,250.0 ns</td><td>140,571,650.0 ns</td><td>145,379,750.0 ns</td><td>7.176</td><td>-307,723.5 ns</td><td>21.00</td><td>No</td><td>-</td><td>224 B</td><td>-</td><td>-</td><td>396.41 KB</td>
+</tr><tr><td>UpsertCollectionAsync</td><td>4,729,308.8 ns</td><td>59,217.4 ns</td><td>95,625.0 ns</td><td>16,399.6 ns</td><td>4,723,400.0 ns</td><td>4,558,300.0 ns</td><td>4,666,975.0 ns</td><td>4,767,725.0 ns</td><td>5,005,400.0 ns</td><td>211.447</td><td>-8,182.8 ns</td><td>34.00</td><td>No</td><td>-</td><td>224 B</td><td>-</td><td>-</td><td>470.16 KB</td>
+</tr></tbody></table>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Extensions.BenchmarkTests.DataReaderExtensionsBenchmark-20261216-010909</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=IO  
+</code></pre>
+
+<table>
+<thead><tr><th>Method           </th><th>Mean </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min  </th><th>Q1   </th><th>Median</th><th>Q3   </th><th>Max  </th><th>Op/s</th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Gen0</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;ToCsv: With Header&#39;</td><td>54,018.8 ns</td><td>214.6 ns</td><td>200.8 ns</td><td>51.84 ns</td><td>53,675.6 ns</td><td>53,857.1 ns</td><td>54,032.9 ns</td><td>54,183.1 ns</td><td>54,337.9 ns</td><td>18,512.1</td><td>-18.42 ns</td><td>15.00</td><td>No</td><td>-</td><td>12,370 B</td><td>0.3052</td><td>32.98 KB</td>
+</tr><tr><td>&#39;ToCsv: Without Header&#39;</td><td>49,879.4 ns</td><td>176.7 ns</td><td>156.7 ns</td><td>41.87 ns</td><td>49,574.8 ns</td><td>49,789.0 ns</td><td>49,878.4 ns</td><td>49,986.8 ns</td><td>50,151.3 ns</td><td>20,048.4</td><td>-13.94 ns</td><td>14.00</td><td>No</td><td>-</td><td>9,848 B</td><td>1.0986</td><td>32.91 KB</td>
+</tr></tbody></table>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Extensions.BenchmarkTests.DateTimeExtensionsBenchmark-20261216-011541</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=Value Type  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                      </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median</th><th>Min </th><th>Q1  </th><th>Q3  </th><th>Max </th><th>Op/s   </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;Clamp: value above maximum&#39;</td><td>1.454 ns</td><td>0.0162 ns</td><td>0.0151 ns</td><td>0.0039 ns</td><td>1.461 ns</td><td>1.427 ns</td><td>1.444 ns</td><td>1.465 ns</td><td>1.470 ns</td><td>687,909,153.9</td><td>7.498 ns</td><td>15.00</td><td>No</td><td>-</td><td>204 B</td><td>-</td>
+</tr><tr><td>&#39;Clamp: value below minimum&#39;</td><td>1.409 ns</td><td>0.0104 ns</td><td>0.0097 ns</td><td>0.0025 ns</td><td>1.408 ns</td><td>1.395 ns</td><td>1.402 ns</td><td>1.412 ns</td><td>1.427 ns</td><td>709,905,516.4</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>256 B</td><td>-</td>
+</tr><tr><td>&#39;Clamp: value in range&#39;</td><td>1.405 ns</td><td>0.0050 ns</td><td>0.0042 ns</td><td>0.0012 ns</td><td>1.405 ns</td><td>1.398 ns</td><td>1.401 ns</td><td>1.408 ns</td><td>1.412 ns</td><td>711,949,822.6</td><td>6.499 ns</td><td>13.00</td><td>No</td><td>-</td><td>204 B</td><td>-</td>
+</tr><tr><td>&#39;EndOfDay: DateTime&#39;</td><td>3.231 ns</td><td>0.1187 ns</td><td>0.3499 ns</td><td>0.0350 ns</td><td>3.485 ns</td><td>2.773 ns</td><td>2.806 ns</td><td>3.543 ns</td><td>3.619 ns</td><td>309,502,854.3</td><td>49.983 ns</td><td>100.00</td><td>No</td><td>-</td><td>221 B</td><td>-</td>
+</tr><tr><td>&#39;EndOfDay: DateTimeOffset&#39;</td><td>4.626 ns</td><td>0.0355 ns</td><td>0.0277 ns</td><td>0.0080 ns</td><td>4.625 ns</td><td>4.593 ns</td><td>4.600 ns</td><td>4.651 ns</td><td>4.668 ns</td><td>216,153,222.4</td><td>5.996 ns</td><td>12.00</td><td>No</td><td>-</td><td>1,171 B</td><td>-</td>
+</tr><tr><td>&#39;StartOfDay: DateTime&#39;</td><td>1.395 ns</td><td>0.0049 ns</td><td>0.0043 ns</td><td>0.0012 ns</td><td>1.395 ns</td><td>1.388 ns</td><td>1.391 ns</td><td>1.399 ns</td><td>1.401 ns</td><td>716,986,915.9</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>108 B</td><td>-</td>
+</tr><tr><td>&#39;StartOfDay: DateTimeOffset&#39;</td><td>9.349 ns</td><td>0.0314 ns</td><td>0.0279 ns</td><td>0.0075 ns</td><td>9.335 ns</td><td>9.317 ns</td><td>9.331 ns</td><td>9.368 ns</td><td>9.418 ns</td><td>106,959,852.9</td><td>6.996 ns</td><td>14.00</td><td>No</td><td>-</td><td>588 B</td><td>-</td>
+</tr><tr><td>&#39;TryParseInvariant: invalid input&#39;</td><td>68.018 ns</td><td>1.3863 ns</td><td>1.2289 ns</td><td>0.3284 ns</td><td>68.603 ns</td><td>65.693 ns</td><td>67.023 ns</td><td>68.943 ns</td><td>69.308 ns</td><td>14,702,080.9</td><td>6.836 ns</td><td>14.00</td><td>No</td><td>-</td><td>1,037 B</td><td>-</td>
+</tr><tr><td>&#39;TryParseInvariant: valid input&#39;</td><td>125.129 ns</td><td>2.4850 ns</td><td>3.5640 ns</td><td>0.6735 ns</td><td>123.340 ns</td><td>121.849 ns</td><td>122.317 ns</td><td>127.888 ns</td><td>133.696 ns</td><td>7,991,775.2</td><td>13.663 ns</td><td>28.00</td><td>No</td><td>-</td><td>1,037 B</td><td>-</td>
+</tr><tr><td>RoundToNearestMultiple</td><td>5.608 ns</td><td>0.0209 ns</td><td>0.0185 ns</td><td>0.0050 ns</td><td>5.605 ns</td><td>5.580 ns</td><td>5.596 ns</td><td>5.618 ns</td><td>5.652 ns</td><td>178,309,154.8</td><td>6.998 ns</td><td>14.00</td><td>No</td><td>-</td><td>306 B</td><td>-</td>
+</tr><tr><td>ToDateOnly</td><td>1.162 ns</td><td>0.0144 ns</td><td>0.0128 ns</td><td>0.0034 ns</td><td>1.158 ns</td><td>1.149 ns</td><td>1.153 ns</td><td>1.168 ns</td><td>1.195 ns</td><td>860,860,414.6</td><td>6.998 ns</td><td>14.00</td><td>No</td><td>-</td><td>74 B</td><td>-</td>
+</tr><tr><td>ToTimeOnly</td><td>1.163 ns</td><td>0.0111 ns</td><td>0.0099 ns</td><td>0.0026 ns</td><td>1.160 ns</td><td>1.151 ns</td><td>1.158 ns</td><td>1.167 ns</td><td>1.186 ns</td><td>860,121,742.3</td><td>6.999 ns</td><td>14.00</td><td>No</td><td>-</td><td>92 B</td><td>-</td>
+</tr></tbody></table>
+</body>
+</html>

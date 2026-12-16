@@ -44,9 +44,9 @@ internal sealed class Program
 		//BenchmarkHelper.RunAllBenchmarks(config);
 
 		// Temp tests
-		BenchmarkHelper.RunBenchmarks(config, true,
-typeof(ArrayExtensionsFastDotProductBenchmark)
-		);
+		//		BenchmarkHelper.RunBenchmarks(config, true,
+		//typeof(ArrayExtensionsFastDotProductBenchmark)
+		//		);
 
 		// Group 1: ArrayExtensions: ?? hours - ?? benchmarks
 		//BenchmarkHelper.RunBenchmarks(config, true,
@@ -57,44 +57,44 @@ typeof(ArrayExtensionsFastDotProductBenchmark)
 		//	typeof(ArrayExtensionsFastCountDifferencesBenchmark)
 		//	);
 
-		// Group 1: ArrayExtensions-D: ?? hours - ?? benchmarks
-		BenchmarkHelper.RunBenchmarks(config, true,
-			typeof(ArrayExtensionsFastIndexesOfBenchmark),
-			typeof(ArrayExtensionsFastMinMaxBenchmark),
-			typeof(ArrayExtensionsFastSumBenchmark),
-			typeof(ArrayExtensionsSliceBenchmark),
-			typeof(ArrayExtensionsMutatingCollectionBenchmark),
-			typeof(AssemblyExtensionsBenchmark),
-			typeof(CharacterExtensionsBenchmark),
-			typeof(CollectionExtensionsCollectionBenchmark),
-			typeof(CollectionExtensionsMutatingCollectionBenchmark),
-			typeof(ConcurrentBagExtensionsCollectionBenchmark),
-			typeof(DataContextExtensionsBenchmark),
-			typeof(DataReaderExtensionsBenchmark),
-			typeof(DataTableExtensionsBenchmark),
-			typeof(DateTimeExtensionsBenchmark),
-			typeof(DbContextExtensionsBenchmark),
-			typeof(DictionaryExtensionsCollectionBenchmark),
-			typeof(DictionaryExtensionsMutatingCollectionBenchmark),
-			typeof(DirectoryInfoExtensionsBenchmark)
-		);
+		// Group 1: ArrayExtensions-D: 9:45 hours - 1,183 benchmarks
+		//BenchmarkHelper.RunBenchmarks(config, true,
+		//	typeof(ArrayExtensionsFastIndexesOfBenchmark),
+		//	typeof(ArrayExtensionsFastMinMaxBenchmark),
+		//	typeof(ArrayExtensionsFastSumBenchmark),
+		//	typeof(ArrayExtensionsSliceBenchmark),
+		//	typeof(ArrayExtensionsMutatingCollectionBenchmark),
+		//	typeof(AssemblyExtensionsBenchmark),
+		//	typeof(CharacterExtensionsBenchmark),
+		//	typeof(CollectionExtensionsCollectionBenchmark),
+		//	typeof(CollectionExtensionsMutatingCollectionBenchmark),
+		//	typeof(ConcurrentBagExtensionsCollectionBenchmark),
+		//	typeof(DataContextExtensionsBenchmark),
+		//	typeof(DataReaderExtensionsBenchmark),
+		//	typeof(DataTableExtensionsBenchmark),
+		//	typeof(DateTimeExtensionsBenchmark),
+		//	typeof(DbContextExtensionsBenchmark),
+		//	typeof(DictionaryExtensionsCollectionBenchmark),
+		//	typeof(DictionaryExtensionsMutatingCollectionBenchmark),
+		//	typeof(DirectoryInfoExtensionsBenchmark)
+		//);
 
 		// Group 2: E–H - 10:15 hours, 950 benchmarks
-		//BenchmarkHelper.RunBenchmarks(config, true,
-		// typeof(EfCoreModelBuilderExtensionsBenchmark),
-		// typeof(EnumExtensionsBenchmark),
-		//	typeof(EnumerableExtensionsCollectionBenchmark),
-		//	typeof(EnumerableExtensionsConvertingCollectionBenchmark),
-		//	typeof(EnumerableExtensionsCountCollectionBenchmark),
-		//	typeof(EnumerableExtensionsDistinctCollectionBenchmark),
-		//	typeof(EnumerableExtensionsMutatingCollectionBenchmark),
-		//	typeof(ExceptionExtensionsBenchmark),
-		//	typeof(FileInfoExtensionsBenchmark),
-		//	typeof(HashSetExtensionsCollectionBenchmark),
-		//	typeof(HttpClientExtensionsBenchmark),
-		//	typeof(HttpRequestExtensionsBenchmark),
-		//	typeof(HashSetExtensionsMutatingCollectionBenchmark)
-		//);
+		BenchmarkHelper.RunBenchmarks(config, true,
+		 typeof(EfCoreModelBuilderExtensionsBenchmark),
+		 typeof(EnumExtensionsBenchmark),
+			typeof(EnumerableExtensionsCollectionBenchmark),
+			typeof(EnumerableExtensionsConvertingCollectionBenchmark),
+			typeof(EnumerableExtensionsCountCollectionBenchmark),
+			typeof(EnumerableExtensionsDistinctCollectionBenchmark),
+			typeof(EnumerableExtensionsMutatingCollectionBenchmark),
+			typeof(ExceptionExtensionsBenchmark),
+			typeof(FileInfoExtensionsBenchmark),
+			typeof(HashSetExtensionsCollectionBenchmark),
+			typeof(HttpClientExtensionsBenchmark),
+			typeof(HttpRequestExtensionsBenchmark),
+			typeof(HashSetExtensionsMutatingCollectionBenchmark)
+		);
 
 		// Group 3: L–T - 11 hours, 977 benchmarks
 		//BenchmarkHelper.RunBenchmarks(config, saveResults: true,

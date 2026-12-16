@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark-20261215-225258</title>
+
+<style type="text/css">
+    table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+    td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: left; }
+    tr { background-color: #fff; border-top: 1px solid #ccc; }
+    tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<table>
+<thead>
+<tr><th colspan="12">DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark-20261215-225258</th></tr>
+<tr>
+<th>ToLower_ToLower_ForComparison .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>ToLower_ToAsciiLower .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>ToUpper_ToUpper_ForComparison .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>ToUpper_ToAsciiUpper .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>IsAsciiControl .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>IsAsciiPunctuation .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>IsAsciiUpper .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>IsAsciiWhitespace .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>IsHexDigit .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>IsNewLine .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>IsUnicodeDigit .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>GetDigitValue .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.ToLower_ToLower_ForComparison()
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,20
+mov       rbx,rcx
+mov       rcx,gs:[58]
+mov       rcx,[rcx+40]
+cmp       dword ptr [rcx+238],2
+jle       near ptr 00007FFB95FDF9EB
+mov       rcx,[rcx+240]
+mov       rax,[rcx+10]
+test      rax,rax
+je        short 00007FFB95FDF9EB
+mov       rsi,[rax+10]
+test      rsi,rsi
+jne       short 00007FFB95FDF9A1
+mov       rax,2259D800110
+mov       rsi,[rax]
+test      rsi,rsi
+jne       short 00007FFB95FDF9A1
+mov       rax,2259D8000F0
+mov       rsi,[rax]
+test      rsi,rsi
+je        short 00007FFB95FDF9FB
+mov       rcx,offset MT_System.Globalization.CultureInfo
+cmp       [rsi],rcx
+jne       near ptr 00007FFB95FDFA3A
+cmp       qword ptr [rsi+10],0
+je        short 00007FFB95FDFA06
+mov       rdi,[rsi+10]
+cmp       byte ptr [rdi+31],0
+je        near ptr 00007FFB95FDFA4F
+cmp       byte ptr [rdi+31],2
+jne       near ptr 00007FFB95FDFA5D
+mov       esi,61
+mov       rax,[rbx+90]
+mov       [rax+48],si
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+mov       ecx,2
+call      qword ptr [7FFB9656F3F0]
+jmp       near ptr 00007FFB95FDF974
+call      qword ptr [7FFB96165E00]
+mov       rsi,rax
+jmp       short 00007FFB95FDF9A1
+mov       rcx,offset MT_System.Globalization.TextInfo
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       rdx,[rsi+30]
+mov       rcx,rdi
+call      qword ptr [7FFB96564B88]
+movzx     ecx,byte ptr [rsi+60]
+mov       [rdi+30],cl
+lea       rcx,[rsi+10]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFB95FDF9BB
+mov       rcx,rsi
+mov       rax,[rsi]
+mov       rax,[rax+48]
+call      qword ptr [rax+38]
+mov       rdi,rax
+jmp       near ptr 00007FFB95FDF9BF
+mov       rcx,rdi
+call      qword ptr [7FFB96567048]
+jmp       near ptr 00007FFB95FDF9C9
+mov       rcx,rdi
+mov       edx,41
+xor       r8d,r8d
+call      qword ptr [7FFB9656F480]
+mov       esi,eax
+jmp       near ptr 00007FFB95FDF9D8
+
+System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
+push      rbx
+sub       rsp,20
+mov       ebx,ecx
+call      qword ptr [7FFBF27C1D20]
+mov       ecx,ebx
+and       ecx,0FFFFFF
+mov       edx,ecx
+mov       r8d,ebx
+sar       r8d,18
+jne       short 00007FFBF1D4A510
+cmp       [rax],ecx
+jle       short 00007FFBF1D4A541
+mov       rax,[rax+8]
+cmp       [rax],al
+add       edx,0FFFFFFFE
+movsxd    rcx,edx
+mov       rax,[rax+rcx*8+10]
+test      rax,rax
+je        short 00007FFBF1D4A541
+add       rsp,20
+pop       rbx
+ret
+mov       ecx,ebx
+sar       ecx,18
+cmp       ecx,2
+jne       short 00007FFBF1D4A522
+movsxd    rcx,edx
+add       rax,rcx
+jmp       short 00007FFBF1D4A50A
+cmp       [rax+4],edx
+jle       short 00007FFBF1D4A541
+mov       rcx,[rax+10]
+movsxd    rax,edx
+mov       rcx,[rcx+rax*8]
+test      rcx,rcx
+je        short 00007FFBF1D4A541
+mov       rax,[rcx]
+test      rax,rax
+je        short 00007FFBF1D4A541
+jmp       short 00007FFBF1D4A50A
+mov       ecx,ebx
+lea       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+add       rsp,20
+pop       rbx
+jmp       qword ptr [rax]
+
+System.Globalization.CultureInfo.InitializeUserDefaultCulture()
+push      rsi
+push      rbx
+sub       rsp,28
+call      qword ptr [7FFBF27A97E8]
+mov       rbx,rax
+mov       rsi,rbx
+call      qword ptr [7FFBF27C0A30]
+mov       rdx,rax
+test      rsi,rsi
+je        short 00007FFBF1C89656
+mov       rcx,rsi
+xor       r8d,r8d
+call      qword ptr [7FFBF27C1BD0]
+mov       rax,[rbx]
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFBF27BF418]
+int       3
+
+System.Globalization.TextInfo..ctor(System.Globalization.CultureData)
+push      rbx
+sub       rsp,20
+mov       rbx,rcx
+lea       rcx,[rbx+10]
+call      qword ptr [7FFBF27A8FE8]
+mov       rcx,[rbx+10]
+cmp       [rcx],ecx
+call      qword ptr [7FFBF27C0548]
+lea       rcx,[rbx+8]
+mov       rdx,rax
+call      qword ptr [7FFBF27A8FE8]
+mov       rcx,[rbx+10]
+mov       rdx,[rcx+8]
+lea       rcx,[rbx+18]
+call      qword ptr [7FFBF27A8FE8]
+call      qword ptr [7FFBF27A9480]
+cmp       byte ptr [rax],0
+jne       short 00007FFBF1CA731E
+add       rsp,20
+pop       rbx
+ret
+mov       rcx,[rbx+18]
+call      qword ptr [7FFBF27C0438]
+mov       [rbx+28],rax
+jmp       short 00007FFBF1CA7318
+
+System.Globalization.TextInfo.PopulateIsAsciiCasingSameAsInvariant()
+push      rbx
+sub       rsp,20
+mov       rbx,rcx
+mov       rcx,[rbx+18]
+call      qword ptr [7FFBF27C0A10]
+mov       rcx,rax
+lea       r11,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+cmp       [rcx],ecx
+call      qword ptr [r11]
+mov       rcx,rax
+mov       rdx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rdx,[rdx]
+mov       r8,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       r8,[r8]
+mov       r9d,1
+cmp       [rcx],ecx
+call      qword ptr [7FFBF27C0260]
+mov       ecx,2
+mov       edx,1
+test      eax,eax
+cmovne    ecx,edx
+mov       [rbx+31],cl
+add       rsp,20
+pop       rbx
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.ToLower_ToAsciiLower()
+mov       rax,[rcx+90]
+mov       word ptr [rax+48],61
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.ToUpper_ToUpper_ForComparison()
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,20
+mov       rbx,rcx
+mov       rcx,gs:[58]
+mov       rcx,[rcx+30]
+cmp       dword ptr [rcx+238],2
+jle       near ptr 00007FFB95FAFF1B
+mov       rcx,[rcx+240]
+mov       rax,[rcx+10]
+test      rax,rax
+je        short 00007FFB95FAFF1B
+mov       rsi,[rax+10]
+test      rsi,rsi
+jne       short 00007FFB95FAFED1
+mov       rax,167B6400110
+mov       rsi,[rax]
+test      rsi,rsi
+jne       short 00007FFB95FAFED1
+mov       rax,167B64000F0
+mov       rsi,[rax]
+test      rsi,rsi
+je        short 00007FFB95FAFF2B
+mov       rcx,offset MT_System.Globalization.CultureInfo
+cmp       [rsi],rcx
+jne       near ptr 00007FFB95FAFF6A
+cmp       qword ptr [rsi+10],0
+je        short 00007FFB95FAFF36
+mov       rdi,[rsi+10]
+cmp       byte ptr [rdi+31],0
+je        near ptr 00007FFB95FAFF7F
+cmp       byte ptr [rdi+31],2
+jne       near ptr 00007FFB95FAFF8D
+mov       esi,41
+mov       rax,[rbx+90]
+mov       [rax+48],si
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+mov       ecx,2
+call      qword ptr [7FFB9653F3D8]
+jmp       near ptr 00007FFB95FAFEA4
+call      qword ptr [7FFB96135E00]
+mov       rsi,rax
+jmp       short 00007FFB95FAFED1
+mov       rcx,offset MT_System.Globalization.TextInfo
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       rdx,[rsi+30]
+mov       rcx,rdi
+call      qword ptr [7FFB96534B88]
+movzx     ecx,byte ptr [rsi+60]
+mov       [rdi+30],cl
+lea       rcx,[rsi+10]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       short 00007FFB95FAFEEB
+mov       rcx,rsi
+mov       rax,[rsi]
+mov       rax,[rax+48]
+call      qword ptr [rax+38]
+mov       rdi,rax
+jmp       near ptr 00007FFB95FAFEEF
+mov       rcx,rdi
+call      qword ptr [7FFB96536F58]
+jmp       near ptr 00007FFB95FAFEF9
+mov       rcx,rdi
+mov       edx,61
+mov       r8d,1
+call      qword ptr [7FFB9653F438]
+mov       esi,eax
+jmp       near ptr 00007FFB95FAFF08
+
+System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
+push      rbx
+sub       rsp,20
+mov       ebx,ecx
+call      qword ptr [7FFBF27C1D20]
+mov       ecx,ebx
+and       ecx,0FFFFFF
+mov       edx,ecx
+mov       r8d,ebx
+sar       r8d,18
+jne       short 00007FFBF1D4A510
+cmp       [rax],ecx
+jle       short 00007FFBF1D4A541
+mov       rax,[rax+8]
+cmp       [rax],al
+add       edx,0FFFFFFFE
+movsxd    rcx,edx
+mov       rax,[rax+rcx*8+10]
+test      rax,rax
+je        short 00007FFBF1D4A541
+add       rsp,20
+pop       rbx
+ret
+mov       ecx,ebx
+sar       ecx,18
+cmp       ecx,2
+jne       short 00007FFBF1D4A522
+movsxd    rcx,edx
+add       rax,rcx
+jmp       short 00007FFBF1D4A50A
+cmp       [rax+4],edx
+jle       short 00007FFBF1D4A541
+mov       rcx,[rax+10]
+movsxd    rax,edx
+mov       rcx,[rcx+rax*8]
+test      rcx,rcx
+je        short 00007FFBF1D4A541
+mov       rax,[rcx]
+test      rax,rax
+je        short 00007FFBF1D4A541
+jmp       short 00007FFBF1D4A50A
+mov       ecx,ebx
+lea       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+add       rsp,20
+pop       rbx
+jmp       qword ptr [rax]
+
+System.Globalization.CultureInfo.InitializeUserDefaultCulture()
+push      rsi
+push      rbx
+sub       rsp,28
+call      qword ptr [7FFBF27A97E8]
+mov       rbx,rax
+mov       rsi,rbx
+call      qword ptr [7FFBF27C0A30]
+mov       rdx,rax
+test      rsi,rsi
+je        short 00007FFBF1C89656
+mov       rcx,rsi
+xor       r8d,r8d
+call      qword ptr [7FFBF27C1BD0]
+mov       rax,[rbx]
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFBF27BF418]
+int       3
+
+System.Globalization.TextInfo..ctor(System.Globalization.CultureData)
+push      rbx
+sub       rsp,20
+mov       rbx,rcx
+lea       rcx,[rbx+10]
+call      qword ptr [7FFBF27A8FE8]
+mov       rcx,[rbx+10]
+cmp       [rcx],ecx
+call      qword ptr [7FFBF27C0548]
+lea       rcx,[rbx+8]
+mov       rdx,rax
+call      qword ptr [7FFBF27A8FE8]
+mov       rcx,[rbx+10]
+mov       rdx,[rcx+8]
+lea       rcx,[rbx+18]
+call      qword ptr [7FFBF27A8FE8]
+call      qword ptr [7FFBF27A9480]
+cmp       byte ptr [rax],0
+jne       short 00007FFBF1CA731E
+add       rsp,20
+pop       rbx
+ret
+mov       rcx,[rbx+18]
+call      qword ptr [7FFBF27C0438]
+mov       [rbx+28],rax
+jmp       short 00007FFBF1CA7318
+
+System.Globalization.TextInfo.PopulateIsAsciiCasingSameAsInvariant()
+push      rbx
+sub       rsp,20
+mov       rbx,rcx
+mov       rcx,[rbx+18]
+call      qword ptr [7FFBF27C0A10]
+mov       rcx,rax
+lea       r11,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+cmp       [rcx],ecx
+call      qword ptr [r11]
+mov       rcx,rax
+mov       rdx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       rdx,[rdx]
+mov       r8,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
+mov       r8,[r8]
+mov       r9d,1
+cmp       [rcx],ecx
+call      qword ptr [7FFBF27C0260]
+mov       ecx,2
+mov       edx,1
+test      eax,eax
+cmovne    ecx,edx
+mov       [rbx+31],cl
+add       rsp,20
+pop       rbx
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.ToUpper_ToAsciiUpper()
+mov       rax,[rcx+90]
+mov       word ptr [rax+48],41
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.IsAsciiControl()
+mov       rax,[rcx+90]
+mov       byte ptr [rax+4C],1
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.IsAsciiPunctuation()
+mov       rax,[rcx+90]
+mov       byte ptr [rax+4C],1
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.IsAsciiUpper()
+mov       rax,[rcx+90]
+mov       byte ptr [rax+4C],1
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.IsAsciiWhitespace()
+mov       rax,[rcx+90]
+mov       byte ptr [rax+4C],1
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.IsHexDigit()
+mov       rax,[rcx+90]
+mov       byte ptr [rax+4C],1
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.IsNewLine()
+mov       rax,[rcx+90]
+mov       byte ptr [rax+4C],1
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.IsUnicodeDigit()
+mov       rax,[rcx+90]
+mov       byte ptr [rax+4C],1
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.CharacterExtensionsBenchmark.GetDigitValue()
+mov       rax,[rcx+90]
+mov       dword ptr [rax+38],0FFFFFFFF
+ret
+
+</code></pre></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

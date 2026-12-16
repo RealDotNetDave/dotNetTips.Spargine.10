@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Extensions.BenchmarkTests.DataTableExtensionsBenchmark-20261216-011049</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=IO  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min</th><th>Q1 </th><th>Median</th><th>Q3 </th><th>Max</th><th>Op/s      </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Code Size</th><th>Exceptions</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;HasRows: Empty table&#39;</td><td>0.2550 ns</td><td>0.0123 ns</td><td>0.0115 ns</td><td>0.0030 ns</td><td>0.2369 ns</td><td>0.2435 ns</td><td>0.2596 ns</td><td>0.2633 ns</td><td>0.2735 ns</td><td>3,921,275,970.1</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>53 B</td><td>-</td><td>-</td>
+</tr><tr><td>&#39;HasRows: Null table&#39;</td><td>0.0200 ns</td><td>0.0049 ns</td><td>0.0046 ns</td><td>0.0012 ns</td><td>0.0145 ns</td><td>0.0165 ns</td><td>0.0203 ns</td><td>0.0233 ns</td><td>0.0313 ns</td><td>49,912,569,587.6</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>12 B</td><td>-</td><td>-</td>
+</tr><tr><td>&#39;HasRows: With rows&#39;</td><td>0.0159 ns</td><td>0.0026 ns</td><td>0.0022 ns</td><td>0.0006 ns</td><td>0.0126 ns</td><td>0.0144 ns</td><td>0.0158 ns</td><td>0.0172 ns</td><td>0.0198 ns</td><td>63,019,390,332.0</td><td>6.500 ns</td><td>13.00</td><td>No</td><td>53 B</td><td>-</td><td>-</td>
+</tr><tr><td>&#39;IsDBNull: DBNull.Value&#39;</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>Infinity</td><td>7.000 ns</td><td>14.00</td><td>No</td><td>12 B</td><td>-</td><td>-</td>
+</tr><tr><td>&#39;IsDBNull: Non DBNull value&#39;</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>0.0000 ns</td><td>Infinity</td><td>7.000 ns</td><td>14.00</td><td>No</td><td>40 B</td><td>-</td><td>-</td>
+</tr></tbody></table>
+</body>
+</html>

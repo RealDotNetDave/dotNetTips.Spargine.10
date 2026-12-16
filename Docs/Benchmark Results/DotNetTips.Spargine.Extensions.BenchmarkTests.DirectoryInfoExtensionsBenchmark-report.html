@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Extensions.BenchmarkTests.DirectoryInfoExtensionsBenchmark-20261216-024712</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-JZFTPE : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+InvocationCount=1  UnrollFactor=1  Categories=IO  
+</code></pre>
+
+<table>
+<thead><tr><th>Method          </th><th>Mean    </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median  </th><th>Min     </th><th>Q1      </th><th>Q3      </th><th>Max     </th><th>Op/s</th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Code Size</th><th>Exceptions</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>CreateTempFileThenMove</td><td>1,469,075.0 ns</td><td>29,900.4 ns</td><td>80,325.5 ns</td><td>8,764.2 ns</td><td>1,449,350.0 ns</td><td>1,356,350.0 ns</td><td>1,419,475.0 ns</td><td>1,514,300.0 ns</td><td>1,730,850.0 ns</td><td>680.7</td><td>-4,340.1 ns</td><td>84.00</td><td>No</td><td>563 B</td><td>-</td><td>1.52 KB</td>
+</tr><tr><td>ReadAllTextSafe</td><td>641,676.7 ns</td><td>33,094.8 ns</td><td>90,036.8 ns</td><td>9,708.9 ns</td><td>614,800.0 ns</td><td>509,400.0 ns</td><td>583,825.0 ns</td><td>664,000.0 ns</td><td>942,300.0 ns</td><td>1,558.4</td><td>-4,811.5 ns</td><td>86.00</td><td>No</td><td>484 B</td><td>-</td><td>8.33 KB</td>
+</tr><tr><td>WriteAllTextAtomic</td><td>1,566,888.9 ns</td><td>78,703.9 ns</td><td>219,395.1 ns</td><td>23,126.3 ns</td><td>1,463,750.0 ns</td><td>1,347,800.0 ns</td><td>1,426,225.0 ns</td><td>1,642,150.0 ns</td><td>2,307,100.0 ns</td><td>638.2</td><td>-11,518.1 ns</td><td>90.00</td><td>No</td><td>280 B</td><td>-</td><td>1.52 KB</td>
+</tr></tbody></table>
+</body>
+</html>
