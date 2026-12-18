@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark-20261218-061136</title>
+
+<style type="text/css">
+    table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+    td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: left; }
+    tr { background-color: #fff; border-top: 1px solid #ccc; }
+    tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<table>
+<thead>
+<tr><th colspan="8">EnumerableExtensionsDistinctCollectionBenchmark.'Distinct: LINQ.Distinct - IEnumerable<Ref>'</th></tr>
+<tr>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+10],eax
+lea       rcx,[rsi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+20],rcx
+mov       [rsp+20],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+10],eax
+lea       rcx,[rsi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+20],rcx
+mov       [rsp+20],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+10],eax
+lea       rcx,[rsi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+20],rcx
+mov       [rsp+20],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+10],eax
+lea       rcx,[rsi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+20],rcx
+mov       [rsp+20],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+10],eax
+lea       rcx,[rsi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+20],rcx
+mov       [rsp+20],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+10],eax
+lea       rcx,[rsi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+20],rcx
+mov       [rsp+20],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+10],eax
+lea       rcx,[rsi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+20],rcx
+mov       [rsp+20],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+10],eax
+lea       rcx,[rsi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+20],rcx
+mov       [rsp+20],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr><th colspan="8">EnumerableExtensionsDistinctCollectionBenchmark.'Distinct: LINQ.Distinct - IEnumerable<Val>'</th></tr>
+<tr>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,80
+xor       eax,eax
+mov       [rsp+28],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+30],ymm4
+vmovdqu   ymmword ptr [rsp+50],ymm4
+vmovdqa   xmmword ptr [rsp+70],xmm4
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+30],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+50],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+70],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+30]
+mov       r8d,50
+vzeroupper
+call      qword ptr [7FFA96CF57A0]
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+8],eax
+lea       rcx,[rsi+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+68],rcx
+mov       [rsp+28],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+28]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,80
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA97409DE7
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA97409DE0
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA97409DDB
+add       rsp,28
+jmp       qword ptr [7FFA974CD4A0]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,80
+xor       eax,eax
+mov       [rsp+28],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+30],ymm4
+vmovdqu   ymmword ptr [rsp+50],ymm4
+vmovdqa   xmmword ptr [rsp+70],xmm4
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+30],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+50],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+70],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+30]
+mov       r8d,50
+vzeroupper
+call      qword ptr [7FFA96D157A0]
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+8],eax
+lea       rcx,[rsi+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+68],rcx
+mov       [rsp+28],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+28]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,80
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA97429DC7
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA97429DC0
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA97429DBB
+add       rsp,28
+jmp       qword ptr [7FFA974ED4D0]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,80
+xor       eax,eax
+mov       [rsp+28],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+30],ymm4
+vmovdqu   ymmword ptr [rsp+50],ymm4
+vmovdqa   xmmword ptr [rsp+70],xmm4
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+30],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+50],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+70],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+30]
+mov       r8d,50
+vzeroupper
+call      qword ptr [7FFA96CF57A0]
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+8],eax
+lea       rcx,[rsi+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+68],rcx
+mov       [rsp+28],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+28]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,80
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA9740A327
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA9740A320
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA9740A31B
+add       rsp,28
+jmp       qword ptr [7FFA973C52A8]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,80
+xor       eax,eax
+mov       [rsp+28],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+30],ymm4
+vmovdqu   ymmword ptr [rsp+50],ymm4
+vmovdqa   xmmword ptr [rsp+70],xmm4
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+30],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+50],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+70],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+30]
+mov       r8d,50
+vzeroupper
+call      qword ptr [7FFA96D057A0]
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+8],eax
+lea       rcx,[rsi+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+68],rcx
+mov       [rsp+28],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+28]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,80
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA9742A037
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA9742A030
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA9742A02B
+add       rsp,28
+jmp       qword ptr [7FFA973D5320]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,80
+xor       eax,eax
+mov       [rsp+28],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+30],ymm4
+vmovdqu   ymmword ptr [rsp+50],ymm4
+vmovdqa   xmmword ptr [rsp+70],xmm4
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+30],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+50],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+70],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+30]
+mov       r8d,50
+vzeroupper
+call      System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+8],eax
+lea       rcx,[rsi+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+68],rcx
+mov       [rsp+28],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+28]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,80
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA97491217
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA97491210
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA9749120B
+add       rsp,28
+jmp       qword ptr [7FFA972DF3D8]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,80
+xor       eax,eax
+mov       [rsp+28],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+30],ymm4
+vmovdqu   ymmword ptr [rsp+50],ymm4
+vmovdqa   xmmword ptr [rsp+70],xmm4
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+30],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+50],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+70],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+30]
+mov       r8d,50
+vzeroupper
+call      qword ptr [7FFA96D157A0]
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+8],eax
+lea       rcx,[rsi+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+68],rcx
+mov       [rsp+28],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+28]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,80
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA97426367
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA97426360
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA9742635B
+add       rsp,28
+jmp       qword ptr [7FFA973E52C0]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,80
+xor       eax,eax
+mov       [rsp+28],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+30],ymm4
+vmovdqu   ymmword ptr [rsp+50],ymm4
+vmovdqa   xmmword ptr [rsp+70],xmm4
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+30],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+50],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+70],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+30]
+mov       r8d,50
+vzeroupper
+call      System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+8],eax
+lea       rcx,[rsi+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+68],rcx
+mov       [rsp+28],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+28]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,80
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA974869B7
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA974869B0
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA974869AB
+add       rsp,28
+jmp       qword ptr [7FFA97337168]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,80
+xor       eax,eax
+mov       [rsp+28],rax
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+30],ymm4
+vmovdqu   ymmword ptr [rsp+50],ymm4
+vmovdqa   xmmword ptr [rsp+70],xmm4
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+30],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+50],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+70],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+30]
+mov       r8d,50
+vzeroupper
+call      System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rsi+8],eax
+lea       rcx,[rsi+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rsi+68],rcx
+mov       [rsp+28],rsi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+28]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,80
+pop       rbx
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA96DAA9D7
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA96DAA9D0
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA96DAA9CB
+add       rsp,28
+jmp       qword ptr [7FFA972BEF40]
+
+</code></pre></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr><th colspan="8">EnumerableExtensionsDistinctCollectionBenchmark.'Distinct: LINQ.Distinct with Comparer - Ref'</th></tr>
+<tr>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+10],eax
+lea       rcx,[rdi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+20]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rdi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+10],eax
+lea       rcx,[rdi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+20]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rdi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+10],eax
+lea       rcx,[rdi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+20]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rdi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+10],eax
+lea       rcx,[rdi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+20]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rdi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+10],eax
+lea       rcx,[rdi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+20]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rdi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+10],eax
+lea       rcx,[rdi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+20]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rdi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+10],eax
+lea       rcx,[rdi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+20]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rdi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Ref_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,28
+xor       eax,eax
+mov       [rsp+20],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2E8]
+mov       rdi,[rbx+50]
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+mov       dword ptr [rbp+38],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+3C],eax
+lea       rcx,[rbp+18]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+28]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+10],eax
+lea       rcx,[rdi+18]
+mov       rdx,rbp
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+20]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rdi
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+add       rsp,28
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+</code></pre></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr><th colspan="8">EnumerableExtensionsDistinctCollectionBenchmark.'Distinct: LINQ.Distinct with Comparer - Val'</th></tr>
+<tr>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,78
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+20],ymm4
+vmovdqu   ymmword ptr [rsp+40],ymm4
+vmovdqa   xmmword ptr [rsp+60],xmm4
+xor       eax,eax
+mov       [rsp+70],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+28],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+48],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+68],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+28]
+mov       r8d,50
+vzeroupper
+call      System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.ValueTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+8],eax
+lea       rcx,[rbp+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+68]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rbp
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,78
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA9747ECF7
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA9747ECF0
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA9747ECEB
+add       rsp,28
+jmp       qword ptr [7FFA972CEF40]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,78
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+20],ymm4
+vmovdqu   ymmword ptr [rsp+40],ymm4
+vmovdqa   xmmword ptr [rsp+60],xmm4
+xor       eax,eax
+mov       [rsp+70],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+28],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+48],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+68],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+28]
+mov       r8d,50
+vzeroupper
+call      qword ptr [7FFA96D157A0]
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.ValueTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+8],eax
+lea       rcx,[rbp+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+68]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rbp
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,78
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA9747D007
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA9747D000
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA9747CFFB
+add       rsp,28
+jmp       qword ptr [7FFA974ED1B8]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,78
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+20],ymm4
+vmovdqu   ymmword ptr [rsp+40],ymm4
+vmovdqa   xmmword ptr [rsp+60],xmm4
+xor       eax,eax
+mov       [rsp+70],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+28],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+48],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+68],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+28]
+mov       r8d,50
+vzeroupper
+call      qword ptr [7FFA96D157A0]
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.ValueTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+8],eax
+lea       rcx,[rbp+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+68]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rbp
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,78
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA97426617
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA97426610
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA9742660B
+add       rsp,28
+jmp       qword ptr [7FFA973E52A8]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,78
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+20],ymm4
+vmovdqu   ymmword ptr [rsp+40],ymm4
+vmovdqa   xmmword ptr [rsp+60],xmm4
+xor       eax,eax
+mov       [rsp+70],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+28],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+48],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+68],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+28]
+mov       r8d,50
+vzeroupper
+call      qword ptr [7FFA96D157A0]
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.ValueTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+8],eax
+lea       rcx,[rbp+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+68]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rbp
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,78
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA9742A527
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA9742A520
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA9742A51B
+add       rsp,28
+jmp       qword ptr [7FFA973E52C0]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,78
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+20],ymm4
+vmovdqu   ymmword ptr [rsp+40],ymm4
+vmovdqa   xmmword ptr [rsp+60],xmm4
+xor       eax,eax
+mov       [rsp+70],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+28],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+48],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+68],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+28]
+mov       r8d,50
+vzeroupper
+call      qword ptr [7FFA96CF57A0]
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.ValueTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+8],eax
+lea       rcx,[rbp+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+68]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rbp
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,78
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA9740A1E7
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA9740A1E0
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA9740A1DB
+add       rsp,28
+jmp       qword ptr [7FFA973C52A8]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,78
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+20],ymm4
+vmovdqu   ymmword ptr [rsp+40],ymm4
+vmovdqa   xmmword ptr [rsp+60],xmm4
+xor       eax,eax
+mov       [rsp+70],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+28],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+48],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+68],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+28]
+mov       r8d,50
+vzeroupper
+call      System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.ValueTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+8],eax
+lea       rcx,[rbp+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+68]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rbp
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,78
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA9748EF97
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA9748EF90
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA9748EF8B
+add       rsp,28
+jmp       qword ptr [7FFA972DEF40]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,78
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+20],ymm4
+vmovdqu   ymmword ptr [rsp+40],ymm4
+vmovdqa   xmmword ptr [rsp+60],xmm4
+xor       eax,eax
+mov       [rsp+70],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+28],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+48],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+68],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+28]
+mov       r8d,50
+vzeroupper
+call      System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.ValueTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+8],eax
+lea       rcx,[rbp+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+68]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rbp
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,78
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA974B7927
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA974B7920
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA974B791B
+add       rsp,28
+jmp       qword ptr [7FFA973270C0]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.EnumerableExtensionsDistinctCollectionBenchmark.Distinct_LINQ_Distinct_Comparer_Val_ForComparison()
+push      rdi
+push      rsi
+push      rbp
+push      rbx
+sub       rsp,78
+vxorps    xmm4,xmm4,xmm4
+vmovdqu   ymmword ptr [rsp+20],ymm4
+vmovdqu   ymmword ptr [rsp+40],ymm4
+vmovdqa   xmmword ptr [rsp+60],xmm4
+xor       eax,eax
+mov       [rsp+70],rax
+mov       rbx,rcx
+mov       rsi,[rbx+2F0]
+vmovdqu   ymm0,ymmword ptr [rbx+0C0]
+vmovdqu   ymmword ptr [rsp+28],ymm0
+vmovdqu   ymm0,ymmword ptr [rbx+0E0]
+vmovdqu   ymmword ptr [rsp+48],ymm0
+vmovdqu   xmm0,xmmword ptr [rbx+100]
+vmovdqu   xmmword ptr [rsp+68],xmm0
+mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<AddLast>d__50<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       dword ptr [rdi+20],0FFFFFFFE
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rdi+24],eax
+lea       rcx,[rdi+10]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rdi+0C8]
+cmp       [rcx],cl
+lea       rdx,[rsp+28]
+mov       r8d,50
+vzeroupper
+call      System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+mov       rcx,offset MT_DotNetTips.Spargine.Tester.Models.ValueTypes.Comparers.PersonEqualityComparer
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rcx,offset MT_System.Linq.Enumerable+DistinctIterator<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>
+call      CORINFO_HELP_NEWSFAST
+mov       rbp,rax
+call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
+mov       [rbp+8],eax
+lea       rcx,[rbp+60]
+mov       rdx,rdi
+call      CORINFO_HELP_ASSIGN_REF
+lea       rcx,[rbp+68]
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rsp+20],rbp
+mov       rbx,[rbx+90]
+mov       rdx,[rsp+20]
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+xor       eax,eax
+mov       [rbx+8],rax
+vzeroupper
+add       rsp,78
+pop       rbx
+pop       rbp
+pop       rsi
+pop       rdi
+ret
+
+System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+sub       rsp,28
+cmp       r8,4000
+ja        short 00007FFA9746D227
+call      00007FFAF69106F0
+cmp       dword ptr [7FFAF6C53B10],0
+jne       short 00007FFA9746D220
+add       rsp,28
+ret
+call      CORINFO_HELP_POLL_GC
+jmp       short 00007FFA9746D21B
+add       rsp,28
+jmp       qword ptr [7FFA972BFD50]
+
+</code></pre></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

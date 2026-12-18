@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Extensions.BenchmarkTests.HashSetExtensionsCollectionBenchmark-20261218-033759</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=Collections  
+</code></pre>
+
+<table>
+<thead><tr><th>Method</th><th>Count</th><th>Mean    </th><th>Error </th><th>StdDev</th><th>StdErr</th><th>Min     </th><th>Q1      </th><th>Median  </th><th>Q3      </th><th>Max     </th><th>Op/s</th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Gen0</th><th>Exceptions</th><th>Code Size</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>ToConcurrent</td><td>64</td><td>3,424.6 ns</td><td>17.43 ns</td><td>16.30 ns</td><td>4.21 ns</td><td>3,401.3 ns</td><td>3,410.0 ns</td><td>3,423.5 ns</td><td>3,438.7 ns</td><td>3,450.6 ns</td><td>292,007.7</td><td>5.3957 ns</td><td>15.00</td><td>No</td><td>0.1106</td><td>-</td><td>4,072 B</td><td>-</td><td>-</td><td>3392 B</td>
+</tr><tr><td>ToConcurrent</td><td>128</td><td>6,831.5 ns</td><td>47.74 ns</td><td>44.66 ns</td><td>11.53 ns</td><td>6,764.5 ns</td><td>6,793.0 ns</td><td>6,836.7 ns</td><td>6,876.5 ns</td><td>6,890.4 ns</td><td>146,380.6</td><td>1.7346 ns</td><td>15.00</td><td>No</td><td>0.1984</td><td>-</td><td>4,070 B</td><td>-</td><td>-</td><td>5952 B</td>
+</tr><tr><td>ToConcurrent</td><td>256</td><td>15,111.8 ns</td><td>51.39 ns</td><td>45.56 ns</td><td>12.18 ns</td><td>15,039.8 ns</td><td>15,074.6 ns</td><td>15,116.5 ns</td><td>15,141.0 ns</td><td>15,183.9 ns</td><td>66,173.5</td><td>0.9120 ns</td><td>14.00</td><td>No</td><td>0.3662</td><td>-</td><td>4,075 B</td><td>-</td><td>-</td><td>11072 B</td>
+</tr><tr><td>ToConcurrent</td><td>512</td><td>36,607.0 ns</td><td>125.72 ns</td><td>104.98 ns</td><td>29.12 ns</td><td>36,435.0 ns</td><td>36,557.5 ns</td><td>36,612.9 ns</td><td>36,674.5 ns</td><td>36,756.6 ns</td><td>27,317.2</td><td>-8.0587 ns</td><td>13.00</td><td>No</td><td>0.6714</td><td>-</td><td>4,074 B</td><td>-</td><td>-</td><td>21312 B</td>
+</tr><tr><td>ToConcurrent</td><td>1024</td><td>104,263.0 ns</td><td>468.95 ns</td><td>438.65 ns</td><td>113.26 ns</td><td>103,490.5 ns</td><td>103,932.1 ns</td><td>104,275.6 ns</td><td>104,635.3 ns</td><td>104,935.1 ns</td><td>9,591.1</td><td>-49.1299 ns</td><td>15.00</td><td>No</td><td>1.3428</td><td>-</td><td>4,074 B</td><td>-</td><td>-</td><td>41792 B</td>
+</tr><tr><td>ToConcurrent</td><td>2048</td><td>325,338.5 ns</td><td>1,775.48 ns</td><td>1,660.78 ns</td><td>428.81 ns</td><td>323,652.7 ns</td><td>324,054.7 ns</td><td>324,795.2 ns</td><td>326,180.4 ns</td><td>329,010.0 ns</td><td>3,073.7</td><td>-206.9064 ns</td><td>15.00</td><td>No</td><td>2.4414</td><td>-</td><td>4,074 B</td><td>-</td><td>-</td><td>82752 B</td>
+</tr><tr><td>ToConcurrent</td><td>4096</td><td>1,249,340.3 ns</td><td>5,480.77 ns</td><td>4,858.56 ns</td><td>1,298.50 ns</td><td>1,241,473.1 ns</td><td>1,246,344.6 ns</td><td>1,248,402.3 ns</td><td>1,251,856.2 ns</td><td>1,259,688.8 ns</td><td>800.4</td><td>-642.2521 ns</td><td>14.00</td><td>No</td><td>3.9063</td><td>-</td><td>4,070 B</td><td>-</td><td>-</td><td>164672 B</td>
+</tr><tr><td>ToConcurrent</td><td>8192</td><td>5,762,587.2 ns</td><td>32,844.67 ns</td><td>30,722.92 ns</td><td>7,932.62 ns</td><td>5,725,601.6 ns</td><td>5,739,858.2 ns</td><td>5,754,532.0 ns</td><td>5,780,831.2 ns</td><td>5,840,505.5 ns</td><td>173.5</td><td>-3,958.8120 ns</td><td>15.00</td><td>No</td><td>7.8125</td><td>-</td><td>4,065 B</td><td>-</td><td>-</td><td>328512 B</td>
+</tr><tr><td>ToImmutable</td><td>64</td><td>5,722.7 ns</td><td>25.55 ns</td><td>23.89 ns</td><td>6.17 ns</td><td>5,680.5 ns</td><td>5,703.3 ns</td><td>5,723.6 ns</td><td>5,743.1 ns</td><td>5,753.0 ns</td><td>174,743.8</td><td>4.4152 ns</td><td>15.00</td><td>No</td><td>0.1373</td><td>-</td><td>8,147 B</td><td>-</td><td>-</td><td>4168 B</td>
+</tr><tr><td>ToImmutable</td><td>128</td><td>12,644.1 ns</td><td>77.95 ns</td><td>72.91 ns</td><td>18.83 ns</td><td>12,535.0 ns</td><td>12,604.4 ns</td><td>12,619.0 ns</td><td>12,692.9 ns</td><td>12,820.1 ns</td><td>79,088.5</td><td>-1.9132 ns</td><td>15.00</td><td>No</td><td>0.2899</td><td>-</td><td>8,253 B</td><td>0.0153</td><td>0.0153</td><td>-</td>
+</tr><tr><td>ToImmutable</td><td>256</td><td>33,470.3 ns</td><td>187.52 ns</td><td>175.40 ns</td><td>45.29 ns</td><td>33,275.2 ns</td><td>33,333.8 ns</td><td>33,380.5 ns</td><td>33,601.9 ns</td><td>33,829.1 ns</td><td>29,877.2</td><td>-15.1447 ns</td><td>15.00</td><td>No</td><td>0.4883</td><td>-</td><td>8,236 B</td><td>-</td><td>-</td><td>16456 B</td>
+</tr><tr><td>ToImmutable</td><td>512</td><td>84,242.7 ns</td><td>229.70 ns</td><td>214.86 ns</td><td>55.48 ns</td><td>83,956.8 ns</td><td>84,019.9 ns</td><td>84,277.7 ns</td><td>84,401.4 ns</td><td>84,560.8 ns</td><td>11,870.5</td><td>-20.2388 ns</td><td>15.00</td><td>No</td><td>0.9766</td><td>-</td><td>8,250 B</td><td>-</td><td>-</td><td>32840 B</td>
+</tr><tr><td>ToImmutable</td><td>1024</td><td>209,176.1 ns</td><td>454.24 ns</td><td>354.64 ns</td><td>102.38 ns</td><td>208,469.5 ns</td><td>208,971.8 ns</td><td>209,284.9 ns</td><td>209,375.9 ns</td><td>209,710.1 ns</td><td>4,780.7</td><td>-45.1879 ns</td><td>12.00</td><td>No</td><td>1.9531</td><td>-</td><td>8,250 B</td><td>-</td><td>-</td><td>65608 B</td>
+</tr><tr><td>ToImmutable</td><td>2048</td><td>463,377.4 ns</td><td>1,616.05 ns</td><td>1,511.66 ns</td><td>390.31 ns</td><td>461,494.3 ns</td><td>462,205.8 ns</td><td>463,153.8 ns</td><td>464,356.9 ns</td><td>466,684.7 ns</td><td>2,158.1</td><td>-187.6539 ns</td><td>15.00</td><td>No</td><td>3.9063</td><td>-</td><td>8,267 B</td><td>-</td><td>-</td><td>131144 B</td>
+</tr><tr><td>ToImmutable</td><td>4096</td><td>1,043,474.1 ns</td><td>9,902.34 ns</td><td>8,778.16 ns</td><td>2,346.06 ns</td><td>1,029,955.5 ns</td><td>1,037,999.8 ns</td><td>1,044,509.9 ns</td><td>1,046,006.9 ns</td><td>1,059,302.1 ns</td><td>958.3</td><td>-1,166.0316 ns</td><td>14.00</td><td>No</td><td>7.8125</td><td>-</td><td>8,257 B</td><td>-</td><td>-</td><td>262216 B</td>
+</tr><tr><td>ToImmutable</td><td>8192</td><td>2,311,612.7 ns</td><td>8,299.39 ns</td><td>6,930.37 ns</td><td>1,922.14 ns</td><td>2,301,353.1 ns</td><td>2,305,461.7 ns</td><td>2,312,332.4 ns</td><td>2,317,598.4 ns</td><td>2,321,667.2 ns</td><td>432.6</td><td>-954.5694 ns</td><td>13.00</td><td>No</td><td>11.7188</td><td>-</td><td>8,249 B</td><td>-</td><td>-</td><td>524360 B</td>
+</tr></tbody></table>
+</body>
+</html>

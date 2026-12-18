@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Extensions.BenchmarkTests.EfCoreModelBuilderExtensionsBenchmark-20261217-184422</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=Database  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                  </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min </th><th>Q1  </th><th>Median</th><th>Q3  </th><th>Max </th><th>Op/s</th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>RegisterEnumAsStringConverters</td><td>6,920.4 ns</td><td>47.17 ns</td><td>41.82 ns</td><td>11.18 ns</td><td>6,852.3 ns</td><td>6,889.0 ns</td><td>6,918.3 ns</td><td>6,948.4 ns</td><td>6,993.0 ns</td><td>144,499.8</td><td>1.412 ns</td><td>14.00</td><td>No</td><td>-</td><td>0.3357</td><td>-</td><td>-</td><td>10.53 KB</td>
+</tr><tr><td>RegisterGuidAsStringConverters</td><td>6,552.7 ns</td><td>24.59 ns</td><td>23.00 ns</td><td>5.94 ns</td><td>6,514.6 ns</td><td>6,537.5 ns</td><td>6,550.3 ns</td><td>6,570.9 ns</td><td>6,592.2 ns</td><td>152,609.8</td><td>4.530 ns</td><td>15.00</td><td>No</td><td>-</td><td>0.3433</td><td>0.0153</td><td>0.0153</td><td>10.45 KB</td>
+</tr></tbody></table>
+</body>
+</html>

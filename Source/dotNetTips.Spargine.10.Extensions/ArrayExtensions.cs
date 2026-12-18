@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-15-2026
+// Last Modified On : 12-16-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -1290,6 +1290,104 @@ public static class ArrayExtensions
 	}
 
 	/// <summary>
+	/// Determines whether the byte array contains only zero values using progressively smaller SIMD blocks.
+	/// </summary>
+	/// <param name="array">The source array, containing at least 16 elements.</param>
+	/// <returns><see langword="true"/> if all elements are zero; otherwise, <see langword="false"/>.</returns>
+	/// <remarks>Each vector load is bounded by the remaining array length. Bitwise OR combines vectors without losing nonzero bits.</remarks>
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static bool IsAllZeroVectorized(byte[] array)
+	{
+		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+		var length = array.Length;
+		var index = 0;
+
+		if (Vector256.IsHardwareAccelerated)
+		{
+			var width = Vector256<byte>.Count;
+
+			for (; index <= (length - (width * 8)); index += width * 8)
+			{
+				var v0 = Vector256.LoadUnsafe(ref first, (nuint)index);
+				var v1 = Vector256.LoadUnsafe(ref first, (nuint)(index + width));
+				var v2 = Vector256.LoadUnsafe(ref first, (nuint)(index + (width * 2)));
+				var v3 = Vector256.LoadUnsafe(ref first, (nuint)(index + (width * 3)));
+				var v4 = Vector256.LoadUnsafe(ref first, (nuint)(index + (width * 4)));
+				var v5 = Vector256.LoadUnsafe(ref first, (nuint)(index + (width * 5)));
+				var v6 = Vector256.LoadUnsafe(ref first, (nuint)(index + (width * 6)));
+				var v7 = Vector256.LoadUnsafe(ref first, (nuint)(index + (width * 7)));
+				var combined = v0 | v1 | (v2 | v3) | (v4 | v5 | (v6 | v7));
+
+				if (!Vector256.EqualsAll(combined, Vector256<byte>.Zero))
+				{
+					return false;
+				}
+			}
+
+			for (; index <= (length - (width * 4)); index += width * 4)
+			{
+				var v0 = Vector256.LoadUnsafe(ref first, (nuint)index);
+				var v1 = Vector256.LoadUnsafe(ref first, (nuint)(index + width));
+				var v2 = Vector256.LoadUnsafe(ref first, (nuint)(index + (width * 2)));
+				var v3 = Vector256.LoadUnsafe(ref first, (nuint)(index + (width * 3)));
+				var combined = v0 | v1 | (v2 | v3);
+
+				if (!Vector256.EqualsAll(combined, Vector256<byte>.Zero))
+				{
+					return false;
+				}
+			}
+
+			for (; index <= (length - (width * 2)); index += width * 2)
+			{
+				var v0 = Vector256.LoadUnsafe(ref first, (nuint)index);
+				var v1 = Vector256.LoadUnsafe(ref first, (nuint)(index + width));
+				var combined = v0 | v1;
+
+				if (!Vector256.EqualsAll(combined, Vector256<byte>.Zero))
+				{
+					return false;
+				}
+			}
+
+			for (; index <= (length - width); index += width)
+			{
+				var v0 = Vector256.LoadUnsafe(ref first, (nuint)index);
+
+				if (!Vector256.EqualsAll(v0, Vector256<byte>.Zero))
+				{
+					return false;
+				}
+			}
+		}
+
+		if (Vector128.IsHardwareAccelerated)
+		{
+			var width = Vector128<byte>.Count;
+
+			for (; index <= (length - width); index += width)
+			{
+				var value = Vector128.LoadUnsafe(ref first, (nuint)index);
+
+				if (!Vector128.EqualsAll(value, Vector128<byte>.Zero))
+				{
+					return false;
+				}
+			}
+		}
+
+		for (; index < length; index++)
+		{
+			if (array[index] != 0)
+			{
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/// <summary>
 	/// Provides extension methods for arrays of unmanaged numeric types.
 	/// </summary>
 	/// <typeparam name="T">The numeric element type.</typeparam>
@@ -1882,6 +1980,62 @@ public static class ArrayExtensions
 		{
 			return SHA256.HashData(array.ArgumentNotNull());
 		}
+		/// <summary>
+		/// Determines whether the byte array contains only zero values.
+		/// </summary>
+		/// <returns><see langword="true"/> if the array is empty or every element is zero; otherwise, <see langword="false"/>.</returns>
+		/// <remarks>
+		/// <para>Checks the first byte before scanning the remaining data. When hardware acceleration is available,
+		/// uses 256-bit SIMD with eight-, four-, and two-way loop unrolling, followed by smaller vector blocks
+		/// and scalar remainder processing. Uses the built-in span search when SIMD is unavailable.</para>
+		/// <para>Does not modify the array or allocate managed memory on successful execution.
+		/// Best-case time complexity is O(1), worst-case time complexity is O(n), and auxiliary space complexity is O(1).</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Thrown when the array is null.</exception>
+		/// <example>
+		/// <code>
+		/// byte[] data = [0, 0, 0];
+		/// bool result = data.IsAllZero(); // true
+		/// </code>
+		/// </example>
+		[Pure]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(IsAllZero), author: "David McCarter", createdOn: "12/16/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public bool IsAllZero()
+		{
+			array = array.ArgumentNotNull();
+
+			if (array.Length == 0)
+			{
+				return true;
+			}
+
+			if (array[0] != 0)
+			{
+				return false;
+			}
+
+			if ((array.Length >= 16) && (Vector256.IsHardwareAccelerated || Vector128.IsHardwareAccelerated))
+			{
+				return IsAllZeroVectorized(array);
+			}
+
+			if (array.Length < 16)
+			{
+				for (var index = 1; index < array.Length; index++)
+				{
+					if (array[index] != 0)
+					{
+						return false;
+					}
+				}
+
+				return true;
+			}
+
+			return !System.MemoryExtensions.ContainsAnyExcept<byte>(array.AsSpan(), 0);
+		}
+
 	}
 
 	/// <summary>

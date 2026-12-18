@@ -6089,6 +6089,269 @@ public class ArrayExtensionsTests
 	}
 
 	[TestMethod]
+	[DataRow(16)]
+	[DataRow(32)]
+	[DataRow(64)]
+	[DataRow(128)]
+	[DataRow(257)]
+	[DataRow(513)]
+	public void IsAllZero_AllNonzeroByteValues_ReturnFalse(int count)
+	{
+		var data = new byte[count];
+
+		for (var index = 0; index < count; index++)
+		{
+			for (var value = 1; value <= byte.MaxValue; value++)
+			{
+				data[index] = (byte)value;
+				Assert.IsFalse(data.IsAllZero());
+			}
+
+			data[index] = 0;
+		}
+
+		Assert.IsTrue(data.IsAllZero());
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(2)]
+	[DataRow(7)]
+	[DataRow(8)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(511)]
+	[DataRow(512)]
+	[DataRow(513)]
+	[DataRow(1023)]
+	[DataRow(1024)]
+	[DataRow(1025)]
+	[DataRow(4095)]
+	[DataRow(4096)]
+	[DataRow(4097)]
+	[DataRow(8191)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	public void IsAllZero_DispatchBoundaries_AllZero_ReturnsTrue(int count)
+	{
+		var data = new byte[count];
+
+		Assert.IsTrue(data.IsAllZero());
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(2)]
+	[DataRow(7)]
+	[DataRow(8)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(511)]
+	[DataRow(512)]
+	[DataRow(513)]
+	[DataRow(1023)]
+	[DataRow(1024)]
+	[DataRow(1025)]
+	[DataRow(4095)]
+	[DataRow(4096)]
+	[DataRow(4097)]
+	[DataRow(8191)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	public void IsAllZero_DispatchBoundaries_NonzeroAtEveryPosition_ReturnsFalse(int count)
+	{
+		var data = new byte[count];
+
+		for (var index = 0; index < count; index++)
+		{
+			data[index] = (byte)(1 << (index % 8));
+			Assert.IsFalse(data.IsAllZero());
+			data[index] = 0;
+		}
+
+		Assert.IsTrue(data.IsAllZero());
+	}
+
+	[TestMethod]
+	public void IsAllZero_EmptyArray_ReturnsTrue()
+	{
+		Assert.IsTrue(Array.Empty<byte>().IsAllZero());
+	}
+
+	[TestMethod]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(32)]
+	[DataRow(64)]
+	[DataRow(128)]
+	[DataRow(256)]
+	[DataRow(8193)]
+	[DataRow(1000000)]
+	public void IsAllZero_InputArray_RemainsUnchanged(int count)
+	{
+		var data = new byte[count];
+		var expected = new byte[count];
+
+		Assert.IsTrue(data.IsAllZero());
+		CollectionAssert.AreEqual(expected, data);
+
+		data[count - 1] = byte.MaxValue;
+		expected[count - 1] = byte.MaxValue;
+
+		Assert.IsFalse(data.IsAllZero());
+		CollectionAssert.AreEqual(expected, data);
+	}
+
+	[TestMethod]
+	[DataRow(1, -1)]
+	[DataRow(1, 0)]
+	[DataRow(15, -1)]
+	[DataRow(15, 0)]
+	[DataRow(15, 1)]
+	[DataRow(15, 2)]
+	[DataRow(16, -1)]
+	[DataRow(16, 0)]
+	[DataRow(16, 1)]
+	[DataRow(16, 2)]
+	[DataRow(32, -1)]
+	[DataRow(32, 0)]
+	[DataRow(32, 1)]
+	[DataRow(32, 2)]
+	[DataRow(64, -1)]
+	[DataRow(64, 0)]
+	[DataRow(64, 1)]
+	[DataRow(64, 2)]
+	[DataRow(128, -1)]
+	[DataRow(128, 0)]
+	[DataRow(128, 1)]
+	[DataRow(128, 2)]
+	[DataRow(256, -1)]
+	[DataRow(256, 0)]
+	[DataRow(256, 1)]
+	[DataRow(256, 2)]
+	[DataRow(1025, -1)]
+	[DataRow(1025, 0)]
+	[DataRow(1025, 1)]
+	[DataRow(1025, 2)]
+	[DataRow(8193, -1)]
+	[DataRow(8193, 0)]
+	[DataRow(8193, 1)]
+	[DataRow(8193, 2)]
+	public void IsAllZero_ManagedAllocation_AllocatesNothing(int count, int position)
+	{
+		const int iterations = 32;
+		var data = new byte[count];
+
+		if (position >= 0)
+		{
+			var index = position switch
+			{
+				0 => 0,
+				1 => count / 2,
+				_ => count - 1,
+			};
+			data[index] = 1;
+		}
+
+		var expected = position == -1;
+		var total = 0;
+
+		for (var iteration = 0; iteration < 128; iteration++)
+		{
+			total += data.IsAllZero() ? 1 : 0;
+		}
+
+		Assert.AreEqual(expected ? 128 : 0, total);
+		total = 0;
+		var before = GC.GetAllocatedBytesForCurrentThread();
+
+		for (var iteration = 0; iteration < iterations; iteration++)
+		{
+			total += data.IsAllZero() ? 1 : 0;
+		}
+
+		var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+		Assert.AreEqual(expected ? iterations : 0, total);
+		Assert.AreEqual(0L, allocated);
+	}
+
+	[TestMethod]
+	public void IsAllZero_NullArray_ThrowsArgumentNullException()
+	{
+		byte[] data = null;
+
+		Assert.ThrowsExactly<ArgumentNullException>(() => data.IsAllZero());
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(32)]
+	[DataRow(64)]
+	[DataRow(128)]
+	[DataRow(256)]
+	[DataRow(1025)]
+	[DataRow(8193)]
+	[DataRow(1000000)]
+	public void IsAllZero_RandomAndMixedValues_MatchesLinq(int count)
+	{
+		var random = new Random(12345);
+		var data = new byte[count];
+
+		Assert.AreEqual(data.All(static value => value == 0), data.IsAllZero());
+
+		random.NextBytes(data);
+		Assert.AreEqual(data.All(static value => value == 0), data.IsAllZero());
+
+		Array.Clear(data);
+		data[random.Next(count)] = 1;
+		Assert.AreEqual(data.All(static value => value == 0), data.IsAllZero());
+
+		Array.Fill(data, byte.MaxValue);
+		Assert.IsFalse(data.IsAllZero());
+	}
+
+	[TestMethod]
+	public void IsAllZero_SingleElement_AllPossibleValues_ReturnExpected()
+	{
+		var data = new byte[1];
+
+		for (var value = 0; value <= byte.MaxValue; value++)
+		{
+			data[0] = (byte)value;
+			Assert.AreEqual(value == 0, data.IsAllZero());
+		}
+	}
+
+	[TestMethod]
 	public void IsNotEmpty_EmptyArray_ReturnsFalse()
 	{
 		var arr = Array.Empty<int>();

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Extensions.BenchmarkTests.FileInfoExtensionsBenchmark-20261218-033613</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-JZFTPE : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+InvocationCount=1  UnrollFactor=1  Categories=IO  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                    </th><th>Mean    </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median  </th><th>Min     </th><th>Q1      </th><th>Q3      </th><th>Max     </th><th>Op/s</th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;ReadAllTextSafe: Existing file&#39;</td><td>628,702.2 ns</td><td>25,250.5 ns</td><td>69,969.1 ns</td><td>7,416.7 ns</td><td>606,300.0 ns</td><td>530,000.0 ns</td><td>577,300.0 ns</td><td>660,900.0 ns</td><td>825,500.0 ns</td><td>1,590.6</td><td>-3,663.9 ns</td><td>89.00</td><td>No</td><td>-</td><td>NA</td><td>8136 B</td>
+</tr><tr><td>&#39;ReadAllTextSafe: Missing file&#39;</td><td>7,597.3 ns</td><td>1,146.5 ns</td><td>3,252.4 ns</td><td>337.3 ns</td><td>6,650.0 ns</td><td>1,850.0 ns</td><td>5,250.0 ns</td><td>9,350.0 ns</td><td>17,650.0 ns</td><td>131,625.5</td><td>-122.1 ns</td><td>93.00</td><td>No</td><td>-</td><td>NA</td><td>-</td>
+</tr><tr><td>ReadAllTextSafeAsync</td><td>800,419.8 ns</td><td>35,745.2 ns</td><td>100,233.4 ns</td><td>10,507.3 ns</td><td>772,000.0 ns</td><td>639,300.0 ns</td><td>738,600.0 ns</td><td>825,600.0 ns</td><td>1,093,100.0 ns</td><td>1,249.3</td><td>-5,208.2 ns</td><td>91.00</td><td>No</td><td>-</td><td>296 B</td><td>10232 B</td>
+</tr><tr><td>WriteAllTextAtomic</td><td>1,464,817.0 ns</td><td>72,582.6 ns</td><td>203,529.4 ns</td><td>21,335.7 ns</td><td>1,377,950.0 ns</td><td>1,215,450.0 ns</td><td>1,330,200.0 ns</td><td>1,562,350.0 ns</td><td>2,204,050.0 ns</td><td>682.7</td><td>-10,622.3 ns</td><td>91.00</td><td>No</td><td>-</td><td>11,755 B</td><td>1152 B</td>
+</tr><tr><td>WriteAllTextAtomic</td><td>1,447,033.0 ns</td><td>59,467.6 ns</td><td>166,753.5 ns</td><td>17,480.5 ns</td><td>1,371,400.0 ns</td><td>1,242,000.0 ns</td><td>1,330,600.0 ns</td><td>1,548,000.0 ns</td><td>1,870,000.0 ns</td><td>691.1</td><td>-8,694.8 ns</td><td>91.00</td><td>No</td><td>-</td><td>11,755 B</td><td>1152 B</td>
+</tr><tr><td>WriteAllTextAtomicAsync</td><td>1,618,825.0 ns</td><td>61,945.2 ns</td><td>170,615.2 ns</td><td>18,187.6 ns</td><td>1,553,150.0 ns</td><td>1,438,800.0 ns</td><td>1,502,175.0 ns</td><td>1,692,875.0 ns</td><td>2,233,300.0 ns</td><td>617.7</td><td>-9,049.8 ns</td><td>88.00</td><td>No</td><td>-</td><td>296 B</td><td>1960 B</td>
+</tr></tbody></table>
+</body>
+</html>
