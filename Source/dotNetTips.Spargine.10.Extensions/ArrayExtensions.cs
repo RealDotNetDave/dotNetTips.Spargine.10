@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-16-2026
+// Last Modified On : 12-18-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -14,7 +14,7 @@
 // AddIf), removing elements (RemoveFirst, RemoveLast), searching (IndexOf, LastIndexOf), cloning (FastClone),
 // hashing (GenerateHashCode), iterating (FastProcessor, PerformAction), converting (ToDistinct, ToFrozenSet,
 // AsReadOnlySpan, FastSelectItems), checking presence (IsNotEmpty), inserting or updating (Upsert), and
-// numeric-array helpers (FastAverage, FastCount, FastCountDifferences, FastDotProduct, FastIndexesOf, FastMinMax, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
+// numeric-array helpers (FastAverage, FastCount, FastCountDifferences, FastDotProduct, FastIndexesOf, FastMinMax, FastReplace, FastSum) and byte-array helpers (BytesToString, FastConvertToBytes, FastHashData).
 // </summary>
 // ***********************************************************************
 using System.Collections.Frozen;
@@ -1290,6 +1290,123 @@ public static class ArrayExtensions
 	}
 
 	/// <summary>
+	/// Replaces matching values in a Single or Double vector using an ordered equality comparison.
+	/// </summary>
+	/// <typeparam name="T">The floating-point element type.</typeparam>
+	/// <param name="first">A reference to the first element of a complete vector.</param>
+	/// <param name="oldVector">The vector containing the value to replace.</param>
+	/// <param name="newVector">The vector containing the replacement value.</param>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static void FastReplaceVector256Block<T>(ref T first, Vector256<T> oldVector, Vector256<T> newVector)
+		where T : unmanaged, INumber<T>
+	{
+		var value = Vector256.LoadUnsafe(ref first);
+		var mask = Vector256.Equals(value, oldVector);
+		Vector256.ConditionalSelect(mask, newVector, value).StoreUnsafe(ref first);
+	}
+
+	/// <summary>
+	/// Replaces NaN values in a Single or Double array using four-way unrolled 256-bit SIMD processing.
+	/// </summary>
+	/// <typeparam name="T">The floating-point element type.</typeparam>
+	/// <param name="array">The array to modify.</param>
+	/// <param name="newValue">The replacement value.</param>
+	/// <remarks>Requires hardware-accelerated Vector256 support and a Single or Double array.</remarks>
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static void FastReplaceVector256NaN<T>(T[] array, T newValue)
+		where T : unmanaged, INumber<T>
+	{
+		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+		var newVector = Vector256.Create(newValue);
+		var width = Vector256<T>.Count;
+		var blockSize = width * 4;
+		var length = array.Length;
+		var index = 0;
+
+		for (; index <= length - blockSize; index += blockSize)
+		{
+			FastReplaceVector256NaNBlock(ref Unsafe.Add(ref first, index), newVector);
+			FastReplaceVector256NaNBlock(ref Unsafe.Add(ref first, index + width), newVector);
+			FastReplaceVector256NaNBlock(ref Unsafe.Add(ref first, index + (width * 2)), newVector);
+			FastReplaceVector256NaNBlock(ref Unsafe.Add(ref first, index + (width * 3)), newVector);
+		}
+
+		for (; index <= length - width; index += width)
+		{
+			FastReplaceVector256NaNBlock(ref Unsafe.Add(ref first, index), newVector);
+		}
+
+		for (; index < length; index++)
+		{
+			if (T.IsNaN(array[index]))
+			{
+				array[index] = newValue;
+			}
+		}
+	}
+
+	/// <summary>
+	/// Replaces NaN values in a Single or Double vector by identifying elements that are unequal to themselves.
+	/// </summary>
+	/// <typeparam name="T">The floating-point element type.</typeparam>
+	/// <param name="first">A reference to the first element of a complete vector.</param>
+	/// <param name="newVector">The vector containing the replacement value.</param>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static void FastReplaceVector256NaNBlock<T>(ref T first, Vector256<T> newVector)
+		where T : unmanaged, INumber<T>
+	{
+		var value = Vector256.LoadUnsafe(ref first);
+		var mask = ~Vector256.Equals(value, value);
+		Vector256.ConditionalSelect(mask, newVector, value).StoreUnsafe(ref first);
+	}
+
+	/// <summary>
+	/// Replaces a non-NaN value in a Single or Double array using eight-way unrolled 256-bit SIMD processing.
+	/// </summary>
+	/// <typeparam name="T">The floating-point element type.</typeparam>
+	/// <param name="array">The array to modify.</param>
+	/// <param name="oldValue">The non-NaN value to replace.</param>
+	/// <param name="newValue">The replacement value.</param>
+	/// <remarks>Requires hardware-accelerated Vector256 support and a Single or Double array.</remarks>
+	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
+	private static void FastReplaceVector256Unrolled8<T>(T[] array, T oldValue, T newValue)
+		where T : unmanaged, INumber<T>
+	{
+		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+		var oldVector = Vector256.Create(oldValue);
+		var newVector = Vector256.Create(newValue);
+		var width = Vector256<T>.Count;
+		var blockSize = width * 8;
+		var length = array.Length;
+		var index = 0;
+
+		for (; index <= length - blockSize; index += blockSize)
+		{
+			FastReplaceVector256Block(ref Unsafe.Add(ref first, index), oldVector, newVector);
+			FastReplaceVector256Block(ref Unsafe.Add(ref first, index + width), oldVector, newVector);
+			FastReplaceVector256Block(ref Unsafe.Add(ref first, index + (width * 2)), oldVector, newVector);
+			FastReplaceVector256Block(ref Unsafe.Add(ref first, index + (width * 3)), oldVector, newVector);
+			FastReplaceVector256Block(ref Unsafe.Add(ref first, index + (width * 4)), oldVector, newVector);
+			FastReplaceVector256Block(ref Unsafe.Add(ref first, index + (width * 5)), oldVector, newVector);
+			FastReplaceVector256Block(ref Unsafe.Add(ref first, index + (width * 6)), oldVector, newVector);
+			FastReplaceVector256Block(ref Unsafe.Add(ref first, index + (width * 7)), oldVector, newVector);
+		}
+
+		for (; index <= length - width; index += width)
+		{
+			FastReplaceVector256Block(ref Unsafe.Add(ref first, index), oldVector, newVector);
+		}
+
+		for (; index < length; index++)
+		{
+			if (array[index].Equals(oldValue))
+			{
+				array[index] = newValue;
+			}
+		}
+	}
+
+	/// <summary>
 	/// Determines whether the byte array contains only zero values using progressively smaller SIMD blocks.
 	/// </summary>
 	/// <param name="array">The source array, containing at least 16 elements.</param>
@@ -1669,6 +1786,55 @@ public static class ArrayExtensions
 			}
 
 			return FastMinMaxScalar(array);
+		}
+
+		/// <summary>
+		/// Replaces all occurrences of the specified numeric value in the array using hardware acceleration when beneficial and available.
+		/// </summary>
+		/// <param name="oldValue">The numeric value to replace.</param>
+		/// <param name="newValue">The replacement value.</param>
+		/// <remarks>
+		/// <para>Single and Double arrays containing at least 64 elements use eight-way unrolled 256-bit SIMD
+		/// comparisons and conditional selection when hardware acceleration is available. When <paramref name="oldValue"/>
+		/// is NaN, a dedicated four-way unrolled SIMD implementation identifies all NaN values.</para>
+		/// <para>Other unmanaged numeric types, shorter arrays, and platforms without hardware-accelerated 256-bit vectors
+		/// use the built-in span replacement method. An empty array is left unchanged.</para>
+		/// <para>Equality follows <see cref="IEquatable{T}.Equals(T)"/> semantics: NaN equals NaN, and positive
+		/// and negative zero compare equal. Floating-point comparisons do not use a tolerance. Matching elements
+		/// are assigned the replacement value even when the old and new values compare equal.</para>
+		/// <para>The array is modified in place. Callers must not modify the array concurrently.
+		/// Time complexity is O(n), with O(1) auxiliary space. No intermediate arrays are allocated.</para>
+		/// </remarks>
+		/// <exception cref="ArgumentNullException">Thrown when the array is null.</exception>
+		/// <example>
+		/// <code>
+		/// float[] numbers = [1f, 2f, 1f, 3f];
+		/// numbers.FastReplace(1f, 10f);
+		/// // numbers: 10, 2, 10, 3
+		/// </code>
+		/// </example>
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastReplace), author: "David McCarter", createdOn: "12/18/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public void FastReplace(T oldValue, T newValue)
+		{
+			array = array.ArgumentNotNull();
+
+			if (Vector256.IsHardwareAccelerated && array.Length >= 64 &&
+				(typeof(T) == typeof(float) || typeof(T) == typeof(double)))
+			{
+				if (T.IsNaN(oldValue))
+				{
+					FastReplaceVector256NaN(array, newValue);
+				}
+				else
+				{
+					FastReplaceVector256Unrolled8(array, oldValue, newValue);
+				}
+			}
+			else
+			{
+				System.MemoryExtensions.Replace(array.AsSpan(), oldValue, newValue);
+			}
 		}
 	}
 

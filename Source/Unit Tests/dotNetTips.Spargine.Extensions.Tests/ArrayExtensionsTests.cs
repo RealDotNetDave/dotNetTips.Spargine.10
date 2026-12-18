@@ -4,7 +4,7 @@
 // Created          : 12-17-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-15-2026
+// Last Modified On : 12-18-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -5481,6 +5481,302 @@ public class ArrayExtensionsTests
 	}
 
 	[TestMethod]
+	public void FastReplace_AllPossibleByteValues_ReplacesOnlyMatchingValues()
+	{
+		var original = new byte[256];
+
+		for (var index = 0; index < original.Length; index++)
+		{
+			original[index] = (byte)index;
+		}
+
+		for (var index = 0; index < original.Length; index++)
+		{
+			var data = (byte[])original.Clone();
+			var replacement = (byte)(byte.MaxValue - index);
+			AssertFastReplaceMatchesExpected(data, (byte)index, replacement);
+		}
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(2)]
+	[DataRow(3)]
+	[DataRow(4)]
+	[DataRow(5)]
+	[DataRow(7)]
+	[DataRow(8)]
+	[DataRow(9)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(71)]
+	[DataRow(72)]
+	[DataRow(73)]
+	[DataRow(95)]
+	[DataRow(96)]
+	[DataRow(97)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(1023)]
+	[DataRow(1024)]
+	[DataRow(1025)]
+	[DataRow(8191)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	public void FastReplace_DispatchAndVectorBoundaries_MatchesScalarReplacement(int count)
+	{
+		AssertFastReplaceDensities<byte>(count, 1, 2, 3);
+		AssertFastReplaceDensities<int>(count, -1, 2, int.MinValue);
+		AssertFastReplaceDensities<float>(count, -1.25f, 2.5f, float.MaxValue);
+		AssertFastReplaceDensities<double>(count, -1.25d, 2.5d, double.MaxValue);
+	}
+
+	[TestMethod]
+	public void FastReplace_EmptyArray_RemainsEmpty()
+	{
+		var bytes = Array.Empty<byte>();
+		var integers = Array.Empty<int>();
+		var singles = Array.Empty<float>();
+		var doubles = Array.Empty<double>();
+
+		bytes.FastReplace((byte)1, (byte)2);
+		integers.FastReplace(1, 2);
+		singles.FastReplace(float.NaN, 1f);
+		doubles.FastReplace(1d, double.NaN);
+
+		Assert.HasCount(0, bytes);
+		Assert.HasCount(0, integers);
+		Assert.HasCount(0, singles);
+		Assert.HasCount(0, doubles);
+	}
+
+	[TestMethod]
+	[DataRow(11)]
+	[DataRow(17)]
+	[DataRow(32)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(129)]
+	[DataRow(1025)]
+	[DataRow(8193)]
+	public void FastReplace_FloatingPointSpecialValues_PreservesExactBits(int count)
+	{
+		var singleNaN = BitConverter.Int32BitsToSingle(0x7FC00001);
+		var negativeSingleNaN = BitConverter.Int32BitsToSingle(unchecked((int)0xFFC00002));
+		var doubleNaN = BitConverter.Int64BitsToDouble(0x7FF8000000000001L);
+		var negativeDoubleNaN = BitConverter.Int64BitsToDouble(unchecked((long)0xFFF8000000000002UL));
+		var negativeSingleZero = BitConverter.Int32BitsToSingle(int.MinValue);
+		var negativeDoubleZero = BitConverter.Int64BitsToDouble(long.MinValue);
+		float[] singlePattern = [0f, negativeSingleZero, singleNaN, negativeSingleNaN, float.PositiveInfinity, float.NegativeInfinity, float.Epsilon, -float.Epsilon, 1f, float.BitIncrement(1f), float.MaxValue];
+		double[] doublePattern = [0d, negativeDoubleZero, doubleNaN, negativeDoubleNaN, double.PositiveInfinity, double.NegativeInfinity, double.Epsilon, -double.Epsilon, 1d, double.BitIncrement(1d), double.MaxValue];
+		var singles = new float[count];
+		var doubles = new double[count];
+
+		for (var index = 0; index < count; index++)
+		{
+			singles[index] = singlePattern[index % singlePattern.Length];
+			doubles[index] = doublePattern[index % doublePattern.Length];
+		}
+
+		// Compare bit representations to distinguish equal zeros and different NaN payloads.
+		AssertFastReplaceBits(singles, 0f, negativeSingleZero, BitConverter.SingleToInt32Bits);
+		AssertFastReplaceBits(singles, negativeSingleZero, 0f, BitConverter.SingleToInt32Bits);
+		AssertFastReplaceBits(singles, float.NaN, 2f, BitConverter.SingleToInt32Bits);
+		AssertFastReplaceBits(singles, singleNaN, negativeSingleNaN, BitConverter.SingleToInt32Bits);
+		AssertFastReplaceBits(singles, 1f, singleNaN, BitConverter.SingleToInt32Bits);
+		AssertFastReplaceBits(singles, float.PositiveInfinity, float.NegativeInfinity, BitConverter.SingleToInt32Bits);
+		AssertFastReplaceBits(singles, float.NegativeInfinity, float.MaxValue, BitConverter.SingleToInt32Bits);
+		AssertFastReplaceBits(singles, float.Epsilon, -float.Epsilon, BitConverter.SingleToInt32Bits);
+
+		AssertFastReplaceBits(doubles, 0d, negativeDoubleZero, BitConverter.DoubleToInt64Bits);
+		AssertFastReplaceBits(doubles, negativeDoubleZero, 0d, BitConverter.DoubleToInt64Bits);
+		AssertFastReplaceBits(doubles, double.NaN, 2d, BitConverter.DoubleToInt64Bits);
+		AssertFastReplaceBits(doubles, doubleNaN, negativeDoubleNaN, BitConverter.DoubleToInt64Bits);
+		AssertFastReplaceBits(doubles, 1d, doubleNaN, BitConverter.DoubleToInt64Bits);
+		AssertFastReplaceBits(doubles, double.PositiveInfinity, double.NegativeInfinity, BitConverter.DoubleToInt64Bits);
+		AssertFastReplaceBits(doubles, double.NegativeInfinity, double.MaxValue, BitConverter.DoubleToInt64Bits);
+		AssertFastReplaceBits(doubles, double.Epsilon, -double.Epsilon, BitConverter.DoubleToInt64Bits);
+	}
+
+	[TestMethod]
+	public void FastReplace_KnownValues_ModifiesOriginalArray()
+	{
+		int[] data = [1, 2, 1, 3, 2];
+		var alias = data;
+		int[] expected = [10, 2, 10, 3, 2];
+
+		data.FastReplace(1, 10);
+
+		CollectionAssert.AreEqual(expected, alias);
+	}
+
+	[TestMethod]
+	[DataRow(17)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(129)]
+	[DataRow(1025)]
+	[DataRow(8193)]
+	public void FastReplace_ManagedAllocation_AllocatesNothing(int count)
+	{
+		AssertFastReplaceAllocatesNothing<byte>(count, 1, 2, 3);
+		AssertFastReplaceAllocatesNothing<int>(count, -1, 2, 3);
+		AssertFastReplaceAllocatesNothing<float>(count, 1f, 2f, 3f);
+		AssertFastReplaceAllocatesNothing<double>(count, 1d, 2d, 3d);
+		AssertFastReplaceAllocatesNothing<float>(count, float.NaN, 2f, 3f);
+		AssertFastReplaceAllocatesNothing<double>(count, double.NaN, 2d, 3d);
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(2)]
+	[DataRow(3)]
+	[DataRow(4)]
+	[DataRow(5)]
+	[DataRow(7)]
+	[DataRow(8)]
+	[DataRow(9)]
+	[DataRow(15)]
+	[DataRow(16)]
+	[DataRow(17)]
+	[DataRow(31)]
+	[DataRow(32)]
+	[DataRow(33)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(71)]
+	[DataRow(72)]
+	[DataRow(73)]
+	[DataRow(95)]
+	[DataRow(96)]
+	[DataRow(97)]
+	[DataRow(127)]
+	[DataRow(128)]
+	[DataRow(129)]
+	[DataRow(255)]
+	[DataRow(256)]
+	[DataRow(257)]
+	[DataRow(1023)]
+	[DataRow(1024)]
+	[DataRow(1025)]
+	[DataRow(8191)]
+	[DataRow(8192)]
+	[DataRow(8193)]
+	public void FastReplace_NaNMatchDensities_MatchesScalarReplacement(int count)
+	{
+		AssertFastReplaceDensities<float>(count, float.NaN, 2f, 1f);
+		AssertFastReplaceDensities<double>(count, double.NaN, 2d, 1d);
+	}
+
+	[TestMethod]
+	public void FastReplace_NullArray_ThrowsArgumentNullException()
+	{
+		byte[] bytes = null;
+		int[] integers = null;
+		float[] singles = null;
+		double[] doubles = null;
+		decimal[] decimals = null;
+
+		Assert.ThrowsExactly<ArgumentNullException>(() => bytes.FastReplace((byte)1, (byte)2));
+		Assert.ThrowsExactly<ArgumentNullException>(() => integers.FastReplace(1, 2));
+		Assert.ThrowsExactly<ArgumentNullException>(() => singles.FastReplace(1f, 2f));
+		Assert.ThrowsExactly<ArgumentNullException>(() => doubles.FastReplace(double.NaN, 2d));
+		Assert.ThrowsExactly<ArgumentNullException>(() => decimals.FastReplace(1m, 2m));
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(1025)]
+	public void FastReplace_OtherNumericTypes_MatchesScalarReplacement(int count)
+	{
+		AssertFastReplaceDensities<sbyte>(count, sbyte.MinValue, sbyte.MaxValue, 0);
+		AssertFastReplaceDensities<short>(count, short.MinValue, short.MaxValue, 0);
+		AssertFastReplaceDensities<ushort>(count, 0, ushort.MaxValue, 1);
+		AssertFastReplaceDensities<uint>(count, 0, uint.MaxValue, 1);
+		AssertFastReplaceDensities<long>(count, long.MinValue, long.MaxValue, 0);
+		AssertFastReplaceDensities<ulong>(count, 0, ulong.MaxValue, 1);
+		AssertFastReplaceDensities<decimal>(count, decimal.MinValue, decimal.MaxValue, 0m);
+		AssertFastReplaceDensities<Half>(count, Half.MinValue, Half.MaxValue, Half.Zero);
+		AssertFastReplaceDensities<Half>(count, Half.NaN, Half.One, Half.Zero);
+		AssertFastReplaceDensities<Int128>(count, Int128.MinValue, Int128.MaxValue, Int128.Zero);
+		AssertFastReplaceDensities<UInt128>(count, UInt128.Zero, UInt128.MaxValue, UInt128.One);
+	}
+
+	[TestMethod]
+	[DataRow(1)]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(1025)]
+	[DataRow(8193)]
+	public void FastReplace_RandomValues_MatchesScalarReplacement(int count)
+	{
+		var random = new Random(12345);
+		var bytes = new byte[count];
+		var integers = new int[count];
+		var singles = new float[count];
+		var doubles = new double[count];
+
+		for (var index = 0; index < count; index++)
+		{
+			var value = random.Next(0, 8);
+			bytes[index] = (byte)value;
+			integers[index] = value - 4;
+			singles[index] = value * 0.25f;
+			doubles[index] = value * 0.25d;
+		}
+
+		AssertFastReplaceMatchesExpected(bytes, (byte)3, byte.MaxValue);
+		AssertFastReplaceMatchesExpected(integers, -1, int.MaxValue);
+		AssertFastReplaceMatchesExpected(singles, 0.75f, float.NaN);
+		AssertFastReplaceMatchesExpected(doubles, 0.75d, double.NaN);
+	}
+
+	[TestMethod]
+	[DataRow(63)]
+	[DataRow(64)]
+	[DataRow(65)]
+	[DataRow(129)]
+	public void FastReplace_SingleMatchAtEveryPosition_ReplacesOnlyMatchingElement(int count)
+	{
+		var singles = new float[count];
+		var doubles = new double[count];
+
+		for (var index = 0; index < count; index++)
+		{
+			singles[index] = 1f;
+			doubles[index] = 1d;
+			AssertFastReplaceMatchesExpected(singles, 1f, 2f);
+			AssertFastReplaceMatchesExpected(doubles, 1d, 2d);
+
+			singles[index] = float.NaN;
+			doubles[index] = double.NaN;
+			AssertFastReplaceMatchesExpected(singles, float.NaN, 2f);
+			AssertFastReplaceMatchesExpected(doubles, double.NaN, 2d);
+
+			singles[index] = 0f;
+			doubles[index] = 0d;
+		}
+	}
+
+	[TestMethod]
 	public void FastSelectItems_InvalidCount_ThrowsArgumentOutOfRangeException()
 	{
 		var people = RandomData.GeneratePersonRefCollection(10).ToArray();
@@ -6998,5 +7294,78 @@ public class ArrayExtensionsTests
 		result = people.Upsert(null);
 
 		Assert.AreEqual(10, result.FastLongCount());
+	}
+
+	private static void AssertFastReplaceAllocatesNothing<T>(int count, T oldValue, T newValue, T nonmatchingValue)
+		where T : unmanaged, INumber<T>
+	{
+		const int iterations = 32;
+		var data = new T[count];
+
+		for (var index = 0; index < count; index++)
+		{
+			data[index] = index % 2 == 0 ? oldValue : nonmatchingValue;
+		}
+
+		var original = (T[])data.Clone();
+
+		for (var iteration = 0; iteration < 128; iteration++)
+		{
+			ArrayExtensions.FastReplace<T>(data, oldValue, newValue);
+			ArrayExtensions.FastReplace<T>(data, newValue, oldValue);
+		}
+
+		var before = GC.GetAllocatedBytesForCurrentThread();
+
+		for (var iteration = 0; iteration < iterations; iteration++)
+		{
+			ArrayExtensions.FastReplace<T>(data, oldValue, newValue);
+			ArrayExtensions.FastReplace<T>(data, newValue, oldValue);
+		}
+
+		var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+		CollectionAssert.AreEqual(original, data);
+		Assert.AreEqual(0L, allocated);
+	}
+
+	private static void AssertFastReplaceBits<T, TBits>(T[] original, T oldValue, T newValue, Func<T, TBits> getBits)
+		where T : unmanaged, INumber<T>
+	{
+		var actual = (T[])original.Clone();
+		var expected = original.Select(value => value.Equals(oldValue) ? newValue : value).Select(getBits).ToArray();
+
+		ArrayExtensions.FastReplace<T>(actual, oldValue, newValue);
+
+		CollectionAssert.AreEqual(expected, actual.Select(getBits).ToArray());
+	}
+
+	private static void AssertFastReplaceDensities<T>(int count, T oldValue, T newValue, T nonmatchingValue)
+		where T : unmanaged, INumber<T>
+	{
+		var data = new T[count];
+
+		Array.Fill(data, nonmatchingValue);
+		AssertFastReplaceMatchesExpected(data, oldValue, newValue);
+
+		for (var index = 0; index < count; index++)
+		{
+			data[index] = index % 2 == 0 ? oldValue : nonmatchingValue;
+		}
+
+		AssertFastReplaceMatchesExpected(data, oldValue, newValue);
+
+		Array.Fill(data, oldValue);
+		AssertFastReplaceMatchesExpected(data, oldValue, newValue);
+		AssertFastReplaceMatchesExpected(data, oldValue, oldValue);
+	}
+
+	private static void AssertFastReplaceMatchesExpected<T>(T[] data, T oldValue, T newValue)
+		where T : unmanaged, INumber<T>
+	{
+		var expected = data.Select(value => value.Equals(oldValue) ? newValue : value).ToArray();
+
+		ArrayExtensions.FastReplace<T>(data, oldValue, newValue);
+
+		CollectionAssert.AreEqual(expected, data);
 	}
 }
