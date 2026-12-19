@@ -8,13 +8,13 @@
        sub       rsp,20
        mov       rbx,rcx
        mov       rsi,[rbx+1A8]
-       mov       rcx,23F6E001F40
+       mov       rcx,1C1FC001F78
        mov       rdx,[rcx]
        test      rdx,rdx
        je        short M00_L01
 M00_L00:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C071E0]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
+       call      qword ptr [7FF90D2C7FD8]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -26,12 +26,12 @@ M00_L01:
        mov       rcx,offset MT_System.Func<System.Byte, System.Int32>
        call      CORINFO_HELP_NEWSFAST
        mov       rdi,rax
-       mov       rdx,23F6E001F38
+       mov       rdx,1C1FC001F70
        mov       rdx,[rdx]
        mov       rcx,rdi
        mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastAverageBenchmark+<>c.<FastAverage_Byte_Enumerable>b__9_0(Byte)
-       call      qword ptr [7FFE775C6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,23F6E001F40
+       call      qword ptr [7FF90CC66BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,1C1FC001F78
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
        mov       rdx,rdi
@@ -155,15 +155,15 @@ M01_L05:
 M01_L06:
        mov       eax,[rbp-54]
        mov       [rbp-58],eax
-       call      qword ptr [7FFE77C072B8]
+       call      qword ptr [7FF90D2CC0C0]
        int       3
 M01_L07:
        mov       ecx,11
-       call      qword ptr [7FFE777EC6F0]
+       call      qword ptr [7FF90CE8C6F0]
        int       3
 M01_L08:
        mov       ecx,10
-       call      qword ptr [7FFE777EC6F0]
+       call      qword ptr [7FF90CE8C6F0]
        int       3
 M01_L09:
        mov       rcx,[rbx+8]
@@ -172,7 +172,7 @@ M01_L09:
        jmp       near ptr M01_L00
 M01_L10:
        mov       ecx,[rbp-58]
-       call      qword ptr [7FFE77CBDAE8]
+       call      qword ptr [7FF90D36E040]
        int       3
 M01_L11:
        mov       rcx,[rbx+8]
@@ -180,21 +180,21 @@ M01_L11:
        mov       edx,eax
        jmp       short M01_L05
 M01_L12:
-       mov       r11,7FFE77510BA8
+       mov       r11,7FF90CBB0BA8
        call      qword ptr [r11]
        mov       rsi,rax
        mov       [rbp-68],rsi
        mov       rcx,[rsi]
        mov       rcx,rsi
-       mov       r11,7FFE77510BB0
+       mov       r11,7FF90CBB0BB0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L13
-       call      qword ptr [7FFE77C072B8]
+       call      qword ptr [7FF90D2CC0C0]
        int       3
 M01_L13:
        mov       rcx,rsi
-       mov       r11,7FFE77510BB8
+       mov       r11,7FF90CBB0BB8
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -207,7 +207,7 @@ M01_L14:
        int       3
 M01_L15:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77510BC8
+       mov       r11,7FF90CBB0BC8
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -218,7 +218,7 @@ M01_L15:
        inc       rdi
 M01_L16:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77510BC0
+       mov       r11,7FF90CBB0BC0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L15
@@ -229,7 +229,7 @@ M01_L16:
        vdivsd    xmm0,xmm6,xmm7
        vmovsd    qword ptr [rbp-48],xmm0
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77510BD0
+       mov       r11,7FF90CBB0BD0
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-48]
        jmp       near ptr M01_L03
@@ -243,7 +243,7 @@ M01_L18:
        cmp       qword ptr [rbp-68],0
        je        short M01_L19
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77510BD0
+       mov       r11,7FF90CBB0BD0
        call      qword ptr [r11]
 M01_L19:
        nop
@@ -274,7 +274,7 @@ M01_L19:
        pop       rsi
        ret
 M03_L00:
-       call      qword ptr [7FFE77CB5308]
+       call      qword ptr [7FF90D22F468]
        int       3
 ; Total bytes of code 44
 ```
@@ -289,13 +289,13 @@ M03_L00:
        sub       rsp,20
        mov       rbx,rcx
        mov       rsi,[rbx+1A8]
-       mov       rcx,1562A401F60
+       mov       rcx,1F93B401F60
        mov       rdx,[rcx]
        test      rdx,rdx
        je        short M00_L01
 M00_L00:
        mov       rcx,rsi
-       call      qword ptr [7FFE77BE7678]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
+       call      qword ptr [7FF90D2B7678]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -307,12 +307,12 @@ M00_L01:
        mov       rcx,offset MT_System.Func<System.Byte, System.Int32>
        call      CORINFO_HELP_NEWSFAST
        mov       rdi,rax
-       mov       rdx,1562A401F58
+       mov       rdx,1F93B401F58
        mov       rdx,[rdx]
        mov       rcx,rdi
        mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastAverageBenchmark+<>c.<FastAverage_Byte_Enumerable>b__9_0(Byte)
-       call      qword ptr [7FFE77596BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,1562A401F60
+       call      qword ptr [7FF90CC56BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,1F93B401F60
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
        mov       rdx,rdi
@@ -435,16 +435,16 @@ M01_L05:
        jmp       short M01_L04
 M01_L06:
        mov       ecx,11
-       call      qword ptr [7FFE777B7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M01_L07:
        mov       ecx,10
-       call      qword ptr [7FFE777B7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M01_L08:
        mov       eax,[rbp-54]
        mov       [rbp-58],eax
-       call      qword ptr [7FFE77BE7750]
+       call      qword ptr [7FF90D2B7750]
        int       3
 M01_L09:
        mov       rcx,[rbx+8]
@@ -453,7 +453,7 @@ M01_L09:
        jmp       near ptr M01_L00
 M01_L10:
        mov       ecx,[rbp-58]
-       call      qword ptr [7FFE77C87018]
+       call      qword ptr [7FF90D357030]
        int       3
 M01_L11:
        mov       rcx,[rbx+8]
@@ -461,21 +461,21 @@ M01_L11:
        mov       edx,eax
        jmp       short M01_L05
 M01_L12:
-       mov       r11,7FFE774E0A98
+       mov       r11,7FF90CBA0A98
        call      qword ptr [r11]
        mov       rsi,rax
        mov       [rbp-68],rsi
        mov       rcx,[rsi]
        mov       rcx,rsi
-       mov       r11,7FFE774E0AA0
+       mov       r11,7FF90CBA0AA0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L13
-       call      qword ptr [7FFE77BE7750]
+       call      qword ptr [7FF90D2B7750]
        int       3
 M01_L13:
        mov       rcx,rsi
-       mov       r11,7FFE774E0AA8
+       mov       r11,7FF90CBA0AA8
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -488,7 +488,7 @@ M01_L14:
        int       3
 M01_L15:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774E0AB8
+       mov       r11,7FF90CBA0AB8
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -499,7 +499,7 @@ M01_L15:
        inc       rdi
 M01_L16:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774E0AB0
+       mov       r11,7FF90CBA0AB0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L15
@@ -510,7 +510,7 @@ M01_L16:
        vdivsd    xmm0,xmm6,xmm7
        vmovsd    qword ptr [rbp-48],xmm0
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774E0AC0
+       mov       r11,7FF90CBA0AC0
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-48]
        jmp       near ptr M01_L03
@@ -524,7 +524,7 @@ M01_L18:
        cmp       qword ptr [rbp-68],0
        je        short M01_L19
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774E0AC0
+       mov       r11,7FF90CBA0AC0
        call      qword ptr [r11]
 M01_L19:
        nop
@@ -555,7 +555,7 @@ M01_L19:
        pop       rsi
        ret
 M03_L00:
-       call      qword ptr [7FFE77C86928]
+       call      qword ptr [7FF90D356928]
        int       3
 ; Total bytes of code 44
 ```
@@ -570,13 +570,13 @@ M03_L00:
        sub       rsp,20
        mov       rbx,rcx
        mov       rsi,[rbx+1A8]
-       mov       rcx,1EE37001F60
+       mov       rcx,16FB4401F60
        mov       rdx,[rcx]
        test      rdx,rdx
        je        short M00_L01
 M00_L00:
        mov       rcx,rsi
-       call      qword ptr [7FFE77BF7228]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
+       call      qword ptr [7FF90D2B7660]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -588,12 +588,12 @@ M00_L01:
        mov       rcx,offset MT_System.Func<System.Byte, System.Int32>
        call      CORINFO_HELP_NEWSFAST
        mov       rdi,rax
-       mov       rdx,1EE37001F58
+       mov       rdx,16FB4401F58
        mov       rdx,[rdx]
        mov       rcx,rdi
        mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastAverageBenchmark+<>c.<FastAverage_Byte_Enumerable>b__9_0(Byte)
-       call      qword ptr [7FFE775B6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,1EE37001F60
+       call      qword ptr [7FF90CC56BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,16FB4401F60
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
        mov       rdx,rdi
@@ -716,16 +716,16 @@ M01_L05:
        jmp       short M01_L04
 M01_L06:
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M01_L07:
        mov       ecx,10
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M01_L08:
        mov       eax,[rbp-54]
        mov       [rbp-58],eax
-       call      qword ptr [7FFE77BF7300]
+       call      qword ptr [7FF90D2B7738]
        int       3
 M01_L09:
        mov       rcx,[rbx+8]
@@ -734,7 +734,7 @@ M01_L09:
        jmp       near ptr M01_L00
 M01_L10:
        mov       ecx,[rbp-58]
-       call      qword ptr [7FFE77CA7000]
+       call      qword ptr [7FF90D356FB8]
        int       3
 M01_L11:
        mov       rcx,[rbx+8]
@@ -742,21 +742,21 @@ M01_L11:
        mov       edx,eax
        jmp       short M01_L05
 M01_L12:
-       mov       r11,7FFE77500A90
+       mov       r11,7FF90CBA0A90
        call      qword ptr [r11]
        mov       rsi,rax
        mov       [rbp-68],rsi
        mov       rcx,[rsi]
        mov       rcx,rsi
-       mov       r11,7FFE77500A98
+       mov       r11,7FF90CBA0A98
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L13
-       call      qword ptr [7FFE77BF7300]
+       call      qword ptr [7FF90D2B7738]
        int       3
 M01_L13:
        mov       rcx,rsi
-       mov       r11,7FFE77500AA0
+       mov       r11,7FF90CBA0AA0
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -769,7 +769,7 @@ M01_L14:
        int       3
 M01_L15:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500AB0
+       mov       r11,7FF90CBA0AB0
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -780,7 +780,7 @@ M01_L15:
        inc       rdi
 M01_L16:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500AA8
+       mov       r11,7FF90CBA0AA8
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L15
@@ -791,7 +791,7 @@ M01_L16:
        vdivsd    xmm0,xmm6,xmm7
        vmovsd    qword ptr [rbp-48],xmm0
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500AB8
+       mov       r11,7FF90CBA0AB8
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-48]
        jmp       near ptr M01_L03
@@ -805,7 +805,7 @@ M01_L18:
        cmp       qword ptr [rbp-68],0
        je        short M01_L19
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500AB8
+       mov       r11,7FF90CBA0AB8
        call      qword ptr [r11]
 M01_L19:
        nop
@@ -836,7 +836,7 @@ M01_L19:
        pop       rsi
        ret
 M03_L00:
-       call      qword ptr [7FFE77CA6910]
+       call      qword ptr [7FF90D3568C8]
        int       3
 ; Total bytes of code 44
 ```
@@ -851,13 +851,13 @@ M03_L00:
        sub       rsp,20
        mov       rbx,rcx
        mov       rsi,[rbx+1A8]
-       mov       rcx,201C6001F60
+       mov       rcx,16E9F001F60
        mov       rdx,[rcx]
        test      rdx,rdx
        je        short M00_L01
 M00_L00:
        mov       rcx,rsi
-       call      qword ptr [7FFE77BF7678]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
+       call      qword ptr [7FF90D2C7678]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -869,12 +869,12 @@ M00_L01:
        mov       rcx,offset MT_System.Func<System.Byte, System.Int32>
        call      CORINFO_HELP_NEWSFAST
        mov       rdi,rax
-       mov       rdx,201C6001F58
+       mov       rdx,16E9F001F58
        mov       rdx,[rdx]
        mov       rcx,rdi
        mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastAverageBenchmark+<>c.<FastAverage_Byte_Enumerable>b__9_0(Byte)
-       call      qword ptr [7FFE775A6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,201C6001F60
+       call      qword ptr [7FF90CC66BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,16E9F001F60
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
        mov       rdx,rdi
@@ -997,16 +997,16 @@ M01_L05:
        jmp       short M01_L04
 M01_L06:
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE87E58]
        int       3
 M01_L07:
        mov       ecx,10
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE87E58]
        int       3
 M01_L08:
        mov       eax,[rbp-54]
        mov       [rbp-58],eax
-       call      qword ptr [7FFE77BF7750]
+       call      qword ptr [7FF90D2C7750]
        int       3
 M01_L09:
        mov       rcx,[rbx+8]
@@ -1015,7 +1015,7 @@ M01_L09:
        jmp       near ptr M01_L00
 M01_L10:
        mov       ecx,[rbp-58]
-       call      qword ptr [7FFE77C97018]
+       call      qword ptr [7FF90D367030]
        int       3
 M01_L11:
        mov       rcx,[rbx+8]
@@ -1023,21 +1023,21 @@ M01_L11:
        mov       edx,eax
        jmp       short M01_L05
 M01_L12:
-       mov       r11,7FFE774F0A90
+       mov       r11,7FF90CBB0A90
        call      qword ptr [r11]
        mov       rsi,rax
        mov       [rbp-68],rsi
        mov       rcx,[rsi]
        mov       rcx,rsi
-       mov       r11,7FFE774F0A98
+       mov       r11,7FF90CBB0A98
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L13
-       call      qword ptr [7FFE77BF7750]
+       call      qword ptr [7FF90D2C7750]
        int       3
 M01_L13:
        mov       rcx,rsi
-       mov       r11,7FFE774F0AA0
+       mov       r11,7FF90CBB0AA0
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -1050,7 +1050,7 @@ M01_L14:
        int       3
 M01_L15:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774F0AB0
+       mov       r11,7FF90CBB0AB0
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -1061,7 +1061,7 @@ M01_L15:
        inc       rdi
 M01_L16:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774F0AA8
+       mov       r11,7FF90CBB0AA8
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L15
@@ -1072,7 +1072,7 @@ M01_L16:
        vdivsd    xmm0,xmm6,xmm7
        vmovsd    qword ptr [rbp-48],xmm0
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774F0AB8
+       mov       r11,7FF90CBB0AB8
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-48]
        jmp       near ptr M01_L03
@@ -1086,7 +1086,7 @@ M01_L18:
        cmp       qword ptr [rbp-68],0
        je        short M01_L19
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774F0AB8
+       mov       r11,7FF90CBB0AB8
        call      qword ptr [r11]
 M01_L19:
        nop
@@ -1117,7 +1117,7 @@ M01_L19:
        pop       rsi
        ret
 M03_L00:
-       call      qword ptr [7FFE77C96928]
+       call      qword ptr [7FF90D366928]
        int       3
 ; Total bytes of code 44
 ```
@@ -1132,13 +1132,13 @@ M03_L00:
        sub       rsp,20
        mov       rbx,rcx
        mov       rsi,[rbx+1A8]
-       mov       rcx,1A21C801F60
+       mov       rcx,16EBA401F38
        mov       rdx,[rcx]
        test      rdx,rdx
        je        short M00_L01
 M00_L00:
        mov       rcx,rsi
-       call      qword ptr [7FFE77BE7120]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
+       call      qword ptr [7FF90D23F9D8]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -1150,12 +1150,12 @@ M00_L01:
        mov       rcx,offset MT_System.Func<System.Byte, System.Int32>
        call      CORINFO_HELP_NEWSFAST
        mov       rdi,rax
-       mov       rdx,1A21C801F58
+       mov       rdx,16EBA401F30
        mov       rdx,[rdx]
        mov       rcx,rdi
        mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastAverageBenchmark+<>c.<FastAverage_Byte_Enumerable>b__9_0(Byte)
-       call      qword ptr [7FFE775B6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,1A21C801F60
+       call      qword ptr [7FF90CC76BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,16EBA401F38
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
        mov       rdx,rdi
@@ -1278,16 +1278,16 @@ M01_L05:
        jmp       short M01_L04
 M01_L06:
        mov       ecx,10
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE97E58]
        int       3
 M01_L07:
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE97E58]
        int       3
 M01_L08:
        mov       eax,[rbp-54]
        mov       [rbp-58],eax
-       call      qword ptr [7FFE77BE71F8]
+       call      qword ptr [7FF90D23FAB0]
        int       3
 M01_L09:
        mov       rcx,[rbx+8]
@@ -1296,7 +1296,7 @@ M01_L09:
        jmp       near ptr M01_L00
 M01_L10:
        mov       ecx,[rbp-58]
-       call      qword ptr [7FFE77BEFBE8]
+       call      qword ptr [7FF90D2CC4B0]
        int       3
 M01_L11:
        mov       rcx,[rbx+8]
@@ -1304,21 +1304,21 @@ M01_L11:
        mov       edx,eax
        jmp       short M01_L05
 M01_L12:
-       mov       r11,7FFE77500AF0
+       mov       r11,7FF90CBC0A18
        call      qword ptr [r11]
        mov       rsi,rax
        mov       [rbp-68],rsi
        mov       rcx,[rsi]
        mov       rcx,rsi
-       mov       r11,7FFE77500AF8
+       mov       r11,7FF90CBC0A20
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L13
-       call      qword ptr [7FFE77BE71F8]
+       call      qword ptr [7FF90D23FAB0]
        int       3
 M01_L13:
        mov       rcx,rsi
-       mov       r11,7FFE77500B00
+       mov       r11,7FF90CBC0A28
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -1331,7 +1331,7 @@ M01_L14:
        int       3
 M01_L15:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500B10
+       mov       r11,7FF90CBC0A38
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -1342,7 +1342,7 @@ M01_L15:
        inc       rdi
 M01_L16:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500B08
+       mov       r11,7FF90CBC0A30
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L15
@@ -1353,7 +1353,7 @@ M01_L16:
        vdivsd    xmm0,xmm6,xmm7
        vmovsd    qword ptr [rbp-48],xmm0
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500B18
+       mov       r11,7FF90CBC0A40
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-48]
        jmp       near ptr M01_L03
@@ -1367,7 +1367,7 @@ M01_L18:
        cmp       qword ptr [rbp-68],0
        je        short M01_L19
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500B18
+       mov       r11,7FF90CBC0A40
        call      qword ptr [r11]
 M01_L19:
        nop
@@ -1398,7 +1398,7 @@ M01_L19:
        pop       rsi
        ret
 M03_L00:
-       call      qword ptr [7FFE77C96340]
+       call      qword ptr [7FF90D3673A8]
        int       3
 ; Total bytes of code 44
 ```
@@ -1413,13 +1413,13 @@ M03_L00:
        sub       rsp,20
        mov       rbx,rcx
        mov       rsi,[rbx+1A8]
-       mov       rcx,1FC34C01F60
+       mov       rcx,25AE4C01F38
        mov       rdx,[rcx]
        test      rdx,rdx
        je        short M00_L01
 M00_L00:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C07648]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
+       call      qword ptr [7FF90D22F9C0]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -1431,12 +1431,12 @@ M00_L01:
        mov       rcx,offset MT_System.Func<System.Byte, System.Int32>
        call      CORINFO_HELP_NEWSFAST
        mov       rdi,rax
-       mov       rdx,1FC34C01F58
+       mov       rdx,25AE4C01F30
        mov       rdx,[rdx]
        mov       rcx,rdi
        mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastAverageBenchmark+<>c.<FastAverage_Byte_Enumerable>b__9_0(Byte)
-       call      qword ptr [7FFE775B6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,1FC34C01F60
+       call      qword ptr [7FF90CC66BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,25AE4C01F38
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
        mov       rdx,rdi
@@ -1559,16 +1559,16 @@ M01_L05:
        jmp       short M01_L04
 M01_L06:
        mov       ecx,10
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE87E58]
        int       3
 M01_L07:
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE87E58]
        int       3
 M01_L08:
        mov       eax,[rbp-54]
        mov       [rbp-58],eax
-       call      qword ptr [7FFE77C07720]
+       call      qword ptr [7FF90D22FA98]
        int       3
 M01_L09:
        mov       rcx,[rbx+8]
@@ -1577,7 +1577,7 @@ M01_L09:
        jmp       near ptr M01_L00
 M01_L10:
        mov       ecx,[rbp-58]
-       call      qword ptr [7FFE77CA40D8]
+       call      qword ptr [7FF90D2BC498]
        int       3
 M01_L11:
        mov       rcx,[rbx+8]
@@ -1585,21 +1585,21 @@ M01_L11:
        mov       edx,eax
        jmp       short M01_L05
 M01_L12:
-       mov       r11,7FFE77500AF0
+       mov       r11,7FF90CBB0A18
        call      qword ptr [r11]
        mov       rsi,rax
        mov       [rbp-68],rsi
        mov       rcx,[rsi]
        mov       rcx,rsi
-       mov       r11,7FFE77500AF8
+       mov       r11,7FF90CBB0A20
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L13
-       call      qword ptr [7FFE77C07720]
+       call      qword ptr [7FF90D22FA98]
        int       3
 M01_L13:
        mov       rcx,rsi
-       mov       r11,7FFE77500B00
+       mov       r11,7FF90CBB0A28
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -1612,7 +1612,7 @@ M01_L14:
        int       3
 M01_L15:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500B10
+       mov       r11,7FF90CBB0A38
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -1623,7 +1623,7 @@ M01_L15:
        inc       rdi
 M01_L16:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500B08
+       mov       r11,7FF90CBB0A30
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L15
@@ -1634,7 +1634,7 @@ M01_L16:
        vdivsd    xmm0,xmm6,xmm7
        vmovsd    qword ptr [rbp-48],xmm0
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500B18
+       mov       r11,7FF90CBB0A40
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-48]
        jmp       near ptr M01_L03
@@ -1648,7 +1648,7 @@ M01_L18:
        cmp       qword ptr [rbp-68],0
        je        short M01_L19
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77500B18
+       mov       r11,7FF90CBB0A40
        call      qword ptr [r11]
 M01_L19:
        nop
@@ -1679,7 +1679,7 @@ M01_L19:
        pop       rsi
        ret
 M03_L00:
-       call      qword ptr [7FFE77CA6940]
+       call      qword ptr [7FF90D357300]
        int       3
 ; Total bytes of code 44
 ```
@@ -1694,13 +1694,13 @@ M03_L00:
        sub       rsp,20
        mov       rbx,rcx
        mov       rsi,[rbx+1A8]
-       mov       rcx,1F9ABC01F60
+       mov       rcx,23256001F60
        mov       rdx,[rcx]
        test      rdx,rdx
        je        short M00_L01
 M00_L00:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C17678]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
+       call      qword ptr [7FF90D2A76A8]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -1712,12 +1712,12 @@ M00_L01:
        mov       rcx,offset MT_System.Func<System.Byte, System.Int32>
        call      CORINFO_HELP_NEWSFAST
        mov       rdi,rax
-       mov       rdx,1F9ABC01F58
+       mov       rdx,23256001F58
        mov       rdx,[rdx]
        mov       rcx,rdi
        mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastAverageBenchmark+<>c.<FastAverage_Byte_Enumerable>b__9_0(Byte)
-       call      qword ptr [7FFE775C6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,1F9ABC01F60
+       call      qword ptr [7FF90CC46BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,23256001F60
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
        mov       rdx,rdi
@@ -1840,16 +1840,16 @@ M01_L05:
        jmp       short M01_L04
 M01_L06:
        mov       ecx,10
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE67E58]
        int       3
 M01_L07:
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE67E58]
        int       3
 M01_L08:
        mov       eax,[rbp-54]
        mov       [rbp-58],eax
-       call      qword ptr [7FFE77C17750]
+       call      qword ptr [7FF90D2A7780]
        int       3
 M01_L09:
        mov       rcx,[rbx+8]
@@ -1858,7 +1858,7 @@ M01_L09:
        jmp       near ptr M01_L00
 M01_L10:
        mov       ecx,[rbp-58]
-       call      qword ptr [7FFE77CB4108]
+       call      qword ptr [7FF90D344138]
        int       3
 M01_L11:
        mov       rcx,[rbx+8]
@@ -1866,21 +1866,21 @@ M01_L11:
        mov       edx,eax
        jmp       short M01_L05
 M01_L12:
-       mov       r11,7FFE77510AF0
+       mov       r11,7FF90CB90AF0
        call      qword ptr [r11]
        mov       rsi,rax
        mov       [rbp-68],rsi
        mov       rcx,[rsi]
        mov       rcx,rsi
-       mov       r11,7FFE77510AF8
+       mov       r11,7FF90CB90AF8
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L13
-       call      qword ptr [7FFE77C17750]
+       call      qword ptr [7FF90D2A7780]
        int       3
 M01_L13:
        mov       rcx,rsi
-       mov       r11,7FFE77510B00
+       mov       r11,7FF90CB90B00
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -1893,7 +1893,7 @@ M01_L14:
        int       3
 M01_L15:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77510B10
+       mov       r11,7FF90CB90B10
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -1904,7 +1904,7 @@ M01_L15:
        inc       rdi
 M01_L16:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77510B08
+       mov       r11,7FF90CB90B08
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L15
@@ -1915,7 +1915,7 @@ M01_L16:
        vdivsd    xmm0,xmm6,xmm7
        vmovsd    qword ptr [rbp-48],xmm0
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77510B18
+       mov       r11,7FF90CB90B18
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-48]
        jmp       near ptr M01_L03
@@ -1929,7 +1929,7 @@ M01_L18:
        cmp       qword ptr [rbp-68],0
        je        short M01_L19
        mov       rcx,[rbp-68]
-       mov       r11,7FFE77510B18
+       mov       r11,7FF90CB90B18
        call      qword ptr [r11]
 M01_L19:
        nop
@@ -1960,7 +1960,7 @@ M01_L19:
        pop       rsi
        ret
 M03_L00:
-       call      qword ptr [7FFE77CB6940]
+       call      qword ptr [7FF90D346970]
        int       3
 ; Total bytes of code 44
 ```
@@ -1975,13 +1975,13 @@ M03_L00:
        sub       rsp,20
        mov       rbx,rcx
        mov       rsi,[rbx+1A8]
-       mov       rcx,1A741801F60
+       mov       rcx,13445801F60
        mov       rdx,[rcx]
        test      rdx,rdx
        je        short M00_L01
 M00_L00:
        mov       rcx,rsi
-       call      qword ptr [7FFE77BE7690]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
+       call      qword ptr [7FF90D2D7258]; System.Linq.Enumerable.Average[[System.Byte, System.Private.CoreLib],[System.Int32, System.Private.CoreLib],[System.Int64, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Byte>, System.Func`2<Byte,Int32>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -1993,12 +1993,12 @@ M00_L01:
        mov       rcx,offset MT_System.Func<System.Byte, System.Int32>
        call      CORINFO_HELP_NEWSFAST
        mov       rdi,rax
-       mov       rdx,1A741801F58
+       mov       rdx,13445801F58
        mov       rdx,[rdx]
        mov       rcx,rdi
        mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastAverageBenchmark+<>c.<FastAverage_Byte_Enumerable>b__9_0(Byte)
-       call      qword ptr [7FFE77596BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,1A741801F60
+       call      qword ptr [7FF90CC86BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,13445801F60
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
        mov       rdx,rdi
@@ -2121,16 +2121,16 @@ M01_L05:
        jmp       short M01_L04
 M01_L06:
        mov       ecx,10
-       call      qword ptr [7FFE777B7E58]
+       call      qword ptr [7FF90CEA7E58]
        int       3
 M01_L07:
        mov       ecx,11
-       call      qword ptr [7FFE777B7E58]
+       call      qword ptr [7FF90CEA7E58]
        int       3
 M01_L08:
        mov       eax,[rbp-54]
        mov       [rbp-58],eax
-       call      qword ptr [7FFE77BE7768]
+       call      qword ptr [7FF90D2D7330]
        int       3
 M01_L09:
        mov       rcx,[rbx+8]
@@ -2139,7 +2139,7 @@ M01_L09:
        jmp       near ptr M01_L00
 M01_L10:
        mov       ecx,[rbp-58]
-       call      qword ptr [7FFE77BEFE70]
+       call      qword ptr [7FF90D2DFB70]
        int       3
 M01_L11:
        mov       rcx,[rbx+8]
@@ -2147,21 +2147,21 @@ M01_L11:
        mov       edx,eax
        jmp       short M01_L05
 M01_L12:
-       mov       r11,7FFE774E0AF0
+       mov       r11,7FF90CBD0AF0
        call      qword ptr [r11]
        mov       rsi,rax
        mov       [rbp-68],rsi
        mov       rcx,[rsi]
        mov       rcx,rsi
-       mov       r11,7FFE774E0AF8
+       mov       r11,7FF90CBD0AF8
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L13
-       call      qword ptr [7FFE77BE7768]
+       call      qword ptr [7FF90D2D7330]
        int       3
 M01_L13:
        mov       rcx,rsi
-       mov       r11,7FFE774E0B00
+       mov       r11,7FF90CBD0B00
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -2174,7 +2174,7 @@ M01_L14:
        int       3
 M01_L15:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774E0B10
+       mov       r11,7FF90CBD0B10
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rbx+8]
@@ -2185,7 +2185,7 @@ M01_L15:
        inc       rdi
 M01_L16:
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774E0B08
+       mov       r11,7FF90CBD0B08
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L15
@@ -2196,7 +2196,7 @@ M01_L16:
        vdivsd    xmm0,xmm6,xmm7
        vmovsd    qword ptr [rbp-48],xmm0
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774E0B18
+       mov       r11,7FF90CBD0B18
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-48]
        jmp       near ptr M01_L03
@@ -2210,7 +2210,7 @@ M01_L18:
        cmp       qword ptr [rbp-68],0
        je        short M01_L19
        mov       rcx,[rbp-68]
-       mov       r11,7FFE774E0B18
+       mov       r11,7FF90CBD0B18
        call      qword ptr [r11]
 M01_L19:
        nop
@@ -2241,7 +2241,7 @@ M01_L19:
        pop       rsi
        ret
 M03_L00:
-       call      qword ptr [7FFE77C86958]
+       call      qword ptr [7FF90D386958]
        int       3
 ; Total bytes of code 44
 ```
@@ -2550,11 +2550,11 @@ M00_L04:
        pop       rsi
        ret
 M00_L05:
-       call      qword ptr [7FFE77C17480]
+       call      qword ptr [7FF90D2A74E0]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L06
-       call      qword ptr [7FFE77CB7FA8]
+       call      qword ptr [7FF90D347FD8]
        mov       rbx,rax
 M00_L06:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -2562,8 +2562,8 @@ M00_L06:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,3073FFE6FB8
-       call      qword ptr [7FFE77CB70A8]
+       mov       rdx,24DC3876FB8
+       call      qword ptr [7FF90D3471F8]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
@@ -2736,11 +2736,11 @@ M00_L04:
        pop       rsi
        ret
 M00_L05:
-       call      qword ptr [7FFE77BF74F8]
+       call      qword ptr [7FF90D2B6BF8]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L06
-       call      qword ptr [7FFE77C9C000]
+       call      qword ptr [7FF90D367858]
        mov       rbx,rax
 M00_L06:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -2748,8 +2748,8 @@ M00_L06:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,20B6D9D6FB8
-       call      qword ptr [7FFE77C97210]
+       mov       rdx,271072E6FB8
+       call      qword ptr [7FF90D366A78]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
@@ -2958,11 +2958,11 @@ M00_L05:
        pop       rsi
        ret
 M00_L06:
-       call      qword ptr [7FFE77C07480]
+       call      qword ptr [7FF90D2A74C8]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L07
-       call      qword ptr [7FFE77CA7FA8]
+       call      qword ptr [7FF90D347FC0]
        mov       rbx,rax
 M00_L07:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -2970,8 +2970,8 @@ M00_L07:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,2AB2CB26FB8
-       call      qword ptr [7FFE77CA7120]
+       mov       rdx,1F7539C6FB8
+       call      qword ptr [7FF90D3470C0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
@@ -3142,11 +3142,11 @@ M00_L05:
        pop       rsi
        ret
 M00_L06:
-       call      qword ptr [7FFE77BE74B0]
+       call      qword ptr [7FF90D2A74B0]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L07
-       call      qword ptr [7FFE77C87FA8]
+       call      qword ptr [7FF90D347E70]
        mov       rbx,rax
 M00_L07:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -3154,8 +3154,8 @@ M00_L07:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,194A5AE6FB8
-       call      qword ptr [7FFE77C871B0]
+       mov       rdx,1A546B26FB8
+       call      qword ptr [7FF90D3470A8]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
@@ -3326,11 +3326,11 @@ M00_L05:
        pop       rsi
        ret
 M00_L06:
-       call      qword ptr [7FFE77BF74B0]
+       call      qword ptr [7FF90D2B74C8]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L07
-       call      qword ptr [7FFE77C97FA8]
+       call      qword ptr [7FF90D357FC0]
        mov       rbx,rax
 M00_L07:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -3338,8 +3338,8 @@ M00_L07:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,20AB4306FB8
-       call      qword ptr [7FFE77C970A8]
+       mov       rdx,2DF14FB6FB8
+       call      qword ptr [7FF90D3570C0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
@@ -3510,11 +3510,11 @@ M00_L05:
        pop       rsi
        ret
 M00_L06:
-       call      qword ptr [7FFE77C06C28]
+       call      qword ptr [7FF90D2C7210]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L07
-       call      qword ptr [7FFE77CA7F18]
+       call      qword ptr [7FF90D377F30]
        mov       rbx,rax
 M00_L07:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -3522,8 +3522,8 @@ M00_L07:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,23D08BF6FB8
-       call      qword ptr [7FFE77CA7030]
+       mov       rdx,1C457256FB8
+       call      qword ptr [7FF90D377030]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
@@ -3694,11 +3694,11 @@ M00_L05:
        pop       rsi
        ret
 M00_L06:
-       call      qword ptr [7FFE77BE74C8]
+       call      qword ptr [7FF90D2E74C8]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L07
-       call      qword ptr [7FFE77C87FC0]
+       call      qword ptr [7FF90D387FC0]
        mov       rbx,rax
 M00_L07:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -3706,8 +3706,8 @@ M00_L07:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,1FA46926FB8
-       call      qword ptr [7FFE77C87258]
+       mov       rdx,2BE91476FB8
+       call      qword ptr [7FF90D3871E0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
@@ -3878,11 +3878,11 @@ M00_L05:
        pop       rsi
        ret
 M00_L06:
-       call      qword ptr [7FFE77B4F7F8]
+       call      qword ptr [7FF90D21F810]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L07
-       call      qword ptr [7FFE77C748B8]
+       call      qword ptr [7FF90D3448D0]
        mov       rbx,rax
 M00_L07:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -3890,8 +3890,8 @@ M00_L07:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,194DE806FB8
-       call      qword ptr [7FFE77C748D0]
+       mov       rdx,1DFC9256FB8
+       call      qword ptr [7FF90D3448E8]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
@@ -3962,7 +3962,7 @@ M00_L14:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1B0]
-       call      qword ptr [7FFE77C17C30]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2B7BB8]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -4012,7 +4012,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Double>
@@ -4022,7 +4022,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777E7A08]
+       call      qword ptr [7FF90CE77A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -4030,7 +4030,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77C17FA8]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
+       call      qword ptr [7FF90D2B7F30]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -4040,37 +4040,37 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77C17768]
+       call      qword ptr [7FF90D2B76F0]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE77510B08
+       mov       r11,7FF90CBA0B00
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510B10
+       mov       r11,7FF90CBA0B08
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77C17768]
+       call      qword ptr [7FF90D2B76F0]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510B18
+       mov       r11,7FF90CBA0B10
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-28],xmm0
        mov       ebx,1
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510B28
+       mov       r11,7FF90CBA0B20
        call      qword ptr [r11]
        vaddsd    xmm0,xmm0,qword ptr [rbp-28]
        inc       rbx
        vmovsd    qword ptr [rbp-28],xmm0
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510B20
+       mov       r11,7FF90CBA0B18
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -4080,7 +4080,7 @@ M01_L10:
        vdivsd    xmm0,xmm0,xmm1
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510B30
+       mov       r11,7FF90CBA0B28
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -4092,7 +4092,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510B30
+       mov       r11,7FF90CBA0B28
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -4109,7 +4109,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1B0]
-       call      qword ptr [7FFE77BF77E0]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2C7C30]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -4159,7 +4159,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE87E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Double>
@@ -4169,7 +4169,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777D7A08]
+       call      qword ptr [7FF90CE87A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -4177,7 +4177,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77BF7B58]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
+       call      qword ptr [7FF90D2C7FA8]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -4187,37 +4187,37 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77BF7318]
+       call      qword ptr [7FF90D2C7768]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE77500B08
+       mov       r11,7FF90CBB0B08
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500B10
+       mov       r11,7FF90CBB0B10
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77BF7318]
+       call      qword ptr [7FF90D2C7768]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500B18
+       mov       r11,7FF90CBB0B18
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-28],xmm0
        mov       ebx,1
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500B28
+       mov       r11,7FF90CBB0B28
        call      qword ptr [r11]
        vaddsd    xmm0,xmm0,qword ptr [rbp-28]
        inc       rbx
        vmovsd    qword ptr [rbp-28],xmm0
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500B20
+       mov       r11,7FF90CBB0B20
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -4227,7 +4227,7 @@ M01_L10:
        vdivsd    xmm0,xmm0,xmm1
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500B30
+       mov       r11,7FF90CBB0B30
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -4239,7 +4239,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500B30
+       mov       r11,7FF90CBB0B30
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -4256,7 +4256,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1B0]
-       call      qword ptr [7FFE77C27C30]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2D7C30]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -4306,7 +4306,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777F7E58]
+       call      qword ptr [7FF90CE97E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Double>
@@ -4316,7 +4316,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777F7A08]
+       call      qword ptr [7FF90CE97A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -4324,7 +4324,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77C27FA8]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
+       call      qword ptr [7FF90D2D7FA8]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -4334,37 +4334,37 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77C27768]
+       call      qword ptr [7FF90D2D7768]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE77520B08
+       mov       r11,7FF90CBC0AA8
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77520B10
+       mov       r11,7FF90CBC0AB0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77C27768]
+       call      qword ptr [7FF90D2D7768]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77520B18
+       mov       r11,7FF90CBC0AB8
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-28],xmm0
        mov       ebx,1
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77520B28
+       mov       r11,7FF90CBC0AC8
        call      qword ptr [r11]
        vaddsd    xmm0,xmm0,qword ptr [rbp-28]
        inc       rbx
        vmovsd    qword ptr [rbp-28],xmm0
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77520B20
+       mov       r11,7FF90CBC0AC0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -4374,7 +4374,7 @@ M01_L10:
        vdivsd    xmm0,xmm0,xmm1
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77520B30
+       mov       r11,7FF90CBC0AD0
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -4386,7 +4386,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77520B30
+       mov       r11,7FF90CBC0AD0
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -4403,7 +4403,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1B0]
-       call      qword ptr [7FFE77BE7C18]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2B7C18]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -4453,7 +4453,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777B7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Double>
@@ -4463,7 +4463,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777B7A08]
+       call      qword ptr [7FF90CE77A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -4471,7 +4471,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77BE7F90]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
+       call      qword ptr [7FF90D2B7F90]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -4481,37 +4481,37 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77BE7750]
+       call      qword ptr [7FF90D2B7750]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE774E0A98
+       mov       r11,7FF90CBA0A98
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0AA0
+       mov       r11,7FF90CBA0AA0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77BE7750]
+       call      qword ptr [7FF90D2B7750]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0AA8
+       mov       r11,7FF90CBA0AA8
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-28],xmm0
        mov       ebx,1
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0AB8
+       mov       r11,7FF90CBA0AB8
        call      qword ptr [r11]
        vaddsd    xmm0,xmm0,qword ptr [rbp-28]
        inc       rbx
        vmovsd    qword ptr [rbp-28],xmm0
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0AB0
+       mov       r11,7FF90CBA0AB0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -4521,7 +4521,7 @@ M01_L10:
        vdivsd    xmm0,xmm0,xmm1
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0AC0
+       mov       r11,7FF90CBA0AC0
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -4533,7 +4533,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0AC0
+       mov       r11,7FF90CBA0AC0
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -4550,7 +4550,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1B0]
-       call      qword ptr [7FFE77BF7BB8]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D22FF78]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -4600,7 +4600,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE87E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Double>
@@ -4610,7 +4610,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777D7A08]
+       call      qword ptr [7FF90CE87A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -4618,7 +4618,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77BF7F30]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
+       call      qword ptr [7FF90D2B4300]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -4628,37 +4628,37 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77BF76F0]
+       call      qword ptr [7FF90D22FAB0]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE77500A90
+       mov       r11,7FF90CBB09B8
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500A98
+       mov       r11,7FF90CBB09C0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77BF76F0]
+       call      qword ptr [7FF90D22FAB0]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AA0
+       mov       r11,7FF90CBB09C8
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-28],xmm0
        mov       ebx,1
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB0
+       mov       r11,7FF90CBB09D8
        call      qword ptr [r11]
        vaddsd    xmm0,xmm0,qword ptr [rbp-28]
        inc       rbx
        vmovsd    qword ptr [rbp-28],xmm0
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AA8
+       mov       r11,7FF90CBB09D0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -4668,7 +4668,7 @@ M01_L10:
        vdivsd    xmm0,xmm0,xmm1
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB8
+       mov       r11,7FF90CBB09E0
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -4680,7 +4680,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB8
+       mov       r11,7FF90CBB09E0
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -4697,7 +4697,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1B0]
-       call      qword ptr [7FFE77C077C8]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2B7C48]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -4747,7 +4747,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Double>
@@ -4757,7 +4757,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777E7A08]
+       call      qword ptr [7FF90CE77A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -4765,7 +4765,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77C07B40]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
+       call      qword ptr [7FF90D2B7FC0]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -4775,37 +4775,37 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77C07300]
+       call      qword ptr [7FF90D2B7780]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE77510A90
+       mov       r11,7FF90CBA0A90
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510A98
+       mov       r11,7FF90CBA0A98
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77C07300]
+       call      qword ptr [7FF90D2B7780]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AA0
+       mov       r11,7FF90CBA0AA0
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-28],xmm0
        mov       ebx,1
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AB0
+       mov       r11,7FF90CBA0AB0
        call      qword ptr [r11]
        vaddsd    xmm0,xmm0,qword ptr [rbp-28]
        inc       rbx
        vmovsd    qword ptr [rbp-28],xmm0
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AA8
+       mov       r11,7FF90CBA0AA8
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -4815,7 +4815,7 @@ M01_L10:
        vdivsd    xmm0,xmm0,xmm1
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AB8
+       mov       r11,7FF90CBA0AB8
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -4827,7 +4827,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AB8
+       mov       r11,7FF90CBA0AB8
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -4844,7 +4844,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1B0]
-       call      qword ptr [7FFE77BF7C18]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D22FF60]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -4894,7 +4894,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE87E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Double>
@@ -4904,7 +4904,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777C7A08]
+       call      qword ptr [7FF90CE87A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -4912,7 +4912,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77BF7F90]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
+       call      qword ptr [7FF90D2B42E8]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -4922,37 +4922,37 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77BF7750]
+       call      qword ptr [7FF90D22FA98]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE774F0A90
+       mov       r11,7FF90CBB09B8
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0A98
+       mov       r11,7FF90CBB09C0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77BF7750]
+       call      qword ptr [7FF90D22FA98]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0AA0
+       mov       r11,7FF90CBB09C8
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-28],xmm0
        mov       ebx,1
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0AB0
+       mov       r11,7FF90CBB09D8
        call      qword ptr [r11]
        vaddsd    xmm0,xmm0,qword ptr [rbp-28]
        inc       rbx
        vmovsd    qword ptr [rbp-28],xmm0
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0AA8
+       mov       r11,7FF90CBB09D0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -4962,7 +4962,7 @@ M01_L10:
        vdivsd    xmm0,xmm0,xmm1
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0AB8
+       mov       r11,7FF90CBB09E0
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -4974,7 +4974,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0AB8
+       mov       r11,7FF90CBB09E0
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -4991,7 +4991,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1B0]
-       call      qword ptr [7FFE77C07C18]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D20FFC0]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        mov       rax,[rbx+90]
        vmovsd    qword ptr [rax+10],xmm0
        add       rsp,20
@@ -5041,7 +5041,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE67E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Double>
@@ -5051,7 +5051,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777D7A08]
+       call      qword ptr [7FF90CE67A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -5059,7 +5059,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77C07F90]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
+       call      qword ptr [7FF90D294348]; System.Span`1[[System.Double, System.Private.CoreLib]].op_Implicit(System.Span`1<Double>)
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -5069,37 +5069,37 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77C07750]
+       call      qword ptr [7FF90D20FAF8]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE77500A90
+       mov       r11,7FF90CB909B8
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500A98
+       mov       r11,7FF90CB909C0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77C07750]
+       call      qword ptr [7FF90D20FAF8]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AA0
+       mov       r11,7FF90CB909C8
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-28],xmm0
        mov       ebx,1
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB0
+       mov       r11,7FF90CB909D8
        call      qword ptr [r11]
        vaddsd    xmm0,xmm0,qword ptr [rbp-28]
        inc       rbx
        vmovsd    qword ptr [rbp-28],xmm0
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AA8
+       mov       r11,7FF90CB909D0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -5109,7 +5109,7 @@ M01_L10:
        vdivsd    xmm0,xmm0,xmm1
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB8
+       mov       r11,7FF90CB909E0
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -5121,7 +5121,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB8
+       mov       r11,7FF90CB909E0
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -5474,11 +5474,11 @@ M00_L08:
        jl        short M00_L08
        jmp       short M00_L05
 M00_L09:
-       call      qword ptr [7FFE77BD6BB0]
+       call      qword ptr [7FF90D2C74C8]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L10
-       call      qword ptr [7FFE77C878B8]
+       call      qword ptr [7FF90D36C6A8]
        mov       rbx,rax
 M00_L10:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -5486,19 +5486,19 @@ M00_L10:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,27B463A6FB8
-       call      qword ptr [7FFE77C86AD8]
+       mov       rdx,23D08356FB8
+       call      qword ptr [7FF90D367138]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L11:
        mov       rcx,rsi
-       call      qword ptr [7FFE77BD7330]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2C7C30]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L12:
        mov       rcx,rsi
-       call      qword ptr [7FFE77BD70D8]
+       call      qword ptr [7FF90D2C79D8]
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L07
 M00_L13:
@@ -5529,40 +5529,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C18DF8
+       mov       rcx,7FF90D30F1D0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE87E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77BD7348]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
+       call      qword ptr [7FF90D2C7C48]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77BD74B0]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2C7DB0]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C18DFC
+       mov       rcx,7FF90D30F1D4
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BD6E68]
+       call      qword ptr [7FF90D2C7768]
 M01_L02:
-       mov       rcx,7FFE77C18E00
+       mov       rcx,7FF90D30F1D8
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77BD7438]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
+       call      qword ptr [7FF90D2C7D38]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77BD7390]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2C7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77BD7480]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2C7D80]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77BD6E98]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2C7798]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -5571,66 +5571,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C18E08
+       mov       rdx,7FF90D30F1E0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE774F0768
+       mov       r11,7FF90CBB0768
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C18F10
+       mov       rdx,7FF90D30F2E8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE774F0770
+       mov       r11,7FF90CBB0770
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C19018
+       mov       rcx,7FF90D30F3F0
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BD6E68]
+       call      qword ptr [7FF90D2C7768]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C19020
+       mov       rdx,7FF90D30F3F8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE774F0778
+       mov       r11,7FF90CBB0778
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-0F0],xmm0
        vmovsd    xmm0,qword ptr [rbp-0F0]
-       call      qword ptr [7FFE77BD7390]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2C7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C19128
+       mov       rcx,7FF90D30F500
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C19130
+       mov       rdx,7FF90D30F508
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE774F0788
+       mov       r11,7FF90CBB0788
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-100],xmm0
        vmovsd    xmm0,qword ptr [rbp-100]
-       call      qword ptr [7FFE77BD7390]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2C7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BD74C8]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2C7DC8]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -5648,28 +5648,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C19238
+       mov       rdx,7FF90D30F610
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE774F0780
+       mov       r11,7FF90CBB0780
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BD7390]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2C7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77BD6E20]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2C7720]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77BD6E98]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2C7798]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C19454
+       mov       rcx,7FF90D30F82C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -5679,20 +5679,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C19340
+       mov       rcx,7FF90D30F718
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C19348
+       mov       rdx,7FF90D30F720
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE774F0790
+       mov       r11,7FF90CBB0790
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C19450
+       mov       rcx,7FF90D30F828
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -5828,11 +5828,11 @@ M00_L08:
        jl        short M00_L08
        jmp       short M00_L05
 M00_L09:
-       call      qword ptr [7FFE77C274F8]
+       call      qword ptr [7FF90D2D74C8]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L10
-       call      qword ptr [7FFE77CCC048]
+       call      qword ptr [7FF90D377FC0]
        mov       rbx,rax
 M00_L10:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -5840,19 +5840,19 @@ M00_L10:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,2EBFDF96FB8
-       call      qword ptr [7FFE77CC7258]
+       mov       rdx,2DCE1FE6FB8
+       call      qword ptr [7FF90D3771E0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L11:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C27C60]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2D7C30]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L12:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C27A08]
+       call      qword ptr [7FF90D2D79D8]
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L07
 M00_L13:
@@ -5883,40 +5883,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C6EE20
+       mov       rcx,7FF90D31F1D0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777F7E58]
+       call      qword ptr [7FF90CE97E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C27C78]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
+       call      qword ptr [7FF90D2D7C48]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C27DE0]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2D7DB0]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C6EE24
+       mov       rcx,7FF90D31F1D4
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C27798]
+       call      qword ptr [7FF90D2D7768]
 M01_L02:
-       mov       rcx,7FFE77C6EE28
+       mov       rcx,7FF90D31F1D8
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77C27D68]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
+       call      qword ptr [7FF90D2D7D38]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77C27CC0]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77C27DB0]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2D7D80]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77C277C8]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2D7798]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -5925,66 +5925,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C6EE30
+       mov       rdx,7FF90D31F1E0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE77520768
+       mov       r11,7FF90CBC0768
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C6EF38
+       mov       rdx,7FF90D31F2E8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE77520770
+       mov       r11,7FF90CBC0770
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C6F040
+       mov       rcx,7FF90D31F3F0
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C27798]
+       call      qword ptr [7FF90D2D7768]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C6F048
+       mov       rdx,7FF90D31F3F8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE77520778
+       mov       r11,7FF90CBC0778
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-0F0],xmm0
        vmovsd    xmm0,qword ptr [rbp-0F0]
-       call      qword ptr [7FFE77C27CC0]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C6F150
+       mov       rcx,7FF90D31F500
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C6F158
+       mov       rdx,7FF90D31F508
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE77520788
+       mov       r11,7FF90CBC0788
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-100],xmm0
        vmovsd    xmm0,qword ptr [rbp-100]
-       call      qword ptr [7FFE77C27CC0]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C27DF8]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2D7DC8]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -6002,28 +6002,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C6F260
+       mov       rdx,7FF90D31F610
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE77520780
+       mov       r11,7FF90CBC0780
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C27CC0]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77C27750]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2D7720]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77C277C8]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2D7798]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C6F47C
+       mov       rcx,7FF90D31F82C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -6033,20 +6033,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C6F368
+       mov       rcx,7FF90D31F718
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C6F370
+       mov       rdx,7FF90D31F720
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE77520790
+       mov       r11,7FF90CBC0790
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C6F478
+       mov       rcx,7FF90D31F828
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -6182,11 +6182,11 @@ M00_L08:
        jl        short M00_L08
        jmp       short M00_L05
 M00_L09:
-       call      qword ptr [7FFE77BE74B0]
+       call      qword ptr [7FF90D2A74C8]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L10
-       call      qword ptr [7FFE77C87E70]
+       call      qword ptr [7FF90D347FC0]
        mov       rbx,rax
 M00_L10:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -6194,19 +6194,19 @@ M00_L10:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,250F8CF6FB8
-       call      qword ptr [7FFE77C870A8]
+       mov       rdx,29EC6136FB8
+       call      qword ptr [7FF90D3470C0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L11:
        mov       rcx,rsi
-       call      qword ptr [7FFE77BE7C18]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2A7C30]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L12:
        mov       rcx,rsi
-       call      qword ptr [7FFE77BE79C0]
+       call      qword ptr [7FF90D2A79D8]
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L07
 M00_L13:
@@ -6237,40 +6237,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C2EE20
+       mov       rcx,7FF90D2EF1D0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777B7E58]
+       call      qword ptr [7FF90CE67E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77BE7C30]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
+       call      qword ptr [7FF90D2A7C48]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77BE7D98]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2A7DB0]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C2EE24
+       mov       rcx,7FF90D2EF1D4
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BE7750]
+       call      qword ptr [7FF90D2A7768]
 M01_L02:
-       mov       rcx,7FFE77C2EE28
+       mov       rcx,7FF90D2EF1D8
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77BE7D20]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
+       call      qword ptr [7FF90D2A7D38]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77BE7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77BE7D68]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2A7D80]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77BE7780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2A7798]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -6279,66 +6279,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C2EE30
+       mov       rdx,7FF90D2EF1E0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE774E0768
+       mov       r11,7FF90CB90768
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C2EF38
+       mov       rdx,7FF90D2EF2E8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE774E0770
+       mov       r11,7FF90CB90770
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C2F040
+       mov       rcx,7FF90D2EF3F0
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BE7750]
+       call      qword ptr [7FF90D2A7768]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C2F048
+       mov       rdx,7FF90D2EF3F8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE774E0778
+       mov       r11,7FF90CB90778
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-0F0],xmm0
        vmovsd    xmm0,qword ptr [rbp-0F0]
-       call      qword ptr [7FFE77BE7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C2F150
+       mov       rcx,7FF90D2EF500
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C2F158
+       mov       rdx,7FF90D2EF508
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE774E0788
+       mov       r11,7FF90CB90788
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-100],xmm0
        vmovsd    xmm0,qword ptr [rbp-100]
-       call      qword ptr [7FFE77BE7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BE7DB0]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2A7DC8]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -6356,28 +6356,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C2F260
+       mov       rdx,7FF90D2EF610
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE774E0780
+       mov       r11,7FF90CB90780
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BE7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77BE7708]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2A7720]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77BE7780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2A7798]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C2F47C
+       mov       rcx,7FF90D2EF82C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -6387,20 +6387,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C2F368
+       mov       rcx,7FF90D2EF718
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C2F370
+       mov       rdx,7FF90D2EF720
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE774E0790
+       mov       r11,7FF90CB90790
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C2F478
+       mov       rcx,7FF90D2EF828
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -6536,11 +6536,11 @@ M00_L08:
        jl        short M00_L08
        jmp       short M00_L05
 M00_L09:
-       call      qword ptr [7FFE77C17480]
+       call      qword ptr [7FF90D2B7480]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L10
-       call      qword ptr [7FFE77CB7FA8]
+       call      qword ptr [7FF90D357E40]
        mov       rbx,rax
 M00_L10:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -6548,19 +6548,19 @@ M00_L10:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,283CE676FB8
-       call      qword ptr [7FFE77CB70A8]
+       mov       rdx,198B99E6FB8
+       call      qword ptr [7FF90D357078]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L11:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C17BE8]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2B7BE8]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L12:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C17990]
+       call      qword ptr [7FF90D2B7990]
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L07
 M00_L13:
@@ -6591,40 +6591,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C5EBB8
+       mov       rcx,7FF90D2FED40
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE77E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C17C00]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
+       call      qword ptr [7FF90D2B7C00]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C17D68]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2B7D68]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C5EBBC
+       mov       rcx,7FF90D2FED44
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17720]
+       call      qword ptr [7FF90D2B7720]
 M01_L02:
-       mov       rcx,7FFE77C5EBC0
+       mov       rcx,7FF90D2FED48
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77C17CF0]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
+       call      qword ptr [7FF90D2B7CF0]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77C17C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2B7C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77C17D38]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2B7D38]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77C17750]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2B7750]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -6633,66 +6633,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C5EBC8
+       mov       rdx,7FF90D2FED50
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE77510768
+       mov       r11,7FF90CBA0768
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C5ECD0
+       mov       rdx,7FF90D2FEE58
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE77510770
+       mov       r11,7FF90CBA0770
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C5EDD8
+       mov       rcx,7FF90D2FEF60
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17720]
+       call      qword ptr [7FF90D2B7720]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C5EDE0
+       mov       rdx,7FF90D2FEF68
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE77510778
+       mov       r11,7FF90CBA0778
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-0F0],xmm0
        vmovsd    xmm0,qword ptr [rbp-0F0]
-       call      qword ptr [7FFE77C17C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2B7C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C5EEE8
+       mov       rcx,7FF90D2FF070
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C5EEF0
+       mov       rdx,7FF90D2FF078
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE77510788
+       mov       r11,7FF90CBA0788
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-100],xmm0
        vmovsd    xmm0,qword ptr [rbp-100]
-       call      qword ptr [7FFE77C17C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2B7C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17D80]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2B7D80]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -6710,28 +6710,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C5EFF8
+       mov       rdx,7FF90D2FF180
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE77510780
+       mov       r11,7FF90CBA0780
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2B7C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77C176D8]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2B76D8]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77C17750]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2B7750]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C5F214
+       mov       rcx,7FF90D2FF39C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -6741,20 +6741,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C5F100
+       mov       rcx,7FF90D2FF288
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C5F108
+       mov       rdx,7FF90D2FF290
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE77510790
+       mov       r11,7FF90CBA0790
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C5F210
+       mov       rcx,7FF90D2FF398
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -6890,11 +6890,11 @@ M00_L08:
        jl        short M00_L08
        jmp       short M00_L05
 M00_L09:
-       call      qword ptr [7FFE77C174E0]
+       call      qword ptr [7FF90D2D7450]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L10
-       call      qword ptr [7FFE77CB7F90]
+       call      qword ptr [7FF90D377DF8]
        mov       rbx,rax
 M00_L10:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -6902,19 +6902,19 @@ M00_L10:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,23468406FB8
-       call      qword ptr [7FFE77CB7210]
+       mov       rdx,24310026FB8
+       call      qword ptr [7FF90D377030]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L11:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C17C48]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2D7BB8]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L12:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C179F0]
+       call      qword ptr [7FF90D2D7960]
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L07
 M00_L13:
@@ -6945,40 +6945,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C5EBB8
+       mov       rcx,7FF90D31EBE0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE97E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C17C60]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
+       call      qword ptr [7FF90D2D7BD0]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C17DC8]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2D7D38]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C5EBBC
+       mov       rcx,7FF90D31EBE4
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17780]
+       call      qword ptr [7FF90D2D76F0]
 M01_L02:
-       mov       rcx,7FFE77C5EBC0
+       mov       rcx,7FF90D31EBE8
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77C17D50]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
+       call      qword ptr [7FF90D2D7CC0]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77C17CA8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C18]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77C17D98]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2D7D08]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77C177B0]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2D7720]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -6987,66 +6987,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C5EBC8
+       mov       rdx,7FF90D31EBF0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE77510768
+       mov       r11,7FF90CBC0768
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C5ECD0
+       mov       rdx,7FF90D31ECF8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE77510770
+       mov       r11,7FF90CBC0770
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C5EDD8
+       mov       rcx,7FF90D31EE00
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17780]
+       call      qword ptr [7FF90D2D76F0]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C5EDE0
+       mov       rdx,7FF90D31EE08
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE77510778
+       mov       r11,7FF90CBC0778
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-0F0],xmm0
        vmovsd    xmm0,qword ptr [rbp-0F0]
-       call      qword ptr [7FFE77C17CA8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C18]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C5EEE8
+       mov       rcx,7FF90D31EF10
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C5EEF0
+       mov       rdx,7FF90D31EF18
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE77510788
+       mov       r11,7FF90CBC0788
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-100],xmm0
        vmovsd    xmm0,qword ptr [rbp-100]
-       call      qword ptr [7FFE77C17CA8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C18]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17DE0]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2D7D50]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -7064,28 +7064,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C5EFF8
+       mov       rdx,7FF90D31F020
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE77510780
+       mov       r11,7FF90CBC0780
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17CA8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C18]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77C17738]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2D76A8]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77C177B0]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2D7720]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C5F214
+       mov       rcx,7FF90D31F23C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -7095,20 +7095,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C5F100
+       mov       rcx,7FF90D31F128
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C5F108
+       mov       rdx,7FF90D31F130
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE77510790
+       mov       r11,7FF90CBC0790
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C5F210
+       mov       rcx,7FF90D31F238
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -7244,11 +7244,11 @@ M00_L08:
        jl        short M00_L08
        jmp       short M00_L05
 M00_L09:
-       call      qword ptr [7FFE77BF6B08]
+       call      qword ptr [7FF90D2E74B0]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L10
-       call      qword ptr [7FFE77CB68E0]
+       call      qword ptr [7FF90D387E88]
        mov       rbx,rax
 M00_L10:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -7256,19 +7256,19 @@ M00_L10:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,1BE633F6FB8
-       call      qword ptr [7FFE77CB58D8]
+       mov       rdx,24CC1976FB8
+       call      qword ptr [7FF90D3870C0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L11:
        mov       rcx,rsi
-       call      qword ptr [7FFE77BF7288]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2E7C18]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L12:
        mov       rcx,rsi
-       call      qword ptr [7FFE77BF7030]
+       call      qword ptr [7FF90D2E79C0]
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L07
 M00_L13:
@@ -7299,40 +7299,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C48DF8
+       mov       rcx,7FF90D32F1D0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777F7E58]
+       call      qword ptr [7FF90CEA7E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77BF72A0]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
+       call      qword ptr [7FF90D2E7C30]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77BF7408]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2E7D98]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C48DFC
+       mov       rcx,7FF90D32F1D4
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BF6DC0]
+       call      qword ptr [7FF90D2E7750]
 M01_L02:
-       mov       rcx,7FFE77C48E00
+       mov       rcx,7FF90D32F1D8
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77BF7390]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
+       call      qword ptr [7FF90D2E7D20]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77BF72E8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2E7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77BF73D8]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2E7D68]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77BF6DF0]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2E7780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -7341,66 +7341,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C48E08
+       mov       rdx,7FF90D32F1E0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE77520768
+       mov       r11,7FF90CBD0768
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C48F10
+       mov       rdx,7FF90D32F2E8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE77520770
+       mov       r11,7FF90CBD0770
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C49018
+       mov       rcx,7FF90D32F3F0
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BF6DC0]
+       call      qword ptr [7FF90D2E7750]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C49020
+       mov       rdx,7FF90D32F3F8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE77520778
+       mov       r11,7FF90CBD0778
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-0F0],xmm0
        vmovsd    xmm0,qword ptr [rbp-0F0]
-       call      qword ptr [7FFE77BF72E8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2E7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C49128
+       mov       rcx,7FF90D32F500
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C49130
+       mov       rdx,7FF90D32F508
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE77520788
+       mov       r11,7FF90CBD0788
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-100],xmm0
        vmovsd    xmm0,qword ptr [rbp-100]
-       call      qword ptr [7FFE77BF72E8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2E7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BF7420]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2E7DB0]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -7418,28 +7418,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C49238
+       mov       rdx,7FF90D32F610
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE77520780
+       mov       r11,7FF90CBD0780
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BF72E8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2E7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77BF6D78]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2E7708]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77BF6DF0]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2E7780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C49454
+       mov       rcx,7FF90D32F82C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -7449,20 +7449,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C49340
+       mov       rcx,7FF90D32F718
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C49348
+       mov       rdx,7FF90D32F720
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE77520790
+       mov       r11,7FF90CBD0790
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C49450
+       mov       rcx,7FF90D32F828
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -7598,11 +7598,11 @@ M00_L08:
        jl        short M00_L08
        jmp       short M00_L05
 M00_L09:
-       call      qword ptr [7FFE77C174B0]
+       call      qword ptr [7FF90D2A7498]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L10
-       call      qword ptr [7FFE77CB7E58]
+       call      qword ptr [7FF90D347F78]
        mov       rbx,rax
 M00_L10:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -7610,19 +7610,19 @@ M00_L10:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,2339B376FB8
-       call      qword ptr [7FFE77CB7108]
+       mov       rdx,1EC01956FB8
+       call      qword ptr [7FF90D347180]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L11:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C17C18]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2A7C00]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L12:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C179C0]
+       call      qword ptr [7FF90D2A79A8]
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L07
 M00_L13:
@@ -7653,40 +7653,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C5EC90
+       mov       rcx,7FF90D2EECC8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE67E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C17C30]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
+       call      qword ptr [7FF90D2A7C18]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C17D98]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2A7D80]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C5EC94
+       mov       rcx,7FF90D2EECCC
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17750]
+       call      qword ptr [7FF90D2A7738]
 M01_L02:
-       mov       rcx,7FFE77C5EC98
+       mov       rcx,7FF90D2EECD0
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77C17D20]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
+       call      qword ptr [7FF90D2A7D08]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C60]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77C17D68]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2A7D50]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77C17780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2A7768]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -7695,66 +7695,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C5ECA0
+       mov       rdx,7FF90D2EECD8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE77510768
+       mov       r11,7FF90CB90768
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C5EDA8
+       mov       rdx,7FF90D2EEDE0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE77510770
+       mov       r11,7FF90CB90770
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C5EEB0
+       mov       rcx,7FF90D2EEEE8
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17750]
+       call      qword ptr [7FF90D2A7738]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C5EEB8
+       mov       rdx,7FF90D2EEEF0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE77510778
+       mov       r11,7FF90CB90778
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-0F0],xmm0
        vmovsd    xmm0,qword ptr [rbp-0F0]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C60]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C5EFC0
+       mov       rcx,7FF90D2EEFF8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C5EFC8
+       mov       rdx,7FF90D2EF000
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE77510788
+       mov       r11,7FF90CB90788
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-100],xmm0
        vmovsd    xmm0,qword ptr [rbp-100]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C60]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17DB0]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2A7D98]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -7772,28 +7772,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C5F0D0
+       mov       rdx,7FF90D2EF108
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE77510780
+       mov       r11,7FF90CB90780
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C60]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77C17708]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2A76F0]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77C17780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2A7768]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C5F2EC
+       mov       rcx,7FF90D2EF324
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -7803,20 +7803,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C5F1D8
+       mov       rcx,7FF90D2EF210
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C5F1E0
+       mov       rdx,7FF90D2EF218
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE77510790
+       mov       r11,7FF90CB90790
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C5F2E8
+       mov       rcx,7FF90D2EF320
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -7952,11 +7952,11 @@ M00_L08:
        jl        short M00_L08
        jmp       short M00_L05
 M00_L09:
-       call      qword ptr [7FFE77C174B0]
+       call      qword ptr [7FF90D2C73D8]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L10
-       call      qword ptr [7FFE77CB7E58]
+       call      qword ptr [7FF90D3779F0]
        mov       rbx,rax
 M00_L10:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -7964,19 +7964,19 @@ M00_L10:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,2FE778C6FB8
-       call      qword ptr [7FFE77CB7108]
+       mov       rdx,1BD7E4A6FB8
+       call      qword ptr [7FF90D376AF0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L11:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C17C18]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
+       call      qword ptr [7FF90D2C7B40]; System.Linq.Enumerable.Average[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L12:
        mov       rcx,rsi
-       call      qword ptr [7FFE77C179C0]
+       call      qword ptr [7FF90D2C78E8]
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L07
 M00_L13:
@@ -8007,40 +8007,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C5EC90
+       mov       rcx,7FF90D31E1D8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE97E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C17C30]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
+       call      qword ptr [7FF90D2C7B58]; System.Linq.Enumerable.TryGetSpan[[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Double>, System.ReadOnlySpan`1<Double> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C17D98]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2C7CC0]; System.ReadOnlySpan`1[[System.Double, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C5EC94
+       mov       rcx,7FF90D31E1DC
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17750]
+       call      qword ptr [7FF90D2C7678]
 M01_L02:
-       mov       rcx,7FFE77C5EC98
+       mov       rcx,7FF90D31E1E0
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77C17D20]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
+       call      qword ptr [7FF90D2C7C48]; System.Linq.Enumerable.Sum[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Double>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2C7BA0]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77C17D68]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2C7C90]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77C17780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2C76A8]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -8049,66 +8049,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C5ECA0
+       mov       rdx,7FF90D31E1E8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE77510768
+       mov       r11,7FF90CBC0768
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C5EDA8
+       mov       rdx,7FF90D31E2F0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE77510770
+       mov       r11,7FF90CBC0770
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C5EEB0
+       mov       rcx,7FF90D31E3F8
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17750]
+       call      qword ptr [7FF90D2C7678]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C5EEB8
+       mov       rdx,7FF90D31E400
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE77510778
+       mov       r11,7FF90CBC0778
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-0F0],xmm0
        vmovsd    xmm0,qword ptr [rbp-0F0]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2C7BA0]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C5EFC0
+       mov       rcx,7FF90D31E508
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C5EFC8
+       mov       rdx,7FF90D31E510
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE77510788
+       mov       r11,7FF90CBC0788
        call      qword ptr [r11]
        vmovsd    qword ptr [rbp-100],xmm0
        vmovsd    xmm0,qword ptr [rbp-100]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2C7BA0]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17DB0]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2C7CD8]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -8126,28 +8126,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C5F0D0
+       mov       rdx,7FF90D31E618
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE77510780
+       mov       r11,7FF90CBC0780
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2C7BA0]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77C17708]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2C7630]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77C17780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2C76A8]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C5F2EC
+       mov       rcx,7FF90D31E834
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -8157,20 +8157,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C5F1D8
+       mov       rcx,7FF90D31E720
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C5F1E0
+       mov       rdx,7FF90D31E728
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE77510790
+       mov       r11,7FF90CBC0790
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C5F2E8
+       mov       rcx,7FF90D31E830
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -8186,7 +8186,7 @@ M01_L09:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1C0]
-       call      qword ptr [7FFE77BFC5B8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2DC5B8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm0,xmm0,xmm0
        mov       rax,[rbx+90]
        vmovss    dword ptr [rax+40],xmm0
@@ -8238,7 +8238,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE97E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Single>
@@ -8248,7 +8248,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777C7A08]
+       call      qword ptr [7FF90CE97A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -8256,7 +8256,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77BFC720]
+       call      qword ptr [7FF90D2DC720]
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -8266,23 +8266,23 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77BF7750]
+       call      qword ptr [7FF90D2D7750]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE774F0B00
+       mov       r11,7FF90CBC0B00
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0B08
+       mov       r11,7FF90CBC0B08
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77BF7750]
+       call      qword ptr [7FF90D2D7750]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0B10
+       mov       r11,7FF90CBC0B10
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    qword ptr [rbp-28],xmm0
@@ -8290,7 +8290,7 @@ M01_L08:
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0B20
+       mov       r11,7FF90CBC0B20
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    xmm1,qword ptr [rbp-28]
@@ -8299,7 +8299,7 @@ M01_L09:
        vmovsd    qword ptr [rbp-28],xmm1
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0B18
+       mov       r11,7FF90CBC0B18
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -8309,7 +8309,7 @@ M01_L10:
        vdivsd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0B28
+       mov       r11,7FF90CBC0B28
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -8321,7 +8321,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774F0B28
+       mov       r11,7FF90CBC0B28
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -8338,7 +8338,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1C0]
-       call      qword ptr [7FFE77C0C1F8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2CC600]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm0,xmm0,xmm0
        mov       rax,[rbx+90]
        vmovss    dword ptr [rax+40],xmm0
@@ -8390,7 +8390,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE87E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Single>
@@ -8400,7 +8400,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777E7A08]
+       call      qword ptr [7FF90CE87A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -8408,7 +8408,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77C0C360]
+       call      qword ptr [7FF90D2CC768]
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -8418,23 +8418,23 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77C07348]
+       call      qword ptr [7FF90D2C7798]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE77510AA0
+       mov       r11,7FF90CBB0B00
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AA8
+       mov       r11,7FF90CBB0B08
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77C07348]
+       call      qword ptr [7FF90D2C7798]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AB0
+       mov       r11,7FF90CBB0B10
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    qword ptr [rbp-28],xmm0
@@ -8442,7 +8442,7 @@ M01_L08:
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AC0
+       mov       r11,7FF90CBB0B20
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    xmm1,qword ptr [rbp-28]
@@ -8451,7 +8451,7 @@ M01_L09:
        vmovsd    qword ptr [rbp-28],xmm1
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AB8
+       mov       r11,7FF90CBB0B18
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -8461,7 +8461,7 @@ M01_L10:
        vdivsd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AC8
+       mov       r11,7FF90CBB0B28
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -8473,7 +8473,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AC8
+       mov       r11,7FF90CBB0B28
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -8490,7 +8490,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1C0]
-       call      qword ptr [7FFE77BEC5D0]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2BC5A0]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm0,xmm0,xmm0
        mov       rax,[rbx+90]
        vmovss    dword ptr [rax+40],xmm0
@@ -8542,7 +8542,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777B7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Single>
@@ -8552,7 +8552,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777B7A08]
+       call      qword ptr [7FF90CE77A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -8560,7 +8560,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77BEC738]
+       call      qword ptr [7FF90D2BC708]
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -8570,23 +8570,23 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77BE7768]
+       call      qword ptr [7FF90D2B7738]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE774E0B00
+       mov       r11,7FF90CBA0B00
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0B08
+       mov       r11,7FF90CBA0B08
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77BE7768]
+       call      qword ptr [7FF90D2B7738]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0B10
+       mov       r11,7FF90CBA0B10
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    qword ptr [rbp-28],xmm0
@@ -8594,7 +8594,7 @@ M01_L08:
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0B20
+       mov       r11,7FF90CBA0B20
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    xmm1,qword ptr [rbp-28]
@@ -8603,7 +8603,7 @@ M01_L09:
        vmovsd    qword ptr [rbp-28],xmm1
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0B18
+       mov       r11,7FF90CBA0B18
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -8613,7 +8613,7 @@ M01_L10:
        vdivsd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0B28
+       mov       r11,7FF90CBA0B28
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -8625,7 +8625,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0B28
+       mov       r11,7FF90CBA0B28
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -8642,7 +8642,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1C0]
-       call      qword ptr [7FFE77C0C5D0]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2D4960]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm0,xmm0,xmm0
        mov       rax,[rbx+90]
        vmovss    dword ptr [rax+40],xmm0
@@ -8694,7 +8694,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CEA7E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Single>
@@ -8704,7 +8704,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777D7A08]
+       call      qword ptr [7FF90CEA7A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -8712,7 +8712,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77C0C738]
+       call      qword ptr [7FF90D2D4AC8]
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -8722,23 +8722,23 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77C07768]
+       call      qword ptr [7FF90D24FAB0]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE77500A98
+       mov       r11,7FF90CBD09B8
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AA0
+       mov       r11,7FF90CBD09C0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77C07768]
+       call      qword ptr [7FF90D24FAB0]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AA8
+       mov       r11,7FF90CBD09C8
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    qword ptr [rbp-28],xmm0
@@ -8746,7 +8746,7 @@ M01_L08:
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB8
+       mov       r11,7FF90CBD09D8
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    xmm1,qword ptr [rbp-28]
@@ -8755,7 +8755,7 @@ M01_L09:
        vmovsd    qword ptr [rbp-28],xmm1
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB0
+       mov       r11,7FF90CBD09D0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -8765,7 +8765,7 @@ M01_L10:
        vdivsd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AC0
+       mov       r11,7FF90CBD09E0
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -8777,7 +8777,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AC0
+       mov       r11,7FF90CBD09E0
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -8794,7 +8794,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1C0]
-       call      qword ptr [7FFE77C0C1C8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2CC5A0]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm0,xmm0,xmm0
        mov       rax,[rbx+90]
        vmovss    dword ptr [rax+40],xmm0
@@ -8846,7 +8846,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE87E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Single>
@@ -8856,7 +8856,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777E7A08]
+       call      qword ptr [7FF90CE87A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -8864,7 +8864,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77C0C330]
+       call      qword ptr [7FF90D2CC708]
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -8874,23 +8874,23 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77C07318]
+       call      qword ptr [7FF90D2C7738]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE77510A90
+       mov       r11,7FF90CBB0A90
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510A98
+       mov       r11,7FF90CBB0A98
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77C07318]
+       call      qword ptr [7FF90D2C7738]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AA0
+       mov       r11,7FF90CBB0AA0
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    qword ptr [rbp-28],xmm0
@@ -8898,7 +8898,7 @@ M01_L08:
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AB0
+       mov       r11,7FF90CBB0AB0
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    xmm1,qword ptr [rbp-28]
@@ -8907,7 +8907,7 @@ M01_L09:
        vmovsd    qword ptr [rbp-28],xmm1
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AA8
+       mov       r11,7FF90CBB0AA8
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -8917,7 +8917,7 @@ M01_L10:
        vdivsd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AB8
+       mov       r11,7FF90CBB0AB8
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -8929,7 +8929,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77510AB8
+       mov       r11,7FF90CBB0AB8
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -8946,7 +8946,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1C0]
-       call      qword ptr [7FFE77BEC600]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2A7CF0]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm0,xmm0,xmm0
        mov       rax,[rbx+90]
        vmovss    dword ptr [rax+40],xmm0
@@ -8998,7 +8998,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777B7E58]
+       call      qword ptr [7FF90CE87E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Single>
@@ -9008,7 +9008,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777B7A08]
+       call      qword ptr [7FF90CE87A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -9016,7 +9016,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77BEC768]
+       call      qword ptr [7FF90D2A7E58]
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -9026,23 +9026,23 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77BE7798]
+       call      qword ptr [7FF90D2A6E50]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE774E0A90
+       mov       r11,7FF90CBB0A90
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0A98
+       mov       r11,7FF90CBB0A98
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77BE7798]
+       call      qword ptr [7FF90D2A6E50]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0AA0
+       mov       r11,7FF90CBB0AA0
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    qword ptr [rbp-28],xmm0
@@ -9050,7 +9050,7 @@ M01_L08:
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0AB0
+       mov       r11,7FF90CBB0AB0
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    xmm1,qword ptr [rbp-28]
@@ -9059,7 +9059,7 @@ M01_L09:
        vmovsd    qword ptr [rbp-28],xmm1
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0AA8
+       mov       r11,7FF90CBB0AA8
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -9069,7 +9069,7 @@ M01_L10:
        vdivsd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0AB8
+       mov       r11,7FF90CBB0AB8
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -9081,7 +9081,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE774E0AB8
+       mov       r11,7FF90CBB0AB8
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -9098,7 +9098,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1C0]
-       call      qword ptr [7FFE77BFC1F8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2DC5D0]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm0,xmm0,xmm0
        mov       rax,[rbx+90]
        vmovss    dword ptr [rax+40],xmm0
@@ -9150,7 +9150,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE97E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Single>
@@ -9160,7 +9160,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777D7A08]
+       call      qword ptr [7FF90CE97A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -9168,7 +9168,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77BFC360]
+       call      qword ptr [7FF90D2DC738]
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -9178,23 +9178,23 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77BF7348]
+       call      qword ptr [7FF90D2D7768]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE77500A90
+       mov       r11,7FF90CBC0A90
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500A98
+       mov       r11,7FF90CBC0A98
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77BF7348]
+       call      qword ptr [7FF90D2D7768]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AA0
+       mov       r11,7FF90CBC0AA0
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    qword ptr [rbp-28],xmm0
@@ -9202,7 +9202,7 @@ M01_L08:
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB0
+       mov       r11,7FF90CBC0AB0
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    xmm1,qword ptr [rbp-28]
@@ -9211,7 +9211,7 @@ M01_L09:
        vmovsd    qword ptr [rbp-28],xmm1
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AA8
+       mov       r11,7FF90CBC0AA8
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -9221,7 +9221,7 @@ M01_L10:
        vdivsd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB8
+       mov       r11,7FF90CBC0AB8
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -9233,7 +9233,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB8
+       mov       r11,7FF90CBC0AB8
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -9250,7 +9250,7 @@ M01_L11:
        sub       rsp,20
        mov       rbx,rcx
        mov       rcx,[rbx+1C0]
-       call      qword ptr [7FFE77C0C5B8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2B7F18]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm0,xmm0,xmm0
        mov       rax,[rbx+90]
        vmovss    dword ptr [rax+40],xmm0
@@ -9302,7 +9302,7 @@ M01_L01:
        ret
 M01_L02:
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE87E58]
        int       3
 M01_L03:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Single>
@@ -9312,7 +9312,7 @@ M01_L03:
        mov       rcx,[rbx+8]
        cmp       [rcx+8],edx
        jae       short M01_L04
-       call      qword ptr [7FFE777D7A08]
+       call      qword ptr [7FF90CE87A08]
        int       3
 M01_L04:
        add       rcx,10
@@ -9320,7 +9320,7 @@ M01_L04:
        mov       [rbp-38],edx
        lea       rdx,[rbp-40]
        lea       rcx,[rbp-20]
-       call      qword ptr [7FFE77C0C720]
+       call      qword ptr [7FF90D2BC090]
        mov       rax,[rbp-20]
        mov       r8d,[rbp-18]
        jmp       near ptr M01_L00
@@ -9330,23 +9330,23 @@ M01_L05:
        xor       esi,esi
        jmp       near ptr M01_L00
 M01_L06:
-       call      qword ptr [7FFE77C07750]
+       call      qword ptr [7FF90D2B7078]
        int       3
 M01_L07:
        mov       rcx,rbx
-       mov       r11,7FFE77500A90
+       mov       r11,7FF90CBB0AF0
        call      qword ptr [r11]
        mov       [rbp-48],rax
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500A98
+       mov       r11,7FF90CBB0AF8
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L08
-       call      qword ptr [7FFE77C07750]
+       call      qword ptr [7FF90D2B7078]
        int       3
 M01_L08:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AA0
+       mov       r11,7FF90CBB0B00
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    qword ptr [rbp-28],xmm0
@@ -9354,7 +9354,7 @@ M01_L08:
        jmp       short M01_L10
 M01_L09:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB0
+       mov       r11,7FF90CBB0B10
        call      qword ptr [r11]
        vcvtss2sd xmm0,xmm0,xmm0
        vmovsd    xmm1,qword ptr [rbp-28]
@@ -9363,7 +9363,7 @@ M01_L09:
        vmovsd    qword ptr [rbp-28],xmm1
 M01_L10:
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AA8
+       mov       r11,7FF90CBB0B08
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L09
@@ -9373,7 +9373,7 @@ M01_L10:
        vdivsd    xmm0,xmm1,xmm0
        vmovsd    qword ptr [rbp-30],xmm0
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB8
+       mov       r11,7FF90CBB0B18
        call      qword ptr [r11]
        vmovsd    xmm0,qword ptr [rbp-30]
        add       rsp,60
@@ -9385,7 +9385,7 @@ M01_L10:
        cmp       qword ptr [rbp-48],0
        je        short M01_L11
        mov       rcx,[rbp-48]
-       mov       r11,7FFE77500AB8
+       mov       r11,7FF90CBB0B18
        call      qword ptr [r11]
 M01_L11:
        nop
@@ -9755,11 +9755,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77C07078]
+       call      qword ptr [7FF90D2A74B0]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77CB7FC0]
+       call      qword ptr [7FF90D347FA8]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -9767,13 +9767,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,20FC2D36FB8
-       call      qword ptr [7FFE77CB7258]
+       mov       rdx,20F5D506FB8
+       call      qword ptr [7FF90D3470A8]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77C0C1E0]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2AC5B8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm6,xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -9804,40 +9804,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C6C260
+       mov       rcx,7FF90D307890
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE67E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C0C240]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
+       call      qword ptr [7FF90D2AC618]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C0C2A0]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2AC678]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C6C264
+       mov       rcx,7FF90D307894
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07330]
+       call      qword ptr [7FF90D2A7750]
 M01_L02:
-       mov       rcx,7FFE77C6C268
+       mov       rcx,7FF90D307898
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77C0C288]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
+       call      qword ptr [7FF90D2AC660]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77C07858]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77C07948]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2A7D68]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77C07360]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2A7780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -9846,66 +9846,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C6C270
+       mov       rdx,7FF90D3078A0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE775107D8
+       mov       r11,7FF90CB907D8
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C6C378
+       mov       rdx,7FF90D3079A8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE775107E0
+       mov       r11,7FF90CB907E0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C6C480
+       mov       rcx,7FF90D307AB0
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07330]
+       call      qword ptr [7FF90D2A7750]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C6C488
+       mov       rdx,7FF90D307AB8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE775107E8
+       mov       r11,7FF90CB907E8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0EC],xmm0
        vmovss    xmm0,dword ptr [rbp-0EC]
-       call      qword ptr [7FFE77C0C270]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2AC648]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C6C590
+       mov       rcx,7FF90D307BC0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C6C598
+       mov       rdx,7FF90D307BC8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE775107F8
+       mov       r11,7FF90CB907F8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0FC],xmm0
        vmovss    xmm0,dword ptr [rbp-0FC]
-       call      qword ptr [7FFE77C0C270]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2AC648]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C07990]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2A7DB0]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -9923,28 +9923,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C6C6A0
+       mov       rdx,7FF90D307CD0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE775107F0
+       mov       r11,7FF90CB907F0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C07858]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77C072E8]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2A7708]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77C07360]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2A7780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C6C8BC
+       mov       rcx,7FF90D307EEC
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -9954,20 +9954,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C6C7A8
+       mov       rcx,7FF90D307DD8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C6C7B0
+       mov       rdx,7FF90D307DE0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE77510800
+       mov       r11,7FF90CB90800
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C6C8B8
+       mov       rcx,7FF90D307EE8
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -10104,11 +10104,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77BE7048]
+       call      qword ptr [7FF90D286F40]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77C97F90]
+       call      qword ptr [7FF90D3379F0]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -10116,13 +10116,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,291E6306FB8
-       call      qword ptr [7FFE77C971B0]
+       mov       rdx,2B265CE6FB8
+       call      qword ptr [7FF90D336B68]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77BEC1B0]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D28C0A8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm6,xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -10153,40 +10153,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C4C260
+       mov       rcx,7FF90D2E7B60
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE67E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77BEC210]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
+       call      qword ptr [7FF90D28C108]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77BEC270]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D28C168]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C4C264
+       mov       rcx,7FF90D2E7B64
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BE7300]
+       call      qword ptr [7FF90D2871F8]
 M01_L02:
-       mov       rcx,7FFE77C4C268
+       mov       rcx,7FF90D2E7B68
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77BEC258]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
+       call      qword ptr [7FF90D28C150]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77BE7828]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D287720]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77BE7918]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D287810]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77BE7330]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D287228]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -10195,66 +10195,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C4C270
+       mov       rdx,7FF90D2E7B70
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE774F07D8
+       mov       r11,7FF90CB907D8
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C4C378
+       mov       rdx,7FF90D2E7C78
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE774F07E0
+       mov       r11,7FF90CB907E0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C4C480
+       mov       rcx,7FF90D2E7D80
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BE7300]
+       call      qword ptr [7FF90D2871F8]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C4C488
+       mov       rdx,7FF90D2E7D88
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE774F07E8
+       mov       r11,7FF90CB907E8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0EC],xmm0
        vmovss    xmm0,dword ptr [rbp-0EC]
-       call      qword ptr [7FFE77BEC240]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D28C138]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C4C590
+       mov       rcx,7FF90D2E7E90
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C4C598
+       mov       rdx,7FF90D2E7E98
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE774F07F8
+       mov       r11,7FF90CB907F8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0FC],xmm0
        vmovss    xmm0,dword ptr [rbp-0FC]
-       call      qword ptr [7FFE77BEC240]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D28C138]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BE7960]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D287858]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -10272,28 +10272,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C4C6A0
+       mov       rdx,7FF90D2E7FA0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE774F07F0
+       mov       r11,7FF90CB907F0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BE7828]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D287720]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77BE72B8]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2871B0]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77BE7330]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D287228]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C4C8BC
+       mov       rcx,7FF90D2E81BC
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -10303,20 +10303,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C4C7A8
+       mov       rcx,7FF90D2E80A8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C4C7B0
+       mov       rdx,7FF90D2E80B0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE774F0800
+       mov       r11,7FF90CB90800
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C4C8B8
+       mov       rcx,7FF90D2E81B8
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -10453,11 +10453,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77BF7480]
+       call      qword ptr [7FF90D2A7210]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77C97A38]
+       call      qword ptr [7FF90D357E10]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -10465,13 +10465,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,2EEBD1F6FB8
-       call      qword ptr [7FFE77C96B98]
+       mov       rdx,1BFEEB96FB8
+       call      qword ptr [7FF90D357048]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77BFC588]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2AC318]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm6,xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -10502,40 +10502,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C57080
+       mov       rcx,7FF90D313DB8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE77E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77BFC5E8]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
+       call      qword ptr [7FF90D2AC378]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77BFC648]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2AC3D8]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C57084
+       mov       rcx,7FF90D313DBC
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BF7720]
+       call      qword ptr [7FF90D2A74B0]
 M01_L02:
-       mov       rcx,7FFE77C57088
+       mov       rcx,7FF90D313DC0
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77BFC630]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
+       call      qword ptr [7FF90D2AC3C0]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77BF7C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A79D8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77BF7D38]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2A7AC8]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77BF7750]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2A74E0]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -10544,66 +10544,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C57090
+       mov       rdx,7FF90D313DC8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE774F07D8
+       mov       r11,7FF90CBA07D8
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C57198
+       mov       rdx,7FF90D313ED0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE774F07E0
+       mov       r11,7FF90CBA07E0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C572A0
+       mov       rcx,7FF90D313FD8
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BF7720]
+       call      qword ptr [7FF90D2A74B0]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C572A8
+       mov       rdx,7FF90D313FE0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE774F07E8
+       mov       r11,7FF90CBA07E8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0EC],xmm0
        vmovss    xmm0,dword ptr [rbp-0EC]
-       call      qword ptr [7FFE77BFC618]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2AC3A8]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C573B0
+       mov       rcx,7FF90D3140E8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C573B8
+       mov       rdx,7FF90D3140F0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE774F07F8
+       mov       r11,7FF90CBA07F8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0FC],xmm0
        vmovss    xmm0,dword ptr [rbp-0FC]
-       call      qword ptr [7FFE77BFC618]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2AC3A8]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BF7D80]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2A7B10]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -10621,28 +10621,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C574C0
+       mov       rdx,7FF90D3141F8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE774F07F0
+       mov       r11,7FF90CBA07F0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BF7C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A79D8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77BF76D8]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2A7468]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77BF7750]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2A74E0]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C576DC
+       mov       rcx,7FF90D314414
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -10652,20 +10652,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C575C8
+       mov       rcx,7FF90D314300
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C575D0
+       mov       rdx,7FF90D314308
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE774F0800
+       mov       r11,7FF90CBA0800
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C576D8
+       mov       rcx,7FF90D314410
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -10802,11 +10802,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77C174B0]
+       call      qword ptr [7FF90D2D7480]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77CB7FA8]
+       call      qword ptr [7FF90D377FA8]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -10814,13 +10814,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,17F81BC6FB8
-       call      qword ptr [7FFE77CB70A8]
+       mov       rdx,26B329C6FB8
+       call      qword ptr [7FF90D3771C8]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77C1C5B8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2DC588]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm6,xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -10851,40 +10851,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C77080
+       mov       rcx,7FF90D337080
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE97E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C1C618]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
+       call      qword ptr [7FF90D2DC5E8]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C1C678]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2DC648]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C77084
+       mov       rcx,7FF90D337084
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17750]
+       call      qword ptr [7FF90D2D7720]
 M01_L02:
-       mov       rcx,7FFE77C77088
+       mov       rcx,7FF90D337088
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77C1C660]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
+       call      qword ptr [7FF90D2DC630]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77C17D68]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2D7D38]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77C17780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2D7750]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -10893,66 +10893,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C77090
+       mov       rdx,7FF90D337090
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE775107D8
+       mov       r11,7FF90CBC07D8
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C77198
+       mov       rdx,7FF90D337198
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE775107E0
+       mov       r11,7FF90CBC07E0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C772A0
+       mov       rcx,7FF90D3372A0
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17750]
+       call      qword ptr [7FF90D2D7720]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C772A8
+       mov       rdx,7FF90D3372A8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE775107E8
+       mov       r11,7FF90CBC07E8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0EC],xmm0
        vmovss    xmm0,dword ptr [rbp-0EC]
-       call      qword ptr [7FFE77C1C648]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2DC618]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C773B0
+       mov       rcx,7FF90D3373B0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C773B8
+       mov       rdx,7FF90D3373B8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE775107F8
+       mov       r11,7FF90CBC07F8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0FC],xmm0
        vmovss    xmm0,dword ptr [rbp-0FC]
-       call      qword ptr [7FFE77C1C648]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2DC618]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17DB0]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2D7D80]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -10970,28 +10970,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C774C0
+       mov       rdx,7FF90D3374C0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE775107F0
+       mov       r11,7FF90CBC07F0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77C17708]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2D76D8]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77C17780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2D7750]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C776DC
+       mov       rcx,7FF90D3376DC
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -11001,20 +11001,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C775C8
+       mov       rcx,7FF90D3375C8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C775D0
+       mov       rdx,7FF90D3375D0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE77510800
+       mov       r11,7FF90CBC0800
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C776D8
+       mov       rcx,7FF90D3376D8
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -11151,11 +11151,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77BE6FA0]
+       call      qword ptr [7FF90D2D74C8]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77C97F18]
+       call      qword ptr [7FF90D377FC0]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -11163,13 +11163,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,282437E6FB8
-       call      qword ptr [7FFE77C97018]
+       mov       rdx,25A7A8B6FB8
+       call      qword ptr [7FF90D3770C0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77BEC108]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2DC5D0]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm6,xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -11200,40 +11200,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C39308
+       mov       rcx,7FF90D337890
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE97E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77BEC168]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
+       call      qword ptr [7FF90D2DC630]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77BEC1C8]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2DC690]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C3930C
+       mov       rcx,7FF90D337894
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BE7258]
+       call      qword ptr [7FF90D2D7768]
 M01_L02:
-       mov       rcx,7FFE77C39310
+       mov       rcx,7FF90D337898
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77BEC1B0]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
+       call      qword ptr [7FF90D2DC678]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77BE7780]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77BE7870]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2D7D80]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77BE7288]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2D7798]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -11242,66 +11242,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C39318
+       mov       rdx,7FF90D3378A0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE774F07D8
+       mov       r11,7FF90CBC07D8
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C39420
+       mov       rdx,7FF90D3379A8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE774F07E0
+       mov       r11,7FF90CBC07E0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C39528
+       mov       rcx,7FF90D337AB0
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BE7258]
+       call      qword ptr [7FF90D2D7768]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C39530
+       mov       rdx,7FF90D337AB8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE774F07E8
+       mov       r11,7FF90CBC07E8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0EC],xmm0
        vmovss    xmm0,dword ptr [rbp-0EC]
-       call      qword ptr [7FFE77BEC198]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2DC660]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C39638
+       mov       rcx,7FF90D337BC0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C39640
+       mov       rdx,7FF90D337BC8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE774F07F8
+       mov       r11,7FF90CBC07F8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0FC],xmm0
        vmovss    xmm0,dword ptr [rbp-0FC]
-       call      qword ptr [7FFE77BEC198]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2DC660]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BE78B8]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2D7DC8]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -11319,28 +11319,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C39748
+       mov       rdx,7FF90D337CD0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE774F07F0
+       mov       r11,7FF90CBC07F0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BE7780]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7C90]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77BE7210]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2D7720]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77BE7288]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2D7798]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C39964
+       mov       rcx,7FF90D337EEC
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -11350,20 +11350,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C39850
+       mov       rcx,7FF90D337DD8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C39858
+       mov       rdx,7FF90D337DE0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE774F0800
+       mov       r11,7FF90CBC0800
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C39960
+       mov       rcx,7FF90D337EE8
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -11500,11 +11500,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77C174B0]
+       call      qword ptr [7FF90D2A74B0]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77CB7FA8]
+       call      qword ptr [7FF90D347E88]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -11512,13 +11512,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,2364D1D6FB8
-       call      qword ptr [7FFE77CB7120]
+       mov       rdx,2434A826FB8
+       call      qword ptr [7FF90D3470A8]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77C1C5B8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2AC5B8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm6,xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -11549,40 +11549,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C77080
+       mov       rcx,7FF90D307890
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE67E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C1C618]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
+       call      qword ptr [7FF90D2AC618]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C1C678]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2AC678]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C77084
+       mov       rcx,7FF90D307894
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17750]
+       call      qword ptr [7FF90D2A7750]
 M01_L02:
-       mov       rcx,7FFE77C77088
+       mov       rcx,7FF90D307898
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77C1C660]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
+       call      qword ptr [7FF90D2AC660]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77C17D68]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2A7D68]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77C17780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2A7780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -11591,66 +11591,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C77090
+       mov       rdx,7FF90D3078A0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE775107D8
+       mov       r11,7FF90CB907D8
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C77198
+       mov       rdx,7FF90D3079A8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE775107E0
+       mov       r11,7FF90CB907E0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C772A0
+       mov       rcx,7FF90D307AB0
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C17750]
+       call      qword ptr [7FF90D2A7750]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C772A8
+       mov       rdx,7FF90D307AB8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE775107E8
+       mov       r11,7FF90CB907E8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0EC],xmm0
        vmovss    xmm0,dword ptr [rbp-0EC]
-       call      qword ptr [7FFE77C1C648]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2AC648]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C773B0
+       mov       rcx,7FF90D307BC0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C773B8
+       mov       rdx,7FF90D307BC8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE775107F8
+       mov       r11,7FF90CB907F8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0FC],xmm0
        vmovss    xmm0,dword ptr [rbp-0FC]
-       call      qword ptr [7FFE77C1C648]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2AC648]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17DB0]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2A7DB0]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -11668,28 +11668,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C774C0
+       mov       rdx,7FF90D307CD0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE775107F0
+       mov       r11,7FF90CB907F0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C17C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2A7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77C17708]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2A7708]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77C17780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2A7780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C776DC
+       mov       rcx,7FF90D307EEC
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -11699,20 +11699,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C775C8
+       mov       rcx,7FF90D307DD8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C775D0
+       mov       rdx,7FF90D307DE0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE77510800
+       mov       r11,7FF90CB90800
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C776D8
+       mov       rcx,7FF90D307EE8
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -11849,11 +11849,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77C07480]
+       call      qword ptr [7FF90D2D74E0]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77CA7FA8]
+       call      qword ptr [7FF90D377FA8]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -11861,13 +11861,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,23D321D6FB8
-       call      qword ptr [7FFE77CA7240]
+       mov       rdx,20EA0216FB8
+       call      qword ptr [7FF90D3770C0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77C0C588]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2DC5E8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm6,xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -11898,40 +11898,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C67080
+       mov       rcx,7FF90D337080
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE97E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C0C5E8]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
+       call      qword ptr [7FF90D2DC648]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C0C648]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2DC6A8]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C67084
+       mov       rcx,7FF90D337084
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07720]
+       call      qword ptr [7FF90D2D7780]
 M01_L02:
-       mov       rcx,7FFE77C67088
+       mov       rcx,7FF90D337088
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77C0C630]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
+       call      qword ptr [7FF90D2DC690]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77C07C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7CA8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77C07D38]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2D7D98]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77C07750]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2D77B0]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -11940,66 +11940,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C67090
+       mov       rdx,7FF90D337090
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE775007D8
+       mov       r11,7FF90CBC07D8
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C67198
+       mov       rdx,7FF90D337198
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE775007E0
+       mov       r11,7FF90CBC07E0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C672A0
+       mov       rcx,7FF90D3372A0
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07720]
+       call      qword ptr [7FF90D2D7780]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C672A8
+       mov       rdx,7FF90D3372A8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE775007E8
+       mov       r11,7FF90CBC07E8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0EC],xmm0
        vmovss    xmm0,dword ptr [rbp-0EC]
-       call      qword ptr [7FFE77C0C618]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2DC678]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C673B0
+       mov       rcx,7FF90D3373B0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C673B8
+       mov       rdx,7FF90D3373B8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE775007F8
+       mov       r11,7FF90CBC07F8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0FC],xmm0
        vmovss    xmm0,dword ptr [rbp-0FC]
-       call      qword ptr [7FFE77C0C618]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2DC678]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C07D80]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2D7DE0]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -12017,28 +12017,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C674C0
+       mov       rdx,7FF90D3374C0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE775007F0
+       mov       r11,7FF90CBC07F0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77C07C48]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2D7CA8]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77C076D8]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2D7738]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77C07750]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2D77B0]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C676DC
+       mov       rcx,7FF90D3376DC
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -12048,20 +12048,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C675C8
+       mov       rcx,7FF90D3375C8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C675D0
+       mov       rdx,7FF90D3375D0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE77500800
+       mov       r11,7FF90CBC0800
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C676D8
+       mov       rcx,7FF90D3376D8
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -12198,11 +12198,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77BE74B0]
+       call      qword ptr [7FF90D2C6F58]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77C87E58]
+       call      qword ptr [7FF90D377A08]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -12210,13 +12210,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,302C4CD6FB8
-       call      qword ptr [7FFE77C87090]
+       mov       rdx,2572D6C6FB8
+       call      qword ptr [7FF90D376C28]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77BEC5B8]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
+       call      qword ptr [7FF90D2CC0C0]; System.Linq.Enumerable.Average[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>)
        vcvtsd2ss xmm6,xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -12247,40 +12247,40 @@ M01_L00:
        mov       dword ptr [rbp-0B0],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C47080
+       mov       rcx,7FF90D327B60
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777B7E58]
+       call      qword ptr [7FF90CEA7E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77BEC618]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
+       call      qword ptr [7FF90D2CC120]; System.Linq.Enumerable.TryGetSpan[[System.Single, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Single>, System.ReadOnlySpan`1<Single> ByRef)
        test      eax,eax
        je        near ptr M01_L03
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77BEC678]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2CC180]; System.ReadOnlySpan`1[[System.Single, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C47084
+       mov       rcx,7FF90D327B64
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BE7750]
+       call      qword ptr [7FF90D2C7210]
 M01_L02:
-       mov       rcx,7FFE77C47088
+       mov       rcx,7FF90D327B68
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-48]
        vmovdqu   xmmword ptr [rbp-0C0],xmm0
        lea       rcx,[rbp-0C0]
-       call      qword ptr [7FFE77BEC660]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
+       call      qword ptr [7FF90D2CC168]; System.Linq.Enumerable.Sum[[System.Single, System.Private.CoreLib],[System.Double, System.Private.CoreLib]](System.ReadOnlySpan`1<Single>)
        vmovsd    qword ptr [rbp-0C8],xmm0
        vmovsd    xmm0,qword ptr [rbp-0C8]
-       call      qword ptr [7FFE77BE7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2C7738]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-78],xmm0
        mov       ecx,[rbp-40]
-       call      qword ptr [7FFE77BE7D68]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FF90D2C7828]; System.Double.CreateChecked[[System.Int32, System.Private.CoreLib]](Int32)
        vmovsd    qword ptr [rbp-0D0],xmm0
        vmovsd    xmm1,qword ptr [rbp-0D0]
        vmovsd    xmm0,qword ptr [rbp-78]
-       call      qword ptr [7FFE77BE7780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2C7240]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        nop
        add       rsp,140
        pop       rbp
@@ -12289,66 +12289,66 @@ M01_L03:
        mov       rax,[rbp+10]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFE77C47090
+       mov       rdx,7FF90D327B70
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-80]
        mov       [rbp-0D8],rax
        mov       rcx,[rbp-0D8]
-       mov       r11,7FFE774E07D8
+       mov       r11,7FF90CBD07D8
        call      qword ptr [r11]
        mov       [rbp-50],rax
        mov       rax,[rbp-50]
        mov       [rbp-88],rax
        mov       rcx,[rbp-88]
-       mov       rdx,7FFE77C47198
+       mov       rdx,7FF90D327C78
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-88]
        mov       [rbp-0E0],rax
        mov       rcx,[rbp-0E0]
-       mov       r11,7FFE774E07E0
+       mov       r11,7FF90CBD07E0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L04
-       mov       rcx,7FFE77C472A0
+       mov       rcx,7FF90D327D80
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BE7750]
+       call      qword ptr [7FF90D2C7210]
 M01_L04:
        mov       rax,[rbp-50]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFE77C472A8
+       mov       rdx,7FF90D327D88
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-90]
        mov       [rbp-0E8],rax
        mov       rcx,[rbp-0E8]
-       mov       r11,7FFE774E07E8
+       mov       r11,7FF90CBD07E8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0EC],xmm0
        vmovss    xmm0,dword ptr [rbp-0EC]
-       call      qword ptr [7FFE77BEC648]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2CC150]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       qword ptr [rbp-60],1
        jmp       near ptr M01_L06
 M01_L05:
-       mov       rcx,7FFE77C473B0
+       mov       rcx,7FF90D327E90
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-98],rax
        mov       rcx,[rbp-98]
-       mov       rdx,7FFE77C473B8
+       mov       rdx,7FF90D327E98
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-98]
        mov       [rbp-0F8],rax
        mov       rcx,[rbp-0F8]
-       mov       r11,7FFE774E07F8
+       mov       r11,7FF90CBD07F8
        call      qword ptr [r11]
        vmovss    dword ptr [rbp-0FC],xmm0
        vmovss    xmm0,dword ptr [rbp-0FC]
-       call      qword ptr [7FFE77BEC648]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
+       call      qword ptr [7FF90D2CC150]; System.Double.CreateChecked[[System.Single, System.Private.CoreLib]](Single)
        vmovsd    qword ptr [rbp-108],xmm0
        vmovsd    xmm1,qword ptr [rbp-108]
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BE7DB0]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
+       call      qword ptr [7FF90D2C7870]; System.Numerics.IAdditionOperators`3[[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib],[System.Double, System.Private.CoreLib]].op_CheckedAddition(Double, Double)
        vmovsd    qword ptr [rbp-58],xmm0
        mov       rax,[rbp-60]
        inc       rax
@@ -12366,28 +12366,28 @@ M01_L07:
        mov       rax,[rbp-50]
        mov       [rbp-0A0],rax
        mov       rcx,[rbp-0A0]
-       mov       rdx,7FFE77C474C0
+       mov       rdx,7FF90D327FA0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A0]
        mov       [rbp-110],rax
        mov       rcx,[rbp-110]
-       mov       r11,7FFE774E07F0
+       mov       r11,7FF90CBD07F0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L05
        vmovsd    xmm0,qword ptr [rbp-58]
-       call      qword ptr [7FFE77BE7C78]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
+       call      qword ptr [7FF90D2C7738]; System.Double.CreateChecked[[System.Double, System.Private.CoreLib]](Double)
        vmovsd    qword ptr [rbp-70],xmm0
        mov       rcx,[rbp-60]
-       call      qword ptr [7FFE77BE7708]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
+       call      qword ptr [7FF90D2C71C8]; System.Double.CreateChecked[[System.Int64, System.Private.CoreLib]](Int64)
        vmovsd    qword ptr [rbp-118],xmm0
        vmovsd    xmm1,qword ptr [rbp-118]
        vmovsd    xmm0,qword ptr [rbp-70]
-       call      qword ptr [7FFE77BE7780]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
+       call      qword ptr [7FF90D2C7240]; System.Double.System.Numerics.IDivisionOperators<System.Double,System.Double,System.Double>.op_Division(Double, Double)
        vmovsd    qword ptr [rbp-68],xmm0
        call      M01_L08
        nop
-       mov       rcx,7FFE77C476DC
+       mov       rcx,7FF90D3281BC
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-68]
        add       rsp,140
@@ -12397,20 +12397,20 @@ M01_L08:
        sub       rsp,28
        cmp       qword ptr [rbp-50],0
        je        short M01_L09
-       mov       rcx,7FFE77C475C8
+       mov       rcx,7FF90D3280A8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-50]
        mov       [rbp-0A8],rax
        mov       rcx,[rbp-0A8]
-       mov       rdx,7FFE77C475D0
+       mov       rdx,7FF90D3280B0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-0A8]
        mov       [rbp-120],rax
        mov       rcx,[rbp-120]
-       mov       r11,7FFE774E0800
+       mov       r11,7FF90CBD0800
        call      qword ptr [r11]
 M01_L09:
-       mov       rcx,7FFE77C476D8
+       mov       rcx,7FF90D3281B8
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        add       rsp,28
@@ -12502,7 +12502,7 @@ M00_L04:
        ret
 M00_L05:
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE97E58]
        int       3
 M00_L06:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Int32>
@@ -12512,7 +12512,7 @@ M00_L06:
        mov       rcx,[rsi+8]
        cmp       [rcx+8],edx
        jae       short M00_L07
-       call      qword ptr [7FFE777C7A08]
+       call      qword ptr [7FF90CE97A08]
        int       3
 M00_L07:
        add       rcx,10
@@ -12520,7 +12520,7 @@ M00_L07:
        mov       [rbp-48],edx
        lea       rdx,[rbp-50]
        lea       rcx,[rbp-40]
-       call      qword ptr [7FFE77C878B8]
+       call      qword ptr [7FF90D37C030]
        mov       rax,[rbp-40]
        mov       r8d,[rbp-38]
        jmp       near ptr M00_L00
@@ -12530,14 +12530,14 @@ M00_L08:
        xor       edi,edi
        jmp       near ptr M00_L00
 M00_L09:
-       call      qword ptr [7FFE77BE7060]
+       call      qword ptr [7FF90D2D7798]
        int       3
 M00_L10:
-       call      qword ptr [7FFE77717198]
+       call      qword ptr [7FF90CDE7198]
        int       3
 M00_L11:
        mov       ecx,6
-       call      qword ptr [7FFE777C78D0]
+       call      qword ptr [7FF90CE978D0]
        int       3
 M00_L12:
        mov       ecx,edi
@@ -12557,15 +12557,15 @@ M00_L14:
        mov       r14,rax
        mov       rcx,r14
        mov       edx,edi
-       call      qword ptr [7FFE77C878D0]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
+       call      qword ptr [7FF90D37C048]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
        lea       rcx,[r14+10]
        mov       rdx,rsi
        call      CORINFO_HELP_ASSIGN_REF
        jmp       short M00_L16
 M00_L15:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<System.Int32>
-       call      qword ptr [7FFE775A5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rax,1C46E4002A8
+       call      qword ptr [7FF90CC75728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rax,217580022A0
        mov       r14,[rax]
 M00_L16:
        mov       eax,[r14+8]
@@ -12574,14 +12574,14 @@ M00_L16:
        jae       short M00_L17
        mov       [r14+8],eax
        mov       rcx,r14
-       call      qword ptr [7FFE77CDE148]
+       call      qword ptr [7FF90D45A278]
        movsxd    rcx,eax
        mov       eax,1
        jmp       short M00_L19
 M00_L17:
        mov       eax,[r14+0C]
        mov       [r14+8],eax
-       call      qword ptr [7FFE77BE7060]
+       call      qword ptr [7FF90D2D7798]
        int       3
 M00_L18:
        mov       rdx,[r14+10]
@@ -12613,7 +12613,7 @@ M00_L20:
        jmp       near ptr M00_L04
 M00_L21:
        mov       ecx,[r14+8]
-       call      qword ptr [7FFE77C878E8]
+       call      qword ptr [7FF90D37C060]
        int       3
 M00_L22:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -12639,7 +12639,7 @@ M00_L23:
        jne       short M02_L00
        ret
 M02_L00:
-       jmp       qword ptr [7FFE775A5C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
+       jmp       qword ptr [7FF90CC75C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
 ; Total bytes of code 23
 ```
 
@@ -12727,7 +12727,7 @@ M00_L04:
        ret
 M00_L05:
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CEA7E58]
        int       3
 M00_L06:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Int32>
@@ -12737,7 +12737,7 @@ M00_L06:
        mov       rcx,[rsi+8]
        cmp       [rcx+8],edx
        jae       short M00_L07
-       call      qword ptr [7FFE777E7A08]
+       call      qword ptr [7FF90CEA7A08]
        int       3
 M00_L07:
        add       rcx,10
@@ -12745,7 +12745,7 @@ M00_L07:
        mov       [rbp-48],edx
        lea       rdx,[rbp-50]
        lea       rcx,[rbp-40]
-       call      qword ptr [7FFE77CBC018]
+       call      qword ptr [7FF90D375758]
        mov       rax,[rbp-40]
        mov       r8d,[rbp-38]
        jmp       near ptr M00_L00
@@ -12755,14 +12755,14 @@ M00_L08:
        xor       edi,edi
        jmp       near ptr M00_L00
 M00_L09:
-       call      qword ptr [7FFE77C17780]
+       call      qword ptr [7FF90D2D4300]
        int       3
 M00_L10:
-       call      qword ptr [7FFE77737198]
+       call      qword ptr [7FF90CDF7198]
        int       3
 M00_L11:
        mov       ecx,6
-       call      qword ptr [7FFE777E78D0]
+       call      qword ptr [7FF90CEA78D0]
        int       3
 M00_L12:
        mov       ecx,edi
@@ -12782,15 +12782,15 @@ M00_L14:
        mov       r14,rax
        mov       rcx,r14
        mov       edx,edi
-       call      qword ptr [7FFE77CBC030]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
+       call      qword ptr [7FF90D375770]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
        lea       rcx,[r14+10]
        mov       rdx,rsi
        call      CORINFO_HELP_ASSIGN_REF
        jmp       short M00_L16
 M00_L15:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<System.Int32>
-       call      qword ptr [7FFE775C5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rax,1E2EA4002A8
+       call      qword ptr [7FF90CC85728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rax,1E250400270
        mov       r14,[rax]
 M00_L16:
        mov       eax,[r14+8]
@@ -12799,14 +12799,14 @@ M00_L16:
        jae       short M00_L17
        mov       [r14+8],eax
        mov       rcx,r14
-       call      qword ptr [7FFE77D9A4F8]
+       call      qword ptr [7FF90D393500]
        movsxd    rcx,eax
        mov       eax,1
        jmp       short M00_L19
 M00_L17:
        mov       eax,[r14+0C]
        mov       [r14+8],eax
-       call      qword ptr [7FFE77C17780]
+       call      qword ptr [7FF90D2D4300]
        int       3
 M00_L18:
        mov       rdx,[r14+10]
@@ -12838,7 +12838,7 @@ M00_L20:
        jmp       near ptr M00_L04
 M00_L21:
        mov       ecx,[r14+8]
-       call      qword ptr [7FFE77CBC048]
+       call      qword ptr [7FF90D375788]
        int       3
 M00_L22:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -12864,7 +12864,7 @@ M00_L23:
        jne       short M02_L00
        ret
 M02_L00:
-       jmp       qword ptr [7FFE775C5C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
+       jmp       qword ptr [7FF90CC85C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
 ; Total bytes of code 23
 ```
 
@@ -12952,7 +12952,7 @@ M00_L04:
        ret
 M00_L05:
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M00_L06:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Int32>
@@ -12962,7 +12962,7 @@ M00_L06:
        mov       rcx,[rsi+8]
        cmp       [rcx+8],edx
        jae       short M00_L07
-       call      qword ptr [7FFE777D7A08]
+       call      qword ptr [7FF90CE77A08]
        int       3
 M00_L07:
        add       rcx,10
@@ -12970,7 +12970,7 @@ M00_L07:
        mov       [rbp-48],edx
        lea       rdx,[rbp-50]
        lea       rcx,[rbp-40]
-       call      qword ptr [7FFE77C97510]
+       call      qword ptr [7FF90D357FC0]
        mov       rax,[rbp-40]
        mov       r8d,[rbp-38]
        jmp       near ptr M00_L00
@@ -12980,14 +12980,14 @@ M00_L08:
        xor       edi,edi
        jmp       near ptr M00_L00
 M00_L09:
-       call      qword ptr [7FFE77BD6E50]
+       call      qword ptr [7FF90D2B7750]
        int       3
 M00_L10:
-       call      qword ptr [7FFE77727198]
+       call      qword ptr [7FF90CDC7198]
        int       3
 M00_L11:
        mov       ecx,6
-       call      qword ptr [7FFE777D78D0]
+       call      qword ptr [7FF90CE778D0]
        int       3
 M00_L12:
        mov       ecx,edi
@@ -13007,15 +13007,15 @@ M00_L14:
        mov       r14,rax
        mov       rcx,r14
        mov       edx,edi
-       call      qword ptr [7FFE77C97528]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
+       call      qword ptr [7FF90D357FD8]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
        lea       rcx,[r14+10]
        mov       rdx,rsi
        call      CORINFO_HELP_ASSIGN_REF
        jmp       short M00_L16
 M00_L15:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<System.Int32>
-       call      qword ptr [7FFE775B5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rax,2A58E0022A0
+       call      qword ptr [7FF90CC55728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rax,28C048002A8
        mov       r14,[rax]
 M00_L16:
        mov       eax,[r14+8]
@@ -13024,14 +13024,14 @@ M00_L16:
        jae       short M00_L17
        mov       [r14+8],eax
        mov       rcx,r14
-       call      qword ptr [7FFE77CEDA30]
+       call      qword ptr [7FF90D43A008]
        movsxd    rcx,eax
        mov       eax,1
        jmp       short M00_L19
 M00_L17:
        mov       eax,[r14+0C]
        mov       [r14+8],eax
-       call      qword ptr [7FFE77BD6E50]
+       call      qword ptr [7FF90D2B7750]
        int       3
 M00_L18:
        mov       rdx,[r14+10]
@@ -13063,7 +13063,7 @@ M00_L20:
        jmp       near ptr M00_L04
 M00_L21:
        mov       ecx,[r14+8]
-       call      qword ptr [7FFE77C97540]
+       call      qword ptr [7FF90D35C000]
        int       3
 M00_L22:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -13089,7 +13089,7 @@ M00_L23:
        jne       short M02_L00
        ret
 M02_L00:
-       jmp       qword ptr [7FFE775B5C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
+       jmp       qword ptr [7FF90CC55C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
 ; Total bytes of code 23
 ```
 
@@ -13177,7 +13177,7 @@ M00_L04:
        ret
 M00_L05:
        mov       ecx,11
-       call      qword ptr [7FFE777B7E58]
+       call      qword ptr [7FF90CE97E58]
        int       3
 M00_L06:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Int32>
@@ -13187,7 +13187,7 @@ M00_L06:
        mov       rcx,[rsi+8]
        cmp       [rcx+8],edx
        jae       short M00_L07
-       call      qword ptr [7FFE777B7A08]
+       call      qword ptr [7FF90CE97A08]
        int       3
 M00_L07:
        add       rcx,10
@@ -13195,7 +13195,7 @@ M00_L07:
        mov       [rbp-48],edx
        lea       rdx,[rbp-50]
        lea       rcx,[rbp-40]
-       call      qword ptr [7FFE77C87EB8]
+       call      qword ptr [7FF90D37C000]
        mov       rax,[rbp-40]
        mov       r8d,[rbp-38]
        jmp       near ptr M00_L00
@@ -13205,14 +13205,14 @@ M00_L08:
        xor       edi,edi
        jmp       near ptr M00_L00
 M00_L09:
-       call      qword ptr [7FFE77BE7768]
+       call      qword ptr [7FF90D2D7780]
        int       3
 M00_L10:
-       call      qword ptr [7FFE77707198]
+       call      qword ptr [7FF90CDE7198]
        int       3
 M00_L11:
        mov       ecx,6
-       call      qword ptr [7FFE777B78D0]
+       call      qword ptr [7FF90CE978D0]
        int       3
 M00_L12:
        mov       ecx,edi
@@ -13232,15 +13232,15 @@ M00_L14:
        mov       r14,rax
        mov       rcx,r14
        mov       edx,edi
-       call      qword ptr [7FFE77C87ED0]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
+       call      qword ptr [7FF90D37C018]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
        lea       rcx,[r14+10]
        mov       rdx,rsi
        call      CORINFO_HELP_ASSIGN_REF
        jmp       short M00_L16
 M00_L15:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<System.Int32>
-       call      qword ptr [7FFE77595728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rax,2EB010002A8
+       call      qword ptr [7FF90CC75728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rax,1A3D48022A0
        mov       r14,[rax]
 M00_L16:
        mov       eax,[r14+8]
@@ -13249,14 +13249,14 @@ M00_L16:
        jae       short M00_L17
        mov       [r14+8],eax
        mov       rcx,r14
-       call      qword ptr [7FFE77D65710]
+       call      qword ptr [7FF90D459AF0]
        movsxd    rcx,eax
        mov       eax,1
        jmp       short M00_L19
 M00_L17:
        mov       eax,[r14+0C]
        mov       [r14+8],eax
-       call      qword ptr [7FFE77BE7768]
+       call      qword ptr [7FF90D2D7780]
        int       3
 M00_L18:
        mov       rdx,[r14+10]
@@ -13288,7 +13288,7 @@ M00_L20:
        jmp       near ptr M00_L04
 M00_L21:
        mov       ecx,[r14+8]
-       call      qword ptr [7FFE77C87EE8]
+       call      qword ptr [7FF90D37C030]
        int       3
 M00_L22:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -13314,7 +13314,7 @@ M00_L23:
        jne       short M02_L00
        ret
 M02_L00:
-       jmp       qword ptr [7FFE77595C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
+       jmp       qword ptr [7FF90CC75C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
 ; Total bytes of code 23
 ```
 
@@ -13402,7 +13402,7 @@ M00_L04:
        ret
 M00_L05:
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M00_L06:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Int32>
@@ -13412,7 +13412,7 @@ M00_L06:
        mov       rcx,[rsi+8]
        cmp       [rcx+8],edx
        jae       short M00_L07
-       call      qword ptr [7FFE777C7A08]
+       call      qword ptr [7FF90CE77A08]
        int       3
 M00_L07:
        add       rcx,10
@@ -13420,7 +13420,7 @@ M00_L07:
        mov       [rbp-48],edx
        lea       rdx,[rbp-50]
        lea       rcx,[rbp-40]
-       call      qword ptr [7FFE77C97FD8]
+       call      qword ptr [7FF90D357E88]
        mov       rax,[rbp-40]
        mov       r8d,[rbp-38]
        jmp       near ptr M00_L00
@@ -13430,14 +13430,14 @@ M00_L08:
        xor       edi,edi
        jmp       near ptr M00_L00
 M00_L09:
-       call      qword ptr [7FFE77BF7768]
+       call      qword ptr [7FF90D2B7768]
        int       3
 M00_L10:
-       call      qword ptr [7FFE77717198]
+       call      qword ptr [7FF90CDC7198]
        int       3
 M00_L11:
        mov       ecx,6
-       call      qword ptr [7FFE777C78D0]
+       call      qword ptr [7FF90CE778D0]
        int       3
 M00_L12:
        mov       ecx,edi
@@ -13457,15 +13457,15 @@ M00_L14:
        mov       r14,rax
        mov       rcx,r14
        mov       edx,edi
-       call      qword ptr [7FFE77C9C000]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
+       call      qword ptr [7FF90D357EA0]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
        lea       rcx,[r14+10]
        mov       rdx,rsi
        call      CORINFO_HELP_ASSIGN_REF
        jmp       short M00_L16
 M00_L15:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<System.Int32>
-       call      qword ptr [7FFE775A5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rax,223EC4002A8
+       call      qword ptr [7FF90CC55728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rax,1CE2D0022A0
        mov       r14,[rax]
 M00_L16:
        mov       eax,[r14+8]
@@ -13474,14 +13474,14 @@ M00_L16:
        jae       short M00_L17
        mov       [r14+8],eax
        mov       rcx,r14
-       call      qword ptr [7FFE77D79568]
+       call      qword ptr [7FF90D436890]
        movsxd    rcx,eax
        mov       eax,1
        jmp       short M00_L19
 M00_L17:
        mov       eax,[r14+0C]
        mov       [r14+8],eax
-       call      qword ptr [7FFE77BF7768]
+       call      qword ptr [7FF90D2B7768]
        int       3
 M00_L18:
        mov       rdx,[r14+10]
@@ -13513,7 +13513,7 @@ M00_L20:
        jmp       near ptr M00_L04
 M00_L21:
        mov       ecx,[r14+8]
-       call      qword ptr [7FFE77C9C018]
+       call      qword ptr [7FF90D357EB8]
        int       3
 M00_L22:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -13539,7 +13539,7 @@ M00_L23:
        jne       short M02_L00
        ret
 M02_L00:
-       jmp       qword ptr [7FFE775A5C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
+       jmp       qword ptr [7FF90CC55C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
 ; Total bytes of code 23
 ```
 
@@ -13627,7 +13627,7 @@ M00_L04:
        ret
 M00_L05:
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE97E58]
        int       3
 M00_L06:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Int32>
@@ -13637,7 +13637,7 @@ M00_L06:
        mov       rcx,[rsi+8]
        cmp       [rcx+8],edx
        jae       short M00_L07
-       call      qword ptr [7FFE777C7A08]
+       call      qword ptr [7FF90CE97A08]
        int       3
 M00_L07:
        add       rcx,10
@@ -13645,7 +13645,7 @@ M00_L07:
        mov       [rbp-48],edx
        lea       rdx,[rbp-50]
        lea       rcx,[rbp-40]
-       call      qword ptr [7FFE77C973A8]
+       call      qword ptr [7FF90D377258]
        mov       rax,[rbp-40]
        mov       r8d,[rbp-38]
        jmp       near ptr M00_L00
@@ -13655,14 +13655,14 @@ M00_L08:
        xor       edi,edi
        jmp       near ptr M00_L00
 M00_L09:
-       call      qword ptr [7FFE77BF7750]
+       call      qword ptr [7FF90D2D7750]
        int       3
 M00_L10:
-       call      qword ptr [7FFE77717198]
+       call      qword ptr [7FF90CDE7198]
        int       3
 M00_L11:
        mov       ecx,6
-       call      qword ptr [7FFE777C78D0]
+       call      qword ptr [7FF90CE978D0]
        int       3
 M00_L12:
        mov       ecx,edi
@@ -13682,15 +13682,15 @@ M00_L14:
        mov       r14,rax
        mov       rcx,r14
        mov       edx,edi
-       call      qword ptr [7FFE77C973C0]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
+       call      qword ptr [7FF90D377270]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
        lea       rcx,[r14+10]
        mov       rdx,rsi
        call      CORINFO_HELP_ASSIGN_REF
        jmp       short M00_L16
 M00_L15:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<System.Int32>
-       call      qword ptr [7FFE775A5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rax,17D1D4002A8
+       call      qword ptr [7FF90CC75728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rax,13CEB0002A8
        mov       r14,[rax]
 M00_L16:
        mov       eax,[r14+8]
@@ -13699,14 +13699,14 @@ M00_L16:
        jae       short M00_L17
        mov       [r14+8],eax
        mov       rcx,r14
-       call      qword ptr [7FFE77CEB558]
+       call      qword ptr [7FF90D3C85B8]
        movsxd    rcx,eax
        mov       eax,1
        jmp       short M00_L19
 M00_L17:
        mov       eax,[r14+0C]
        mov       [r14+8],eax
-       call      qword ptr [7FFE77BF7750]
+       call      qword ptr [7FF90D2D7750]
        int       3
 M00_L18:
        mov       rdx,[r14+10]
@@ -13738,7 +13738,7 @@ M00_L20:
        jmp       near ptr M00_L04
 M00_L21:
        mov       ecx,[r14+8]
-       call      qword ptr [7FFE77C973D8]
+       call      qword ptr [7FF90D377288]
        int       3
 M00_L22:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -13764,7 +13764,7 @@ M00_L23:
        jne       short M02_L00
        ret
 M02_L00:
-       jmp       qword ptr [7FFE775A5C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
+       jmp       qword ptr [7FF90CC75C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
 ; Total bytes of code 23
 ```
 
@@ -13852,7 +13852,7 @@ M00_L04:
        ret
 M00_L05:
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M00_L06:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Int32>
@@ -13862,7 +13862,7 @@ M00_L06:
        mov       rcx,[rsi+8]
        cmp       [rcx+8],edx
        jae       short M00_L07
-       call      qword ptr [7FFE777D7A08]
+       call      qword ptr [7FF90CE77A08]
        int       3
 M00_L07:
        add       rcx,10
@@ -13870,7 +13870,7 @@ M00_L07:
        mov       [rbp-48],edx
        lea       rdx,[rbp-50]
        lea       rcx,[rbp-40]
-       call      qword ptr [7FFE77CA72B8]
+       call      qword ptr [7FF90D357168]
        mov       rax,[rbp-40]
        mov       r8d,[rbp-38]
        jmp       near ptr M00_L00
@@ -13880,14 +13880,14 @@ M00_L08:
        xor       edi,edi
        jmp       near ptr M00_L00
 M00_L09:
-       call      qword ptr [7FFE77C07750]
+       call      qword ptr [7FF90D2B7750]
        int       3
 M00_L10:
-       call      qword ptr [7FFE77727198]
+       call      qword ptr [7FF90CDC7198]
        int       3
 M00_L11:
        mov       ecx,6
-       call      qword ptr [7FFE777D78D0]
+       call      qword ptr [7FF90CE778D0]
        int       3
 M00_L12:
        mov       ecx,edi
@@ -13907,15 +13907,15 @@ M00_L14:
        mov       r14,rax
        mov       rcx,r14
        mov       edx,edi
-       call      qword ptr [7FFE77CA72D0]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
+       call      qword ptr [7FF90D357180]; System.SZGenericArrayEnumeratorBase..ctor(Int32)
        lea       rcx,[r14+10]
        mov       rdx,rsi
        call      CORINFO_HELP_ASSIGN_REF
        jmp       short M00_L16
 M00_L15:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<System.Int32>
-       call      qword ptr [7FFE775B5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rax,20520C002A8
+       call      qword ptr [7FF90CC55728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rax,1E7610002A8
        mov       r14,[rax]
 M00_L16:
        mov       eax,[r14+8]
@@ -13924,14 +13924,14 @@ M00_L16:
        jae       short M00_L17
        mov       [r14+8],eax
        mov       rcx,r14
-       call      qword ptr [7FFE77CFAB00]
+       call      qword ptr [7FF90D3A7AC0]
        movsxd    rcx,eax
        mov       eax,1
        jmp       short M00_L19
 M00_L17:
        mov       eax,[r14+0C]
        mov       [r14+8],eax
-       call      qword ptr [7FFE77C07750]
+       call      qword ptr [7FF90D2B7750]
        int       3
 M00_L18:
        mov       rdx,[r14+10]
@@ -13963,7 +13963,7 @@ M00_L20:
        jmp       near ptr M00_L04
 M00_L21:
        mov       ecx,[r14+8]
-       call      qword ptr [7FFE77CA72E8]
+       call      qword ptr [7FF90D357198]
        int       3
 M00_L22:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -13989,7 +13989,7 @@ M00_L23:
        jne       short M02_L00
        ret
 M02_L00:
-       jmp       qword ptr [7FFE775B5C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
+       jmp       qword ptr [7FF90CC55C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
 ; Total bytes of code 23
 ```
 
@@ -14086,7 +14086,7 @@ M00_L06:
        jb        short M00_L06
        jmp       short M00_L04
 M00_L07:
-       call      qword ptr [7FFE77BF7768]
+       call      qword ptr [7FF90D2971C8]
        int       3
 M00_L08:
        mov       eax,[rsi+8]
@@ -14101,7 +14101,7 @@ M00_L08:
        cmp       eax,ecx
        jb        short M00_L09
        mov       [rbp-50],ecx
-       call      qword ptr [7FFE77BF7768]
+       call      qword ptr [7FF90D2971C8]
        int       3
 M00_L09:
        mov       [rbp-50],eax
@@ -14145,7 +14145,7 @@ M00_L11:
        jmp       near ptr M00_L05
 M00_L12:
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE77E58]
        int       3
 M00_L13:
        mov       rdx,offset MT_System.Collections.Generic.List<System.Int32>
@@ -14155,7 +14155,7 @@ M00_L13:
        mov       rcx,[rsi+8]
        cmp       [rcx+8],edx
        jae       short M00_L14
-       call      qword ptr [7FFE777C7A08]
+       call      qword ptr [7FF90CE77A08]
        int       3
 M00_L14:
        add       rcx,10
@@ -14163,7 +14163,7 @@ M00_L14:
        mov       [rbp-60],edx
        lea       rdx,[rbp-68]
        lea       rcx,[rbp-40]
-       call      qword ptr [7FFE77C97270]
+       call      qword ptr [7FF90D346AF0]
        mov       rax,[rbp-40]
        mov       r8d,[rbp-38]
        jmp       near ptr M00_L00
@@ -14173,15 +14173,15 @@ M00_L15:
        xor       edi,edi
        jmp       near ptr M00_L00
 M00_L16:
-       call      qword ptr [7FFE77717198]
+       call      qword ptr [7FF90CDC7198]
        int       3
 M00_L17:
        mov       ecx,6
-       call      qword ptr [7FFE777C78D0]
+       call      qword ptr [7FF90CE778D0]
        int       3
 M00_L18:
        mov       ecx,[rbp-50]
-       call      qword ptr [7FFE77C97288]
+       call      qword ptr [7FF90D346B08]
        int       3
 M00_L19:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -14565,11 +14565,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77C074B0]
+       call      qword ptr [7FF90D2B74B0]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77CA7FD8]
+       call      qword ptr [7FF90D35C6D8]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -14577,13 +14577,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,14A01B66FB8
-       call      qword ptr [7FFE77CA70D8]
+       mov       rdx,2CF1A326FB8
+       call      qword ptr [7FF90D357168]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77C073F0]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
+       call      qword ptr [7FF90D2B73F0]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -14614,23 +14614,23 @@ M01_L00:
        mov       dword ptr [rbp-168],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C5E0F8
+       mov       rcx,7FF90D30EB30
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE77E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C0C2A0]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
+       call      qword ptr [7FF90D2BC2A0]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
        test      eax,eax
        je        near ptr M01_L10
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C0C2D0]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2BC2D0]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C5E0FC
+       mov       rcx,7FF90D30EB34
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07750]
+       call      qword ptr [7FF90D2B7750]
 M01_L02:
        xor       eax,eax
        mov       [rbp-50],rax
@@ -14655,18 +14655,18 @@ M01_L04:
        lea       rdx,[rbp-120]
        lea       rcx,[rbp-48]
        mov       r8d,[rbp-54]
-       call      qword ptr [7FFE77C0C2E8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
+       call      qword ptr [7FF90D2BC2E8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
        vmovdqu   xmm0,xmmword ptr [rbp-120]
        vmovdqu   xmmword ptr [rbp-178],xmm0
        lea       rdx,[rbp-178]
        lea       rcx,[rbp-110]
-       call      qword ptr [7FFE77C0C300]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
+       call      qword ptr [7FF90D2BC300]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
        vmovups   ymm0,[rbp-110]
        vmovups   [rbp-1B0],ymm0
        lea       rcx,[rbp-1B0]
        lea       r8,[rbp-0D0]
        lea       rdx,[rbp-0B0]
-       call      qword ptr [7FFE77C0C318]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
+       call      qword ptr [7FF90D2BC318]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
        vmovups   ymm0,[rbp-90]
        vpaddq    ymm0,ymm0,[rbp-0B0]
        vmovups   [rbp-90],ymm0
@@ -14680,7 +14680,7 @@ M01_L04:
        add       eax,0FFFFFFF8
        cmp       [rbp-54],eax
        jle       short M01_L05
-       mov       rcx,7FFE77C5E100
+       mov       rcx,7FF90D30EB38
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-90]
        vmovups   ymm1,[rbp-90]
@@ -14695,15 +14695,15 @@ M01_L04:
        mov       [rbp-50],rax
        jmp       short M01_L08
 M01_L05:
-       mov       rcx,7FFE77C5E104
+       mov       rcx,7FF90D30EB3C
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       near ptr M01_L03
 M01_L06:
-       mov       rcx,7FFE77C5E108
+       mov       rcx,7FF90D30EB40
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       short M01_L08
 M01_L07:
-       mov       rcx,7FFE77C5E10C
+       mov       rcx,7FF90D30EB44
        call      CORINFO_HELP_COUNTPROFILE32
        mov       eax,[rbp-40]
        cmp       [rbp-54],eax
@@ -14729,7 +14729,7 @@ M01_L09:
        mov       eax,[rbp-54]
        cmp       eax,[rbp-40]
        jb        short M01_L07
-       mov       rcx,7FFE77C5E110
+       mov       rcx,7FF90D30EB48
        call      CORINFO_HELP_COUNTPROFILE32
        vxorps    xmm0,xmm0,xmm0
        vcvtsi2sd xmm0,xmm0,qword ptr [rbp-50]
@@ -14744,39 +14744,39 @@ M01_L10:
        mov       rax,[rbp+10]
        mov       [rbp-138],rax
        mov       rcx,[rbp-138]
-       mov       rdx,7FFE77C5E118
+       mov       rdx,7FF90D30EB50
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-138]
        mov       [rbp-1B8],rax
        mov       rcx,[rbp-1B8]
-       mov       r11,7FFE77500798
+       mov       r11,7FF90CBA0798
        call      qword ptr [r11]
        mov       [rbp-0D8],rax
        mov       rax,[rbp-0D8]
        mov       [rbp-140],rax
        mov       rcx,[rbp-140]
-       mov       rdx,7FFE77C5E220
+       mov       rdx,7FF90D30EC58
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-140]
        mov       [rbp-1C0],rax
        mov       rcx,[rbp-1C0]
-       mov       r11,7FFE775007A0
+       mov       r11,7FF90CBA07A0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L11
-       mov       rcx,7FFE77C5E328
+       mov       rcx,7FF90D30ED60
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07750]
+       call      qword ptr [7FF90D2B7750]
 M01_L11:
        mov       rax,[rbp-0D8]
        mov       [rbp-148],rax
        mov       rcx,[rbp-148]
-       mov       rdx,7FFE77C5E330
+       mov       rdx,7FF90D30ED68
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-148]
        mov       [rbp-1C8],rax
        mov       rcx,[rbp-1C8]
-       mov       r11,7FFE775007A8
+       mov       r11,7FF90CBA07A8
        call      qword ptr [r11]
        cdqe
        mov       [rbp-0E0],rax
@@ -14786,17 +14786,17 @@ M01_L12:
        call      CORINFO_HELP_OVERFLOW
        int       3
 M01_L13:
-       mov       rcx,7FFE77C5E438
+       mov       rcx,7FF90D30EE70
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-150],rax
        mov       rcx,[rbp-150]
-       mov       rdx,7FFE77C5E440
+       mov       rdx,7FF90D30EE78
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-150]
        mov       [rbp-1D0],rax
        mov       rcx,[rbp-1D0]
-       mov       r11,7FFE775007B8
+       mov       r11,7FF90CBA07B8
        call      qword ptr [r11]
        cdqe
        add       rax,[rbp-0E0]
@@ -14818,12 +14818,12 @@ M01_L15:
        mov       rax,[rbp-0D8]
        mov       [rbp-158],rax
        mov       rcx,[rbp-158]
-       mov       rdx,7FFE77C5E548
+       mov       rdx,7FF90D30EF80
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-158]
        mov       [rbp-1D8],rax
        mov       rcx,[rbp-1D8]
-       mov       r11,7FFE775007B0
+       mov       r11,7FF90CBA07B0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L13
@@ -14835,7 +14835,7 @@ M01_L15:
        vmovsd    qword ptr [rbp-0F0],xmm0
        call      M01_L17
        nop
-       mov       rcx,7FFE77C5E764
+       mov       rcx,7FF90D30F19C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-0F0]
        vzeroupper
@@ -14849,20 +14849,20 @@ M01_L17:
        sub       rsp,28
        cmp       qword ptr [rbp-0D8],0
        je        short M01_L18
-       mov       rcx,7FFE77C5E650
+       mov       rcx,7FF90D30F088
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-160],rax
        mov       rcx,[rbp-160]
-       mov       rdx,7FFE77C5E658
+       mov       rdx,7FF90D30F090
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-160]
        mov       [rbp-1E0],rax
        mov       rcx,[rbp-1E0]
-       mov       r11,7FFE775007C0
+       mov       r11,7FF90CBA07C0
        call      qword ptr [r11]
 M01_L18:
-       mov       rcx,7FFE77C5E760
+       mov       rcx,7FF90D30F198
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        vzeroupper
@@ -15004,11 +15004,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77BF74C8]
+       call      qword ptr [7FF90D2B74F8]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77C9C000]
+       call      qword ptr [7FF90D35C030]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -15016,13 +15016,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,1FE6E1C6FB8
-       call      qword ptr [7FFE77C97288]
+       mov       rdx,29A7BC16FB8
+       call      qword ptr [7FF90D357240]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77BF7408]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
+       call      qword ptr [7FF90D2B7438]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -15053,23 +15053,23 @@ M01_L00:
        mov       dword ptr [rbp-168],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C4E0F8
+       mov       rcx,7FF90D30EB30
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE77E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77BFC2B8]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
+       call      qword ptr [7FF90D2BC2E8]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
        test      eax,eax
        je        near ptr M01_L10
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77BFC2E8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2BC318]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C4E0FC
+       mov       rcx,7FF90D30EB34
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BF7768]
+       call      qword ptr [7FF90D2B7798]
 M01_L02:
        xor       eax,eax
        mov       [rbp-50],rax
@@ -15094,18 +15094,18 @@ M01_L04:
        lea       rdx,[rbp-120]
        lea       rcx,[rbp-48]
        mov       r8d,[rbp-54]
-       call      qword ptr [7FFE77BFC300]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
+       call      qword ptr [7FF90D2BC330]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
        vmovdqu   xmm0,xmmword ptr [rbp-120]
        vmovdqu   xmmword ptr [rbp-178],xmm0
        lea       rdx,[rbp-178]
        lea       rcx,[rbp-110]
-       call      qword ptr [7FFE77BFC318]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
+       call      qword ptr [7FF90D2BC348]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
        vmovups   ymm0,[rbp-110]
        vmovups   [rbp-1B0],ymm0
        lea       rcx,[rbp-1B0]
        lea       r8,[rbp-0D0]
        lea       rdx,[rbp-0B0]
-       call      qword ptr [7FFE77BFC330]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
+       call      qword ptr [7FF90D2BC360]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
        vmovups   ymm0,[rbp-90]
        vpaddq    ymm0,ymm0,[rbp-0B0]
        vmovups   [rbp-90],ymm0
@@ -15119,7 +15119,7 @@ M01_L04:
        add       eax,0FFFFFFF8
        cmp       [rbp-54],eax
        jle       short M01_L05
-       mov       rcx,7FFE77C4E100
+       mov       rcx,7FF90D30EB38
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-90]
        vmovups   ymm1,[rbp-90]
@@ -15134,15 +15134,15 @@ M01_L04:
        mov       [rbp-50],rax
        jmp       short M01_L08
 M01_L05:
-       mov       rcx,7FFE77C4E104
+       mov       rcx,7FF90D30EB3C
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       near ptr M01_L03
 M01_L06:
-       mov       rcx,7FFE77C4E108
+       mov       rcx,7FF90D30EB40
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       short M01_L08
 M01_L07:
-       mov       rcx,7FFE77C4E10C
+       mov       rcx,7FF90D30EB44
        call      CORINFO_HELP_COUNTPROFILE32
        mov       eax,[rbp-40]
        cmp       [rbp-54],eax
@@ -15168,7 +15168,7 @@ M01_L09:
        mov       eax,[rbp-54]
        cmp       eax,[rbp-40]
        jb        short M01_L07
-       mov       rcx,7FFE77C4E110
+       mov       rcx,7FF90D30EB48
        call      CORINFO_HELP_COUNTPROFILE32
        vxorps    xmm0,xmm0,xmm0
        vcvtsi2sd xmm0,xmm0,qword ptr [rbp-50]
@@ -15183,39 +15183,39 @@ M01_L10:
        mov       rax,[rbp+10]
        mov       [rbp-138],rax
        mov       rcx,[rbp-138]
-       mov       rdx,7FFE77C4E118
+       mov       rdx,7FF90D30EB50
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-138]
        mov       [rbp-1B8],rax
        mov       rcx,[rbp-1B8]
-       mov       r11,7FFE774F0798
+       mov       r11,7FF90CBA0798
        call      qword ptr [r11]
        mov       [rbp-0D8],rax
        mov       rax,[rbp-0D8]
        mov       [rbp-140],rax
        mov       rcx,[rbp-140]
-       mov       rdx,7FFE77C4E220
+       mov       rdx,7FF90D30EC58
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-140]
        mov       [rbp-1C0],rax
        mov       rcx,[rbp-1C0]
-       mov       r11,7FFE774F07A0
+       mov       r11,7FF90CBA07A0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L11
-       mov       rcx,7FFE77C4E328
+       mov       rcx,7FF90D30ED60
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BF7768]
+       call      qword ptr [7FF90D2B7798]
 M01_L11:
        mov       rax,[rbp-0D8]
        mov       [rbp-148],rax
        mov       rcx,[rbp-148]
-       mov       rdx,7FFE77C4E330
+       mov       rdx,7FF90D30ED68
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-148]
        mov       [rbp-1C8],rax
        mov       rcx,[rbp-1C8]
-       mov       r11,7FFE774F07A8
+       mov       r11,7FF90CBA07A8
        call      qword ptr [r11]
        cdqe
        mov       [rbp-0E0],rax
@@ -15225,17 +15225,17 @@ M01_L12:
        call      CORINFO_HELP_OVERFLOW
        int       3
 M01_L13:
-       mov       rcx,7FFE77C4E438
+       mov       rcx,7FF90D30EE70
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-150],rax
        mov       rcx,[rbp-150]
-       mov       rdx,7FFE77C4E440
+       mov       rdx,7FF90D30EE78
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-150]
        mov       [rbp-1D0],rax
        mov       rcx,[rbp-1D0]
-       mov       r11,7FFE774F07B8
+       mov       r11,7FF90CBA07B8
        call      qword ptr [r11]
        cdqe
        add       rax,[rbp-0E0]
@@ -15257,12 +15257,12 @@ M01_L15:
        mov       rax,[rbp-0D8]
        mov       [rbp-158],rax
        mov       rcx,[rbp-158]
-       mov       rdx,7FFE77C4E548
+       mov       rdx,7FF90D30EF80
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-158]
        mov       [rbp-1D8],rax
        mov       rcx,[rbp-1D8]
-       mov       r11,7FFE774F07B0
+       mov       r11,7FF90CBA07B0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L13
@@ -15274,7 +15274,7 @@ M01_L15:
        vmovsd    qword ptr [rbp-0F0],xmm0
        call      M01_L17
        nop
-       mov       rcx,7FFE77C4E764
+       mov       rcx,7FF90D30F19C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-0F0]
        vzeroupper
@@ -15288,20 +15288,20 @@ M01_L17:
        sub       rsp,28
        cmp       qword ptr [rbp-0D8],0
        je        short M01_L18
-       mov       rcx,7FFE77C4E650
+       mov       rcx,7FF90D30F088
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-160],rax
        mov       rcx,[rbp-160]
-       mov       rdx,7FFE77C4E658
+       mov       rdx,7FF90D30F090
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-160]
        mov       [rbp-1E0],rax
        mov       rcx,[rbp-1E0]
-       mov       r11,7FFE774F07C0
+       mov       r11,7FF90CBA07C0
        call      qword ptr [r11]
 M01_L18:
-       mov       rcx,7FFE77C4E760
+       mov       rcx,7FF90D30F198
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        vzeroupper
@@ -15443,11 +15443,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77C07498]
+       call      qword ptr [7FF90D2B74B0]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77CAC000]
+       call      qword ptr [7FF90D357FD8]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -15455,13 +15455,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,21ABD596FB8
-       call      qword ptr [7FFE77CA7168]
+       mov       rdx,281FA146FB8
+       call      qword ptr [7FF90D3570D8]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77C073D8]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
+       call      qword ptr [7FF90D2B73F0]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -15492,23 +15492,23 @@ M01_L00:
        mov       dword ptr [rbp-168],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C5E0F8
+       mov       rcx,7FF90D30EB30
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE77E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C0C288]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
+       call      qword ptr [7FF90D2BC2A0]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
        test      eax,eax
        je        near ptr M01_L10
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C0C2B8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2BC2D0]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C5E0FC
+       mov       rcx,7FF90D30EB34
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07738]
+       call      qword ptr [7FF90D2B7750]
 M01_L02:
        xor       eax,eax
        mov       [rbp-50],rax
@@ -15533,18 +15533,18 @@ M01_L04:
        lea       rdx,[rbp-120]
        lea       rcx,[rbp-48]
        mov       r8d,[rbp-54]
-       call      qword ptr [7FFE77C0C2D0]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
+       call      qword ptr [7FF90D2BC2E8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
        vmovdqu   xmm0,xmmword ptr [rbp-120]
        vmovdqu   xmmword ptr [rbp-178],xmm0
        lea       rdx,[rbp-178]
        lea       rcx,[rbp-110]
-       call      qword ptr [7FFE77C0C2E8]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
+       call      qword ptr [7FF90D2BC300]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
        vmovups   ymm0,[rbp-110]
        vmovups   [rbp-1B0],ymm0
        lea       rcx,[rbp-1B0]
        lea       r8,[rbp-0D0]
        lea       rdx,[rbp-0B0]
-       call      qword ptr [7FFE77C0C300]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
+       call      qword ptr [7FF90D2BC318]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
        vmovups   ymm0,[rbp-90]
        vpaddq    ymm0,ymm0,[rbp-0B0]
        vmovups   [rbp-90],ymm0
@@ -15558,7 +15558,7 @@ M01_L04:
        add       eax,0FFFFFFF8
        cmp       [rbp-54],eax
        jle       short M01_L05
-       mov       rcx,7FFE77C5E100
+       mov       rcx,7FF90D30EB38
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-90]
        vmovups   ymm1,[rbp-90]
@@ -15573,15 +15573,15 @@ M01_L04:
        mov       [rbp-50],rax
        jmp       short M01_L08
 M01_L05:
-       mov       rcx,7FFE77C5E104
+       mov       rcx,7FF90D30EB3C
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       near ptr M01_L03
 M01_L06:
-       mov       rcx,7FFE77C5E108
+       mov       rcx,7FF90D30EB40
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       short M01_L08
 M01_L07:
-       mov       rcx,7FFE77C5E10C
+       mov       rcx,7FF90D30EB44
        call      CORINFO_HELP_COUNTPROFILE32
        mov       eax,[rbp-40]
        cmp       [rbp-54],eax
@@ -15607,7 +15607,7 @@ M01_L09:
        mov       eax,[rbp-54]
        cmp       eax,[rbp-40]
        jb        short M01_L07
-       mov       rcx,7FFE77C5E110
+       mov       rcx,7FF90D30EB48
        call      CORINFO_HELP_COUNTPROFILE32
        vxorps    xmm0,xmm0,xmm0
        vcvtsi2sd xmm0,xmm0,qword ptr [rbp-50]
@@ -15622,39 +15622,39 @@ M01_L10:
        mov       rax,[rbp+10]
        mov       [rbp-138],rax
        mov       rcx,[rbp-138]
-       mov       rdx,7FFE77C5E118
+       mov       rdx,7FF90D30EB50
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-138]
        mov       [rbp-1B8],rax
        mov       rcx,[rbp-1B8]
-       mov       r11,7FFE77500798
+       mov       r11,7FF90CBA0798
        call      qword ptr [r11]
        mov       [rbp-0D8],rax
        mov       rax,[rbp-0D8]
        mov       [rbp-140],rax
        mov       rcx,[rbp-140]
-       mov       rdx,7FFE77C5E220
+       mov       rdx,7FF90D30EC58
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-140]
        mov       [rbp-1C0],rax
        mov       rcx,[rbp-1C0]
-       mov       r11,7FFE775007A0
+       mov       r11,7FF90CBA07A0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L11
-       mov       rcx,7FFE77C5E328
+       mov       rcx,7FF90D30ED60
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07738]
+       call      qword ptr [7FF90D2B7750]
 M01_L11:
        mov       rax,[rbp-0D8]
        mov       [rbp-148],rax
        mov       rcx,[rbp-148]
-       mov       rdx,7FFE77C5E330
+       mov       rdx,7FF90D30ED68
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-148]
        mov       [rbp-1C8],rax
        mov       rcx,[rbp-1C8]
-       mov       r11,7FFE775007A8
+       mov       r11,7FF90CBA07A8
        call      qword ptr [r11]
        cdqe
        mov       [rbp-0E0],rax
@@ -15664,17 +15664,17 @@ M01_L12:
        call      CORINFO_HELP_OVERFLOW
        int       3
 M01_L13:
-       mov       rcx,7FFE77C5E438
+       mov       rcx,7FF90D30EE70
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-150],rax
        mov       rcx,[rbp-150]
-       mov       rdx,7FFE77C5E440
+       mov       rdx,7FF90D30EE78
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-150]
        mov       [rbp-1D0],rax
        mov       rcx,[rbp-1D0]
-       mov       r11,7FFE775007B8
+       mov       r11,7FF90CBA07B8
        call      qword ptr [r11]
        cdqe
        add       rax,[rbp-0E0]
@@ -15696,12 +15696,12 @@ M01_L15:
        mov       rax,[rbp-0D8]
        mov       [rbp-158],rax
        mov       rcx,[rbp-158]
-       mov       rdx,7FFE77C5E548
+       mov       rdx,7FF90D30EF80
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-158]
        mov       [rbp-1D8],rax
        mov       rcx,[rbp-1D8]
-       mov       r11,7FFE775007B0
+       mov       r11,7FF90CBA07B0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L13
@@ -15713,7 +15713,7 @@ M01_L15:
        vmovsd    qword ptr [rbp-0F0],xmm0
        call      M01_L17
        nop
-       mov       rcx,7FFE77C5E764
+       mov       rcx,7FF90D30F19C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-0F0]
        vzeroupper
@@ -15727,20 +15727,20 @@ M01_L17:
        sub       rsp,28
        cmp       qword ptr [rbp-0D8],0
        je        short M01_L18
-       mov       rcx,7FFE77C5E650
+       mov       rcx,7FF90D30F088
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-160],rax
        mov       rcx,[rbp-160]
-       mov       rdx,7FFE77C5E658
+       mov       rdx,7FF90D30F090
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-160]
        mov       [rbp-1E0],rax
        mov       rcx,[rbp-1E0]
-       mov       r11,7FFE775007C0
+       mov       r11,7FF90CBA07C0
        call      qword ptr [r11]
 M01_L18:
-       mov       rcx,7FFE77C5E760
+       mov       rcx,7FF90D30F198
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        vzeroupper
@@ -15882,11 +15882,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77C074C8]
+       call      qword ptr [7FF90D2A7498]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77CAC000]
+       call      qword ptr [7FF90D347A80]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -15894,13 +15894,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,22A41BF6FB8
-       call      qword ptr [7FFE77CA7168]
+       mov       rdx,2A0C74C6FB8
+       call      qword ptr [7FF90D346CA0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77C07408]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
+       call      qword ptr [7FF90D2A73D8]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -15931,23 +15931,23 @@ M01_L00:
        mov       dword ptr [rbp-168],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C5E2C0
+       mov       rcx,7FF90D2FE0F8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777D7E58]
+       call      qword ptr [7FF90CE67E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C0C2B8]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
+       call      qword ptr [7FF90D2AC288]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
        test      eax,eax
        je        near ptr M01_L10
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C0C2E8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2AC2B8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C5E2C4
+       mov       rcx,7FF90D2FE0FC
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07768]
+       call      qword ptr [7FF90D2A7738]
 M01_L02:
        xor       eax,eax
        mov       [rbp-50],rax
@@ -15972,18 +15972,18 @@ M01_L04:
        lea       rdx,[rbp-120]
        lea       rcx,[rbp-48]
        mov       r8d,[rbp-54]
-       call      qword ptr [7FFE77C0C300]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
+       call      qword ptr [7FF90D2AC2D0]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
        vmovdqu   xmm0,xmmword ptr [rbp-120]
        vmovdqu   xmmword ptr [rbp-178],xmm0
        lea       rdx,[rbp-178]
        lea       rcx,[rbp-110]
-       call      qword ptr [7FFE77C0C318]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
+       call      qword ptr [7FF90D2AC2E8]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
        vmovups   ymm0,[rbp-110]
        vmovups   [rbp-1B0],ymm0
        lea       rcx,[rbp-1B0]
        lea       r8,[rbp-0D0]
        lea       rdx,[rbp-0B0]
-       call      qword ptr [7FFE77C0C330]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
+       call      qword ptr [7FF90D2AC300]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
        vmovups   ymm0,[rbp-90]
        vpaddq    ymm0,ymm0,[rbp-0B0]
        vmovups   [rbp-90],ymm0
@@ -15997,7 +15997,7 @@ M01_L04:
        add       eax,0FFFFFFF8
        cmp       [rbp-54],eax
        jle       short M01_L05
-       mov       rcx,7FFE77C5E2C8
+       mov       rcx,7FF90D2FE100
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-90]
        vmovups   ymm1,[rbp-90]
@@ -16012,15 +16012,15 @@ M01_L04:
        mov       [rbp-50],rax
        jmp       short M01_L08
 M01_L05:
-       mov       rcx,7FFE77C5E2CC
+       mov       rcx,7FF90D2FE104
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       near ptr M01_L03
 M01_L06:
-       mov       rcx,7FFE77C5E2D0
+       mov       rcx,7FF90D2FE108
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       short M01_L08
 M01_L07:
-       mov       rcx,7FFE77C5E2D4
+       mov       rcx,7FF90D2FE10C
        call      CORINFO_HELP_COUNTPROFILE32
        mov       eax,[rbp-40]
        cmp       [rbp-54],eax
@@ -16046,7 +16046,7 @@ M01_L09:
        mov       eax,[rbp-54]
        cmp       eax,[rbp-40]
        jb        short M01_L07
-       mov       rcx,7FFE77C5E2D8
+       mov       rcx,7FF90D2FE110
        call      CORINFO_HELP_COUNTPROFILE32
        vxorps    xmm0,xmm0,xmm0
        vcvtsi2sd xmm0,xmm0,qword ptr [rbp-50]
@@ -16061,39 +16061,39 @@ M01_L10:
        mov       rax,[rbp+10]
        mov       [rbp-138],rax
        mov       rcx,[rbp-138]
-       mov       rdx,7FFE77C5E2E0
+       mov       rdx,7FF90D2FE118
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-138]
        mov       [rbp-1B8],rax
        mov       rcx,[rbp-1B8]
-       mov       r11,7FFE77500798
+       mov       r11,7FF90CB90798
        call      qword ptr [r11]
        mov       [rbp-0D8],rax
        mov       rax,[rbp-0D8]
        mov       [rbp-140],rax
        mov       rcx,[rbp-140]
-       mov       rdx,7FFE77C5E3E8
+       mov       rdx,7FF90D2FE220
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-140]
        mov       [rbp-1C0],rax
        mov       rcx,[rbp-1C0]
-       mov       r11,7FFE775007A0
+       mov       r11,7FF90CB907A0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L11
-       mov       rcx,7FFE77C5E4F0
+       mov       rcx,7FF90D2FE328
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07768]
+       call      qword ptr [7FF90D2A7738]
 M01_L11:
        mov       rax,[rbp-0D8]
        mov       [rbp-148],rax
        mov       rcx,[rbp-148]
-       mov       rdx,7FFE77C5E4F8
+       mov       rdx,7FF90D2FE330
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-148]
        mov       [rbp-1C8],rax
        mov       rcx,[rbp-1C8]
-       mov       r11,7FFE775007A8
+       mov       r11,7FF90CB907A8
        call      qword ptr [r11]
        cdqe
        mov       [rbp-0E0],rax
@@ -16103,17 +16103,17 @@ M01_L12:
        call      CORINFO_HELP_OVERFLOW
        int       3
 M01_L13:
-       mov       rcx,7FFE77C5E600
+       mov       rcx,7FF90D2FE438
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-150],rax
        mov       rcx,[rbp-150]
-       mov       rdx,7FFE77C5E608
+       mov       rdx,7FF90D2FE440
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-150]
        mov       [rbp-1D0],rax
        mov       rcx,[rbp-1D0]
-       mov       r11,7FFE775007B8
+       mov       r11,7FF90CB907B8
        call      qword ptr [r11]
        cdqe
        add       rax,[rbp-0E0]
@@ -16135,12 +16135,12 @@ M01_L15:
        mov       rax,[rbp-0D8]
        mov       [rbp-158],rax
        mov       rcx,[rbp-158]
-       mov       rdx,7FFE77C5E710
+       mov       rdx,7FF90D2FE548
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-158]
        mov       [rbp-1D8],rax
        mov       rcx,[rbp-1D8]
-       mov       r11,7FFE775007B0
+       mov       r11,7FF90CB907B0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L13
@@ -16152,7 +16152,7 @@ M01_L15:
        vmovsd    qword ptr [rbp-0F0],xmm0
        call      M01_L17
        nop
-       mov       rcx,7FFE77C5E92C
+       mov       rcx,7FF90D2FE764
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-0F0]
        vzeroupper
@@ -16166,20 +16166,20 @@ M01_L17:
        sub       rsp,28
        cmp       qword ptr [rbp-0D8],0
        je        short M01_L18
-       mov       rcx,7FFE77C5E818
+       mov       rcx,7FF90D2FE650
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-160],rax
        mov       rcx,[rbp-160]
-       mov       rdx,7FFE77C5E820
+       mov       rdx,7FF90D2FE658
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-160]
        mov       [rbp-1E0],rax
        mov       rcx,[rbp-1E0]
-       mov       r11,7FFE775007C0
+       mov       r11,7FF90CB907C0
        call      qword ptr [r11]
 M01_L18:
-       mov       rcx,7FFE77C5E928
+       mov       rcx,7FF90D2FE760
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        vzeroupper
@@ -16321,11 +16321,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77C274B0]
+       call      qword ptr [7FF90D2D7468]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77CC7FD8]
+       call      qword ptr [7FF90D377F78]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -16333,13 +16333,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,264AB8F6FB8
-       call      qword ptr [7FFE77CC7270]
+       mov       rdx,1C8DAC76FB8
+       call      qword ptr [7FF90D3770F0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77C273F0]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
+       call      qword ptr [7FF90D2D73A8]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -16370,23 +16370,23 @@ M01_L00:
        mov       dword ptr [rbp-168],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C7E0F8
+       mov       rcx,7FF90D32DF00
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777F7E58]
+       call      qword ptr [7FF90CE97E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C2C2A0]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
+       call      qword ptr [7FF90D2DC258]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
        test      eax,eax
        je        near ptr M01_L10
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C2C2D0]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2DC288]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C7E0FC
+       mov       rcx,7FF90D32DF04
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C27750]
+       call      qword ptr [7FF90D2D7708]
 M01_L02:
        xor       eax,eax
        mov       [rbp-50],rax
@@ -16411,18 +16411,18 @@ M01_L04:
        lea       rdx,[rbp-120]
        lea       rcx,[rbp-48]
        mov       r8d,[rbp-54]
-       call      qword ptr [7FFE77C2C2E8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
+       call      qword ptr [7FF90D2DC2A0]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
        vmovdqu   xmm0,xmmword ptr [rbp-120]
        vmovdqu   xmmword ptr [rbp-178],xmm0
        lea       rdx,[rbp-178]
        lea       rcx,[rbp-110]
-       call      qword ptr [7FFE77C2C300]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
+       call      qword ptr [7FF90D2DC2B8]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
        vmovups   ymm0,[rbp-110]
        vmovups   [rbp-1B0],ymm0
        lea       rcx,[rbp-1B0]
        lea       r8,[rbp-0D0]
        lea       rdx,[rbp-0B0]
-       call      qword ptr [7FFE77C2C318]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
+       call      qword ptr [7FF90D2DC2D0]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
        vmovups   ymm0,[rbp-90]
        vpaddq    ymm0,ymm0,[rbp-0B0]
        vmovups   [rbp-90],ymm0
@@ -16436,7 +16436,7 @@ M01_L04:
        add       eax,0FFFFFFF8
        cmp       [rbp-54],eax
        jle       short M01_L05
-       mov       rcx,7FFE77C7E100
+       mov       rcx,7FF90D32DF08
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-90]
        vmovups   ymm1,[rbp-90]
@@ -16451,15 +16451,15 @@ M01_L04:
        mov       [rbp-50],rax
        jmp       short M01_L08
 M01_L05:
-       mov       rcx,7FFE77C7E104
+       mov       rcx,7FF90D32DF0C
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       near ptr M01_L03
 M01_L06:
-       mov       rcx,7FFE77C7E108
+       mov       rcx,7FF90D32DF10
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       short M01_L08
 M01_L07:
-       mov       rcx,7FFE77C7E10C
+       mov       rcx,7FF90D32DF14
        call      CORINFO_HELP_COUNTPROFILE32
        mov       eax,[rbp-40]
        cmp       [rbp-54],eax
@@ -16485,7 +16485,7 @@ M01_L09:
        mov       eax,[rbp-54]
        cmp       eax,[rbp-40]
        jb        short M01_L07
-       mov       rcx,7FFE77C7E110
+       mov       rcx,7FF90D32DF18
        call      CORINFO_HELP_COUNTPROFILE32
        vxorps    xmm0,xmm0,xmm0
        vcvtsi2sd xmm0,xmm0,qword ptr [rbp-50]
@@ -16500,39 +16500,39 @@ M01_L10:
        mov       rax,[rbp+10]
        mov       [rbp-138],rax
        mov       rcx,[rbp-138]
-       mov       rdx,7FFE77C7E118
+       mov       rdx,7FF90D32DF20
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-138]
        mov       [rbp-1B8],rax
        mov       rcx,[rbp-1B8]
-       mov       r11,7FFE77520798
+       mov       r11,7FF90CBC0798
        call      qword ptr [r11]
        mov       [rbp-0D8],rax
        mov       rax,[rbp-0D8]
        mov       [rbp-140],rax
        mov       rcx,[rbp-140]
-       mov       rdx,7FFE77C7E220
+       mov       rdx,7FF90D32E028
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-140]
        mov       [rbp-1C0],rax
        mov       rcx,[rbp-1C0]
-       mov       r11,7FFE775207A0
+       mov       r11,7FF90CBC07A0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L11
-       mov       rcx,7FFE77C7E328
+       mov       rcx,7FF90D32E130
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C27750]
+       call      qword ptr [7FF90D2D7708]
 M01_L11:
        mov       rax,[rbp-0D8]
        mov       [rbp-148],rax
        mov       rcx,[rbp-148]
-       mov       rdx,7FFE77C7E330
+       mov       rdx,7FF90D32E138
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-148]
        mov       [rbp-1C8],rax
        mov       rcx,[rbp-1C8]
-       mov       r11,7FFE775207A8
+       mov       r11,7FF90CBC07A8
        call      qword ptr [r11]
        cdqe
        mov       [rbp-0E0],rax
@@ -16542,17 +16542,17 @@ M01_L12:
        call      CORINFO_HELP_OVERFLOW
        int       3
 M01_L13:
-       mov       rcx,7FFE77C7E438
+       mov       rcx,7FF90D32E240
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-150],rax
        mov       rcx,[rbp-150]
-       mov       rdx,7FFE77C7E440
+       mov       rdx,7FF90D32E248
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-150]
        mov       [rbp-1D0],rax
        mov       rcx,[rbp-1D0]
-       mov       r11,7FFE775207B8
+       mov       r11,7FF90CBC07B8
        call      qword ptr [r11]
        cdqe
        add       rax,[rbp-0E0]
@@ -16574,12 +16574,12 @@ M01_L15:
        mov       rax,[rbp-0D8]
        mov       [rbp-158],rax
        mov       rcx,[rbp-158]
-       mov       rdx,7FFE77C7E548
+       mov       rdx,7FF90D32E350
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-158]
        mov       [rbp-1D8],rax
        mov       rcx,[rbp-1D8]
-       mov       r11,7FFE775207B0
+       mov       r11,7FF90CBC07B0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L13
@@ -16591,7 +16591,7 @@ M01_L15:
        vmovsd    qword ptr [rbp-0F0],xmm0
        call      M01_L17
        nop
-       mov       rcx,7FFE77C7E764
+       mov       rcx,7FF90D32E56C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-0F0]
        vzeroupper
@@ -16605,20 +16605,20 @@ M01_L17:
        sub       rsp,28
        cmp       qword ptr [rbp-0D8],0
        je        short M01_L18
-       mov       rcx,7FFE77C7E650
+       mov       rcx,7FF90D32E458
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-160],rax
        mov       rcx,[rbp-160]
-       mov       rdx,7FFE77C7E658
+       mov       rdx,7FF90D32E460
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-160]
        mov       [rbp-1E0],rax
        mov       rcx,[rbp-1E0]
-       mov       r11,7FFE775207C0
+       mov       r11,7FF90CBC07C0
        call      qword ptr [r11]
 M01_L18:
-       mov       rcx,7FFE77C7E760
+       mov       rcx,7FF90D32E568
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        vzeroupper
@@ -16760,11 +16760,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77C070D8]
+       call      qword ptr [7FF90D2B74B0]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77CB7F90]
+       call      qword ptr [7FF90D357FC0]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -16772,13 +16772,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,2CE0A126FB8
-       call      qword ptr [7FFE77CB71B0]
+       mov       rdx,1971F6C6FB8
+       call      qword ptr [7FF90D3570D8]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77C07018]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
+       call      qword ptr [7FF90D2B73F0]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -16809,23 +16809,23 @@ M01_L00:
        mov       dword ptr [rbp-168],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C6A040
+       mov       rcx,7FF90D30EB30
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777E7E58]
+       call      qword ptr [7FF90CE77E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77C07EB8]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
+       call      qword ptr [7FF90D2BC2A0]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
        test      eax,eax
        je        near ptr M01_L10
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77C07EE8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2BC2D0]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C6A044
+       mov       rcx,7FF90D30EB34
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07378]
+       call      qword ptr [7FF90D2B7750]
 M01_L02:
        xor       eax,eax
        mov       [rbp-50],rax
@@ -16850,18 +16850,18 @@ M01_L04:
        lea       rdx,[rbp-120]
        lea       rcx,[rbp-48]
        mov       r8d,[rbp-54]
-       call      qword ptr [7FFE77C07F00]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
+       call      qword ptr [7FF90D2BC2E8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
        vmovdqu   xmm0,xmmword ptr [rbp-120]
        vmovdqu   xmmword ptr [rbp-178],xmm0
        lea       rdx,[rbp-178]
        lea       rcx,[rbp-110]
-       call      qword ptr [7FFE77C07F18]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
+       call      qword ptr [7FF90D2BC300]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
        vmovups   ymm0,[rbp-110]
        vmovups   [rbp-1B0],ymm0
        lea       rcx,[rbp-1B0]
        lea       r8,[rbp-0D0]
        lea       rdx,[rbp-0B0]
-       call      qword ptr [7FFE77C07F30]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
+       call      qword ptr [7FF90D2BC318]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
        vmovups   ymm0,[rbp-90]
        vpaddq    ymm0,ymm0,[rbp-0B0]
        vmovups   [rbp-90],ymm0
@@ -16875,7 +16875,7 @@ M01_L04:
        add       eax,0FFFFFFF8
        cmp       [rbp-54],eax
        jle       short M01_L05
-       mov       rcx,7FFE77C6A048
+       mov       rcx,7FF90D30EB38
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-90]
        vmovups   ymm1,[rbp-90]
@@ -16890,15 +16890,15 @@ M01_L04:
        mov       [rbp-50],rax
        jmp       short M01_L08
 M01_L05:
-       mov       rcx,7FFE77C6A04C
+       mov       rcx,7FF90D30EB3C
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       near ptr M01_L03
 M01_L06:
-       mov       rcx,7FFE77C6A050
+       mov       rcx,7FF90D30EB40
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       short M01_L08
 M01_L07:
-       mov       rcx,7FFE77C6A054
+       mov       rcx,7FF90D30EB44
        call      CORINFO_HELP_COUNTPROFILE32
        mov       eax,[rbp-40]
        cmp       [rbp-54],eax
@@ -16924,7 +16924,7 @@ M01_L09:
        mov       eax,[rbp-54]
        cmp       eax,[rbp-40]
        jb        short M01_L07
-       mov       rcx,7FFE77C6A058
+       mov       rcx,7FF90D30EB48
        call      CORINFO_HELP_COUNTPROFILE32
        vxorps    xmm0,xmm0,xmm0
        vcvtsi2sd xmm0,xmm0,qword ptr [rbp-50]
@@ -16939,39 +16939,39 @@ M01_L10:
        mov       rax,[rbp+10]
        mov       [rbp-138],rax
        mov       rcx,[rbp-138]
-       mov       rdx,7FFE77C6A060
+       mov       rdx,7FF90D30EB50
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-138]
        mov       [rbp-1B8],rax
        mov       rcx,[rbp-1B8]
-       mov       r11,7FFE77510798
+       mov       r11,7FF90CBA0798
        call      qword ptr [r11]
        mov       [rbp-0D8],rax
        mov       rax,[rbp-0D8]
        mov       [rbp-140],rax
        mov       rcx,[rbp-140]
-       mov       rdx,7FFE77C6A168
+       mov       rdx,7FF90D30EC58
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-140]
        mov       [rbp-1C0],rax
        mov       rcx,[rbp-1C0]
-       mov       r11,7FFE775107A0
+       mov       r11,7FF90CBA07A0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L11
-       mov       rcx,7FFE77C6A270
+       mov       rcx,7FF90D30ED60
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77C07378]
+       call      qword ptr [7FF90D2B7750]
 M01_L11:
        mov       rax,[rbp-0D8]
        mov       [rbp-148],rax
        mov       rcx,[rbp-148]
-       mov       rdx,7FFE77C6A278
+       mov       rdx,7FF90D30ED68
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-148]
        mov       [rbp-1C8],rax
        mov       rcx,[rbp-1C8]
-       mov       r11,7FFE775107A8
+       mov       r11,7FF90CBA07A8
        call      qword ptr [r11]
        cdqe
        mov       [rbp-0E0],rax
@@ -16981,17 +16981,17 @@ M01_L12:
        call      CORINFO_HELP_OVERFLOW
        int       3
 M01_L13:
-       mov       rcx,7FFE77C6A380
+       mov       rcx,7FF90D30EE70
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-150],rax
        mov       rcx,[rbp-150]
-       mov       rdx,7FFE77C6A388
+       mov       rdx,7FF90D30EE78
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-150]
        mov       [rbp-1D0],rax
        mov       rcx,[rbp-1D0]
-       mov       r11,7FFE775107B8
+       mov       r11,7FF90CBA07B8
        call      qword ptr [r11]
        cdqe
        add       rax,[rbp-0E0]
@@ -17013,12 +17013,12 @@ M01_L15:
        mov       rax,[rbp-0D8]
        mov       [rbp-158],rax
        mov       rcx,[rbp-158]
-       mov       rdx,7FFE77C6A490
+       mov       rdx,7FF90D30EF80
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-158]
        mov       [rbp-1D8],rax
        mov       rcx,[rbp-1D8]
-       mov       r11,7FFE775107B0
+       mov       r11,7FF90CBA07B0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L13
@@ -17030,7 +17030,7 @@ M01_L15:
        vmovsd    qword ptr [rbp-0F0],xmm0
        call      M01_L17
        nop
-       mov       rcx,7FFE77C6A6AC
+       mov       rcx,7FF90D30F19C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-0F0]
        vzeroupper
@@ -17044,20 +17044,20 @@ M01_L17:
        sub       rsp,28
        cmp       qword ptr [rbp-0D8],0
        je        short M01_L18
-       mov       rcx,7FFE77C6A598
+       mov       rcx,7FF90D30F088
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-160],rax
        mov       rcx,[rbp-160]
-       mov       rdx,7FFE77C6A5A0
+       mov       rdx,7FF90D30F090
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-160]
        mov       [rbp-1E0],rax
        mov       rcx,[rbp-1E0]
-       mov       r11,7FFE775107C0
+       mov       r11,7FF90CBA07C0
        call      qword ptr [r11]
 M01_L18:
-       mov       rcx,7FFE77C6A6A8
+       mov       rcx,7FF90D30F198
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        vzeroupper
@@ -17199,11 +17199,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77BF74C8]
+       call      qword ptr [7FF90D2B7480]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77C97EB8]
+       call      qword ptr [7FF90D35C000]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -17211,13 +17211,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,1B16C3C6FB8
-       call      qword ptr [7FFE77C970F0]
+       mov       rdx,2143E386FB8
+       call      qword ptr [7FF90D3570F0]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77BF7408]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
+       call      qword ptr [7FF90D2B73C0]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -17248,23 +17248,23 @@ M01_L00:
        mov       dword ptr [rbp-168],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C4E2C0
+       mov       rcx,7FF90D30DF00
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777C7E58]
+       call      qword ptr [7FF90CE77E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77BFC2B8]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
+       call      qword ptr [7FF90D2BC270]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
        test      eax,eax
        je        near ptr M01_L10
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77BFC2E8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2BC2A0]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C4E2C4
+       mov       rcx,7FF90D30DF04
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BF7768]
+       call      qword ptr [7FF90D2B7720]
 M01_L02:
        xor       eax,eax
        mov       [rbp-50],rax
@@ -17289,18 +17289,18 @@ M01_L04:
        lea       rdx,[rbp-120]
        lea       rcx,[rbp-48]
        mov       r8d,[rbp-54]
-       call      qword ptr [7FFE77BFC300]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
+       call      qword ptr [7FF90D2BC2B8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
        vmovdqu   xmm0,xmmword ptr [rbp-120]
        vmovdqu   xmmword ptr [rbp-178],xmm0
        lea       rdx,[rbp-178]
        lea       rcx,[rbp-110]
-       call      qword ptr [7FFE77BFC318]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
+       call      qword ptr [7FF90D2BC2D0]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
        vmovups   ymm0,[rbp-110]
        vmovups   [rbp-1B0],ymm0
        lea       rcx,[rbp-1B0]
        lea       r8,[rbp-0D0]
        lea       rdx,[rbp-0B0]
-       call      qword ptr [7FFE77BFC330]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
+       call      qword ptr [7FF90D2BC2E8]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
        vmovups   ymm0,[rbp-90]
        vpaddq    ymm0,ymm0,[rbp-0B0]
        vmovups   [rbp-90],ymm0
@@ -17314,7 +17314,7 @@ M01_L04:
        add       eax,0FFFFFFF8
        cmp       [rbp-54],eax
        jle       short M01_L05
-       mov       rcx,7FFE77C4E2C8
+       mov       rcx,7FF90D30DF08
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-90]
        vmovups   ymm1,[rbp-90]
@@ -17329,15 +17329,15 @@ M01_L04:
        mov       [rbp-50],rax
        jmp       short M01_L08
 M01_L05:
-       mov       rcx,7FFE77C4E2CC
+       mov       rcx,7FF90D30DF0C
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       near ptr M01_L03
 M01_L06:
-       mov       rcx,7FFE77C4E2D0
+       mov       rcx,7FF90D30DF10
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       short M01_L08
 M01_L07:
-       mov       rcx,7FFE77C4E2D4
+       mov       rcx,7FF90D30DF14
        call      CORINFO_HELP_COUNTPROFILE32
        mov       eax,[rbp-40]
        cmp       [rbp-54],eax
@@ -17363,7 +17363,7 @@ M01_L09:
        mov       eax,[rbp-54]
        cmp       eax,[rbp-40]
        jb        short M01_L07
-       mov       rcx,7FFE77C4E2D8
+       mov       rcx,7FF90D30DF18
        call      CORINFO_HELP_COUNTPROFILE32
        vxorps    xmm0,xmm0,xmm0
        vcvtsi2sd xmm0,xmm0,qword ptr [rbp-50]
@@ -17378,39 +17378,39 @@ M01_L10:
        mov       rax,[rbp+10]
        mov       [rbp-138],rax
        mov       rcx,[rbp-138]
-       mov       rdx,7FFE77C4E2E0
+       mov       rdx,7FF90D30DF20
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-138]
        mov       [rbp-1B8],rax
        mov       rcx,[rbp-1B8]
-       mov       r11,7FFE774F0798
+       mov       r11,7FF90CBA0798
        call      qword ptr [r11]
        mov       [rbp-0D8],rax
        mov       rax,[rbp-0D8]
        mov       [rbp-140],rax
        mov       rcx,[rbp-140]
-       mov       rdx,7FFE77C4E3E8
+       mov       rdx,7FF90D30E028
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-140]
        mov       [rbp-1C0],rax
        mov       rcx,[rbp-1C0]
-       mov       r11,7FFE774F07A0
+       mov       r11,7FF90CBA07A0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L11
-       mov       rcx,7FFE77C4E4F0
+       mov       rcx,7FF90D30E130
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BF7768]
+       call      qword ptr [7FF90D2B7720]
 M01_L11:
        mov       rax,[rbp-0D8]
        mov       [rbp-148],rax
        mov       rcx,[rbp-148]
-       mov       rdx,7FFE77C4E4F8
+       mov       rdx,7FF90D30E138
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-148]
        mov       [rbp-1C8],rax
        mov       rcx,[rbp-1C8]
-       mov       r11,7FFE774F07A8
+       mov       r11,7FF90CBA07A8
        call      qword ptr [r11]
        cdqe
        mov       [rbp-0E0],rax
@@ -17420,17 +17420,17 @@ M01_L12:
        call      CORINFO_HELP_OVERFLOW
        int       3
 M01_L13:
-       mov       rcx,7FFE77C4E600
+       mov       rcx,7FF90D30E240
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-150],rax
        mov       rcx,[rbp-150]
-       mov       rdx,7FFE77C4E608
+       mov       rdx,7FF90D30E248
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-150]
        mov       [rbp-1D0],rax
        mov       rcx,[rbp-1D0]
-       mov       r11,7FFE774F07B8
+       mov       r11,7FF90CBA07B8
        call      qword ptr [r11]
        cdqe
        add       rax,[rbp-0E0]
@@ -17452,12 +17452,12 @@ M01_L15:
        mov       rax,[rbp-0D8]
        mov       [rbp-158],rax
        mov       rcx,[rbp-158]
-       mov       rdx,7FFE77C4E710
+       mov       rdx,7FF90D30E350
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-158]
        mov       [rbp-1D8],rax
        mov       rcx,[rbp-1D8]
-       mov       r11,7FFE774F07B0
+       mov       r11,7FF90CBA07B0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L13
@@ -17469,7 +17469,7 @@ M01_L15:
        vmovsd    qword ptr [rbp-0F0],xmm0
        call      M01_L17
        nop
-       mov       rcx,7FFE77C4E92C
+       mov       rcx,7FF90D30E56C
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-0F0]
        vzeroupper
@@ -17483,20 +17483,20 @@ M01_L17:
        sub       rsp,28
        cmp       qword ptr [rbp-0D8],0
        je        short M01_L18
-       mov       rcx,7FFE77C4E818
+       mov       rcx,7FF90D30E458
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-160],rax
        mov       rcx,[rbp-160]
-       mov       rdx,7FFE77C4E820
+       mov       rdx,7FF90D30E460
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-160]
        mov       [rbp-1E0],rax
        mov       rcx,[rbp-1E0]
-       mov       r11,7FFE774F07C0
+       mov       r11,7FF90CBA07C0
        call      qword ptr [r11]
 M01_L18:
-       mov       rcx,7FFE77C4E928
+       mov       rcx,7FF90D30E568
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        vzeroupper
@@ -17638,11 +17638,11 @@ M00_L07:
        jl        short M00_L07
        jmp       short M00_L05
 M00_L08:
-       call      qword ptr [7FFE77BE74C8]
+       call      qword ptr [7FF90D22F810]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M00_L09
-       call      qword ptr [7FFE77C8C000]
+       call      qword ptr [7FF90D354AB0]
        mov       rbx,rax
 M00_L09:
        mov       rcx,offset MT_System.ArgumentNullException
@@ -17650,13 +17650,13 @@ M00_L09:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,1663F786FB8
-       call      qword ptr [7FFE77C87288]
+       mov       rdx,2ADA71F6FB8
+       call      qword ptr [7FF90D354AC8]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M00_L10:
-       call      qword ptr [7FFE77BE7408]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
+       call      qword ptr [7FF90D22F750]; System.Linq.Enumerable.Average(System.Collections.Generic.IEnumerable`1<Int32>)
        vmovaps   xmm6,xmm0
        jmp       near ptr M00_L06
 M00_L11:
@@ -17687,23 +17687,23 @@ M01_L00:
        mov       dword ptr [rbp-168],3E8
        cmp       qword ptr [rbp+10],0
        jne       short M01_L01
-       mov       rcx,7FFE77C3E2C0
+       mov       rcx,7FF90D2CB498
        call      CORINFO_HELP_COUNTPROFILE32
        mov       ecx,11
-       call      qword ptr [7FFE777B7E58]
+       call      qword ptr [7FF90CE87E58]
 M01_L01:
        lea       rdx,[rbp-48]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFE77BEC2B8]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
+       call      qword ptr [7FF90D2B4660]; System.Linq.Enumerable.TryGetSpan[[System.Int32, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<Int32>, System.ReadOnlySpan`1<Int32> ByRef)
        test      eax,eax
        je        near ptr M01_L10
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE77BEC2E8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
+       call      qword ptr [7FF90D2B4690]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].get_IsEmpty()
        test      eax,eax
        je        short M01_L02
-       mov       rcx,7FFE77C3E2C4
+       mov       rcx,7FF90D2CB49C
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BE7768]
+       call      qword ptr [7FF90D22FAC8]
 M01_L02:
        xor       eax,eax
        mov       [rbp-50],rax
@@ -17728,18 +17728,18 @@ M01_L04:
        lea       rdx,[rbp-120]
        lea       rcx,[rbp-48]
        mov       r8d,[rbp-54]
-       call      qword ptr [7FFE77BEC300]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
+       call      qword ptr [7FF90D2B46A8]; System.ReadOnlySpan`1[[System.Int32, System.Private.CoreLib]].Slice(Int32)
        vmovdqu   xmm0,xmmword ptr [rbp-120]
        vmovdqu   xmmword ptr [rbp-178],xmm0
        lea       rdx,[rbp-178]
        lea       rcx,[rbp-110]
-       call      qword ptr [7FFE77BEC318]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
+       call      qword ptr [7FF90D2B46C0]; System.Numerics.Vector`1[[System.Int32, System.Private.CoreLib]]..ctor(System.ReadOnlySpan`1<Int32>)
        vmovups   ymm0,[rbp-110]
        vmovups   [rbp-1B0],ymm0
        lea       rcx,[rbp-1B0]
        lea       r8,[rbp-0D0]
        lea       rdx,[rbp-0B0]
-       call      qword ptr [7FFE77BEC330]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
+       call      qword ptr [7FF90D2B46D8]; System.Numerics.Vector.Widen(System.Numerics.Vector`1<Int32>, System.Numerics.Vector`1<Int64> ByRef, System.Numerics.Vector`1<Int64> ByRef)
        vmovups   ymm0,[rbp-90]
        vpaddq    ymm0,ymm0,[rbp-0B0]
        vmovups   [rbp-90],ymm0
@@ -17753,7 +17753,7 @@ M01_L04:
        add       eax,0FFFFFFF8
        cmp       [rbp-54],eax
        jle       short M01_L05
-       mov       rcx,7FFE77C3E2C8
+       mov       rcx,7FF90D2CB4A0
        call      CORINFO_HELP_COUNTPROFILE32
        vmovdqu   xmm0,xmmword ptr [rbp-90]
        vmovups   ymm1,[rbp-90]
@@ -17768,15 +17768,15 @@ M01_L04:
        mov       [rbp-50],rax
        jmp       short M01_L08
 M01_L05:
-       mov       rcx,7FFE77C3E2CC
+       mov       rcx,7FF90D2CB4A4
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       near ptr M01_L03
 M01_L06:
-       mov       rcx,7FFE77C3E2D0
+       mov       rcx,7FF90D2CB4A8
        call      CORINFO_HELP_COUNTPROFILE32
        jmp       short M01_L08
 M01_L07:
-       mov       rcx,7FFE77C3E2D4
+       mov       rcx,7FF90D2CB4AC
        call      CORINFO_HELP_COUNTPROFILE32
        mov       eax,[rbp-40]
        cmp       [rbp-54],eax
@@ -17802,7 +17802,7 @@ M01_L09:
        mov       eax,[rbp-54]
        cmp       eax,[rbp-40]
        jb        short M01_L07
-       mov       rcx,7FFE77C3E2D8
+       mov       rcx,7FF90D2CB4B0
        call      CORINFO_HELP_COUNTPROFILE32
        vxorps    xmm0,xmm0,xmm0
        vcvtsi2sd xmm0,xmm0,qword ptr [rbp-50]
@@ -17817,39 +17817,39 @@ M01_L10:
        mov       rax,[rbp+10]
        mov       [rbp-138],rax
        mov       rcx,[rbp-138]
-       mov       rdx,7FFE77C3E2E0
+       mov       rdx,7FF90D2CB4B8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-138]
        mov       [rbp-1B8],rax
        mov       rcx,[rbp-1B8]
-       mov       r11,7FFE774E0798
+       mov       r11,7FF90CBB0798
        call      qword ptr [r11]
        mov       [rbp-0D8],rax
        mov       rax,[rbp-0D8]
        mov       [rbp-140],rax
        mov       rcx,[rbp-140]
-       mov       rdx,7FFE77C3E3E8
+       mov       rdx,7FF90D2CB5C0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-140]
        mov       [rbp-1C0],rax
        mov       rcx,[rbp-1C0]
-       mov       r11,7FFE774E07A0
+       mov       r11,7FF90CBB07A0
        call      qword ptr [r11]
        test      eax,eax
        jne       short M01_L11
-       mov       rcx,7FFE77C3E4F0
+       mov       rcx,7FF90D2CB6C8
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE77BE7768]
+       call      qword ptr [7FF90D22FAC8]
 M01_L11:
        mov       rax,[rbp-0D8]
        mov       [rbp-148],rax
        mov       rcx,[rbp-148]
-       mov       rdx,7FFE77C3E4F8
+       mov       rdx,7FF90D2CB6D0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-148]
        mov       [rbp-1C8],rax
        mov       rcx,[rbp-1C8]
-       mov       r11,7FFE774E07A8
+       mov       r11,7FF90CBB07A8
        call      qword ptr [r11]
        cdqe
        mov       [rbp-0E0],rax
@@ -17859,17 +17859,17 @@ M01_L12:
        call      CORINFO_HELP_OVERFLOW
        int       3
 M01_L13:
-       mov       rcx,7FFE77C3E600
+       mov       rcx,7FF90D2CB7D8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-150],rax
        mov       rcx,[rbp-150]
-       mov       rdx,7FFE77C3E608
+       mov       rdx,7FF90D2CB7E0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-150]
        mov       [rbp-1D0],rax
        mov       rcx,[rbp-1D0]
-       mov       r11,7FFE774E07B8
+       mov       r11,7FF90CBB07B8
        call      qword ptr [r11]
        cdqe
        add       rax,[rbp-0E0]
@@ -17891,12 +17891,12 @@ M01_L15:
        mov       rax,[rbp-0D8]
        mov       [rbp-158],rax
        mov       rcx,[rbp-158]
-       mov       rdx,7FFE77C3E710
+       mov       rdx,7FF90D2CB8E8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-158]
        mov       [rbp-1D8],rax
        mov       rcx,[rbp-1D8]
-       mov       r11,7FFE774E07B0
+       mov       r11,7FF90CBB07B0
        call      qword ptr [r11]
        test      eax,eax
        jne       near ptr M01_L13
@@ -17908,7 +17908,7 @@ M01_L15:
        vmovsd    qword ptr [rbp-0F0],xmm0
        call      M01_L17
        nop
-       mov       rcx,7FFE77C3E92C
+       mov       rcx,7FF90D2CBB04
        call      CORINFO_HELP_COUNTPROFILE32
        vmovsd    xmm0,qword ptr [rbp-0F0]
        vzeroupper
@@ -17922,20 +17922,20 @@ M01_L17:
        sub       rsp,28
        cmp       qword ptr [rbp-0D8],0
        je        short M01_L18
-       mov       rcx,7FFE77C3E818
+       mov       rcx,7FF90D2CB9F0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-0D8]
        mov       [rbp-160],rax
        mov       rcx,[rbp-160]
-       mov       rdx,7FFE77C3E820
+       mov       rdx,7FF90D2CB9F8
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-160]
        mov       [rbp-1E0],rax
        mov       rcx,[rbp-1E0]
-       mov       r11,7FFE774E07C0
+       mov       r11,7FF90CBB07C0
        call      qword ptr [r11]
 M01_L18:
-       mov       rcx,7FFE77C3E928
+       mov       rcx,7FF90D2CBB00
        call      CORINFO_HELP_COUNTPROFILE32
        nop
        vzeroupper

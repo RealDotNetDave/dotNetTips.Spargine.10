@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastAverageBoundaryBenchmark-20261218-232545</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=Array,Value Type,FastAverage,**FOR COMPARISON**,Collections  
+</code></pre>
+
+<table>
+<thead><tr><th>Method        </th><th>Count</th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min </th><th>Q1  </th><th>Median</th><th>Q3  </th><th>Max </th><th>Op/s     </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Gen0</th><th>Code Size</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>ByteEnumerable</td><td>1</td><td>11.5957 ns</td><td>0.0532 ns</td><td>0.0497 ns</td><td>0.0128 ns</td><td>11.5033 ns</td><td>11.5687 ns</td><td>11.5981 ns</td><td>11.6241 ns</td><td>11.6731 ns</td><td>86,239,150.4</td><td>7.494 ns</td><td>15.00</td><td>No</td><td>-</td><td>0.0014</td><td>871 B</td><td>0.0000</td><td>0.0000</td><td>-</td>
+</tr><tr><td>ByteEnumerable</td><td>7</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>No</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td>
+</tr><tr><td>DoubleEnumerable</td><td>1</td><td>0.9760 ns</td><td>0.0053 ns</td><td>0.0042 ns</td><td>0.0012 ns</td><td>0.9677 ns</td><td>0.9733 ns</td><td>0.9775 ns</td><td>0.9787 ns</td><td>0.9805 ns</td><td>1,024,620,818.9</td><td>5.999 ns</td><td>12.00</td><td>No</td><td>-</td><td>-</td><td>340 B</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Int32Avx2Widen128</td><td>1</td><td>2.2736 ns</td><td>0.0171 ns</td><td>0.0152 ns</td><td>0.0041 ns</td><td>2.2522 ns</td><td>2.2651 ns</td><td>2.2723 ns</td><td>2.2803 ns</td><td>2.3008 ns</td><td>439,829,042.7</td><td>6.998 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>1,938 B</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Int32Enumerable</td><td>1</td><td>2.3855 ns</td><td>0.0135 ns</td><td>0.0120 ns</td><td>0.0032 ns</td><td>2.3696 ns</td><td>2.3767 ns</td><td>2.3833 ns</td><td>2.3888 ns</td><td>2.4108 ns</td><td>419,207,387.3</td><td>6.998 ns</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>330 B</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Int32TwoAccumulators</td><td>1</td><td>2.1583 ns</td><td>0.0087 ns</td><td>0.0081 ns</td><td>0.0021 ns</td><td>2.1482 ns</td><td>2.1508 ns</td><td>2.1600 ns</td><td>2.1620 ns</td><td>2.1751 ns</td><td>463,333,748.6</td><td>7.499 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>1,932 B</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>SingleEnumerable</td><td>1</td><td>0.7156 ns</td><td>0.0156 ns</td><td>0.0146 ns</td><td>0.0038 ns</td><td>0.7001 ns</td><td>0.7040 ns</td><td>0.7098 ns</td><td>0.7227 ns</td><td>0.7461 ns</td><td>1,397,436,047.0</td><td>7.498 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>340 B</td><td>-</td><td>-</td><td>-</td>
+</tr></tbody></table>
+</body>
+</html>

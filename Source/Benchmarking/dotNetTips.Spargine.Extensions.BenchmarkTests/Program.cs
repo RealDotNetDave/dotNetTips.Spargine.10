@@ -44,41 +44,42 @@ internal sealed class Program
 		//BenchmarkHelper.RunAllBenchmarks(config);
 
 		// Temp tests
-		//		BenchmarkHelper.RunBenchmarks(config, true,
-		//typeof(ArrayExtensionsFastReplaceBenchmark)
-		//		);
+		BenchmarkHelper.RunBenchmarks(config, true,
+typeof(ArrayExtensionsFastCountCandidateBenchmark)
+		);
 
 		// Group 1: ArrayExtensions: ?? hours - ?? benchmarks
-		BenchmarkHelper.RunBenchmarks(config, true,
-			typeof(ArrayExtensionsCollectionBenchmark),
-		  typeof(ArrayExtensionsFastDotProductBenchmark),
-			typeof(ArrayExtensionsFastAverageBenchmark),
-			typeof(ArrayExtensionsFastCountBenchmark),
-			typeof(ArrayExtensionsFastCountDifferencesBenchmark)
-			);
+		//BenchmarkHelper.RunBenchmarks(config, true,
+		//	typeof(ArrayExtensionsCollectionBenchmark),
+		//	typeof(ArrayExtensionsFastDotProductBenchmark),
+		//	typeof(ArrayExtensionsFastAverageBenchmark),
+		//	typeof(ArrayExtensionsFastAverageBoundaryBenchmark),
+		//	typeof(ArrayExtensionsFastCountBenchmark),
+		//	typeof(ArrayExtensionsFastCountDifferencesBenchmark)
+		//	);
 
 		// Group 1: ArrayExtensions-D: 9:45 hours - 1,183 benchmarks
-		//BenchmarkHelper.RunBenchmarks(config, true,
-		//	typeof(ArrayExtensionsFastIndexesOfBenchmark),
-		//	typeof(ArrayExtensionsFastMinMaxBenchmark),
-		//	typeof(ArrayExtensionsFastSumBenchmark),
-		//  typeof(ArrayExtensionsFastReplaceBenchmark),
-		//	typeof(ArrayExtensionsSliceBenchmark),
-		//	typeof(ArrayExtensionsMutatingCollectionBenchmark),
-		//	typeof(AssemblyExtensionsBenchmark),
-		//	typeof(CharacterExtensionsBenchmark),
-		//	typeof(CollectionExtensionsCollectionBenchmark),
-		//	typeof(CollectionExtensionsMutatingCollectionBenchmark),
-		//	typeof(ConcurrentBagExtensionsCollectionBenchmark),
-		//	typeof(DataContextExtensionsBenchmark),
-		//	typeof(DataReaderExtensionsBenchmark),
-		//	typeof(DataTableExtensionsBenchmark),
-		//	typeof(DateTimeExtensionsBenchmark),
-		//	typeof(DbContextExtensionsBenchmark),
-		//	typeof(DictionaryExtensionsCollectionBenchmark),
-		//	typeof(DictionaryExtensionsMutatingCollectionBenchmark),
-		//	typeof(DirectoryInfoExtensionsBenchmark)
-		//);
+		BenchmarkHelper.RunBenchmarks(config, true,
+			typeof(ArrayExtensionsFastIndexesOfBenchmark),
+			typeof(ArrayExtensionsFastMinMaxBenchmark),
+			typeof(ArrayExtensionsFastSumBenchmark),
+			typeof(ArrayExtensionsFastReplaceBenchmark<>),
+			typeof(ArrayExtensionsSliceBenchmark),
+			typeof(ArrayExtensionsMutatingCollectionBenchmark),
+			typeof(AssemblyExtensionsBenchmark),
+			typeof(CharacterExtensionsBenchmark),
+			typeof(CollectionExtensionsCollectionBenchmark),
+			typeof(CollectionExtensionsMutatingCollectionBenchmark),
+			typeof(ConcurrentBagExtensionsCollectionBenchmark),
+			typeof(DataContextExtensionsBenchmark),
+			typeof(DataReaderExtensionsBenchmark),
+			typeof(DataTableExtensionsBenchmark),
+			typeof(DateTimeExtensionsBenchmark),
+			typeof(DbContextExtensionsBenchmark),
+			typeof(DictionaryExtensionsCollectionBenchmark),
+			typeof(DictionaryExtensionsMutatingCollectionBenchmark),
+			typeof(DirectoryInfoExtensionsBenchmark)
+		);
 
 		// Group 2: E–H - 10:30 hours, 1,048 benchmarks
 		//BenchmarkHelper.RunBenchmarks(config, true,

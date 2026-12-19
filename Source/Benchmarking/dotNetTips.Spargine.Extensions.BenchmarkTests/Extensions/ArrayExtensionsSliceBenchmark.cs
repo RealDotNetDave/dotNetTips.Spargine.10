@@ -14,6 +14,7 @@
 
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Diagnostics.Windows.Configs;
+
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
 
@@ -34,7 +35,7 @@ public class ArrayExtensionsSliceBenchmark : SmallCollectionBenchmark
 	private const int SliceLength = 10;
 	private const int SliceStart = 5;
 	private Person[] _personRefArray = default!;
-	private Spargine.Tester.Models.ValueTypes.Person[] _personValArray = default!;
+	private Tester.Models.ValueTypes.Person[] _personValArray = default!;
 
 	[Benchmark(Description = nameof(ArrayExtensions.FastSliceToMemory) + ": Reference")]
 	[BenchmarkCategory(Categories.Array, Categories.ReferenceType)]

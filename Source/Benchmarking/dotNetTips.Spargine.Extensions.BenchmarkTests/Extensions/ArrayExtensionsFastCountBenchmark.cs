@@ -4,13 +4,15 @@
 // Created          : 12-14-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-14-2026
+// Last Modified On : 12-19-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsFastCountBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
 // </copyright>
 // <summary></summary>
 // ***********************************************************************
+
+using System.Numerics;
 
 using BenchmarkDotNet.Attributes;
 
@@ -279,6 +281,7 @@ public class ArrayExtensionsFastCountBenchmark : Benchmark
 		base.Setup();
 
 		this.SetupFastCountArrays();
+		ValidateFastCountBoundaries();
 	}
 
 	private void SetupFastCountArrays()
@@ -293,7 +296,8 @@ public class ArrayExtensionsFastCountBenchmark : Benchmark
 		foreach (var matchPercent in new[] { 0, 10, 50, 100 })
 		{
 			var random = new Random(12345);
-			var expected = (int)((long)this.Count * matchPercent / 100);
+			// Preserve the original floor rounding for fractional match counts.
+			var expected = (int)(((long)this.Count * matchPercent) / 100);
 			var bytes = new byte[this.Count];
 			var integers = new int[this.Count];
 			var singles = new float[this.Count];
@@ -358,5 +362,142 @@ public class ArrayExtensionsFastCountBenchmark : Benchmark
 				throw new InvalidOperationException($"FastCount validation failed for double[] at {matchPercent}% matches.");
 			}
 		}
+	}
+
+	/// <summary>
+	/// Checks scalar fallback, SIMD boundaries and tails outside the timed methods.
+	/// </summary>
+	private static void ValidateFastCountBoundaries()
+	{
+		ValidateNull<byte>();
+		ValidateNull<int>();
+		ValidateNull<float>();
+		ValidateNull<double>();
+
+		int[] lengths = [0, 1, 3, 4, 5, 7, 8, 9, 15, 16, 17, 31, 32, 33,
+			63, 64, 65, 67, 68, 69, 71, 72, 73, 79, 80, 81, 95, 96, 97,
+			127, 128, 129, 255, 256, 257, 1023, 1024, 1025];
+
+		foreach (var length in lengths)
+		{
+			var bytes = new byte[length];
+			var integers = new int[length];
+			var singles = new float[length];
+			var doubles = new double[length];
+
+			// All matches, no matches and a single match at the last position.
+			Array.Fill(bytes, byte.MaxValue);
+			Array.Fill(integers, int.MinValue);
+			Array.Fill(singles, 42f);
+			Array.Fill(doubles, 42d);
+			CheckCount(bytes, byte.MaxValue);
+			CheckCount(bytes, byte.MinValue);
+			CheckCount(integers, int.MinValue);
+			CheckCount(integers, int.MaxValue);
+			CheckCount(singles, 42f);
+			CheckCount(singles, -42f);
+			CheckCount(doubles, 42d);
+			CheckCount(doubles, -42d);
+
+			if (length != 0)
+			{
+				bytes[^1] = 0;
+				integers[^1] = int.MaxValue;
+				singles[^1] = -42f;
+				doubles[^1] = -42d;
+				CheckCount(bytes, byte.MinValue);
+				CheckCount(integers, int.MaxValue);
+				CheckCount(singles, -42f);
+				CheckCount(doubles, -42d);
+			}
+
+			// Keep NaNs in both vector blocks and the scalar remainder. Signed zeros
+			// compare equal. A NaN target must count every NaN payload.
+			for (var index = 0; index < length; index++)
+			{
+				doubles[index] = (index % 8) switch
+				{
+					0 => double.NaN,
+					1 => -0d,
+					2 => 0d,
+					3 => double.PositiveInfinity,
+					4 => double.NegativeInfinity,
+					5 => double.Epsilon,
+					6 => double.MaxValue,
+					_ => double.MinValue
+				};
+
+				singles[index] = (index % 8) switch
+				{
+					0 => float.NaN,
+					1 => -0f,
+					2 => 0f,
+					3 => float.PositiveInfinity,
+					4 => float.NegativeInfinity,
+					5 => float.Epsilon,
+					6 => float.MaxValue,
+					_ => float.MinValue
+				};
+			}
+
+			if (length > 1)
+			{
+				singles[^1] = BitConverter.Int32BitsToSingle(0x7FC00001);
+				doubles[^1] = BitConverter.Int64BitsToDouble(0x7FF8000000000001L);
+			}
+
+			CheckCount(singles, float.NaN);
+			CheckCount(singles, 0f);
+			CheckCount(singles, -0f);
+			CheckCount(singles, float.PositiveInfinity);
+			CheckCount(singles, float.NegativeInfinity);
+			CheckCount(singles, float.Epsilon);
+			CheckCount(singles, float.MaxValue);
+			CheckCount(singles, float.MinValue);
+			CheckCount(doubles, double.NaN);
+			CheckCount(doubles, 0d);
+			CheckCount(doubles, -0d);
+			CheckCount(doubles, double.PositiveInfinity);
+			CheckCount(doubles, double.NegativeInfinity);
+			CheckCount(doubles, double.Epsilon);
+			CheckCount(doubles, double.MaxValue);
+			CheckCount(doubles, double.MinValue);
+		}
+	}
+
+	private static void CheckCount<T>(T[] array, T target)
+		where T : unmanaged, INumber<T>
+	{
+		var expected = 0;
+		foreach (var element in array)
+		{
+			if (element.Equals(target))
+			{
+				expected++;
+			}
+		}
+
+		var actual = array.FastCount(target);
+		if (actual != expected)
+		{
+			throw new InvalidOperationException(
+				$"FastCount<{typeof(T).Name}> failed for length {array.Length} and target {target}. Expected {expected}, received {actual}.");
+		}
+	}
+
+	private static void ValidateNull<T>()
+		where T : unmanaged, INumber<T>
+	{
+		T[] array = null!;
+		try
+		{
+			_ = array.FastCount(T.Zero);
+		}
+		catch (ArgumentNullException)
+		{
+			return;
+		}
+
+		throw new InvalidOperationException($"FastCount<{typeof(T).Name}> accepted a null array.");
 	}
 }

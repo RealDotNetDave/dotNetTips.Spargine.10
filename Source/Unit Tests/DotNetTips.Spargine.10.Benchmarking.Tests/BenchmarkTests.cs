@@ -32,6 +32,8 @@ public sealed class BenchmarkTests
 {
 	private const int FixtureLength = 64;
 	private const int FixtureSeed = 42;
+	private static readonly int[] expectedArray = new[] { 1, 2, 3 };
+	private static readonly int[] expected = new[] { 1, 2, 3 };
 
 	[TestMethod]
 	public async Task CleanupAsyncCallsCleanupOnce()
@@ -206,8 +208,8 @@ public sealed class BenchmarkTests
 	public void ConsumeReadOnlySpanLeavesSourceUnchanged()
 	{
 		int[] values = [1, 2, 3];
-		new TestBenchmark().ConsumeReadOnlySpan<int>(values);
-		CollectionAssert.AreEqual(new[] { 1, 2, 3 }, values);
+		new TestBenchmark().ConsumeReadOnlySpan(values);
+		CollectionAssert.AreEqual(expected, values);
 	}
 
 	[TestMethod]
@@ -215,7 +217,7 @@ public sealed class BenchmarkTests
 	{
 		int[] values = [1, 2, 3];
 		new TestBenchmark().ConsumeSpan(values.AsSpan());
-		CollectionAssert.AreEqual(new[] { 1, 2, 3 }, values);
+		CollectionAssert.AreEqual(expectedArray, values);
 	}
 
 	[TestMethod]

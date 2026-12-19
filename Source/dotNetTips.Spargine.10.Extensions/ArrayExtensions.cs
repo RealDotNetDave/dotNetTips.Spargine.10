@@ -54,41 +54,45 @@ public static class ArrayExtensions
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static double FastAverageDouble(double[] array)
 	{
-		const int width = 4;
-		const int unrollWidth = width * 4;
-
-		var length = array.Length;
-		var index = 0;
-		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
-
-		var sum0 = Vector256<double>.Zero;
-		var sum1 = Vector256<double>.Zero;
-		var sum2 = Vector256<double>.Zero;
-		var sum3 = Vector256<double>.Zero;
-
-		for (; index <= length - unrollWidth; index += unrollWidth)
+		// Loop guards bound every offset and increment; only index arithmetic is affected by unchecked.
+		unchecked
 		{
-			sum0 += Vector256.LoadUnsafe(ref first, (nuint)index);
-			sum1 += Vector256.LoadUnsafe(ref first, (nuint)(index + width));
-			sum2 += Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width)));
-			sum3 += Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width)));
+			const int width = 4;
+			const int unrollWidth = width * 4;
+
+			var length = array.Length;
+			var index = 0;
+			ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+
+			var sum0 = Vector256<double>.Zero;
+			var sum1 = Vector256<double>.Zero;
+			var sum2 = Vector256<double>.Zero;
+			var sum3 = Vector256<double>.Zero;
+
+			for (; index <= length - unrollWidth; index += unrollWidth)
+			{
+				sum0 += Vector256.LoadUnsafe(ref first, (nuint)index);
+				sum1 += Vector256.LoadUnsafe(ref first, (nuint)(index + width));
+				sum2 += Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width)));
+				sum3 += Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width)));
+			}
+
+			sum0 = sum0 + sum1 + (sum2 + sum3);
+
+			for (; index <= length - width; index += width)
+			{
+				sum0 += Vector256.LoadUnsafe(ref first, (nuint)index);
+			}
+
+			var sum = Vector256.Sum(sum0);
+
+			for (; index < length; index++)
+			{
+				sum += array[index];
+			}
+
+			return sum / length;
 		}
-
-		sum0 = sum0 + sum1 + (sum2 + sum3);
-
-		for (; index <= length - width; index += width)
-		{
-			sum0 += Vector256.LoadUnsafe(ref first, (nuint)index);
-		}
-
-		var sum = Vector256.Sum(sum0);
-
-		for (; index < length; index++)
-		{
-			sum += array[index];
-		}
-
-		return sum / length;
 	}
 
 	/// <summary>
@@ -167,59 +171,56 @@ public static class ArrayExtensions
 	}
 
 	/// <summary>
-	/// Calculates the average of a nonempty Int32 array using widened vector accumulators.
+	/// Calculates the average of a nonempty Int32 array using four independent widened vector accumulators.
 	/// </summary>
 	/// <param name="array">The source array.</param>
 	/// <returns>The arithmetic mean as a Double.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static double FastAverageInt32(int[] array)
 	{
-		const int width = 8;
-		const int unrollWidth = width * 2;
-
-		var length = array.Length;
-		var index = 0;
-		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
-
-		var sum0 = Vector256<long>.Zero;
-		var sum1 = Vector256<long>.Zero;
-
-		for (; index <= length - unrollWidth; index += unrollWidth)
+		// Every partial sum of a valid Int32 array fits in Int64:
+		// abs(element) <= 2^31 and array.Length <= Int32.MaxValue.
+		// The loop bounds also prove that every index and vector load is in range.
+		unchecked
 		{
-			sum0 += FastAverageLoadInt32(ref first, index);
-			sum1 += FastAverageLoadInt32(ref first, index + width);
+			const int width = 8;
+			const int unrollWidth = width * 2;
+
+			var length = array.Length;
+			var index = 0;
+			ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+			var sum0 = Vector256<long>.Zero;
+			var sum1 = Vector256<long>.Zero;
+			var sum2 = Vector256<long>.Zero;
+			var sum3 = Vector256<long>.Zero;
+
+			for (; index <= length - unrollWidth; index += unrollWidth)
+			{
+				var (lower0, upper0) = Vector256.Widen(Vector256.LoadUnsafe(ref first, (nuint)index));
+				var (lower1, upper1) = Vector256.Widen(Vector256.LoadUnsafe(ref first, (nuint)(index + width)));
+
+				sum0 += lower0;
+				sum1 += upper0;
+				sum2 += lower1;
+				sum3 += upper1;
+			}
+
+			for (; index <= length - width; index += width)
+			{
+				var (lower, upper) = Vector256.Widen(Vector256.LoadUnsafe(ref first, (nuint)index));
+
+				sum0 += lower;
+				sum1 += upper;
+			}
+
+			var sum = Vector256.Sum(sum0 + sum1 + (sum2 + sum3));
+			for (; index < length; index++)
+			{
+				sum += array[index];
+			}
+
+			return (double)sum / length;
 		}
-
-		sum0 += sum1;
-
-		for (; index <= length - width; index += width)
-		{
-			sum0 += FastAverageLoadInt32(ref first, index);
-		}
-
-		var sum = Vector256.Sum(sum0);
-
-		for (; index < length; index++)
-		{
-			sum += array[index];
-		}
-
-		return (double)sum / length;
-	}
-
-	/// <summary>
-	/// Loads eight Int32 elements and combines the widened vector halves.
-	/// </summary>
-	/// <param name="first">A reference to the first element of the source array.</param>
-	/// <param name="index">The zero-based index at which processing begins.</param>
-	/// <returns>Four Int64 lanes containing pairwise sums.</returns>
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private static Vector256<long> FastAverageLoadInt32(ref int first, int index)
-	{
-		var values = Vector256.LoadUnsafe(ref first, (nuint)index);
-		var (lower, upper) = Vector256.Widen(values);
-
-		return lower + upper;
 	}
 
 	/// <summary>
@@ -231,7 +232,8 @@ public static class ArrayExtensions
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static Vector256<double> FastAverageLoadSingle(ref float first, int index)
 	{
-		var values = Vector256.LoadUnsafe(ref first, (nuint)index);
+		// All callers prove that index is nonnegative and a complete vector is available.
+		var values = Vector256.LoadUnsafe(ref first, unchecked((nuint)index));
 		var (lower, upper) = Vector256.Widen(values);
 
 		return lower + upper;
@@ -245,37 +247,41 @@ public static class ArrayExtensions
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static float FastAverageSingle(float[] array)
 	{
-		const int width = 8;
-		const int unrollWidth = width * 2;
-
-		var length = array.Length;
-		var index = 0;
-		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
-
-		var sum0 = Vector256<double>.Zero;
-		var sum1 = Vector256<double>.Zero;
-
-		for (; index <= length - unrollWidth; index += unrollWidth)
+		// Loop guards bound every offset and increment; floating-point grouping is unchanged.
+		unchecked
 		{
-			sum0 += FastAverageLoadSingle(ref first, index);
-			sum1 += FastAverageLoadSingle(ref first, index + width);
+			const int width = 8;
+			const int unrollWidth = width * 2;
+
+			var length = array.Length;
+			var index = 0;
+			ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+
+			var sum0 = Vector256<double>.Zero;
+			var sum1 = Vector256<double>.Zero;
+
+			for (; index <= length - unrollWidth; index += unrollWidth)
+			{
+				sum0 += FastAverageLoadSingle(ref first, index);
+				sum1 += FastAverageLoadSingle(ref first, index + width);
+			}
+
+			sum0 += sum1;
+
+			for (; index <= length - width; index += width)
+			{
+				sum0 += FastAverageLoadSingle(ref first, index);
+			}
+
+			var sum = Vector256.Sum(sum0);
+
+			for (; index < length; index++)
+			{
+				sum += array[index];
+			}
+
+			return (float)(sum / length);
 		}
-
-		sum0 += sum1;
-
-		for (; index <= length - width; index += width)
-		{
-			sum0 += FastAverageLoadSingle(ref first, index);
-		}
-
-		var sum = Vector256.Sum(sum0);
-
-		for (; index < length; index++)
-		{
-			sum += array[index];
-		}
-
-		return (float)(sum / length);
 	}
 
 	/// <summary>
@@ -645,49 +651,57 @@ public static class ArrayExtensions
 		where T : unmanaged, INumber<T>
 		where TCounter : unmanaged, IBinaryInteger<TCounter>
 	{
-		// Called only for Single/Int32 and Double/Int64 pairs on AVX2 hardware.
-		var width = Vector256<T>.Count;
-		var length = array.Length;
-		var target = Vector256.Create(value);
-		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
-		var index = 0;
-		var count0 = Vector256<TCounter>.Zero;
-		var count1 = Vector256<TCounter>.Zero;
-		var count2 = Vector256<TCounter>.Zero;
-		var count3 = Vector256<TCounter>.Zero;
-
-		// Matching lanes contain all-one bits (-1 when reinterpreted as integers).
-		// Subtracting the mask increments matching lanes without scalar popcounts.
-		for (; index <= length - (4 * width); index += 4 * width)
+		// Every load is guarded by length minus the full block width. Offsets and
+		// increments stay in [0, length]. The final narrowing conversion stays checked.
+		unchecked
 		{
-			var values0 = Vector256.LoadUnsafe(ref first, (nuint)index);
-			count0 -= Vector256.Equals(values0, target).As<T, TCounter>();
-			var values1 = Vector256.LoadUnsafe(ref first, (nuint)(index + width));
-			count1 -= Vector256.Equals(values1, target).As<T, TCounter>();
-			var values2 = Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width)));
-			count2 -= Vector256.Equals(values2, target).As<T, TCounter>();
-			var values3 = Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width)));
-			count3 -= Vector256.Equals(values3, target).As<T, TCounter>();
+			// Called only for Single/Int32 and Double/Int64 pairs on AVX2 hardware.
+			var width = Vector256<T>.Count;
+			var unrollWidth = 4 * width;
+			var length = array.Length;
+			var target = Vector256.Create(value);
+			ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+			var index = 0;
+			var count0 = Vector256<TCounter>.Zero;
+			var count1 = Vector256<TCounter>.Zero;
+			var count2 = Vector256<TCounter>.Zero;
+			var count3 = Vector256<TCounter>.Zero;
+
+			// Matching lanes contain all-one bits (-1 when reinterpreted as integers).
+			// Subtracting the mask increments matching lanes without scalar popcounts.
+			for (; index <= length - unrollWidth; index += unrollWidth)
+			{
+				var values0 = Vector256.LoadUnsafe(ref first, (nuint)index);
+				count0 -= Vector256.Equals(values0, target).As<T, TCounter>();
+				var values1 = Vector256.LoadUnsafe(ref first, (nuint)(index + width));
+				count1 -= Vector256.Equals(values1, target).As<T, TCounter>();
+				var values2 = Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width)));
+				count2 -= Vector256.Equals(values2, target).As<T, TCounter>();
+				var values3 = Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width)));
+				count3 -= Vector256.Equals(values3, target).As<T, TCounter>();
+			}
+
+			count0 = count0 + count1 + (count2 + count3);
+
+			// Process remaining complete vectors without reading beyond the array.
+			for (; index <= length - width; index += width)
+			{
+				var values = Vector256.LoadUnsafe(ref first, (nuint)index);
+				count0 -= Vector256.Equals(values, target).As<T, TCounter>();
+			}
+
+			// Every lane, partial sum, and final count is bounded by array.Length.
+			var count = int.CreateChecked(Vector256.Sum(count0));
+
+			// The caller routes NaN targets to MemoryExtensions.Count. For every other
+			// Single or Double target, == and Equals agree, including signed zero.
+			for (; index < length; index++)
+			{
+				count += array[index] == value ? 1 : 0;
+			}
+
+			return count;
 		}
-
-		count0 = count0 + count1 + (count2 + count3);
-
-		// Process remaining complete vectors without reading beyond the array.
-		for (; index <= length - width; index += width)
-		{
-			var values = Vector256.LoadUnsafe(ref first, (nuint)index);
-			count0 -= Vector256.Equals(values, target).As<T, TCounter>();
-		}
-
-		// Every lane, partial sum, and final count is bounded by array.Length.
-		var count = int.CreateChecked(Vector256.Sum(count0));
-
-		for (; index < length; index++)
-		{
-			count += array[index].Equals(value) ? 1 : 0;
-		}
-
-		return count;
 	}
 
 	/// <summary>
@@ -696,34 +710,57 @@ public static class ArrayExtensions
 	/// <param name="left">The first input array.</param>
 	/// <param name="right">The second input array, with the same length as the first.</param>
 	/// <returns>The exact dot product as an Int64 value.</returns>
-	/// <remarks>Requires AVX2 support. Each block is limited to 32,768 elements, and accumulators are widened before horizontal reduction.</remarks>
+	/// <remarks>Requires AVX2 support. Each block is limited to 32,768 elements. Four independent accumulators are used for larger inputs and widened before horizontal reduction.</remarks>
 	private static long FastDotProductByte(byte[] left, byte[] right)
 	{
-		ref var a = ref MemoryMarshal.GetArrayDataReference(left);
-		ref var b = ref MemoryMarshal.GetArrayDataReference(right);
-		var index = 0;
-		long sum = 0;
-		// Each lane receives four byte products per vector pair (260,100 maximum).
-		// Limit each block to 1024 vectors, keeping each individual Int32 lane safe.
-		const int blockVectors = 1024;
-
-		while (index <= left.Length - 32)
+		// 1024 vectors * 4 products per lane * 255^2 fits in Int32.
+		// The entire Byte dot product fits in Int64, including the scalar tail.
+		unchecked
 		{
-			var vectors = Math.Min(blockVectors, (left.Length - index) / 32);
-			var end = index + (vectors * 32);
-			var accumulator = Vector256<int>.Zero;
+			const int width = 32;
+			const int blockVectors = 1024;
+			const int unrollThreshold = 256;
+			var length = left.Length;
+			ref var a = ref MemoryMarshal.GetArrayDataReference(left);
+			ref var b = ref MemoryMarshal.GetArrayDataReference(right);
+			var index = 0;
+			long sum = 0;
 
-			for (; index < end; index += 32)
+			while (index <= length - width)
 			{
-				accumulator += FastDotProductByteProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index));
+				var vectors = Math.Min(blockVectors, (length - index) / width);
+				var end = index + (vectors * width);
+				var sum0 = Vector256<int>.Zero;
+
+				if (length >= unrollThreshold)
+				{
+					var sum1 = Vector256<int>.Zero;
+					var sum2 = Vector256<int>.Zero;
+					var sum3 = Vector256<int>.Zero;
+
+					for (; index <= end - (4 * width); index += 4 * width)
+					{
+						sum0 += FastDotProductByteProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index));
+						sum1 += FastDotProductByteProducts(ref Unsafe.Add(ref a, index + width), ref Unsafe.Add(ref b, index + width));
+						sum2 += FastDotProductByteProducts(ref Unsafe.Add(ref a, index + (2 * width)), ref Unsafe.Add(ref b, index + (2 * width)));
+						sum3 += FastDotProductByteProducts(ref Unsafe.Add(ref a, index + (3 * width)), ref Unsafe.Add(ref b, index + (3 * width)));
+					}
+
+					sum0 = sum0 + sum1 + (sum2 + sum3);
+				}
+
+				for (; index < end; index += width)
+				{
+					sum0 += FastDotProductByteProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index));
+				}
+
+				// Each lane of the combined vector includes at most 1024 groups of four products.
+				var (low, high) = Vector256.Widen(sum0);
+				sum += Vector256.Sum(low + high);
 			}
 
-			// Widen before horizontal reduction: a full block can exceed Int32.MaxValue.
-			var (low, high) = Vector256.Widen(accumulator);
-			sum += Vector256.Sum(low + high);
+			return FastDotProductScalarInteger<byte>(left, right, index, sum);
 		}
-
-		return FastDotProductScalarInteger<byte>(left, right, index, sum);
 	}
 
 	/// <summary>
@@ -736,10 +773,15 @@ public static class ArrayExtensions
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	private static Vector256<int> FastDotProductByteProducts(ref byte left, ref byte right)
 	{
-		var a = Vector256.LoadUnsafe(ref left);
-		var b = Vector256.LoadUnsafe(ref right);
-		var lo = Avx2.MultiplyAddAdjacent(Avx2.ConvertToVector256Int16(a.GetLower()), Avx2.ConvertToVector256Int16(b.GetLower()));
-		var hi = Avx2.MultiplyAddAdjacent(Avx2.ConvertToVector256Int16(a.GetUpper()), Avx2.ConvertToVector256Int16(b.GetUpper()));
+		// Widen full unsigned-byte halves directly from 128-bit loads.
+		// VPMADDWD is safe: both signed Int16 operands are in the range 0..255.
+		var lo = Avx2.MultiplyAddAdjacent(
+			Avx2.ConvertToVector256Int16(Vector128.LoadUnsafe(ref left)),
+			Avx2.ConvertToVector256Int16(Vector128.LoadUnsafe(ref right)));
+		var hi = Avx2.MultiplyAddAdjacent(
+			Avx2.ConvertToVector256Int16(Vector128.LoadUnsafe(ref left, 16)),
+			Avx2.ConvertToVector256Int16(Vector128.LoadUnsafe(ref right, 16)));
+
 		return lo + hi;
 	}
 
@@ -754,25 +796,29 @@ public static class ArrayExtensions
 	private static T FastDotProductFma2<T>(T[] left, T[] right)
 		where T : unmanaged, IFloatingPointIeee754<T>
 	{
-		ref var a = ref MemoryMarshal.GetArrayDataReference(left);
-		ref var b = ref MemoryMarshal.GetArrayDataReference(right);
-		var width = Vector256<T>.Count;
-		var index = 0;
-		var sum0 = Vector256<T>.Zero;
-		var sum1 = Vector256<T>.Zero;
-
-		for (; index <= left.Length - (width * 2); index += width * 2)
+		// Equal-length inputs and complete-vector loop guards bound all offsets and increments.
+		unchecked
 		{
-			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
-			sum1 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + width), ref Unsafe.Add(ref b, index + width), sum1);
-		}
+			ref var a = ref MemoryMarshal.GetArrayDataReference(left);
+			ref var b = ref MemoryMarshal.GetArrayDataReference(right);
+			var width = Vector256<T>.Count;
+			var index = 0;
+			var sum0 = Vector256<T>.Zero;
+			var sum1 = Vector256<T>.Zero;
 
-		for (; index <= left.Length - width; index += width)
-		{
-			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
-		}
+			for (; index <= left.Length - (width * 2); index += width * 2)
+			{
+				sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+				sum1 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + width), ref Unsafe.Add(ref b, index + width), sum1);
+			}
 
-		return FastDotProductScalarFloating(left, right, index, Vector256.Sum(sum0 + sum1));
+			for (; index <= left.Length - width; index += width)
+			{
+				sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+			}
+
+			return FastDotProductScalarFloating(left, right, index, Vector256.Sum(sum0 + sum1));
+		}
 	}
 
 	/// <summary>
@@ -786,29 +832,33 @@ public static class ArrayExtensions
 	private static T FastDotProductFma4<T>(T[] left, T[] right)
 		where T : unmanaged, IFloatingPointIeee754<T>
 	{
-		ref var a = ref MemoryMarshal.GetArrayDataReference(left);
-		ref var b = ref MemoryMarshal.GetArrayDataReference(right);
-		var width = Vector256<T>.Count;
-		var index = 0;
-		var sum0 = Vector256<T>.Zero;
-		var sum1 = Vector256<T>.Zero;
-		var sum2 = Vector256<T>.Zero;
-		var sum3 = Vector256<T>.Zero;
-
-		for (; index <= left.Length - (width * 4); index += width * 4)
+		// Equal-length inputs and complete-vector loop guards bound all offsets and increments.
+		unchecked
 		{
-			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
-			sum1 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + width), ref Unsafe.Add(ref b, index + width), sum1);
-			sum2 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 2)), ref Unsafe.Add(ref b, index + (width * 2)), sum2);
-			sum3 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 3)), ref Unsafe.Add(ref b, index + (width * 3)), sum3);
-		}
+			ref var a = ref MemoryMarshal.GetArrayDataReference(left);
+			ref var b = ref MemoryMarshal.GetArrayDataReference(right);
+			var width = Vector256<T>.Count;
+			var index = 0;
+			var sum0 = Vector256<T>.Zero;
+			var sum1 = Vector256<T>.Zero;
+			var sum2 = Vector256<T>.Zero;
+			var sum3 = Vector256<T>.Zero;
 
-		for (; index <= left.Length - width; index += width)
-		{
-			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
-		}
+			for (; index <= left.Length - (width * 4); index += width * 4)
+			{
+				sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+				sum1 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + width), ref Unsafe.Add(ref b, index + width), sum1);
+				sum2 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 2)), ref Unsafe.Add(ref b, index + (width * 2)), sum2);
+				sum3 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 3)), ref Unsafe.Add(ref b, index + (width * 3)), sum3);
+			}
 
-		return FastDotProductScalarFloating(left, right, index, Vector256.Sum(sum0 + sum1 + (sum2 + sum3)));
+			for (; index <= left.Length - width; index += width)
+			{
+				sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+			}
+
+			return FastDotProductScalarFloating(left, right, index, Vector256.Sum(sum0 + sum1 + (sum2 + sum3)));
+		}
 	}
 
 	/// <summary>
@@ -822,37 +872,41 @@ public static class ArrayExtensions
 	private static T FastDotProductFma8<T>(T[] left, T[] right)
 		where T : unmanaged, IFloatingPointIeee754<T>
 	{
-		ref var a = ref MemoryMarshal.GetArrayDataReference(left);
-		ref var b = ref MemoryMarshal.GetArrayDataReference(right);
-		var width = Vector256<T>.Count;
-		var index = 0;
-		var sum0 = Vector256<T>.Zero;
-		var sum1 = Vector256<T>.Zero;
-		var sum2 = Vector256<T>.Zero;
-		var sum3 = Vector256<T>.Zero;
-		var sum4 = Vector256<T>.Zero;
-		var sum5 = Vector256<T>.Zero;
-		var sum6 = Vector256<T>.Zero;
-		var sum7 = Vector256<T>.Zero;
-
-		for (; index <= left.Length - (width * 8); index += width * 8)
+		// Equal-length inputs and complete-vector loop guards bound all offsets and increments.
+		unchecked
 		{
-			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
-			sum1 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + width), ref Unsafe.Add(ref b, index + width), sum1);
-			sum2 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 2)), ref Unsafe.Add(ref b, index + (width * 2)), sum2);
-			sum3 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 3)), ref Unsafe.Add(ref b, index + (width * 3)), sum3);
-			sum4 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 4)), ref Unsafe.Add(ref b, index + (width * 4)), sum4);
-			sum5 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 5)), ref Unsafe.Add(ref b, index + (width * 5)), sum5);
-			sum6 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 6)), ref Unsafe.Add(ref b, index + (width * 6)), sum6);
-			sum7 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 7)), ref Unsafe.Add(ref b, index + (width * 7)), sum7);
-		}
+			ref var a = ref MemoryMarshal.GetArrayDataReference(left);
+			ref var b = ref MemoryMarshal.GetArrayDataReference(right);
+			var width = Vector256<T>.Count;
+			var index = 0;
+			var sum0 = Vector256<T>.Zero;
+			var sum1 = Vector256<T>.Zero;
+			var sum2 = Vector256<T>.Zero;
+			var sum3 = Vector256<T>.Zero;
+			var sum4 = Vector256<T>.Zero;
+			var sum5 = Vector256<T>.Zero;
+			var sum6 = Vector256<T>.Zero;
+			var sum7 = Vector256<T>.Zero;
 
-		for (; index <= left.Length - width; index += width)
-		{
-			sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
-		}
+			for (; index <= left.Length - (width * 8); index += width * 8)
+			{
+				sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+				sum1 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + width), ref Unsafe.Add(ref b, index + width), sum1);
+				sum2 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 2)), ref Unsafe.Add(ref b, index + (width * 2)), sum2);
+				sum3 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 3)), ref Unsafe.Add(ref b, index + (width * 3)), sum3);
+				sum4 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 4)), ref Unsafe.Add(ref b, index + (width * 4)), sum4);
+				sum5 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 5)), ref Unsafe.Add(ref b, index + (width * 5)), sum5);
+				sum6 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 6)), ref Unsafe.Add(ref b, index + (width * 6)), sum6);
+				sum7 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index + (width * 7)), ref Unsafe.Add(ref b, index + (width * 7)), sum7);
+			}
 
-		return FastDotProductScalarFloating(left, right, index, Vector256.Sum(sum0 + sum1 + (sum2 + sum3) + (sum4 + sum5 + (sum6 + sum7))));
+			for (; index <= left.Length - width; index += width)
+			{
+				sum0 = FastDotProductFusedProducts(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), sum0);
+			}
+
+			return FastDotProductScalarFloating(left, right, index, Vector256.Sum(sum0 + sum1 + (sum2 + sum3) + (sum4 + sum5 + (sum6 + sum7))));
+		}
 	}
 
 	/// <summary>
@@ -879,57 +933,62 @@ public static class ArrayExtensions
 	}
 
 	/// <summary>
-	/// Calculates an Int32 dot product using AVX2 widening multiplication and optional four-way unrolling.
+	/// Calculates an Int32 dot product using independent even and odd AVX2 widening accumulators.
 	/// </summary>
 	/// <param name="left">The first input array.</param>
 	/// <param name="right">The second input array, with the same length as the first.</param>
-	/// <param name="unroll">True to use four independent accumulators; otherwise, false.</param>
+	/// <param name="unroll">True to process two vectors per iteration with four independent accumulators.</param>
 	/// <returns>The dot product as an Int64 value, with wraparound on overflow.</returns>
 	/// <remarks>Requires AVX2 support. The input arrays must have equal lengths.</remarks>
 	private static long FastDotProductInt32(int[] left, int[] right, bool unroll)
 	{
-		ref var a = ref MemoryMarshal.GetArrayDataReference(left);
-		ref var b = ref MemoryMarshal.GetArrayDataReference(right);
-		var index = 0;
-		var sum0 = Vector256<long>.Zero;
-		var sum1 = Vector256<long>.Zero;
-		var sum2 = Vector256<long>.Zero;
-		var sum3 = Vector256<long>.Zero;
-
-		if (unroll)
+		// Each signed Int32 product fits in Int64. Vector and scalar additions deliberately
+		// wrap modulo 2^64, matching the documented API contract on all hardware.
+		unchecked
 		{
-			for (; index <= left.Length - 32; index += 32)
+			const int width = 8;
+			var length = left.Length;
+			ref var a = ref MemoryMarshal.GetArrayDataReference(left);
+			ref var b = ref MemoryMarshal.GetArrayDataReference(right);
+			var index = 0;
+			var even0 = Vector256<long>.Zero;
+			var odd0 = Vector256<long>.Zero;
+
+			if (unroll)
 			{
-				sum0 += FastDotProductInt32Products(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index));
-				sum1 += FastDotProductInt32Products(ref Unsafe.Add(ref a, index + 8), ref Unsafe.Add(ref b, index + 8));
-				sum2 += FastDotProductInt32Products(ref Unsafe.Add(ref a, index + 16), ref Unsafe.Add(ref b, index + 16));
-				sum3 += FastDotProductInt32Products(ref Unsafe.Add(ref a, index + 24), ref Unsafe.Add(ref b, index + 24));
+				var even1 = Vector256<long>.Zero;
+				var odd1 = Vector256<long>.Zero;
+
+				for (; index <= length - (2 * width); index += 2 * width)
+				{
+					FastDotProductInt32Accumulate(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), ref even0, ref odd0);
+					FastDotProductInt32Accumulate(ref Unsafe.Add(ref a, index + width), ref Unsafe.Add(ref b, index + width), ref even1, ref odd1);
+				}
+
+				even0 += even1;
+				odd0 += odd1;
 			}
-		}
 
-		for (; index <= left.Length - 8; index += 8)
-		{
-			sum0 += FastDotProductInt32Products(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index));
-		}
+			for (; index <= length - width; index += width)
+			{
+				FastDotProductInt32Accumulate(ref Unsafe.Add(ref a, index), ref Unsafe.Add(ref b, index), ref even0, ref odd0);
+			}
 
-		return FastDotProductScalarInteger(left, right, index, Vector256.Sum(sum0 + sum1 + sum2 + sum3));
+			return FastDotProductScalarInteger(left, right, index, Vector256.Sum(even0 + odd0));
+		}
 	}
 
 	/// <summary>
-	/// Multiplies eight corresponding Int32 elements using widening multiplication of even and odd lanes.
+	/// Accumulates the even and odd signed Int32 products in independent Int64 vectors.
 	/// </summary>
-	/// <param name="left">A reference to the first element of the first vector-sized input block.</param>
-	/// <param name="right">A reference to the first element of the second vector-sized input block.</param>
-	/// <returns>Four Int64 lanes containing pairwise product sums, with wraparound on overflow.</returns>
-	/// <remarks>Requires AVX2 support and a complete vector-sized block in both inputs.</remarks>
+	/// <remarks>Requires AVX2 and a complete vector in both input arrays.</remarks>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private static Vector256<long> FastDotProductInt32Products(ref int left, ref int right)
+	private static void FastDotProductInt32Accumulate(ref int left, ref int right, ref Vector256<long> even, ref Vector256<long> odd)
 	{
 		var a = Vector256.LoadUnsafe(ref left);
 		var b = Vector256.LoadUnsafe(ref right);
-		var even = Avx2.Multiply(a, b);
-		var odd = Avx2.Multiply(((a.AsUInt64()) >>> 32).AsInt32(), ((b.AsUInt64()) >>> 32).AsInt32());
-		return even + odd;
+		even += Avx2.Multiply(a, b);
+		odd += Avx2.Multiply((a.AsUInt64() >>> 32).AsInt32(), (b.AsUInt64() >>> 32).AsInt32());
 	}
 
 	/// <summary>
@@ -944,12 +1003,16 @@ public static class ArrayExtensions
 	private static T FastDotProductScalarFloating<T>(T[] left, T[] right, int index, T sum)
 		where T : unmanaged, IFloatingPointIeee754<T>
 	{
-		for (; index < left.Length; index++)
+		// The index starts within the validated equal-length input arrays.
+		unchecked
 		{
-			sum += left[index] * right[index];
-		}
+			for (; index < left.Length; index++)
+			{
+				sum += left[index] * right[index];
+			}
 
-		return sum;
+			return sum;
+		}
 	}
 
 	/// <summary>
@@ -964,12 +1027,16 @@ public static class ArrayExtensions
 	private static long FastDotProductScalarInteger<T>(T[] left, T[] right, int index, long sum)
 		where T : unmanaged, INumber<T>
 	{
-		for (; index < left.Length; index++)
+		// The index starts within the validated equal-length input arrays.
+		unchecked
 		{
-			sum = unchecked(sum + (long.CreateChecked(left[index]) * long.CreateChecked(right[index])));
-		}
+			for (; index < left.Length; index++)
+			{
+				sum = unchecked(sum + (long.CreateChecked(left[index]) * long.CreateChecked(right[index])));
+			}
 
-		return sum;
+			return sum;
+		}
 	}
 
 	/// <summary>
@@ -1407,6 +1474,103 @@ public static class ArrayExtensions
 	}
 
 	/// <summary>
+	/// Calculates the sum of a validated byte array, preserving the AVX2, SSE2, and scalar paths.
+	/// </summary>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static long FastSumByteCore(byte[] array)
+	{
+		// 255 * Int32.MaxValue fits in Int64. Each vector load is bounded by
+		// length - width (or length - unrollWidth), and each index stays nonnegative.
+		unchecked
+		{
+			var length = array.Length;
+			var index = 0;
+			long sum = 0;
+
+			if (Avx2.IsSupported && length >= Vector256<byte>.Count)
+			{
+				const int width = 32;
+				const int unrollWidth = width * 4;
+				const int unrollThreshold = 256;
+
+				var accumulator = Vector256<ulong>.Zero;
+				var zero = Vector256<byte>.Zero;
+
+				ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+
+				// Use four independent accumulators for larger arrays.
+				if (length >= unrollThreshold)
+				{
+					var accumulator1 = Vector256<ulong>.Zero;
+					var accumulator2 = Vector256<ulong>.Zero;
+					var accumulator3 = Vector256<ulong>.Zero;
+
+					for (; index <= length - unrollWidth;
+						index += unrollWidth)
+					{
+						accumulator += Avx2.SumAbsoluteDifferences(
+							Vector256.LoadUnsafe(ref first, (nuint)index),
+							zero).AsUInt64();
+
+						accumulator1 += Avx2.SumAbsoluteDifferences(
+							Vector256.LoadUnsafe(ref first, (nuint)(index + width)),
+							zero).AsUInt64();
+
+						accumulator2 += Avx2.SumAbsoluteDifferences(
+							Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width))),
+							zero).AsUInt64();
+
+						accumulator3 += Avx2.SumAbsoluteDifferences(
+							Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width))),
+							zero).AsUInt64();
+					}
+
+					// Combine the four independent accumulators.
+					accumulator = accumulator + accumulator1 +
+						(accumulator2 + accumulator3);
+				}
+
+				// Process any remaining complete 256-bit vectors.
+				for (; index <= length - width; index += width)
+				{
+					var values = Vector256.LoadUnsafe(ref first, (nuint)index);
+
+					accumulator += Avx2.SumAbsoluteDifferences(
+						values, zero).AsUInt64();
+				}
+
+				sum = (long)Vector256.Sum(accumulator);
+			}
+			else if (Sse2.IsSupported && length >= Vector128<byte>.Count)
+			{
+				var accumulator = Vector128<ulong>.Zero;
+				var zero = Vector128<byte>.Zero;
+
+				ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+
+				for (; index <= length - Vector128<byte>.Count;
+					index += Vector128<byte>.Count)
+				{
+					var values = Vector128.LoadUnsafe(ref first, (nuint)index);
+
+					accumulator += Sse2.SumAbsoluteDifferences(
+						values, zero).AsUInt64();
+				}
+
+				sum = (long)Vector128.Sum(accumulator);
+			}
+
+			// Process remaining elements or use the managed fallback.
+			for (; index < length; index++)
+			{
+				sum += array[index];
+			}
+
+			return sum;
+		}
+	}
+
+	/// <summary>
 	/// Determines whether the byte array contains only zero values using progressively smaller SIMD blocks.
 	/// </summary>
 	/// <param name="array">The source array, containing at least 16 elements.</param>
@@ -1505,6 +1669,66 @@ public static class ArrayExtensions
 	}
 
 	/// <summary>
+	/// Throws the original localized dot-product length exception outside the hot path.
+	/// </summary>
+	[DoesNotReturn]
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static void ThrowDotProductLengthMismatch()
+	{
+		throw new ArgumentException(Resources.ErrorArraysMustHaveSameLength, "other");
+	}
+
+	/// <summary>
+	/// Validates a null action on the exceptional path without inlining the localized error construction.
+	/// </summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static Action<T> ValidateActionArgument<T>(Action<T>? action)
+	{
+		return action.ArgumentNotNull();
+	}
+
+	/// <summary>
+	/// Validates a null array on the exceptional path without inlining the localized error construction.
+	/// </summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static T[] ValidateArrayArgument<T>(T[]? array)
+	{
+		return array.ArgumentNotNull();
+	}
+
+	/// <summary>
+	/// Validates a null or empty average input on the exceptional path using Spargine's existing validator.
+	/// </summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static T[] ValidateAverageArrayArgument<T>(T[]? array)
+	{
+#pragma warning disable CS8604 // Possible null reference argument.
+		return array.ArgumentItemsExists();
+#pragma warning restore CS8604 // Possible null reference argument.
+	}
+
+	/// <summary>
+	/// Validates the second dot-product operand on the exceptional path.
+	/// The parameter name matches the original ArgumentNotNull call.
+	/// </summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static T[] ValidateDotProductOtherArgument<T>(T[]? other)
+	{
+		return other.ArgumentNotNull();
+	}
+
+	/// <summary>
+	/// Preserves the original Spargine range validation and its exception behavior for invalid selections.
+	/// </summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static (int StartIndex, int Count) ValidateSelectionRange(int length, int startIndex, int count)
+	{
+		startIndex = startIndex.ArgumentInRange(0, max: length - 1);
+		count = count.ArgumentInRange(min: 1, max: length - startIndex);
+		return (startIndex, count);
+	}
+
+	/// <summary>
 	/// Provides extension methods for arrays of unmanaged numeric types.
 	/// </summary>
 	/// <typeparam name="T">The numeric element type.</typeparam>
@@ -1544,10 +1768,13 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastCount), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		[Information(nameof(FastCount), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public int FastCount(T value)
 		{
-			array = array.ArgumentNotNull();
+			if (array is null)
+			{
+				array = ValidateArrayArgument(array);
+			}
 
 			if (array.Length >= 64 && Avx2.IsSupported && Vector256.IsHardwareAccelerated)
 			{
@@ -1940,7 +2167,7 @@ public static class ArrayExtensions
 		/// </summary>
 		/// <returns>The arithmetic mean as a <see cref="double"/>.</returns>
 		/// <remarks>
-		/// Delegates to <see cref="FastSum"/> for hardware-accelerated summation when available.
+		/// Uses the same hardware-accelerated summation kernel as <see cref="FastSum"/> without repeating validation.
 		/// <para>Uses O(n) time and O(1) auxiliary space without modifying the array.</para>
 		/// </remarks>
 		/// <exception cref="ArgumentNullException">Thrown when the array is null or empty.</exception>
@@ -1952,12 +2179,15 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public double FastAverage()
 		{
-			array = array.ArgumentItemsExists();
+			if (array is null || array.Length == 0)
+			{
+				array = ValidateAverageArrayArgument(array);
+			}
 
-			return (double)array.FastSum() / array.Length;
+			return (double)FastSumByteCore(array) / array.Length;
 		}
 
 		/// <summary>
@@ -1973,15 +2203,22 @@ public static class ArrayExtensions
 		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.New)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public long FastDotProduct([DisallowNull] byte[] other)
 		{
-			array = array.ArgumentNotNull();
-			other = other.ArgumentNotNull();
+			if (array is null)
+			{
+				array = ValidateArrayArgument(array);
+			}
+
+			if (other is null)
+			{
+				other = ValidateDotProductOtherArgument(other);
+			}
 
 			if (array.Length != other.Length)
 			{
-				throw new ArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
+				ThrowDotProductLengthMismatch();
 			}
 
 			return Avx2.IsSupported && array.Length >= 64
@@ -2031,95 +2268,15 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastSum), author: "David McCarter", createdOn: "12/9/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		[Information(nameof(FastSum), author: "David McCarter", createdOn: "12/9/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public long FastSum()
 		{
-			array = array.ArgumentNotNull();
-
-			var length = array.Length;
-			var index = 0;
-			long sum = 0;
-
-			if (Avx2.IsSupported && length >= Vector256<byte>.Count)
+			if (array is null)
 			{
-				const int width = 32;
-				const int unrollWidth = width * 4;
-				const int unrollThreshold = 256;
-
-				var accumulator = Vector256<ulong>.Zero;
-				var zero = Vector256<byte>.Zero;
-
-				ref var first = ref MemoryMarshal.GetArrayDataReference(array);
-
-				// Use four independent accumulators for larger arrays.
-				if (length >= unrollThreshold)
-				{
-					var accumulator1 = Vector256<ulong>.Zero;
-					var accumulator2 = Vector256<ulong>.Zero;
-					var accumulator3 = Vector256<ulong>.Zero;
-
-					for (; index <= length - unrollWidth;
-						index += unrollWidth)
-					{
-						accumulator += Avx2.SumAbsoluteDifferences(
-							Vector256.LoadUnsafe(ref first, (nuint)index),
-							zero).AsUInt64();
-
-						accumulator1 += Avx2.SumAbsoluteDifferences(
-							Vector256.LoadUnsafe(ref first, (nuint)(index + width)),
-							zero).AsUInt64();
-
-						accumulator2 += Avx2.SumAbsoluteDifferences(
-							Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width))),
-							zero).AsUInt64();
-
-						accumulator3 += Avx2.SumAbsoluteDifferences(
-							Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width))),
-							zero).AsUInt64();
-					}
-
-					// Combine the four independent accumulators.
-					accumulator = accumulator + accumulator1 +
-						(accumulator2 + accumulator3);
-				}
-
-				// Process any remaining complete 256-bit vectors.
-				for (; index <= length - width; index += width)
-				{
-					var values = Vector256.LoadUnsafe(ref first, (nuint)index);
-
-					accumulator += Avx2.SumAbsoluteDifferences(
-						values, zero).AsUInt64();
-				}
-
-				sum = (long)Vector256.Sum(accumulator);
-			}
-			else if (Sse2.IsSupported && length >= Vector128<byte>.Count)
-			{
-				var accumulator = Vector128<ulong>.Zero;
-				var zero = Vector128<byte>.Zero;
-
-				ref var first = ref MemoryMarshal.GetArrayDataReference(array);
-
-				for (; index <= length - Vector128<byte>.Count;
-					index += Vector128<byte>.Count)
-				{
-					var values = Vector128.LoadUnsafe(ref first, (nuint)index);
-
-					accumulator += Sse2.SumAbsoluteDifferences(
-						values, zero).AsUInt64();
-				}
-
-				sum = (long)Vector128.Sum(accumulator);
+				array = ValidateArrayArgument(array);
 			}
 
-			// Process remaining elements or use the managed fallback.
-			for (; index < length; index++)
-			{
-				sum += array[index];
-			}
-
-			return sum;
+			return FastSumByteCore(array);
 		}
 
 		/// <summary>
@@ -2215,8 +2372,9 @@ public static class ArrayExtensions
 		/// </summary>
 		/// <returns>The arithmetic mean as a <see cref="double"/>.</returns>
 		/// <remarks>
-		/// <para>Uses two independent 256-bit vector accumulators with Int64 widening
-		/// to prevent intermediate integer overflow.</para>
+		/// <para>Uses four independent 256-bit Int64 vector accumulators, processing two
+		/// widened Int32 vectors per iteration. All possible sums of a valid Int32 array fit
+		/// in Int64, including partial sums.</para>
 		/// <para>Arrays shorter than 64 elements and unsupported hardware use LINQ
 		/// for the initial calculation. The SIMD threshold is provisional.</para>
 		/// <para>Uses O(n) time and O(1) auxiliary space without modifying the array.</para>
@@ -2230,10 +2388,13 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public double FastAverage()
 		{
-			array = array.ArgumentItemsExists();
+			if (array is null || array.Length == 0)
+			{
+				array = ValidateAverageArrayArgument(array);
+			}
 
 			return Vector256.IsHardwareAccelerated && array.Length >= 64
 				? FastAverageInt32(array)
@@ -2253,15 +2414,22 @@ public static class ArrayExtensions
 		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.New)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public long FastDotProduct([DisallowNull] int[] other)
 		{
-			array = array.ArgumentNotNull();
-			other = other.ArgumentNotNull();
+			if (array is null)
+			{
+				array = ValidateArrayArgument(array);
+			}
+
+			if (other is null)
+			{
+				other = ValidateDotProductOtherArgument(other);
+			}
 
 			if (array.Length != other.Length)
 			{
-				throw new ArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
+				ThrowDotProductLengthMismatch();
 			}
 
 			return Avx2.IsSupported && array.Length >= 64
@@ -2298,10 +2466,13 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public float FastAverage()
 		{
-			array = array.ArgumentItemsExists();
+			if (array is null || array.Length == 0)
+			{
+				array = ValidateAverageArrayArgument(array);
+			}
 
 			return Vector256.IsHardwareAccelerated && array.Length >= 64
 				? FastAverageSingle(array)
@@ -2321,15 +2492,22 @@ public static class ArrayExtensions
 		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.New)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public float FastDotProduct([DisallowNull] float[] other)
 		{
-			array = array.ArgumentNotNull();
-			other = other.ArgumentNotNull();
+			if (array is null)
+			{
+				array = ValidateArrayArgument(array);
+			}
+
+			if (other is null)
+			{
+				other = ValidateDotProductOtherArgument(other);
+			}
 
 			if (array.Length != other.Length)
 			{
-				throw new ArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
+				ThrowDotProductLengthMismatch();
 			}
 
 			return !Fma.IsSupported || array.Length < 64
@@ -2369,10 +2547,13 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public double FastAverage()
 		{
-			array = array.ArgumentItemsExists();
+			if (array is null || array.Length == 0)
+			{
+				array = ValidateAverageArrayArgument(array);
+			}
 
 			var average = Vector256.IsHardwareAccelerated && array.Length >= 64
 				? FastAverageDouble(array)
@@ -2394,15 +2575,22 @@ public static class ArrayExtensions
 		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.New)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public double FastDotProduct([DisallowNull] double[] other)
 		{
-			array = array.ArgumentNotNull();
-			other = other.ArgumentNotNull();
+			if (array is null)
+			{
+				array = ValidateArrayArgument(array);
+			}
+
+			if (other is null)
+			{
+				other = ValidateDotProductOtherArgument(other);
+			}
 
 			if (array.Length != other.Length)
 			{
-				throw new ArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
+				ThrowDotProductLengthMismatch();
 			}
 
 			return !Fma.IsSupported || array.Length < 64
@@ -2591,17 +2779,22 @@ public static class ArrayExtensions
 		[Pure]
 		[return: NotNull]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastSelectItems), author: "David McCarter", createdOn: "7/28/2025", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(FastSelectItems), author: "David McCarter", createdOn: "7/28/2025", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public T[] FastSelectItems(int startIndex, int count)
 		{
-			var length = array.ArgumentNotNull().Length;
-			startIndex = startIndex.ArgumentInRange(0, max: length - 1);
-			count = count.ArgumentInRange(min: 1, max: length - startIndex);
+			if (array is null)
+			{
+				array = ValidateArrayArgument(array);
+			}
 
-			// SUGGESTION FROM COPILOT SLOWER
-			var result = new ArraySegment<T>(array, startIndex, count);
+			var length = array.Length;
+			if (startIndex < 0 || startIndex >= length || count < 1 || count > length - startIndex)
+			{
+				(startIndex, count) = ValidateSelectionRange(length, startIndex, count);
+			}
 
-			return result.ToArray();
+			// Retain the existing ArraySegment copy implementation.
+			return new ArraySegment<T>(array, startIndex, count).ToArray();
 		}
 
 		/// <summary>
@@ -2652,13 +2845,11 @@ public static class ArrayExtensions
 		/// <returns><see langword="true"/> if both arrays have identical length and elements; otherwise <see langword="false"/>. Also returns <see langword="false"/> when either array is null.</returns>
 		/// <remarks>
 		/// Uses <see cref="System.MemoryExtensions.SequenceEqual{T}(Span{T}, ReadOnlySpan{T})"/> for element-wise
-		/// comparison. <see cref="MethodImplOptions.NoInlining"/> and <see cref="MethodImplOptions.NoOptimization"/>
-		/// are applied to prevent JIT inlining of this method at call sites.
+		/// comparison, with a reference-equality shortcut.
 		/// <para><b>⚠ This method is NOT suitable for timing-sensitive security comparisons</b> (e.g., HMAC
 		/// validation, token equality). Use
 		/// <see cref="CryptographicOperations.FixedTimeEquals(ReadOnlySpan{byte}, ReadOnlySpan{byte})"/> for <c>byte[]</c> inputs that require constant-time comparison.</para>
 		/// </remarks>
-		/// <exception cref="ArgumentNullException">Thrown when the source array is null.</exception>
 		/// <example>
 		/// <code>
 		/// int[] a = { 1, 2, 3 };
@@ -2701,10 +2892,15 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(AsReadOnlySpan), "David McCarter", "5/30/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(AsReadOnlySpan), "David McCarter", "5/30/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public ReadOnlySpan<T> AsReadOnlySpan()
 		{
-			return array.ArgumentNotNull();
+			if (array is null)
+			{
+				array = ValidateArrayArgument(array);
+			}
+
+			return array;
 		}
 
 		/// <summary>
@@ -2712,8 +2908,7 @@ public static class ArrayExtensions
 		/// </summary>
 		/// <returns>A new array containing all elements of the original array in the same order.</returns>
 		/// <remarks>
-		/// Allocates a new array of the same length, then copies all elements using
-		/// <see cref="System.MemoryExtensions.AsSpan{T}(T[])"/> for efficient bulk transfer without boxing.
+		/// Uses <see cref="Array.Clone"/> to preserve the runtime array type and shallow-copy semantics.
 		/// </remarks>
 		/// <exception cref="ArgumentNullException">Thrown when the array is null.</exception>
 		/// <example>
@@ -2727,14 +2922,15 @@ public static class ArrayExtensions
 		[Pure]
 		[return: NotNull]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastClone), author: "David McCarter", createdOn: "7/30/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(FastClone), author: "David McCarter", createdOn: "7/30/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public T[] FastClone()
 		{
-			array = array.ArgumentNotNull();
+			if (array is null)
+			{
+				array = ValidateArrayArgument(array);
+			}
 
-			// SUGGESTION FROM COPILOT SLOWER
 			return (T[])array.Clone();
-
 		}
 
 		/// <summary>
@@ -2755,10 +2951,15 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastLongCount), "David McCarter", "1/9/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(FastLongCount), "David McCarter", "1/9/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public long FastLongCount()
 		{
-			return array.ArgumentNotNull().LongLength;
+			if (array is null)
+			{
+				array = ValidateArrayArgument(array);
+			}
+
+			return array.LongLength;
 		}
 
 		/// <summary>
@@ -2771,8 +2972,8 @@ public static class ArrayExtensions
 		/// <item><description><see cref="MemoryMarshal.GetArrayDataReference{T}(T[])"/> - Obtains a direct reference to the first array element, bypassing the array object header.</description></item>
 		/// <item><description><see cref="Unsafe.Add{T}(ref T, int)"/> - Performs pointer arithmetic without bounds checking for maximum iteration speed.</description></item>
 		/// </list>
-		/// This optimization eliminates bounds checking overhead on each array access, providing ~15-30% performance improvement
-		/// over standard array indexing when processing large arrays (1000+ elements) with lightweight action delegates.
+		/// This implementation avoids explicit per-element array bounds checks. Actual performance depends on
+		/// the runtime, element type, and action delegate.
 		/// </remarks>
 		/// <exception cref="ArgumentNullException">Thrown when array or <paramref name="action"/> is null.</exception>
 		/// <example>
@@ -2784,11 +2985,18 @@ public static class ArrayExtensions
 		/// </code>
 		/// </example>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastProcessor), author: "David McCarter", createdOn: "11/8/2021", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(FastProcessor), author: "David McCarter", createdOn: "11/8/2021", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public void FastProcessor([DisallowNull] Action<T> action)
 		{
-			array = array.ArgumentNotNull();
-			action = action.ArgumentNotNull();
+			if (array is null)
+			{
+				array = ValidateArrayArgument(array);
+			}
+
+			if (action is null)
+			{
+				action = ValidateActionArgument(action);
+			}
 
 			ref var arrayStart = ref MemoryMarshal.GetArrayDataReference(array);
 			var arrayLength = array.Length;
@@ -2979,11 +3187,18 @@ public static class ArrayExtensions
 		/// </code>
 		/// </example>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(PerformAction), "David McCarter", "1/4/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(PerformAction), "David McCarter", "1/4/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public void PerformAction([DisallowNull] Action<T> action)
 		{
-			array = array.ArgumentNotNull();
-			action = action.ArgumentNotNull();
+			if (array is null)
+			{
+				array = ValidateArrayArgument(array);
+			}
+
+			if (action is null)
+			{
+				action = ValidateActionArgument(action);
+			}
 
 			var span = array.AsSpan();
 
