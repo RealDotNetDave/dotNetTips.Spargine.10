@@ -5,2263 +5,142 @@
        push      rsi
        push      rbx
        sub       rsp,28
-       mov       rax,[rcx+1A8]
-       test      rax,rax
-       je        near ptr M00_L05
-       mov       edx,[rax+8]
-       xor       r8d,r8d
-       xor       r10d,r10d
-       cmp       edx,20
-       jl        near ptr M00_L09
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       test      rsi,rsi
+       je        near ptr M00_L06
+M00_L00:
+       mov       eax,[rsi+8]
+       xor       ecx,ecx
+       xor       edx,edx
+       cmp       eax,20
+       jl        near ptr M00_L10
        vxorps    ymm0,ymm0,ymm0
        vxorps    ymm1,ymm1,ymm1
-       lea       r10,[rax+10]
-       cmp       edx,100
-       jge       near ptr M00_L06
-M00_L00:
-       mov       r9d,edx
-       sub       r9d,20
-       jo        near ptr M00_L14
-       cmp       r8d,r9d
-       jg        short M00_L02
+       lea       rdx,[rsi+10]
+       cmp       eax,100
+       jge       short M00_L07
 M00_L01:
-       test      r8d,r8d
-       jl        near ptr M00_L14
-       mov       r11d,r8d
-       vmovups   ymm2,[r10+r11]
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jg        short M00_L03
+M00_L02:
+       movsxd    r10,ecx
+       vmovups   ymm2,[rdx+r10]
        vpsadbw   ymm2,ymm2,ymm1
        vpaddq    ymm0,ymm2,ymm0
-       add       r8d,20
-       jo        near ptr M00_L14
-       cmp       r8d,r9d
-       jle       short M00_L01
-M00_L02:
+       add       ecx,20
+       cmp       ecx,r8d
+       jle       short M00_L02
+M00_L03:
        vmovaps   ymm1,ymm0
        vextracti128 xmm0,ymm0,1
        vpaddq    xmm0,xmm0,xmm1
        vpsrldq   xmm1,xmm0,8
        vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        near ptr M00_L14
-M00_L03:
-       cmp       r8d,edx
-       jl        near ptr M00_L12
+       vmovq     rdx,xmm0
 M00_L04:
-       mov       rax,[rcx+90]
-       mov       [rax+18],r10
+       cmp       ecx,eax
+       jl        near ptr M00_L15
+M00_L05:
+       mov       rax,[rbx+90]
+       mov       [rax+18],rdx
        vzeroupper
        add       rsp,28
        pop       rbx
        pop       rsi
        ret
-M00_L05:
-       call      qword ptr [7FFB964DECE8]
-       mov       ecx,3
-       mov       rdx,7FFB96320D98
-       call      qword ptr [7FFB96147798]
-       mov       rbx,rax
-       mov       ecx,1AD3
-       mov       rdx,7FFB96204F28
-       call      qword ptr [7FFB96147798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F27840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       ecx,1
-       mov       rdx,7FFB96320D98
-       call      qword ptr [7FFB96147798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F27840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       rcx,offset MT_System.ArgumentNullException
-       call      CORINFO_HELP_NEWSFAST
-       mov       rsi,rax
-       call      qword ptr [7FFB965F7060]
-       mov       r8,rax
-       mov       rdx,rbx
-       mov       rcx,rsi
-       call      qword ptr [7FFB965F61C0]
-       mov       rcx,rsi
-       call      CORINFO_HELP_THROW
-       int       3
 M00_L06:
-       vxorps    ymm2,ymm2,ymm2
-       vxorps    ymm3,ymm3,ymm3
-       vxorps    ymm4,ymm4,ymm4
-       jmp       near ptr M00_L08
-M00_L07:
-       test      r8d,r8d
-       jl        near ptr M00_L14
-       mov       r9d,r8d
-       vmovups   ymm5,[r10+r9]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm0,ymm5,ymm0
-       mov       r9d,r8d
-       add       r9d,20
-       jo        near ptr M00_L14
-       test      r9d,r9d
-       jl        near ptr M00_L14
-       vmovups   ymm5,[r10+r9]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm2,ymm5,ymm2
-       mov       r9d,r8d
-       add       r9d,40
-       jo        near ptr M00_L14
-       test      r9d,r9d
-       jl        near ptr M00_L14
-       vmovups   ymm5,[r10+r9]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm3,ymm5,ymm3
-       mov       r9d,r8d
-       add       r9d,60
-       jo        near ptr M00_L14
-       test      r9d,r9d
-       jl        near ptr M00_L14
-       vmovups   ymm5,[r10+r9]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm4,ymm5,ymm4
-       add       r8d,80
-       jo        near ptr M00_L14
-M00_L08:
-       mov       r9d,edx
-       sub       r9d,80
-       jo        near ptr M00_L14
-       cmp       r8d,r9d
-       jle       near ptr M00_L07
-       vpaddq    ymm0,ymm0,ymm2
-       vpaddq    ymm2,ymm3,ymm4
-       vpaddq    ymm0,ymm2,ymm0
+       xor       ecx,ecx
+       call      qword ptr [7FFD6E577270]
+       mov       rsi,rax
        jmp       near ptr M00_L00
-M00_L09:
-       cmp       edx,10
-       jl        near ptr M00_L03
-       vxorps    xmm0,xmm0,xmm0
-       lea       r10,[rax+10]
-       jmp       short M00_L11
-M00_L10:
+M00_L07:
+       vxorps    ymm2,ymm2,ymm2
+       vxorps    ymm3,ymm3,ymm3
+       vxorps    ymm4,ymm4,ymm4
+       lea       r8d,[rax-80]
        test      r8d,r8d
-       jl        short M00_L14
-       mov       r9d,r8d
-       vmovups   xmm1,[r10+r9]
+       jl        short M00_L09
+M00_L08:
+       movsxd    r10,ecx
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm0,ymm5,ymm0
+       lea       r10d,[rcx+20]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm2,ymm5,ymm2
+       lea       r10d,[rcx+40]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm3,ymm5,ymm3
+       lea       r10d,[rcx+60]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm4,ymm5,ymm4
+       add       ecx,80
+       cmp       ecx,r8d
+       jle       short M00_L08
+M00_L09:
+       vpaddq    ymm0,ymm0,ymm2
+       vpaddq    ymm2,ymm3,ymm4
+       vpaddq    ymm0,ymm2,ymm0
+       jmp       near ptr M00_L01
+M00_L10:
+       cmp       eax,10
+       jl        near ptr M00_L04
+       vxorps    xmm0,xmm0,xmm0
+       lea       rdx,[rsi+10]
+       lea       r8d,[rax-10]
+       test      r8d,r8d
+       jl        short M00_L12
+M00_L11:
+       movsxd    r10,ecx
+       vmovups   xmm1,[rdx+r10]
        vxorps    xmm2,xmm2,xmm2
        vpsadbw   xmm1,xmm1,xmm2
        vpaddq    xmm0,xmm1,xmm0
-       add       r8d,10
-       jo        short M00_L14
-M00_L11:
-       mov       r9d,edx
-       sub       r9d,10
-       jo        short M00_L14
-       cmp       r8d,r9d
-       jle       short M00_L10
+       add       ecx,10
+       cmp       ecx,r8d
+       jle       short M00_L11
+M00_L12:
        vpsrldq   xmm1,xmm0,8
        vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        short M00_L14
-       cmp       r8d,edx
-       jge       near ptr M00_L04
-M00_L12:
-       cmp       r8d,[rax+8]
-       jae       short M00_L13
-       mov       r9d,r8d
-       movzx     r9d,byte ptr [rax+r9+10]
-       add       r10,r9
-       jo        short M00_L14
-       add       r8d,1
-       jo        short M00_L14
-       jmp       near ptr M00_L03
+       vmovq     rdx,xmm0
+       jmp       near ptr M00_L04
 M00_L13:
-       call      CORINFO_HELP_RNGCHKFAIL
-       int       3
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L13
+       jmp       near ptr M00_L05
 M00_L14:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-; Total bytes of code 682
-```
-```assembly
-; System.String.Concat(System.String, System.String)
-       push      r15
-       push      r14
-       push      r13
-       push      rdi
-       push      rsi
-       push      rbp
-       push      rbx
-       sub       rsp,20
-       mov       rbx,rcx
-       mov       rsi,rdx
-       test      rbx,rbx
-       je        near ptr M01_L01
-       mov       edi,[rbx+8]
-       test      edi,edi
-       je        near ptr M01_L01
-       test      rsi,rsi
-       je        short M01_L00
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       je        short M01_L00
-       mov       r14d,edi
-       lea       edx,[r14+rbp]
-       test      edx,edx
-       jl        near ptr M01_L04
-       movsxd    rdx,edx
-       mov       rcx,offset MT_System.String
-       call      00007FFBF5BB4D30
-       mov       r15,rax
-       cmp       [r15],r15b
-       lea       r13,[r15+0C]
-       mov       rcx,r13
-       mov       r8d,edi
-       add       r8,r8
-       lea       rdx,[rbx+0C]
-       call      qword ptr [7FFB95F25818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       ecx,r14d
-       lea       rcx,[r13+rcx*2]
-       mov       r8d,ebp
-       add       r8,r8
-       lea       rdx,[rsi+0C]
-       call      qword ptr [7FFB95F25818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       rax,r15
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L00:
-       mov       rax,rbx
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L01:
-       test      rsi,rsi
-       je        short M01_L02
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       sete      al
-       movzx     eax,al
-       test      eax,eax
-       je        short M01_L03
-M01_L02:
-       mov       rax,20BE01F0008
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L03:
-       mov       rax,rsi
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L04:
-       call      qword ptr [7FFB965F6130]
-       int       3
-; Total bytes of code 244
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rax,[rcx+1A8]
-       test      rax,rax
-       je        near ptr M00_L05
-       mov       edx,[rax+8]
-       xor       r8d,r8d
-       xor       r10d,r10d
-       cmp       edx,20
-       jl        near ptr M00_L09
-       vxorps    ymm0,ymm0,ymm0
-       vxorps    ymm1,ymm1,ymm1
-       lea       r10,[rax+10]
-       cmp       edx,100
-       jge       near ptr M00_L06
-M00_L00:
-       mov       r9d,edx
-       sub       r9d,20
-       jo        near ptr M00_L14
-       cmp       r8d,r9d
-       jg        short M00_L02
-M00_L01:
-       test      r8d,r8d
-       jl        near ptr M00_L14
-       mov       r11d,r8d
-       vmovups   ymm2,[r10+r11]
-       vpsadbw   ymm2,ymm2,ymm1
-       vpaddq    ymm0,ymm2,ymm0
-       add       r8d,20
-       jo        near ptr M00_L14
-       cmp       r8d,r9d
-       jle       short M00_L01
-M00_L02:
-       vmovaps   ymm1,ymm0
-       vextracti128 xmm0,ymm0,1
-       vpaddq    xmm0,xmm0,xmm1
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        near ptr M00_L14
-M00_L03:
-       cmp       r8d,edx
-       jl        near ptr M00_L12
-M00_L04:
-       mov       rax,[rcx+90]
-       mov       [rax+18],r10
-       vzeroupper
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M00_L05:
-       call      qword ptr [7FFB964BF150]
-       mov       ecx,3
-       mov       rdx,7FFB96300D98
-       call      qword ptr [7FFB96127798]
-       mov       rbx,rax
-       mov       ecx,1AD3
-       mov       rdx,7FFB961E4F28
-       call      qword ptr [7FFB96127798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F07840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       ecx,1
-       mov       rdx,7FFB96300D98
-       call      qword ptr [7FFB96127798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F07840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       rcx,offset MT_System.ArgumentNullException
-       call      CORINFO_HELP_NEWSFAST
-       mov       rsi,rax
-       call      qword ptr [7FFB965D70C0]
-       mov       r8,rax
-       mov       rdx,rbx
-       mov       rcx,rsi
-       call      qword ptr [7FFB965D6340]
-       mov       rcx,rsi
-       call      CORINFO_HELP_THROW
-       int       3
-M00_L06:
-       vxorps    ymm2,ymm2,ymm2
-       vxorps    ymm3,ymm3,ymm3
-       vxorps    ymm4,ymm4,ymm4
-       jmp       near ptr M00_L08
-M00_L07:
-       test      r8d,r8d
-       jl        near ptr M00_L14
-       mov       r9d,r8d
-       vmovups   ymm5,[r10+r9]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm0,ymm5,ymm0
-       mov       r9d,r8d
-       add       r9d,20
-       jo        near ptr M00_L14
-       test      r9d,r9d
-       jl        near ptr M00_L14
-       vmovups   ymm5,[r10+r9]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm2,ymm5,ymm2
-       mov       r9d,r8d
-       add       r9d,40
-       jo        near ptr M00_L14
-       test      r9d,r9d
-       jl        near ptr M00_L14
-       vmovups   ymm5,[r10+r9]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm3,ymm5,ymm3
-       mov       r9d,r8d
-       add       r9d,60
-       jo        near ptr M00_L14
-       test      r9d,r9d
-       jl        near ptr M00_L14
-       vmovups   ymm5,[r10+r9]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm4,ymm5,ymm4
-       add       r8d,80
-       jo        near ptr M00_L14
-M00_L08:
-       mov       r9d,edx
-       sub       r9d,80
-       jo        near ptr M00_L14
-       cmp       r8d,r9d
-       jle       near ptr M00_L07
-       vpaddq    ymm0,ymm0,ymm2
-       vpaddq    ymm2,ymm3,ymm4
-       vpaddq    ymm0,ymm2,ymm0
-       jmp       near ptr M00_L00
-M00_L09:
-       cmp       edx,10
-       jl        near ptr M00_L03
-       vxorps    xmm0,xmm0,xmm0
-       lea       r10,[rax+10]
-       jmp       short M00_L11
-M00_L10:
-       test      r8d,r8d
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       r8,rdx
+       mov       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
        jl        short M00_L14
-       mov       r9d,r8d
-       vmovups   xmm1,[r10+r9]
-       vxorps    xmm2,xmm2,xmm2
-       vpsadbw   xmm1,xmm1,xmm2
-       vpaddq    xmm0,xmm1,xmm0
-       add       r8d,10
-       jo        short M00_L14
-M00_L11:
-       mov       r9d,edx
-       sub       r9d,10
-       jo        short M00_L14
-       cmp       r8d,r9d
-       jle       short M00_L10
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
+       jmp       near ptr M00_L05
+M00_L15:
+       test      ecx,ecx
        jl        short M00_L14
-       cmp       r8d,edx
-       jge       near ptr M00_L04
-M00_L12:
-       cmp       r8d,[rax+8]
-       jae       short M00_L13
-       mov       r9d,r8d
-       movzx     r9d,byte ptr [rax+r9+10]
-       add       r10,r9
-       jo        short M00_L14
-       add       r8d,1
-       jo        short M00_L14
-       jmp       near ptr M00_L03
-M00_L13:
-       call      CORINFO_HELP_RNGCHKFAIL
-       int       3
-M00_L14:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-; Total bytes of code 682
-```
-```assembly
-; System.String.Concat(System.String, System.String)
-       push      r15
-       push      r14
-       push      r13
-       push      rdi
-       push      rsi
-       push      rbp
-       push      rbx
-       sub       rsp,20
-       mov       rbx,rcx
-       mov       rsi,rdx
-       test      rbx,rbx
-       je        near ptr M01_L01
-       mov       edi,[rbx+8]
-       test      edi,edi
-       je        near ptr M01_L01
-       test      rsi,rsi
-       je        short M01_L00
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       je        short M01_L00
-       mov       r14d,edi
-       lea       edx,[r14+rbp]
-       test      edx,edx
-       jl        near ptr M01_L04
-       movsxd    rdx,edx
-       mov       rcx,offset MT_System.String
-       call      00007FFBF5BB4D30
-       mov       r15,rax
-       cmp       [r15],r15b
-       lea       r13,[r15+0C]
-       mov       rcx,r13
-       mov       r8d,edi
-       add       r8,r8
-       lea       rdx,[rbx+0C]
-       call      qword ptr [7FFB95F05818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       ecx,r14d
-       lea       rcx,[r13+rcx*2]
-       mov       r8d,ebp
-       add       r8,r8
-       lea       rdx,[rsi+0C]
-       call      qword ptr [7FFB95F05818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       rax,r15
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L00:
-       mov       rax,rbx
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L01:
-       test      rsi,rsi
-       je        short M01_L02
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       sete      al
-       movzx     eax,al
-       test      eax,eax
-       je        short M01_L03
-M01_L02:
-       mov       rax,223E42D0008
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L03:
-       mov       rax,rsi
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L04:
-       call      qword ptr [7FFB965D6178]
-       int       3
-; Total bytes of code 244
+       mov       r8d,[rsi+8]
+       jmp       short M00_L13
+; Total bytes of code 429
 ```
 
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
 
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rax,[rcx+1A8]
-       test      rax,rax
-       je        near ptr M00_L06
-       mov       edx,[rax+8]
-       xor       r8d,r8d
-       xor       r10d,r10d
-       cmp       edx,20
-       jl        near ptr M00_L08
-       vxorps    ymm0,ymm0,ymm0
-       vxorps    ymm1,ymm1,ymm1
-       lea       r10,[rax+10]
-       cmp       edx,100
-       jl        near ptr M00_L02
-       vxorps    ymm2,ymm2,ymm2
-       vxorps    ymm3,ymm3,ymm3
-       vxorps    ymm4,ymm4,ymm4
-       mov       r9d,edx
-       sub       r9d,80
-       jo        near ptr M00_L13
-       test      r9d,r9d
-       jl        near ptr M00_L01
-M00_L00:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm0,ymm5,ymm0
-       mov       r11d,r8d
-       add       r11d,20
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm2,ymm5,ymm2
-       mov       r11d,r8d
-       add       r11d,40
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm3,ymm5,ymm3
-       mov       r11d,r8d
-       add       r11d,60
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm4,ymm5,ymm4
-       add       r8d,80
-       jo        near ptr M00_L13
-       cmp       r8d,r9d
-       jle       near ptr M00_L00
-M00_L01:
-       vpaddq    ymm0,ymm0,ymm2
-       vpaddq    ymm2,ymm3,ymm4
-       vpaddq    ymm0,ymm2,ymm0
-M00_L02:
-       mov       r9d,edx
-       sub       r9d,20
-       jo        near ptr M00_L13
-M00_L03:
-       cmp       r8d,r9d
-       jle       near ptr M00_L07
-       vmovaps   ymm1,ymm0
-       vextracti128 xmm0,ymm0,1
-       vpaddq    xmm0,xmm0,xmm1
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        near ptr M00_L13
-M00_L04:
-       cmp       r8d,edx
-       jl        near ptr M00_L11
-M00_L05:
-       mov       rax,[rcx+90]
-       mov       [rax+18],r10
-       vzeroupper
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M00_L06:
-       call      qword ptr [7FFB964CE898]
-       mov       ecx,3
-       mov       rdx,7FFB96310D98
-       call      qword ptr [7FFB96137798]
-       mov       rbx,rax
-       mov       ecx,1AD3
-       mov       rdx,7FFB961F4F28
-       call      qword ptr [7FFB96137798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F17840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       ecx,1
-       mov       rdx,7FFB96310D98
-       call      qword ptr [7FFB96137798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F17840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       rcx,offset MT_System.ArgumentNullException
-       call      CORINFO_HELP_NEWSFAST
-       mov       rsi,rax
-       call      qword ptr [7FFB965E6A48]
-       mov       r8,rax
-       mov       rdx,rbx
-       mov       rcx,rsi
-       call      qword ptr [7FFB965E5BC0]
-       mov       rcx,rsi
-       call      CORINFO_HELP_THROW
-       int       3
-M00_L07:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm2,[r10+r11]
-       vpsadbw   ymm2,ymm2,ymm1
-       vpaddq    ymm0,ymm2,ymm0
-       add       r8d,20
-       jo        near ptr M00_L13
-       jmp       near ptr M00_L03
-M00_L08:
-       cmp       edx,10
-       jl        near ptr M00_L04
-       vxorps    xmm0,xmm0,xmm0
-       lea       r10,[rax+10]
-       jmp       short M00_L10
-M00_L09:
-       test      r8d,r8d
-       jl        short M00_L13
-       mov       r9d,r8d
-       vmovups   xmm1,[r10+r9]
-       vxorps    xmm2,xmm2,xmm2
-       vpsadbw   xmm1,xmm1,xmm2
-       vpaddq    xmm0,xmm1,xmm0
-       add       r8d,10
-       jo        short M00_L13
-M00_L10:
-       mov       r9d,edx
-       sub       r9d,10
-       jo        short M00_L13
-       cmp       r8d,r9d
-       jle       short M00_L09
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        short M00_L13
-       cmp       r8d,edx
-       jge       near ptr M00_L05
-M00_L11:
-       cmp       r8d,[rax+8]
-       jae       short M00_L12
-       mov       r9d,r8d
-       movzx     r9d,byte ptr [rax+r9+10]
-       add       r10,r9
-       jo        short M00_L13
-       add       r8d,1
-       jo        short M00_L13
-       jmp       near ptr M00_L04
-M00_L12:
-       call      CORINFO_HELP_RNGCHKFAIL
-       int       3
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-; Total bytes of code 685
-```
-```assembly
-; System.String.Concat(System.String, System.String)
-       push      r15
-       push      r14
-       push      r13
-       push      rdi
-       push      rsi
-       push      rbp
-       push      rbx
-       sub       rsp,20
-       mov       rbx,rcx
-       mov       rsi,rdx
-       test      rbx,rbx
-       je        near ptr M01_L01
-       mov       edi,[rbx+8]
-       test      edi,edi
-       je        near ptr M01_L01
-       test      rsi,rsi
-       je        short M01_L00
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       je        short M01_L00
-       mov       r14d,edi
-       lea       edx,[r14+rbp]
-       test      edx,edx
-       jl        near ptr M01_L04
-       movsxd    rdx,edx
-       mov       rcx,offset MT_System.String
-       call      00007FFBF5BB4D30
-       mov       r15,rax
-       cmp       [r15],r15b
-       lea       r13,[r15+0C]
-       mov       rcx,r13
-       mov       r8d,edi
-       add       r8,r8
-       lea       rdx,[rbx+0C]
-       call      qword ptr [7FFB95F15818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       ecx,r14d
-       lea       rcx,[r13+rcx*2]
-       mov       r8d,ebp
-       add       r8,r8
-       lea       rdx,[rsi+0C]
-       call      qword ptr [7FFB95F15818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       rax,r15
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L00:
-       mov       rax,rbx
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L01:
-       test      rsi,rsi
-       je        short M01_L02
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       sete      al
-       movzx     eax,al
-       test      eax,eax
-       je        short M01_L03
-M01_L02:
-       mov       rax,224588C0008
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L03:
-       mov       rax,rsi
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L04:
-       call      qword ptr [7FFB965E5B18]
-       int       3
-; Total bytes of code 244
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rax,[rcx+1A8]
-       test      rax,rax
-       je        near ptr M00_L06
-       mov       edx,[rax+8]
-       xor       r8d,r8d
-       xor       r10d,r10d
-       cmp       edx,20
-       jl        near ptr M00_L08
-       vxorps    ymm0,ymm0,ymm0
-       vxorps    ymm1,ymm1,ymm1
-       lea       r10,[rax+10]
-       cmp       edx,100
-       jl        near ptr M00_L02
-       vxorps    ymm2,ymm2,ymm2
-       vxorps    ymm3,ymm3,ymm3
-       vxorps    ymm4,ymm4,ymm4
-       mov       r9d,edx
-       sub       r9d,80
-       jo        near ptr M00_L13
-       test      r9d,r9d
-       jl        near ptr M00_L01
-M00_L00:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm0,ymm5,ymm0
-       mov       r11d,r8d
-       add       r11d,20
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm2,ymm5,ymm2
-       mov       r11d,r8d
-       add       r11d,40
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm3,ymm5,ymm3
-       mov       r11d,r8d
-       add       r11d,60
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm4,ymm5,ymm4
-       add       r8d,80
-       jo        near ptr M00_L13
-       cmp       r8d,r9d
-       jle       near ptr M00_L00
-M00_L01:
-       vpaddq    ymm0,ymm0,ymm2
-       vpaddq    ymm2,ymm3,ymm4
-       vpaddq    ymm0,ymm2,ymm0
-M00_L02:
-       mov       r9d,edx
-       sub       r9d,20
-       jo        near ptr M00_L13
-M00_L03:
-       cmp       r8d,r9d
-       jle       near ptr M00_L07
-       vmovaps   ymm1,ymm0
-       vextracti128 xmm0,ymm0,1
-       vpaddq    xmm0,xmm0,xmm1
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        near ptr M00_L13
-M00_L04:
-       cmp       r8d,edx
-       jl        near ptr M00_L11
-M00_L05:
-       mov       rax,[rcx+90]
-       mov       [rax+18],r10
-       vzeroupper
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M00_L06:
-       call      qword ptr [7FFB964FF150]
-       mov       ecx,3
-       mov       rdx,7FFB96340D98
-       call      qword ptr [7FFB96167798]
-       mov       rbx,rax
-       mov       ecx,1AD3
-       mov       rdx,7FFB96224F28
-       call      qword ptr [7FFB96167798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F47840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       ecx,1
-       mov       rdx,7FFB96340D98
-       call      qword ptr [7FFB96167798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F47840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       rcx,offset MT_System.ArgumentNullException
-       call      CORINFO_HELP_NEWSFAST
-       mov       rsi,rax
-       call      qword ptr [7FFB96617090]
-       mov       r8,rax
-       mov       rdx,rbx
-       mov       rcx,rsi
-       call      qword ptr [7FFB966161F0]
-       mov       rcx,rsi
-       call      CORINFO_HELP_THROW
-       int       3
-M00_L07:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm2,[r10+r11]
-       vpsadbw   ymm2,ymm2,ymm1
-       vpaddq    ymm0,ymm2,ymm0
-       add       r8d,20
-       jo        near ptr M00_L13
-       jmp       near ptr M00_L03
-M00_L08:
-       cmp       edx,10
-       jl        near ptr M00_L04
-       vxorps    xmm0,xmm0,xmm0
-       lea       r10,[rax+10]
-       jmp       short M00_L10
-M00_L09:
-       test      r8d,r8d
-       jl        short M00_L13
-       mov       r9d,r8d
-       vmovups   xmm1,[r10+r9]
-       vxorps    xmm2,xmm2,xmm2
-       vpsadbw   xmm1,xmm1,xmm2
-       vpaddq    xmm0,xmm1,xmm0
-       add       r8d,10
-       jo        short M00_L13
-M00_L10:
-       mov       r9d,edx
-       sub       r9d,10
-       jo        short M00_L13
-       cmp       r8d,r9d
-       jle       short M00_L09
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        short M00_L13
-       cmp       r8d,edx
-       jge       near ptr M00_L05
-M00_L11:
-       cmp       r8d,[rax+8]
-       jae       short M00_L12
-       mov       r9d,r8d
-       movzx     r9d,byte ptr [rax+r9+10]
-       add       r10,r9
-       jo        short M00_L13
-       add       r8d,1
-       jo        short M00_L13
-       jmp       near ptr M00_L04
-M00_L12:
-       call      CORINFO_HELP_RNGCHKFAIL
-       int       3
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-; Total bytes of code 685
-```
-```assembly
-; System.String.Concat(System.String, System.String)
-       push      r15
-       push      r14
-       push      r13
-       push      rdi
-       push      rsi
-       push      rbp
-       push      rbx
-       sub       rsp,20
-       mov       rbx,rcx
-       mov       rsi,rdx
-       test      rbx,rbx
-       je        near ptr M01_L01
-       mov       edi,[rbx+8]
-       test      edi,edi
-       je        near ptr M01_L01
-       test      rsi,rsi
-       je        short M01_L00
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       je        short M01_L00
-       mov       r14d,edi
-       lea       edx,[r14+rbp]
-       test      edx,edx
-       jl        near ptr M01_L04
-       movsxd    rdx,edx
-       mov       rcx,offset MT_System.String
-       call      00007FFBF5BB4D30
-       mov       r15,rax
-       cmp       [r15],r15b
-       lea       r13,[r15+0C]
-       mov       rcx,r13
-       mov       r8d,edi
-       add       r8,r8
-       lea       rdx,[rbx+0C]
-       call      qword ptr [7FFB95F45818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       ecx,r14d
-       lea       rcx,[r13+rcx*2]
-       mov       r8d,ebp
-       add       r8,r8
-       lea       rdx,[rsi+0C]
-       call      qword ptr [7FFB95F45818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       rax,r15
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L00:
-       mov       rax,rbx
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L01:
-       test      rsi,rsi
-       je        short M01_L02
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       sete      al
-       movzx     eax,al
-       test      eax,eax
-       je        short M01_L03
-M01_L02:
-       mov       rax,209C24E0008
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L03:
-       mov       rax,rsi
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L04:
-       call      qword ptr [7FFB96616148]
-       int       3
-; Total bytes of code 244
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rax,[rcx+1A8]
-       test      rax,rax
-       je        near ptr M00_L06
-       mov       edx,[rax+8]
-       xor       r8d,r8d
-       xor       r10d,r10d
-       cmp       edx,20
-       jl        near ptr M00_L08
-       vxorps    ymm0,ymm0,ymm0
-       vxorps    ymm1,ymm1,ymm1
-       lea       r10,[rax+10]
-       cmp       edx,100
-       jl        near ptr M00_L02
-       vxorps    ymm2,ymm2,ymm2
-       vxorps    ymm3,ymm3,ymm3
-       vxorps    ymm4,ymm4,ymm4
-       mov       r9d,edx
-       sub       r9d,80
-       jo        near ptr M00_L13
-       test      r9d,r9d
-       jl        near ptr M00_L01
-M00_L00:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm0,ymm5,ymm0
-       mov       r11d,r8d
-       add       r11d,20
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm2,ymm5,ymm2
-       mov       r11d,r8d
-       add       r11d,40
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm3,ymm5,ymm3
-       mov       r11d,r8d
-       add       r11d,60
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm4,ymm5,ymm4
-       add       r8d,80
-       jo        near ptr M00_L13
-       cmp       r8d,r9d
-       jle       near ptr M00_L00
-M00_L01:
-       vpaddq    ymm0,ymm0,ymm2
-       vpaddq    ymm2,ymm3,ymm4
-       vpaddq    ymm0,ymm2,ymm0
-M00_L02:
-       mov       r9d,edx
-       sub       r9d,20
-       jo        near ptr M00_L13
-M00_L03:
-       cmp       r8d,r9d
-       jle       near ptr M00_L07
-       vmovaps   ymm1,ymm0
-       vextracti128 xmm0,ymm0,1
-       vpaddq    xmm0,xmm0,xmm1
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        near ptr M00_L13
-M00_L04:
-       cmp       r8d,edx
-       jl        near ptr M00_L11
-M00_L05:
-       mov       rax,[rcx+90]
-       mov       [rax+18],r10
-       vzeroupper
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M00_L06:
-       call      qword ptr [7FFB964CECE8]
-       mov       ecx,3
-       mov       rdx,7FFB96310D98
-       call      qword ptr [7FFB96137798]
-       mov       rbx,rax
-       mov       ecx,1AD3
-       mov       rdx,7FFB961F4F28
-       call      qword ptr [7FFB96137798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F17840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       ecx,1
-       mov       rdx,7FFB96310D98
-       call      qword ptr [7FFB96137798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F17840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       rcx,offset MT_System.ArgumentNullException
-       call      CORINFO_HELP_NEWSFAST
-       mov       rsi,rax
-       call      qword ptr [7FFB965E6F28]
-       mov       r8,rax
-       mov       rdx,rbx
-       mov       rcx,rsi
-       call      qword ptr [7FFB965E61C0]
-       mov       rcx,rsi
-       call      CORINFO_HELP_THROW
-       int       3
-M00_L07:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm2,[r10+r11]
-       vpsadbw   ymm2,ymm2,ymm1
-       vpaddq    ymm0,ymm2,ymm0
-       add       r8d,20
-       jo        near ptr M00_L13
-       jmp       near ptr M00_L03
-M00_L08:
-       cmp       edx,10
-       jl        near ptr M00_L04
-       vxorps    xmm0,xmm0,xmm0
-       lea       r10,[rax+10]
-       jmp       short M00_L10
-M00_L09:
-       test      r8d,r8d
-       jl        short M00_L13
-       mov       r9d,r8d
-       vmovups   xmm1,[r10+r9]
-       vxorps    xmm2,xmm2,xmm2
-       vpsadbw   xmm1,xmm1,xmm2
-       vpaddq    xmm0,xmm1,xmm0
-       add       r8d,10
-       jo        short M00_L13
-M00_L10:
-       mov       r9d,edx
-       sub       r9d,10
-       jo        short M00_L13
-       cmp       r8d,r9d
-       jle       short M00_L09
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        short M00_L13
-       cmp       r8d,edx
-       jge       near ptr M00_L05
-M00_L11:
-       cmp       r8d,[rax+8]
-       jae       short M00_L12
-       mov       r9d,r8d
-       movzx     r9d,byte ptr [rax+r9+10]
-       add       r10,r9
-       jo        short M00_L13
-       add       r8d,1
-       jo        short M00_L13
-       jmp       near ptr M00_L04
-M00_L12:
-       call      CORINFO_HELP_RNGCHKFAIL
-       int       3
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-; Total bytes of code 685
-```
-```assembly
-; System.String.Concat(System.String, System.String)
-       push      r15
-       push      r14
-       push      r13
-       push      rdi
-       push      rsi
-       push      rbp
-       push      rbx
-       sub       rsp,20
-       mov       rbx,rcx
-       mov       rsi,rdx
-       test      rbx,rbx
-       je        near ptr M01_L01
-       mov       edi,[rbx+8]
-       test      edi,edi
-       je        near ptr M01_L01
-       test      rsi,rsi
-       je        short M01_L00
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       je        short M01_L00
-       mov       r14d,edi
-       lea       edx,[r14+rbp]
-       test      edx,edx
-       jl        near ptr M01_L04
-       movsxd    rdx,edx
-       mov       rcx,offset MT_System.String
-       call      00007FFBF5BB4D30
-       mov       r15,rax
-       cmp       [r15],r15b
-       lea       r13,[r15+0C]
-       mov       rcx,r13
-       mov       r8d,edi
-       add       r8,r8
-       lea       rdx,[rbx+0C]
-       call      qword ptr [7FFB95F15818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       ecx,r14d
-       lea       rcx,[r13+rcx*2]
-       mov       r8d,ebp
-       add       r8,r8
-       lea       rdx,[rsi+0C]
-       call      qword ptr [7FFB95F15818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       rax,r15
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L00:
-       mov       rax,rbx
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L01:
-       test      rsi,rsi
-       je        short M01_L02
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       sete      al
-       movzx     eax,al
-       test      eax,eax
-       je        short M01_L03
-M01_L02:
-       mov       rax,26FEBA40008
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L03:
-       mov       rax,rsi
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L04:
-       call      qword ptr [7FFB965E6130]
-       int       3
-; Total bytes of code 244
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rax,[rcx+1A8]
-       test      rax,rax
-       je        near ptr M00_L06
-       mov       edx,[rax+8]
-       xor       r8d,r8d
-       xor       r10d,r10d
-       cmp       edx,20
-       jl        near ptr M00_L08
-       vxorps    ymm0,ymm0,ymm0
-       vxorps    ymm1,ymm1,ymm1
-       lea       r10,[rax+10]
-       cmp       edx,100
-       jl        near ptr M00_L02
-       vxorps    ymm2,ymm2,ymm2
-       vxorps    ymm3,ymm3,ymm3
-       vxorps    ymm4,ymm4,ymm4
-       mov       r9d,edx
-       sub       r9d,80
-       jo        near ptr M00_L13
-       test      r9d,r9d
-       jl        near ptr M00_L01
-M00_L00:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm0,ymm5,ymm0
-       mov       r11d,r8d
-       add       r11d,20
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm2,ymm5,ymm2
-       mov       r11d,r8d
-       add       r11d,40
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm3,ymm5,ymm3
-       mov       r11d,r8d
-       add       r11d,60
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm4,ymm5,ymm4
-       add       r8d,80
-       jo        near ptr M00_L13
-       cmp       r8d,r9d
-       jle       near ptr M00_L00
-M00_L01:
-       vpaddq    ymm0,ymm0,ymm2
-       vpaddq    ymm2,ymm3,ymm4
-       vpaddq    ymm0,ymm2,ymm0
-M00_L02:
-       mov       r9d,edx
-       sub       r9d,20
-       jo        near ptr M00_L13
-M00_L03:
-       cmp       r8d,r9d
-       jle       near ptr M00_L07
-       vmovaps   ymm1,ymm0
-       vextracti128 xmm0,ymm0,1
-       vpaddq    xmm0,xmm0,xmm1
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        near ptr M00_L13
-M00_L04:
-       cmp       r8d,edx
-       jl        near ptr M00_L11
-M00_L05:
-       mov       rax,[rcx+90]
-       mov       [rax+18],r10
-       vzeroupper
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M00_L06:
-       call      qword ptr [7FFB964FF150]
-       mov       ecx,3
-       mov       rdx,7FFB96340D98
-       call      qword ptr [7FFB96167798]
-       mov       rbx,rax
-       mov       ecx,1AD3
-       mov       rdx,7FFB96224F28
-       call      qword ptr [7FFB96167798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F47840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       ecx,1
-       mov       rdx,7FFB96340D98
-       call      qword ptr [7FFB96167798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F47840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       rcx,offset MT_System.ArgumentNullException
-       call      CORINFO_HELP_NEWSFAST
-       mov       rsi,rax
-       call      qword ptr [7FFB96617090]
-       mov       r8,rax
-       mov       rdx,rbx
-       mov       rcx,rsi
-       call      qword ptr [7FFB96616310]
-       mov       rcx,rsi
-       call      CORINFO_HELP_THROW
-       int       3
-M00_L07:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm2,[r10+r11]
-       vpsadbw   ymm2,ymm2,ymm1
-       vpaddq    ymm0,ymm2,ymm0
-       add       r8d,20
-       jo        near ptr M00_L13
-       jmp       near ptr M00_L03
-M00_L08:
-       cmp       edx,10
-       jl        near ptr M00_L04
-       vxorps    xmm0,xmm0,xmm0
-       lea       r10,[rax+10]
-       jmp       short M00_L10
-M00_L09:
-       test      r8d,r8d
-       jl        short M00_L13
-       mov       r9d,r8d
-       vmovups   xmm1,[r10+r9]
-       vxorps    xmm2,xmm2,xmm2
-       vpsadbw   xmm1,xmm1,xmm2
-       vpaddq    xmm0,xmm1,xmm0
-       add       r8d,10
-       jo        short M00_L13
-M00_L10:
-       mov       r9d,edx
-       sub       r9d,10
-       jo        short M00_L13
-       cmp       r8d,r9d
-       jle       short M00_L09
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        short M00_L13
-       cmp       r8d,edx
-       jge       near ptr M00_L05
-M00_L11:
-       cmp       r8d,[rax+8]
-       jae       short M00_L12
-       mov       r9d,r8d
-       movzx     r9d,byte ptr [rax+r9+10]
-       add       r10,r9
-       jo        short M00_L13
-       add       r8d,1
-       jo        short M00_L13
-       jmp       near ptr M00_L04
-M00_L12:
-       call      CORINFO_HELP_RNGCHKFAIL
-       int       3
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-; Total bytes of code 685
-```
-```assembly
-; System.String.Concat(System.String, System.String)
-       push      r15
-       push      r14
-       push      r13
-       push      rdi
-       push      rsi
-       push      rbp
-       push      rbx
-       sub       rsp,20
-       mov       rbx,rcx
-       mov       rsi,rdx
-       test      rbx,rbx
-       je        near ptr M01_L01
-       mov       edi,[rbx+8]
-       test      edi,edi
-       je        near ptr M01_L01
-       test      rsi,rsi
-       je        short M01_L00
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       je        short M01_L00
-       mov       r14d,edi
-       lea       edx,[r14+rbp]
-       test      edx,edx
-       jl        near ptr M01_L04
-       movsxd    rdx,edx
-       mov       rcx,offset MT_System.String
-       call      00007FFBF5BB4D30
-       mov       r15,rax
-       cmp       [r15],r15b
-       lea       r13,[r15+0C]
-       mov       rcx,r13
-       mov       r8d,edi
-       add       r8,r8
-       lea       rdx,[rbx+0C]
-       call      qword ptr [7FFB95F45818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       ecx,r14d
-       lea       rcx,[r13+rcx*2]
-       mov       r8d,ebp
-       add       r8,r8
-       lea       rdx,[rsi+0C]
-       call      qword ptr [7FFB95F45818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       rax,r15
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L00:
-       mov       rax,rbx
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L01:
-       test      rsi,rsi
-       je        short M01_L02
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       sete      al
-       movzx     eax,al
-       test      eax,eax
-       je        short M01_L03
-M01_L02:
-       mov       rax,23527A80008
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L03:
-       mov       rax,rsi
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L04:
-       call      qword ptr [7FFB96616160]
-       int       3
-; Total bytes of code 244
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rax,[rcx+1A8]
-       test      rax,rax
-       je        near ptr M00_L06
-       mov       edx,[rax+8]
-       xor       r8d,r8d
-       xor       r10d,r10d
-       cmp       edx,20
-       jl        near ptr M00_L08
-       vxorps    ymm0,ymm0,ymm0
-       vxorps    ymm1,ymm1,ymm1
-       lea       r10,[rax+10]
-       cmp       edx,100
-       jl        near ptr M00_L02
-       vxorps    ymm2,ymm2,ymm2
-       vxorps    ymm3,ymm3,ymm3
-       vxorps    ymm4,ymm4,ymm4
-       mov       r9d,edx
-       sub       r9d,80
-       jo        near ptr M00_L13
-       test      r9d,r9d
-       jl        near ptr M00_L01
-M00_L00:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm0,ymm5,ymm0
-       mov       r11d,r8d
-       add       r11d,20
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm2,ymm5,ymm2
-       mov       r11d,r8d
-       add       r11d,40
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm3,ymm5,ymm3
-       mov       r11d,r8d
-       add       r11d,60
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm4,ymm5,ymm4
-       add       r8d,80
-       jo        near ptr M00_L13
-       cmp       r8d,r9d
-       jle       near ptr M00_L00
-M00_L01:
-       vpaddq    ymm0,ymm0,ymm2
-       vpaddq    ymm2,ymm3,ymm4
-       vpaddq    ymm0,ymm2,ymm0
-M00_L02:
-       mov       r9d,edx
-       sub       r9d,20
-       jo        near ptr M00_L13
-M00_L03:
-       cmp       r8d,r9d
-       jle       near ptr M00_L07
-       vmovaps   ymm1,ymm0
-       vextracti128 xmm0,ymm0,1
-       vpaddq    xmm0,xmm0,xmm1
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        near ptr M00_L13
-M00_L04:
-       cmp       r8d,edx
-       jl        near ptr M00_L11
-M00_L05:
-       mov       rax,[rcx+90]
-       mov       [rax+18],r10
-       vzeroupper
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M00_L06:
-       call      qword ptr [7FFB964DF150]
-       mov       ecx,3
-       mov       rdx,7FFB96320D98
-       call      qword ptr [7FFB96147798]
-       mov       rbx,rax
-       mov       ecx,1AD3
-       mov       rdx,7FFB96204F28
-       call      qword ptr [7FFB96147798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F27840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       ecx,1
-       mov       rdx,7FFB96320D98
-       call      qword ptr [7FFB96147798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F27840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       rcx,offset MT_System.ArgumentNullException
-       call      CORINFO_HELP_NEWSFAST
-       mov       rsi,rax
-       call      qword ptr [7FFB965F6F40]
-       mov       r8,rax
-       mov       rdx,rbx
-       mov       rcx,rsi
-       call      qword ptr [7FFB965F6250]
-       mov       rcx,rsi
-       call      CORINFO_HELP_THROW
-       int       3
-M00_L07:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm2,[r10+r11]
-       vpsadbw   ymm2,ymm2,ymm1
-       vpaddq    ymm0,ymm2,ymm0
-       add       r8d,20
-       jo        near ptr M00_L13
-       jmp       near ptr M00_L03
-M00_L08:
-       cmp       edx,10
-       jl        near ptr M00_L04
-       vxorps    xmm0,xmm0,xmm0
-       lea       r10,[rax+10]
-       jmp       short M00_L10
-M00_L09:
-       test      r8d,r8d
-       jl        short M00_L13
-       mov       r9d,r8d
-       vmovups   xmm1,[r10+r9]
-       vxorps    xmm2,xmm2,xmm2
-       vpsadbw   xmm1,xmm1,xmm2
-       vpaddq    xmm0,xmm1,xmm0
-       add       r8d,10
-       jo        short M00_L13
-M00_L10:
-       mov       r9d,edx
-       sub       r9d,10
-       jo        short M00_L13
-       cmp       r8d,r9d
-       jle       short M00_L09
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        short M00_L13
-       cmp       r8d,edx
-       jge       near ptr M00_L05
-M00_L11:
-       cmp       r8d,[rax+8]
-       jae       short M00_L12
-       mov       r9d,r8d
-       movzx     r9d,byte ptr [rax+r9+10]
-       add       r10,r9
-       jo        short M00_L13
-       add       r8d,1
-       jo        short M00_L13
-       jmp       near ptr M00_L04
-M00_L12:
-       call      CORINFO_HELP_RNGCHKFAIL
-       int       3
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-; Total bytes of code 685
-```
-```assembly
-; System.String.Concat(System.String, System.String)
-       push      r15
-       push      r14
-       push      r13
-       push      rdi
-       push      rsi
-       push      rbp
-       push      rbx
-       sub       rsp,20
-       mov       rbx,rcx
-       mov       rsi,rdx
-       test      rbx,rbx
-       je        near ptr M01_L01
-       mov       edi,[rbx+8]
-       test      edi,edi
-       je        near ptr M01_L01
-       test      rsi,rsi
-       je        short M01_L00
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       je        short M01_L00
-       mov       r14d,edi
-       lea       edx,[r14+rbp]
-       test      edx,edx
-       jl        near ptr M01_L04
-       movsxd    rdx,edx
-       mov       rcx,offset MT_System.String
-       call      00007FFBF5BB4D30
-       mov       r15,rax
-       cmp       [r15],r15b
-       lea       r13,[r15+0C]
-       mov       rcx,r13
-       mov       r8d,edi
-       add       r8,r8
-       lea       rdx,[rbx+0C]
-       call      qword ptr [7FFB95F25818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       ecx,r14d
-       lea       rcx,[r13+rcx*2]
-       mov       r8d,ebp
-       add       r8,r8
-       lea       rdx,[rsi+0C]
-       call      qword ptr [7FFB95F25818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       rax,r15
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L00:
-       mov       rax,rbx
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L01:
-       test      rsi,rsi
-       je        short M01_L02
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       sete      al
-       movzx     eax,al
-       test      eax,eax
-       je        short M01_L03
-M01_L02:
-       mov       rax,3010E110008
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L03:
-       mov       rax,rsi
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L04:
-       call      qword ptr [7FFB965F6148]
-       int       3
-; Total bytes of code 244
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rax,[rcx+1A8]
-       test      rax,rax
-       je        near ptr M00_L06
-       mov       edx,[rax+8]
-       xor       r8d,r8d
-       xor       r10d,r10d
-       cmp       edx,20
-       jl        near ptr M00_L08
-       vxorps    ymm0,ymm0,ymm0
-       vxorps    ymm1,ymm1,ymm1
-       lea       r10,[rax+10]
-       cmp       edx,100
-       jl        near ptr M00_L02
-       vxorps    ymm2,ymm2,ymm2
-       vxorps    ymm3,ymm3,ymm3
-       vxorps    ymm4,ymm4,ymm4
-       mov       r9d,edx
-       sub       r9d,80
-       jo        near ptr M00_L13
-       test      r9d,r9d
-       jl        near ptr M00_L01
-M00_L00:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm0,ymm5,ymm0
-       mov       r11d,r8d
-       add       r11d,20
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm2,ymm5,ymm2
-       mov       r11d,r8d
-       add       r11d,40
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm3,ymm5,ymm3
-       mov       r11d,r8d
-       add       r11d,60
-       jo        near ptr M00_L13
-       test      r11d,r11d
-       jl        near ptr M00_L13
-       vmovups   ymm5,[r10+r11]
-       vpsadbw   ymm5,ymm5,ymm1
-       vpaddq    ymm4,ymm5,ymm4
-       add       r8d,80
-       jo        near ptr M00_L13
-       cmp       r8d,r9d
-       jle       near ptr M00_L00
-M00_L01:
-       vpaddq    ymm0,ymm0,ymm2
-       vpaddq    ymm2,ymm3,ymm4
-       vpaddq    ymm0,ymm2,ymm0
-M00_L02:
-       mov       r9d,edx
-       sub       r9d,20
-       jo        near ptr M00_L13
-M00_L03:
-       cmp       r8d,r9d
-       jle       near ptr M00_L07
-       vmovaps   ymm1,ymm0
-       vextracti128 xmm0,ymm0,1
-       vpaddq    xmm0,xmm0,xmm1
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        near ptr M00_L13
-M00_L04:
-       cmp       r8d,edx
-       jl        near ptr M00_L11
-M00_L05:
-       mov       rax,[rcx+90]
-       mov       [rax+18],r10
-       vzeroupper
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M00_L06:
-       call      qword ptr [7FFB964CECE8]
-       mov       ecx,3
-       mov       rdx,7FFB96310D98
-       call      qword ptr [7FFB96137798]
-       mov       rbx,rax
-       mov       ecx,1AD3
-       mov       rdx,7FFB961F4F28
-       call      qword ptr [7FFB96137798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F17840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       ecx,1
-       mov       rdx,7FFB96310D98
-       call      qword ptr [7FFB96137798]
-       mov       rdx,rax
-       mov       rcx,rbx
-       call      qword ptr [7FFB95F17840]; System.String.Concat(System.String, System.String)
-       mov       rbx,rax
-       mov       rcx,offset MT_System.ArgumentNullException
-       call      CORINFO_HELP_NEWSFAST
-       mov       rsi,rax
-       call      qword ptr [7FFB965E7090]
-       mov       r8,rax
-       mov       rdx,rbx
-       mov       rcx,rsi
-       call      qword ptr [7FFB965E6310]
-       mov       rcx,rsi
-       call      CORINFO_HELP_THROW
-       int       3
-M00_L07:
-       test      r8d,r8d
-       jl        near ptr M00_L13
-       mov       r11d,r8d
-       vmovups   ymm2,[r10+r11]
-       vpsadbw   ymm2,ymm2,ymm1
-       vpaddq    ymm0,ymm2,ymm0
-       add       r8d,20
-       jo        near ptr M00_L13
-       jmp       near ptr M00_L03
-M00_L08:
-       cmp       edx,10
-       jl        near ptr M00_L04
-       vxorps    xmm0,xmm0,xmm0
-       lea       r10,[rax+10]
-       jmp       short M00_L10
-M00_L09:
-       test      r8d,r8d
-       jl        short M00_L13
-       mov       r9d,r8d
-       vmovups   xmm1,[r10+r9]
-       vxorps    xmm2,xmm2,xmm2
-       vpsadbw   xmm1,xmm1,xmm2
-       vpaddq    xmm0,xmm1,xmm0
-       add       r8d,10
-       jo        short M00_L13
-M00_L10:
-       mov       r9d,edx
-       sub       r9d,10
-       jo        short M00_L13
-       cmp       r8d,r9d
-       jle       short M00_L09
-       vpsrldq   xmm1,xmm0,8
-       vpaddq    xmm0,xmm1,xmm0
-       vmovq     r10,xmm0
-       test      r10,r10
-       jl        short M00_L13
-       cmp       r8d,edx
-       jge       near ptr M00_L05
-M00_L11:
-       cmp       r8d,[rax+8]
-       jae       short M00_L12
-       mov       r9d,r8d
-       movzx     r9d,byte ptr [rax+r9+10]
-       add       r10,r9
-       jo        short M00_L13
-       add       r8d,1
-       jo        short M00_L13
-       jmp       near ptr M00_L04
-M00_L12:
-       call      CORINFO_HELP_RNGCHKFAIL
-       int       3
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-; Total bytes of code 685
-```
-```assembly
-; System.String.Concat(System.String, System.String)
-       push      r15
-       push      r14
-       push      r13
-       push      rdi
-       push      rsi
-       push      rbp
-       push      rbx
-       sub       rsp,20
-       mov       rbx,rcx
-       mov       rsi,rdx
-       test      rbx,rbx
-       je        near ptr M01_L01
-       mov       edi,[rbx+8]
-       test      edi,edi
-       je        near ptr M01_L01
-       test      rsi,rsi
-       je        short M01_L00
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       je        short M01_L00
-       mov       r14d,edi
-       lea       edx,[r14+rbp]
-       test      edx,edx
-       jl        near ptr M01_L04
-       movsxd    rdx,edx
-       mov       rcx,offset MT_System.String
-       call      00007FFBF5BB4D30
-       mov       r15,rax
-       cmp       [r15],r15b
-       lea       r13,[r15+0C]
-       mov       rcx,r13
-       mov       r8d,edi
-       add       r8,r8
-       lea       rdx,[rbx+0C]
-       call      qword ptr [7FFB95F15818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       ecx,r14d
-       lea       rcx,[r13+rcx*2]
-       mov       r8d,ebp
-       add       r8,r8
-       lea       rdx,[rsi+0C]
-       call      qword ptr [7FFB95F15818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
-       mov       rax,r15
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L00:
-       mov       rax,rbx
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L01:
-       test      rsi,rsi
-       je        short M01_L02
-       mov       ebp,[rsi+8]
-       test      ebp,ebp
-       sete      al
-       movzx     eax,al
-       test      eax,eax
-       je        short M01_L03
-M01_L02:
-       mov       rax,2B128E40008
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L03:
-       mov       rax,rsi
-       add       rsp,20
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r13
-       pop       r14
-       pop       r15
-       ret
-M01_L04:
-       call      qword ptr [7FFB965E6148]
-       int       3
-; Total bytes of code 244
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
        push      rbp
        push      r15
        push      r14
@@ -2274,7 +153,7 @@ M01_L04:
        lea       rbp,[rsp+60]
        mov       rbx,rcx
        mov       rsi,[rbx+1A8]
-       mov       rcx,21428001210
+       mov       rcx,20563C01210
        mov       rdi,[rcx]
        test      rdi,rdi
        je        near ptr M00_L05
@@ -2289,7 +168,7 @@ M00_L00:
        xor       r13d,r13d
        test      r15d,r15d
        je        short M00_L02
-       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
        cmp       [rdi+18],rdx
        jne       short M00_L03
 M00_L01:
@@ -2321,7 +200,7 @@ M00_L03:
        jae       near ptr M00_L08
        mov       edx,r13d
        movzx     edx,byte ptr [rsi+rdx+10]
-       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
        cmp       [rdi+18],rcx
        jne       short M00_L07
        mov       r12d,edx
@@ -2336,18 +215,18 @@ M00_L05:
        mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
        call      CORINFO_HELP_NEWSFAST
        mov       rdi,rax
-       mov       rdx,21428001208
+       mov       rdx,20563C01208
        mov       rdx,[rdx]
        mov       rcx,rdi
-       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       call      qword ptr [7FFB95F26BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,21428001210
+       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       call      qword ptr [7FFD6DF26BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,20563C01210
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
        jmp       near ptr M00_L00
 M00_L06:
        mov       ecx,11
-       call      qword ptr [7FFB9614C6F0]
+       call      qword ptr [7FFD6E14C6F0]
        int       3
 M00_L07:
        mov       rcx,[rdi+8]
@@ -2356,23 +235,23 @@ M00_L07:
        jmp       short M00_L04
 M00_L08:
        mov       ecx,r13d
-       call      qword ptr [7FFB9660D1E8]
+       call      qword ptr [7FFD6E626430]
        int       3
 M00_L09:
        mov       rcx,rsi
-       mov       r11,7FFB95E70A68
+       mov       r11,7FFD6DE70AB0
        call      qword ptr [r11]
        mov       rcx,rax
        mov       [rbp-40],rcx
 M00_L10:
        mov       rcx,[rbp-40]
        mov       r11,[rcx]
-       mov       r11,7FFB95E70A70
+       mov       r11,7FFD6DE70AB8
        call      qword ptr [r11]
        test      eax,eax
        je        short M00_L12
        mov       rcx,[rbp-40]
-       mov       r11,7FFB95E70A78
+       mov       r11,7FFD6DE70AC0
        call      qword ptr [r11]
        mov       edx,eax
        mov       rcx,[rdi+8]
@@ -2386,7 +265,7 @@ M00_L11:
        int       3
 M00_L12:
        mov       rcx,[rbp-40]
-       mov       r11,7FFB95E70A80
+       mov       r11,7FFD6DE70AC8
        call      qword ptr [r11]
        jmp       near ptr M00_L02
 M00_L13:
@@ -2396,7 +275,7 @@ M00_L13:
        cmp       qword ptr [rbp-40],0
        je        short M00_L14
        mov       rcx,[rbp-40]
-       mov       r11,7FFB95E70A80
+       mov       r11,7FFD6DE70AC8
        call      qword ptr [r11]
 M00_L14:
        nop
@@ -2405,7 +284,7 @@ M00_L14:
 ; Total bytes of code 490
 ```
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
        movzx     eax,dl
        ret
 ; Total bytes of code 4
@@ -2427,7 +306,7 @@ M00_L14:
        pop       rsi
        ret
 M02_L00:
-       call      qword ptr [7FFB964DF4C8]
+       call      qword ptr [7FFD6E37E7C0]
        int       3
 ; Total bytes of code 44
 ```
@@ -2435,1218 +314,7 @@ M02_L00:
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
 
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
-       push      rbp
-       push      r15
-       push      r14
-       push      r13
-       push      r12
-       push      rdi
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       lea       rbp,[rsp+60]
-       mov       rbx,rcx
-       mov       rsi,[rbx+1A8]
-       mov       rcx,20B18001210
-       mov       rdi,[rcx]
-       test      rdi,rdi
-       je        near ptr M00_L05
-M00_L00:
-       test      rsi,rsi
-       je        near ptr M00_L06
-       xor       r14d,r14d
-       mov       rdx,offset MT_System.Byte[]
-       cmp       [rsi],rdx
-       jne       near ptr M00_L09
-       mov       r15d,[rsi+8]
-       xor       r13d,r13d
-       test      r15d,r15d
-       je        short M00_L02
-       mov       r12,[rdi+18]
-       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rdx
-       jne       short M00_L03
-M00_L01:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jb        short M00_L01
-M00_L02:
-       mov       rcx,[rbx+90]
-       mov       [rcx+18],r14
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       pop       rdi
-       pop       r12
-       pop       r13
-       pop       r14
-       pop       r15
-       pop       rbp
-       ret
-M00_L03:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rcx
-       jne       short M00_L07
-M00_L04:
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jae       short M00_L02
-       jmp       short M00_L03
-M00_L05:
-       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
-       call      CORINFO_HELP_NEWSFAST
-       mov       rdi,rax
-       mov       rdx,20B18001208
-       mov       rdx,[rdx]
-       mov       rcx,rdi
-       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       call      qword ptr [7FFB95F06BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,20B18001210
-       mov       rdx,rdi
-       call      CORINFO_HELP_ASSIGN_REF
-       jmp       near ptr M00_L00
-M00_L06:
-       mov       ecx,11
-       call      qword ptr [7FFB96127E58]
-       int       3
-M00_L07:
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       mov       rdx,rax
-       jmp       short M00_L04
-M00_L08:
-       mov       ecx,r13d
-       call      qword ptr [7FFB965D6148]
-       int       3
-M00_L09:
-       mov       rcx,rsi
-       mov       r11,7FFB95E509B8
-       call      qword ptr [r11]
-       mov       rcx,rax
-       mov       [rbp-40],rcx
-M00_L10:
-       mov       rcx,[rbp-40]
-       mov       r11,[rcx]
-       mov       r11,7FFB95E509C0
-       call      qword ptr [r11]
-       test      eax,eax
-       je        short M00_L12
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E509C8
-       call      qword ptr [r11]
-       mov       edx,eax
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       add       rax,r14
-       jo        short M00_L11
-       mov       r14,rax
-       jmp       short M00_L10
-M00_L11:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-M00_L12:
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E509D0
-       call      qword ptr [r11]
-       jmp       near ptr M00_L02
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-       sub       rsp,28
-       cmp       qword ptr [rbp-40],0
-       je        short M00_L14
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E509D0
-       call      qword ptr [r11]
-M00_L14:
-       nop
-       add       rsp,28
-       ret
-; Total bytes of code 486
-```
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       movzx     eax,dl
-       ret
-; Total bytes of code 4
-```
-```assembly
-; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rbx,rcx
-       mov       rsi,r8
-       test      rdx,rdx
-       je        short M02_L00
-       lea       rcx,[rbx+8]
-       call      CORINFO_HELP_ASSIGN_REF
-       mov       [rbx+18],rsi
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M02_L00:
-       call      qword ptr [7FFB965D5A40]
-       int       3
-; Total bytes of code 44
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
-       push      rbp
-       push      r15
-       push      r14
-       push      r13
-       push      r12
-       push      rdi
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       lea       rbp,[rsp+60]
-       mov       rbx,rcx
-       mov       rsi,[rbx+1A8]
-       mov       rcx,23568001210
-       mov       rdi,[rcx]
-       test      rdi,rdi
-       je        near ptr M00_L05
-M00_L00:
-       test      rsi,rsi
-       je        near ptr M00_L06
-       xor       r14d,r14d
-       mov       rdx,offset MT_System.Byte[]
-       cmp       [rsi],rdx
-       jne       near ptr M00_L09
-       mov       r15d,[rsi+8]
-       xor       r13d,r13d
-       test      r15d,r15d
-       je        short M00_L02
-       mov       r12,[rdi+18]
-       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rdx
-       jne       short M00_L03
-M00_L01:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jb        short M00_L01
-M00_L02:
-       mov       rcx,[rbx+90]
-       mov       [rcx+18],r14
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       pop       rdi
-       pop       r12
-       pop       r13
-       pop       r14
-       pop       r15
-       pop       rbp
-       ret
-M00_L03:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rcx
-       jne       short M00_L07
-M00_L04:
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jae       short M00_L02
-       jmp       short M00_L03
-M00_L05:
-       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
-       call      CORINFO_HELP_NEWSFAST
-       mov       rdi,rax
-       mov       rdx,23568001208
-       mov       rdx,[rdx]
-       mov       rcx,rdi
-       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       call      qword ptr [7FFB95F06BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,23568001210
-       mov       rdx,rdi
-       call      CORINFO_HELP_ASSIGN_REF
-       jmp       near ptr M00_L00
-M00_L06:
-       mov       ecx,11
-       call      qword ptr [7FFB96127E58]
-       int       3
-M00_L07:
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       mov       rdx,rax
-       jmp       short M00_L04
-M00_L08:
-       mov       ecx,r13d
-       call      qword ptr [7FFB965D5B60]
-       int       3
-M00_L09:
-       mov       rcx,rsi
-       mov       r11,7FFB95E509B0
-       call      qword ptr [r11]
-       mov       rcx,rax
-       mov       [rbp-40],rcx
-M00_L10:
-       mov       rcx,[rbp-40]
-       mov       r11,[rcx]
-       mov       r11,7FFB95E509B8
-       call      qword ptr [r11]
-       test      eax,eax
-       je        short M00_L12
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E509C0
-       call      qword ptr [r11]
-       mov       edx,eax
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       add       rax,r14
-       jo        short M00_L11
-       mov       r14,rax
-       jmp       short M00_L10
-M00_L11:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-M00_L12:
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E509C8
-       call      qword ptr [r11]
-       jmp       near ptr M00_L02
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-       sub       rsp,28
-       cmp       qword ptr [rbp-40],0
-       je        short M00_L14
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E509C8
-       call      qword ptr [r11]
-M00_L14:
-       nop
-       add       rsp,28
-       ret
-; Total bytes of code 486
-```
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       movzx     eax,dl
-       ret
-; Total bytes of code 4
-```
-```assembly
-; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rbx,rcx
-       mov       rsi,r8
-       test      rdx,rdx
-       je        short M02_L00
-       lea       rcx,[rbx+8]
-       call      CORINFO_HELP_ASSIGN_REF
-       mov       [rbx+18],rsi
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M02_L00:
-       call      qword ptr [7FFB965D5440]
-       int       3
-; Total bytes of code 44
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
-       push      rbp
-       push      r15
-       push      r14
-       push      r13
-       push      r12
-       push      rdi
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       lea       rbp,[rsp+60]
-       mov       rbx,rcx
-       mov       rsi,[rbx+1A8]
-       mov       rcx,20016C01210
-       mov       rdi,[rcx]
-       test      rdi,rdi
-       je        near ptr M00_L05
-M00_L00:
-       test      rsi,rsi
-       je        near ptr M00_L06
-       xor       r14d,r14d
-       mov       rdx,offset MT_System.Byte[]
-       cmp       [rsi],rdx
-       jne       near ptr M00_L09
-       mov       r15d,[rsi+8]
-       xor       r13d,r13d
-       test      r15d,r15d
-       je        short M00_L02
-       mov       r12,[rdi+18]
-       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rdx
-       jne       short M00_L03
-M00_L01:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jb        short M00_L01
-M00_L02:
-       mov       rcx,[rbx+90]
-       mov       [rcx+18],r14
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       pop       rdi
-       pop       r12
-       pop       r13
-       pop       r14
-       pop       r15
-       pop       rbp
-       ret
-M00_L03:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rcx
-       jne       short M00_L07
-M00_L04:
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jae       short M00_L02
-       jmp       short M00_L03
-M00_L05:
-       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
-       call      CORINFO_HELP_NEWSFAST
-       mov       rdi,rax
-       mov       rdx,20016C01208
-       mov       rdx,[rdx]
-       mov       rcx,rdi
-       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       call      qword ptr [7FFB95F06BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,20016C01210
-       mov       rdx,rdi
-       call      CORINFO_HELP_ASSIGN_REF
-       jmp       near ptr M00_L00
-M00_L06:
-       mov       ecx,11
-       call      qword ptr [7FFB96127E58]
-       int       3
-M00_L07:
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       mov       rdx,rax
-       jmp       short M00_L04
-M00_L08:
-       mov       ecx,r13d
-       call      qword ptr [7FFB965D6148]
-       int       3
-M00_L09:
-       mov       rcx,rsi
-       mov       r11,7FFB95E509B0
-       call      qword ptr [r11]
-       mov       rcx,rax
-       mov       [rbp-40],rcx
-M00_L10:
-       mov       rcx,[rbp-40]
-       mov       r11,[rcx]
-       mov       r11,7FFB95E509B8
-       call      qword ptr [r11]
-       test      eax,eax
-       je        short M00_L12
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E509C0
-       call      qword ptr [r11]
-       mov       edx,eax
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       add       rax,r14
-       jo        short M00_L11
-       mov       r14,rax
-       jmp       short M00_L10
-M00_L11:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-M00_L12:
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E509C8
-       call      qword ptr [r11]
-       jmp       near ptr M00_L02
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-       sub       rsp,28
-       cmp       qword ptr [rbp-40],0
-       je        short M00_L14
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E509C8
-       call      qword ptr [r11]
-M00_L14:
-       nop
-       add       rsp,28
-       ret
-; Total bytes of code 486
-```
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       movzx     eax,dl
-       ret
-; Total bytes of code 4
-```
-```assembly
-; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rbx,rcx
-       mov       rsi,r8
-       test      rdx,rdx
-       je        short M02_L00
-       lea       rcx,[rbx+8]
-       call      CORINFO_HELP_ASSIGN_REF
-       mov       [rbx+18],rsi
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M02_L00:
-       call      qword ptr [7FFB965D5A40]
-       int       3
-; Total bytes of code 44
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
-       push      rbp
-       push      r15
-       push      r14
-       push      r13
-       push      r12
-       push      rdi
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       lea       rbp,[rsp+60]
-       mov       rbx,rcx
-       mov       rsi,[rbx+1A8]
-       mov       rcx,24C20001210
-       mov       rdi,[rcx]
-       test      rdi,rdi
-       je        near ptr M00_L06
-M00_L00:
-       test      rsi,rsi
-       je        near ptr M00_L05
-       xor       r14d,r14d
-       mov       rdx,offset MT_System.Byte[]
-       cmp       [rsi],rdx
-       jne       near ptr M00_L09
-       mov       r15d,[rsi+8]
-       xor       r13d,r13d
-       test      r15d,r15d
-       je        short M00_L02
-       mov       r12,[rdi+18]
-       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rdx
-       jne       short M00_L03
-M00_L01:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jb        short M00_L01
-M00_L02:
-       mov       rcx,[rbx+90]
-       mov       [rcx+18],r14
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       pop       rdi
-       pop       r12
-       pop       r13
-       pop       r14
-       pop       r15
-       pop       rbp
-       ret
-M00_L03:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rcx
-       jne       short M00_L07
-M00_L04:
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jae       short M00_L02
-       jmp       short M00_L03
-M00_L05:
-       mov       ecx,11
-       call      qword ptr [7FFB96137E58]
-       int       3
-M00_L06:
-       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
-       call      CORINFO_HELP_NEWSFAST
-       mov       rdi,rax
-       mov       rdx,24C20001208
-       mov       rdx,[rdx]
-       mov       rcx,rdi
-       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       call      qword ptr [7FFB95F16BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,24C20001210
-       mov       rdx,rdi
-       call      CORINFO_HELP_ASSIGN_REF
-       jmp       near ptr M00_L00
-M00_L07:
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       mov       rdx,rax
-       jmp       short M00_L04
-M00_L08:
-       mov       ecx,r13d
-       call      qword ptr [7FFB9656F258]
-       int       3
-M00_L09:
-       mov       rcx,rsi
-       mov       r11,7FFB95E609F0
-       call      qword ptr [r11]
-       mov       rcx,rax
-       mov       [rbp-40],rcx
-M00_L10:
-       mov       rcx,[rbp-40]
-       mov       r11,[rcx]
-       mov       r11,7FFB95E609F8
-       call      qword ptr [r11]
-       test      eax,eax
-       je        short M00_L12
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E60A00
-       call      qword ptr [r11]
-       mov       edx,eax
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       add       rax,r14
-       jo        short M00_L11
-       mov       r14,rax
-       jmp       short M00_L10
-M00_L11:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-M00_L12:
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E60A08
-       call      qword ptr [r11]
-       jmp       near ptr M00_L02
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-       sub       rsp,28
-       cmp       qword ptr [rbp-40],0
-       je        short M00_L14
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E60A08
-       call      qword ptr [r11]
-M00_L14:
-       nop
-       add       rsp,28
-       ret
-; Total bytes of code 486
-```
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       movzx     eax,dl
-       ret
-; Total bytes of code 4
-```
-```assembly
-; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rbx,rcx
-       mov       rsi,r8
-       test      rdx,rdx
-       je        short M02_L00
-       lea       rcx,[rbx+8]
-       call      CORINFO_HELP_ASSIGN_REF
-       mov       [rbx+18],rsi
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M02_L00:
-       call      qword ptr [7FFB965E5B18]
-       int       3
-; Total bytes of code 44
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
-       push      rbp
-       push      r15
-       push      r14
-       push      r13
-       push      r12
-       push      rdi
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       lea       rbp,[rsp+60]
-       mov       rbx,rcx
-       mov       rsi,[rbx+1A8]
-       mov       rcx,242A1801210
-       mov       rdi,[rcx]
-       test      rdi,rdi
-       je        near ptr M00_L06
-M00_L00:
-       test      rsi,rsi
-       je        near ptr M00_L05
-       xor       r14d,r14d
-       mov       rdx,offset MT_System.Byte[]
-       cmp       [rsi],rdx
-       jne       near ptr M00_L09
-       mov       r15d,[rsi+8]
-       xor       r13d,r13d
-       test      r15d,r15d
-       je        short M00_L02
-       mov       r12,[rdi+18]
-       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rdx
-       jne       short M00_L03
-M00_L01:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jb        short M00_L01
-M00_L02:
-       mov       rcx,[rbx+90]
-       mov       [rcx+18],r14
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       pop       rdi
-       pop       r12
-       pop       r13
-       pop       r14
-       pop       r15
-       pop       rbp
-       ret
-M00_L03:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rcx
-       jne       short M00_L07
-M00_L04:
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jae       short M00_L02
-       jmp       short M00_L03
-M00_L05:
-       mov       ecx,11
-       call      qword ptr [7FFB96157E58]
-       int       3
-M00_L06:
-       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
-       call      CORINFO_HELP_NEWSFAST
-       mov       rdi,rax
-       mov       rdx,242A1801208
-       mov       rdx,[rdx]
-       mov       rcx,rdi
-       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       call      qword ptr [7FFB95F36BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,242A1801210
-       mov       rdx,rdi
-       call      CORINFO_HELP_ASSIGN_REF
-       jmp       near ptr M00_L00
-M00_L07:
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       mov       rdx,rax
-       jmp       short M00_L04
-M00_L08:
-       mov       ecx,r13d
-       call      qword ptr [7FFB9657EE08]
-       int       3
-M00_L09:
-       mov       rcx,rsi
-       mov       r11,7FFB95E809F0
-       call      qword ptr [r11]
-       mov       rcx,rax
-       mov       [rbp-40],rcx
-M00_L10:
-       mov       rcx,[rbp-40]
-       mov       r11,[rcx]
-       mov       r11,7FFB95E809F8
-       call      qword ptr [r11]
-       test      eax,eax
-       je        short M00_L12
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E80A00
-       call      qword ptr [r11]
-       mov       edx,eax
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       add       rax,r14
-       jo        short M00_L11
-       mov       r14,rax
-       jmp       short M00_L10
-M00_L11:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-M00_L12:
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E80A08
-       call      qword ptr [r11]
-       jmp       near ptr M00_L02
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-       sub       rsp,28
-       cmp       qword ptr [rbp-40],0
-       je        short M00_L14
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E80A08
-       call      qword ptr [r11]
-M00_L14:
-       nop
-       add       rsp,28
-       ret
-; Total bytes of code 486
-```
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       movzx     eax,dl
-       ret
-; Total bytes of code 4
-```
-```assembly
-; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rbx,rcx
-       mov       rsi,r8
-       test      rdx,rdx
-       je        short M02_L00
-       lea       rcx,[rbx+8]
-       call      CORINFO_HELP_ASSIGN_REF
-       mov       [rbx+18],rsi
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M02_L00:
-       call      qword ptr [7FFB96605B00]
-       int       3
-; Total bytes of code 44
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
-       push      rbp
-       push      r15
-       push      r14
-       push      r13
-       push      r12
-       push      rdi
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       lea       rbp,[rsp+60]
-       mov       rbx,rcx
-       mov       rsi,[rbx+1A8]
-       mov       rcx,1E919401210
-       mov       rdi,[rcx]
-       test      rdi,rdi
-       je        near ptr M00_L06
-M00_L00:
-       test      rsi,rsi
-       je        near ptr M00_L05
-       xor       r14d,r14d
-       mov       rdx,offset MT_System.Byte[]
-       cmp       [rsi],rdx
-       jne       near ptr M00_L09
-       mov       r15d,[rsi+8]
-       xor       r13d,r13d
-       test      r15d,r15d
-       je        short M00_L02
-       mov       r12,[rdi+18]
-       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rdx
-       jne       short M00_L03
-M00_L01:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jb        short M00_L01
-M00_L02:
-       mov       rcx,[rbx+90]
-       mov       [rcx+18],r14
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       pop       rdi
-       pop       r12
-       pop       r13
-       pop       r14
-       pop       r15
-       pop       rbp
-       ret
-M00_L03:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rcx
-       jne       short M00_L07
-M00_L04:
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jae       short M00_L02
-       jmp       short M00_L03
-M00_L05:
-       mov       ecx,11
-       call      qword ptr [7FFB96147E58]
-       int       3
-M00_L06:
-       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
-       call      CORINFO_HELP_NEWSFAST
-       mov       rdi,rax
-       mov       rdx,1E919401208
-       mov       rdx,[rdx]
-       mov       rcx,rdi
-       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       call      qword ptr [7FFB95F26BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,1E919401210
-       mov       rdx,rdi
-       call      CORINFO_HELP_ASSIGN_REF
-       jmp       near ptr M00_L00
-M00_L07:
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       mov       rdx,rax
-       jmp       short M00_L04
-M00_L08:
-       mov       ecx,r13d
-       call      qword ptr [7FFB9657F210]
-       int       3
-M00_L09:
-       mov       rcx,rsi
-       mov       r11,7FFB95E709F0
-       call      qword ptr [r11]
-       mov       rcx,rax
-       mov       [rbp-40],rcx
-M00_L10:
-       mov       rcx,[rbp-40]
-       mov       r11,[rcx]
-       mov       r11,7FFB95E709F8
-       call      qword ptr [r11]
-       test      eax,eax
-       je        short M00_L12
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E70A00
-       call      qword ptr [r11]
-       mov       edx,eax
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       add       rax,r14
-       jo        short M00_L11
-       mov       r14,rax
-       jmp       short M00_L10
-M00_L11:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-M00_L12:
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E70A08
-       call      qword ptr [r11]
-       jmp       near ptr M00_L02
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-       sub       rsp,28
-       cmp       qword ptr [rbp-40],0
-       je        short M00_L14
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E70A08
-       call      qword ptr [r11]
-M00_L14:
-       nop
-       add       rsp,28
-       ret
-; Total bytes of code 486
-```
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       movzx     eax,dl
-       ret
-; Total bytes of code 4
-```
-```assembly
-; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rbx,rcx
-       mov       rsi,r8
-       test      rdx,rdx
-       je        short M02_L00
-       lea       rcx,[rbx+8]
-       call      CORINFO_HELP_ASSIGN_REF
-       mov       [rbx+18],rsi
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M02_L00:
-       call      qword ptr [7FFB965F5AD0]
-       int       3
-; Total bytes of code 44
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
-       push      rbp
-       push      r15
-       push      r14
-       push      r13
-       push      r12
-       push      rdi
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       lea       rbp,[rsp+60]
-       mov       rbx,rcx
-       mov       rsi,[rbx+1A8]
-       mov       rcx,215E2C01210
-       mov       rdi,[rcx]
-       test      rdi,rdi
-       je        near ptr M00_L06
-M00_L00:
-       test      rsi,rsi
-       je        near ptr M00_L05
-       xor       r14d,r14d
-       mov       rdx,offset MT_System.Byte[]
-       cmp       [rsi],rdx
-       jne       near ptr M00_L09
-       mov       r15d,[rsi+8]
-       xor       r13d,r13d
-       test      r15d,r15d
-       je        short M00_L02
-       mov       r12,[rdi+18]
-       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rdx
-       jne       short M00_L03
-M00_L01:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jb        short M00_L01
-M00_L02:
-       mov       rcx,[rbx+90]
-       mov       [rcx+18],r14
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       pop       rdi
-       pop       r12
-       pop       r13
-       pop       r14
-       pop       r15
-       pop       rbp
-       ret
-M00_L03:
-       cmp       r13d,r15d
-       jae       near ptr M00_L08
-       mov       edx,r13d
-       movzx     edx,byte ptr [rsi+rdx+10]
-       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       cmp       r12,rcx
-       jne       short M00_L07
-M00_L04:
-       add       r14,rdx
-       jo        near ptr M00_L13
-       inc       r13d
-       cmp       r13d,r15d
-       jae       short M00_L02
-       jmp       short M00_L03
-M00_L05:
-       mov       ecx,11
-       call      qword ptr [7FFB96157E58]
-       int       3
-M00_L06:
-       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
-       call      CORINFO_HELP_NEWSFAST
-       mov       rdi,rax
-       mov       rdx,215E2C01208
-       mov       rdx,[rdx]
-       mov       rcx,rdi
-       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       call      qword ptr [7FFB95F36BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       mov       rcx,215E2C01210
-       mov       rdx,rdi
-       call      CORINFO_HELP_ASSIGN_REF
-       jmp       near ptr M00_L00
-M00_L07:
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       mov       rdx,rax
-       jmp       short M00_L04
-M00_L08:
-       mov       ecx,r13d
-       call      qword ptr [7FFB9658F0A8]
-       int       3
-M00_L09:
-       mov       rcx,rsi
-       mov       r11,7FFB95E809F0
-       call      qword ptr [r11]
-       mov       rcx,rax
-       mov       [rbp-40],rcx
-M00_L10:
-       mov       rcx,[rbp-40]
-       mov       r11,[rcx]
-       mov       r11,7FFB95E809F8
-       call      qword ptr [r11]
-       test      eax,eax
-       je        short M00_L12
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E80A00
-       call      qword ptr [r11]
-       mov       edx,eax
-       mov       rcx,[rdi+8]
-       call      qword ptr [rdi+18]
-       add       rax,r14
-       jo        short M00_L11
-       mov       r14,rax
-       jmp       short M00_L10
-M00_L11:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-M00_L12:
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E80A08
-       call      qword ptr [r11]
-       jmp       near ptr M00_L02
-M00_L13:
-       call      CORINFO_HELP_OVERFLOW
-       int       3
-       sub       rsp,28
-       cmp       qword ptr [rbp-40],0
-       je        short M00_L14
-       mov       rcx,[rbp-40]
-       mov       r11,7FFB95E80A08
-       call      qword ptr [r11]
-M00_L14:
-       nop
-       add       rsp,28
-       ret
-; Total bytes of code 486
-```
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-       movzx     eax,dl
-       ret
-; Total bytes of code 4
-```
-```assembly
-; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       push      rsi
-       push      rbx
-       sub       rsp,28
-       mov       rbx,rcx
-       mov       rsi,r8
-       test      rdx,rdx
-       je        short M02_L00
-       lea       rcx,[rbx+8]
-       call      CORINFO_HELP_ASSIGN_REF
-       mov       [rbx+18],rsi
-       add       rsp,28
-       pop       rbx
-       pop       rsi
-       ret
-M02_L00:
-       call      qword ptr [7FFB96605B18]
-       int       3
-; Total bytes of code 44
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
        mov       rax,[rcx+1A8]
        xor       edx,edx
        xor       r8d,r8d
@@ -3670,175 +338,7 @@ M00_L01:
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
 
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
-       mov       rax,[rcx+1A8]
-       xor       edx,edx
-       xor       r8d,r8d
-       mov       r10d,[rax+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rax+r8+10]
-       add       rdx,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rax,[rcx+90]
-       mov       [rax+18],rdx
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
-       mov       rax,[rcx+1A8]
-       xor       edx,edx
-       xor       r8d,r8d
-       mov       r10d,[rax+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rax+r8+10]
-       add       rdx,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rax,[rcx+90]
-       mov       [rax+18],rdx
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
-       mov       rax,[rcx+1A8]
-       xor       edx,edx
-       xor       r8d,r8d
-       mov       r10d,[rax+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rax+r8+10]
-       add       rdx,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rax,[rcx+90]
-       mov       [rax+18],rdx
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
-       mov       rax,[rcx+1A8]
-       xor       edx,edx
-       xor       r8d,r8d
-       mov       r10d,[rax+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rax+r8+10]
-       add       rdx,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rax,[rcx+90]
-       mov       [rax+18],rdx
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
-       mov       rax,[rcx+1A8]
-       xor       edx,edx
-       xor       r8d,r8d
-       mov       r10d,[rax+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rax+r8+10]
-       add       rdx,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rax,[rcx+90]
-       mov       [rax+18],rdx
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
-       mov       rax,[rcx+1A8]
-       xor       edx,edx
-       xor       r8d,r8d
-       mov       r10d,[rax+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rax+r8+10]
-       add       rdx,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rax,[rcx+90]
-       mov       [rax+18],rdx
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
-       mov       rax,[rcx+1A8]
-       xor       edx,edx
-       xor       r8d,r8d
-       mov       r10d,[rax+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rax+r8+10]
-       add       rdx,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rax,[rcx+90]
-       mov       [rax+18],rdx
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
        xor       eax,eax
        mov       rdx,[rcx+1A8]
        xor       r8d,r8d
@@ -3862,175 +362,7 @@ M00_L01:
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
 
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
-       xor       eax,eax
-       mov       rdx,[rcx+1A8]
-       xor       r8d,r8d
-       mov       r10d,[rdx+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rdx+r8+10]
-       add       rax,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rcx,[rcx+90]
-       mov       [rcx+18],rax
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
-       xor       eax,eax
-       mov       rdx,[rcx+1A8]
-       xor       r8d,r8d
-       mov       r10d,[rdx+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rdx+r8+10]
-       add       rax,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rcx,[rcx+90]
-       mov       [rcx+18],rax
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
-       xor       eax,eax
-       mov       rdx,[rcx+1A8]
-       xor       r8d,r8d
-       mov       r10d,[rdx+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rdx+r8+10]
-       add       rax,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rcx,[rcx+90]
-       mov       [rcx+18],rax
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
-       xor       eax,eax
-       mov       rdx,[rcx+1A8]
-       xor       r8d,r8d
-       mov       r10d,[rdx+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rdx+r8+10]
-       add       rax,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rcx,[rcx+90]
-       mov       [rcx+18],rax
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
-       xor       eax,eax
-       mov       rdx,[rcx+1A8]
-       xor       r8d,r8d
-       mov       r10d,[rdx+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rdx+r8+10]
-       add       rax,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rcx,[rcx+90]
-       mov       [rcx+18],rax
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
-       xor       eax,eax
-       mov       rdx,[rcx+1A8]
-       xor       r8d,r8d
-       mov       r10d,[rdx+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rdx+r8+10]
-       add       rax,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rcx,[rcx+90]
-       mov       [rcx+18],rax
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
-       xor       eax,eax
-       mov       rdx,[rcx+1A8]
-       xor       r8d,r8d
-       mov       r10d,[rdx+8]
-       test      r10d,r10d
-       jle       short M00_L01
-       nop       word ptr [rax+rax]
-M00_L00:
-       movzx     r9d,byte ptr [rdx+r8+10]
-       add       rax,r9
-       inc       r8d
-       cmp       r10d,r8d
-       jg        short M00_L00
-M00_L01:
-       mov       rcx,[rcx+90]
-       mov       [rcx+18],rax
-       ret
-; Total bytes of code 61
-```
-
-## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
-
-```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
        mov       rax,[rcx+1A8]
        test      rax,rax
        je        short M00_L03
@@ -4062,7 +394,367 @@ M00_L03:
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
 
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       test      rsi,rsi
+       je        near ptr M00_L06
+M00_L00:
+       mov       eax,[rsi+8]
+       xor       ecx,ecx
+       xor       edx,edx
+       cmp       eax,20
+       jl        near ptr M00_L10
+       vxorps    ymm0,ymm0,ymm0
+       vxorps    ymm1,ymm1,ymm1
+       lea       rdx,[rsi+10]
+       cmp       eax,100
+       jge       short M00_L07
+M00_L01:
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jg        short M00_L03
+M00_L02:
+       movsxd    r10,ecx
+       vmovups   ymm2,[rdx+r10]
+       vpsadbw   ymm2,ymm2,ymm1
+       vpaddq    ymm0,ymm2,ymm0
+       add       ecx,20
+       cmp       ecx,r8d
+       jle       short M00_L02
+M00_L03:
+       vmovaps   ymm1,ymm0
+       vextracti128 xmm0,ymm0,1
+       vpaddq    xmm0,xmm0,xmm1
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+M00_L04:
+       cmp       ecx,eax
+       jl        near ptr M00_L15
+M00_L05:
+       mov       rax,[rbx+90]
+       mov       [rax+18],rdx
+       vzeroupper
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M00_L06:
+       xor       ecx,ecx
+       call      qword ptr [7FFD6E577360]
+       mov       rsi,rax
+       jmp       near ptr M00_L00
+M00_L07:
+       vxorps    ymm2,ymm2,ymm2
+       vxorps    ymm3,ymm3,ymm3
+       vxorps    ymm4,ymm4,ymm4
+       lea       r8d,[rax-80]
+       test      r8d,r8d
+       jl        short M00_L09
+M00_L08:
+       movsxd    r10,ecx
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm0,ymm5,ymm0
+       lea       r10d,[rcx+20]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm2,ymm5,ymm2
+       lea       r10d,[rcx+40]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm3,ymm5,ymm3
+       lea       r10d,[rcx+60]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm4,ymm5,ymm4
+       add       ecx,80
+       cmp       ecx,r8d
+       jle       short M00_L08
+M00_L09:
+       vpaddq    ymm0,ymm0,ymm2
+       vpaddq    ymm2,ymm3,ymm4
+       vpaddq    ymm0,ymm2,ymm0
+       jmp       near ptr M00_L01
+M00_L10:
+       cmp       eax,10
+       jl        near ptr M00_L04
+       vxorps    xmm0,xmm0,xmm0
+       lea       rdx,[rsi+10]
+       lea       r8d,[rax-10]
+       test      r8d,r8d
+       jl        short M00_L12
+M00_L11:
+       movsxd    r10,ecx
+       vmovups   xmm1,[rdx+r10]
+       vxorps    xmm2,xmm2,xmm2
+       vpsadbw   xmm1,xmm1,xmm2
+       vpaddq    xmm0,xmm1,xmm0
+       add       ecx,10
+       cmp       ecx,r8d
+       jle       short M00_L11
+M00_L12:
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+       jmp       near ptr M00_L04
+M00_L13:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L13
+       jmp       near ptr M00_L05
+M00_L14:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       r8,rdx
+       mov       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L14
+       jmp       near ptr M00_L05
+M00_L15:
+       test      ecx,ecx
+       jl        short M00_L14
+       mov       r8d,[rsi+8]
+       jmp       short M00_L13
+; Total bytes of code 429
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
+       push      rbp
+       push      r15
+       push      r14
+       push      r13
+       push      r12
+       push      rdi
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       lea       rbp,[rsp+60]
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       mov       rcx,1DF36801210
+       mov       rdi,[rcx]
+       test      rdi,rdi
+       je        near ptr M00_L05
+M00_L00:
+       test      rsi,rsi
+       je        near ptr M00_L06
+       xor       r14d,r14d
+       mov       rdx,offset MT_System.Byte[]
+       cmp       [rsi],rdx
+       jne       near ptr M00_L09
+       mov       r15d,[rsi+8]
+       xor       r13d,r13d
+       test      r15d,r15d
+       je        short M00_L02
+       mov       r12,[rdi+18]
+       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rdx
+       jne       short M00_L03
+M00_L01:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jb        short M00_L01
+M00_L02:
+       mov       rcx,[rbx+90]
+       mov       [rcx+18],r14
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       pop       rdi
+       pop       r12
+       pop       r13
+       pop       r14
+       pop       r15
+       pop       rbp
+       ret
+M00_L03:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rcx
+       jne       short M00_L07
+M00_L04:
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jae       short M00_L02
+       jmp       short M00_L03
+M00_L05:
+       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
+       call      CORINFO_HELP_NEWSFAST
+       mov       rdi,rax
+       mov       rdx,1DF36801208
+       mov       rdx,[rdx]
+       mov       rcx,rdi
+       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       call      qword ptr [7FFD6DF06BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,1DF36801210
+       mov       rdx,rdi
+       call      CORINFO_HELP_ASSIGN_REF
+       jmp       near ptr M00_L00
+M00_L06:
+       mov       ecx,11
+       call      qword ptr [7FFD6E127E58]
+       int       3
+M00_L07:
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       mov       rdx,rax
+       jmp       short M00_L04
+M00_L08:
+       mov       ecx,r13d
+       call      qword ptr [7FFD6E5E61A8]
+       int       3
+M00_L09:
+       mov       rcx,rsi
+       mov       r11,7FFD6DE509B8
+       call      qword ptr [r11]
+       mov       rcx,rax
+       mov       [rbp-40],rcx
+M00_L10:
+       mov       rcx,[rbp-40]
+       mov       r11,[rcx]
+       mov       r11,7FFD6DE509C0
+       call      qword ptr [r11]
+       test      eax,eax
+       je        short M00_L12
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE509C8
+       call      qword ptr [r11]
+       mov       edx,eax
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       add       rax,r14
+       jo        short M00_L11
+       mov       r14,rax
+       jmp       short M00_L10
+M00_L11:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+M00_L12:
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE509D0
+       call      qword ptr [r11]
+       jmp       near ptr M00_L02
+M00_L13:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+       sub       rsp,28
+       cmp       qword ptr [rbp-40],0
+       je        short M00_L14
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE509D0
+       call      qword ptr [r11]
+M00_L14:
+       nop
+       add       rsp,28
+       ret
+; Total bytes of code 486
+```
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       movzx     eax,dl
+       ret
+; Total bytes of code 4
+```
+```assembly
+; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,r8
+       test      rdx,rdx
+       je        short M02_L00
+       lea       rcx,[rbx+8]
+       call      CORINFO_HELP_ASSIGN_REF
+       mov       [rbx+18],rsi
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M02_L00:
+       call      qword ptr [7FFD6E5E5B00]
+       int       3
+; Total bytes of code 44
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
+       mov       rax,[rcx+1A8]
+       xor       edx,edx
+       xor       r8d,r8d
+       mov       r10d,[rax+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rax+r8+10]
+       add       rdx,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rax,[rcx+90]
+       mov       [rax+18],rdx
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
+       xor       eax,eax
+       mov       rdx,[rcx+1A8]
+       xor       r8d,r8d
+       mov       r10d,[rdx+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rdx+r8+10]
+       add       rax,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rcx,[rcx+90]
+       mov       [rcx+18],rax
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
        mov       rax,[rcx+1A8]
        test      rax,rax
        je        short M00_L03
@@ -4094,7 +786,367 @@ M00_L03:
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
 
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       test      rsi,rsi
+       je        near ptr M00_L07
+M00_L00:
+       mov       eax,[rsi+8]
+       xor       ecx,ecx
+       xor       edx,edx
+       cmp       eax,20
+       jl        near ptr M00_L09
+       vxorps    ymm0,ymm0,ymm0
+       vxorps    ymm1,ymm1,ymm1
+       lea       rdx,[rsi+10]
+       cmp       eax,100
+       jl        near ptr M00_L03
+       vxorps    ymm2,ymm2,ymm2
+       vxorps    ymm3,ymm3,ymm3
+       vxorps    ymm4,ymm4,ymm4
+       lea       r8d,[rax-80]
+       test      r8d,r8d
+       jl        short M00_L02
+M00_L01:
+       movsxd    r10,ecx
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm0,ymm5,ymm0
+       lea       r10d,[rcx+20]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm2,ymm5,ymm2
+       lea       r10d,[rcx+40]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm3,ymm5,ymm3
+       lea       r10d,[rcx+60]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm4,ymm5,ymm4
+       add       ecx,80
+       cmp       ecx,r8d
+       jle       short M00_L01
+M00_L02:
+       vpaddq    ymm0,ymm0,ymm2
+       vpaddq    ymm2,ymm3,ymm4
+       vpaddq    ymm0,ymm2,ymm0
+M00_L03:
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+M00_L04:
+       vmovaps   ymm1,ymm0
+       vextracti128 xmm0,ymm0,1
+       vpaddq    xmm0,xmm0,xmm1
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+M00_L05:
+       cmp       ecx,eax
+       jl        near ptr M00_L14
+M00_L06:
+       mov       rax,[rbx+90]
+       mov       [rax+18],rdx
+       vzeroupper
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M00_L07:
+       xor       ecx,ecx
+       call      qword ptr [7FFD6E557360]
+       mov       rsi,rax
+       jmp       near ptr M00_L00
+M00_L08:
+       movsxd    r8,ecx
+       vmovups   ymm2,[rdx+r8]
+       vpsadbw   ymm2,ymm2,ymm1
+       vpaddq    ymm0,ymm2,ymm0
+       add       ecx,20
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+       jmp       short M00_L04
+M00_L09:
+       cmp       eax,10
+       jl        short M00_L05
+       vxorps    xmm0,xmm0,xmm0
+       lea       rdx,[rsi+10]
+       lea       r8d,[rax-10]
+       test      r8d,r8d
+       jl        short M00_L11
+M00_L10:
+       movsxd    r10,ecx
+       vmovups   xmm1,[rdx+r10]
+       vxorps    xmm2,xmm2,xmm2
+       vpsadbw   xmm1,xmm1,xmm2
+       vpaddq    xmm0,xmm1,xmm0
+       add       ecx,10
+       cmp       ecx,r8d
+       jle       short M00_L10
+M00_L11:
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+       jmp       near ptr M00_L05
+M00_L12:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L12
+       jmp       near ptr M00_L06
+M00_L13:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       r8,rdx
+       mov       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L13
+       jmp       near ptr M00_L06
+M00_L14:
+       test      ecx,ecx
+       jl        short M00_L13
+       mov       r8d,[rsi+8]
+       jmp       short M00_L12
+; Total bytes of code 430
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
+       push      rbp
+       push      r15
+       push      r14
+       push      r13
+       push      r12
+       push      rdi
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       lea       rbp,[rsp+60]
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       mov       rcx,240ADC01210
+       mov       rdi,[rcx]
+       test      rdi,rdi
+       je        near ptr M00_L05
+M00_L00:
+       test      rsi,rsi
+       je        near ptr M00_L06
+       xor       r14d,r14d
+       mov       rdx,offset MT_System.Byte[]
+       cmp       [rsi],rdx
+       jne       near ptr M00_L09
+       mov       r15d,[rsi+8]
+       xor       r13d,r13d
+       test      r15d,r15d
+       je        short M00_L02
+       mov       r12,[rdi+18]
+       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rdx
+       jne       short M00_L03
+M00_L01:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jb        short M00_L01
+M00_L02:
+       mov       rcx,[rbx+90]
+       mov       [rcx+18],r14
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       pop       rdi
+       pop       r12
+       pop       r13
+       pop       r14
+       pop       r15
+       pop       rbp
+       ret
+M00_L03:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rcx
+       jne       short M00_L07
+M00_L04:
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jae       short M00_L02
+       jmp       short M00_L03
+M00_L05:
+       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
+       call      CORINFO_HELP_NEWSFAST
+       mov       rdi,rax
+       mov       rdx,240ADC01208
+       mov       rdx,[rdx]
+       mov       rcx,rdi
+       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       call      qword ptr [7FFD6DF16BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,240ADC01210
+       mov       rdx,rdi
+       call      CORINFO_HELP_ASSIGN_REF
+       jmp       near ptr M00_L00
+M00_L06:
+       mov       ecx,11
+       call      qword ptr [7FFD6E137E58]
+       int       3
+M00_L07:
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       mov       rdx,rax
+       jmp       short M00_L04
+M00_L08:
+       mov       ecx,r13d
+       call      qword ptr [7FFD6E5F6208]
+       int       3
+M00_L09:
+       mov       rcx,rsi
+       mov       r11,7FFD6DE609B0
+       call      qword ptr [r11]
+       mov       rcx,rax
+       mov       [rbp-40],rcx
+M00_L10:
+       mov       rcx,[rbp-40]
+       mov       r11,[rcx]
+       mov       r11,7FFD6DE609B8
+       call      qword ptr [r11]
+       test      eax,eax
+       je        short M00_L12
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE609C0
+       call      qword ptr [r11]
+       mov       edx,eax
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       add       rax,r14
+       jo        short M00_L11
+       mov       r14,rax
+       jmp       short M00_L10
+M00_L11:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+M00_L12:
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE609C8
+       call      qword ptr [r11]
+       jmp       near ptr M00_L02
+M00_L13:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+       sub       rsp,28
+       cmp       qword ptr [rbp-40],0
+       je        short M00_L14
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE609C8
+       call      qword ptr [r11]
+M00_L14:
+       nop
+       add       rsp,28
+       ret
+; Total bytes of code 486
+```
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       movzx     eax,dl
+       ret
+; Total bytes of code 4
+```
+```assembly
+; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,r8
+       test      rdx,rdx
+       je        short M02_L00
+       lea       rcx,[rbx+8]
+       call      CORINFO_HELP_ASSIGN_REF
+       mov       [rbx+18],rsi
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M02_L00:
+       call      qword ptr [7FFD6E5F5B18]
+       int       3
+; Total bytes of code 44
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
+       mov       rax,[rcx+1A8]
+       xor       edx,edx
+       xor       r8d,r8d
+       mov       r10d,[rax+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rax+r8+10]
+       add       rdx,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rax,[rcx+90]
+       mov       [rax+18],rdx
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
+       xor       eax,eax
+       mov       rdx,[rcx+1A8]
+       xor       r8d,r8d
+       mov       r10d,[rdx+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rdx+r8+10]
+       add       rax,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rcx,[rcx+90]
+       mov       [rcx+18],rax
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
        mov       rax,[rcx+1A8]
        test      rax,rax
        je        short M00_L03
@@ -4126,7 +1178,367 @@ M00_L03:
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
 
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       test      rsi,rsi
+       je        near ptr M00_L07
+M00_L00:
+       mov       eax,[rsi+8]
+       xor       ecx,ecx
+       xor       edx,edx
+       cmp       eax,20
+       jl        near ptr M00_L09
+       vxorps    ymm0,ymm0,ymm0
+       vxorps    ymm1,ymm1,ymm1
+       lea       rdx,[rsi+10]
+       cmp       eax,100
+       jl        near ptr M00_L03
+       vxorps    ymm2,ymm2,ymm2
+       vxorps    ymm3,ymm3,ymm3
+       vxorps    ymm4,ymm4,ymm4
+       lea       r8d,[rax-80]
+       test      r8d,r8d
+       jl        short M00_L02
+M00_L01:
+       movsxd    r10,ecx
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm0,ymm5,ymm0
+       lea       r10d,[rcx+20]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm2,ymm5,ymm2
+       lea       r10d,[rcx+40]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm3,ymm5,ymm3
+       lea       r10d,[rcx+60]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm4,ymm5,ymm4
+       add       ecx,80
+       cmp       ecx,r8d
+       jle       short M00_L01
+M00_L02:
+       vpaddq    ymm0,ymm0,ymm2
+       vpaddq    ymm2,ymm3,ymm4
+       vpaddq    ymm0,ymm2,ymm0
+M00_L03:
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+M00_L04:
+       vmovaps   ymm1,ymm0
+       vextracti128 xmm0,ymm0,1
+       vpaddq    xmm0,xmm0,xmm1
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+M00_L05:
+       cmp       ecx,eax
+       jl        near ptr M00_L14
+M00_L06:
+       mov       rax,[rbx+90]
+       mov       [rax+18],rdx
+       vzeroupper
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M00_L07:
+       xor       ecx,ecx
+       call      qword ptr [7FFD6E547348]
+       mov       rsi,rax
+       jmp       near ptr M00_L00
+M00_L08:
+       movsxd    r8,ecx
+       vmovups   ymm2,[rdx+r8]
+       vpsadbw   ymm2,ymm2,ymm1
+       vpaddq    ymm0,ymm2,ymm0
+       add       ecx,20
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+       jmp       short M00_L04
+M00_L09:
+       cmp       eax,10
+       jl        short M00_L05
+       vxorps    xmm0,xmm0,xmm0
+       lea       rdx,[rsi+10]
+       lea       r8d,[rax-10]
+       test      r8d,r8d
+       jl        short M00_L11
+M00_L10:
+       movsxd    r10,ecx
+       vmovups   xmm1,[rdx+r10]
+       vxorps    xmm2,xmm2,xmm2
+       vpsadbw   xmm1,xmm1,xmm2
+       vpaddq    xmm0,xmm1,xmm0
+       add       ecx,10
+       cmp       ecx,r8d
+       jle       short M00_L10
+M00_L11:
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+       jmp       near ptr M00_L05
+M00_L12:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L12
+       jmp       near ptr M00_L06
+M00_L13:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       r8,rdx
+       mov       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L13
+       jmp       near ptr M00_L06
+M00_L14:
+       test      ecx,ecx
+       jl        short M00_L13
+       mov       r8d,[rsi+8]
+       jmp       short M00_L12
+; Total bytes of code 430
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
+       push      rbp
+       push      r15
+       push      r14
+       push      r13
+       push      r12
+       push      rdi
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       lea       rbp,[rsp+60]
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       mov       rcx,14C57401210
+       mov       rdi,[rcx]
+       test      rdi,rdi
+       je        near ptr M00_L05
+M00_L00:
+       test      rsi,rsi
+       je        near ptr M00_L06
+       xor       r14d,r14d
+       mov       rdx,offset MT_System.Byte[]
+       cmp       [rsi],rdx
+       jne       near ptr M00_L09
+       mov       r15d,[rsi+8]
+       xor       r13d,r13d
+       test      r15d,r15d
+       je        short M00_L02
+       mov       r12,[rdi+18]
+       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rdx
+       jne       short M00_L03
+M00_L01:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jb        short M00_L01
+M00_L02:
+       mov       rcx,[rbx+90]
+       mov       [rcx+18],r14
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       pop       rdi
+       pop       r12
+       pop       r13
+       pop       r14
+       pop       r15
+       pop       rbp
+       ret
+M00_L03:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rcx
+       jne       short M00_L07
+M00_L04:
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jae       short M00_L02
+       jmp       short M00_L03
+M00_L05:
+       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
+       call      CORINFO_HELP_NEWSFAST
+       mov       rdi,rax
+       mov       rdx,14C57401208
+       mov       rdx,[rdx]
+       mov       rcx,rdi
+       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       call      qword ptr [7FFD6DEF6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,14C57401210
+       mov       rdx,rdi
+       call      CORINFO_HELP_ASSIGN_REF
+       jmp       near ptr M00_L00
+M00_L06:
+       mov       ecx,11
+       call      qword ptr [7FFD6E117E58]
+       int       3
+M00_L07:
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       mov       rdx,rax
+       jmp       short M00_L04
+M00_L08:
+       mov       ecx,r13d
+       call      qword ptr [7FFD6E5D61F0]
+       int       3
+M00_L09:
+       mov       rcx,rsi
+       mov       r11,7FFD6DE409B0
+       call      qword ptr [r11]
+       mov       rcx,rax
+       mov       [rbp-40],rcx
+M00_L10:
+       mov       rcx,[rbp-40]
+       mov       r11,[rcx]
+       mov       r11,7FFD6DE409B8
+       call      qword ptr [r11]
+       test      eax,eax
+       je        short M00_L12
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE409C0
+       call      qword ptr [r11]
+       mov       edx,eax
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       add       rax,r14
+       jo        short M00_L11
+       mov       r14,rax
+       jmp       short M00_L10
+M00_L11:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+M00_L12:
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE409C8
+       call      qword ptr [r11]
+       jmp       near ptr M00_L02
+M00_L13:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+       sub       rsp,28
+       cmp       qword ptr [rbp-40],0
+       je        short M00_L14
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE409C8
+       call      qword ptr [r11]
+M00_L14:
+       nop
+       add       rsp,28
+       ret
+; Total bytes of code 486
+```
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       movzx     eax,dl
+       ret
+; Total bytes of code 4
+```
+```assembly
+; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,r8
+       test      rdx,rdx
+       je        short M02_L00
+       lea       rcx,[rbx+8]
+       call      CORINFO_HELP_ASSIGN_REF
+       mov       [rbx+18],rsi
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M02_L00:
+       call      qword ptr [7FFD6E5D5B30]
+       int       3
+; Total bytes of code 44
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
+       mov       rax,[rcx+1A8]
+       xor       edx,edx
+       xor       r8d,r8d
+       mov       r10d,[rax+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rax+r8+10]
+       add       rdx,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rax,[rcx+90]
+       mov       [rax+18],rdx
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
+       xor       eax,eax
+       mov       rdx,[rcx+1A8]
+       xor       r8d,r8d
+       mov       r10d,[rdx+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rdx+r8+10]
+       add       rax,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rcx,[rcx+90]
+       mov       [rcx+18],rax
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
        mov       rax,[rcx+1A8]
        test      rax,rax
        je        short M00_L03
@@ -4158,7 +1570,367 @@ M00_L03:
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
 
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       test      rsi,rsi
+       je        near ptr M00_L07
+M00_L00:
+       mov       eax,[rsi+8]
+       xor       ecx,ecx
+       xor       edx,edx
+       cmp       eax,20
+       jl        near ptr M00_L09
+       vxorps    ymm0,ymm0,ymm0
+       vxorps    ymm1,ymm1,ymm1
+       lea       rdx,[rsi+10]
+       cmp       eax,100
+       jl        near ptr M00_L03
+       vxorps    ymm2,ymm2,ymm2
+       vxorps    ymm3,ymm3,ymm3
+       vxorps    ymm4,ymm4,ymm4
+       lea       r8d,[rax-80]
+       test      r8d,r8d
+       jl        short M00_L02
+M00_L01:
+       movsxd    r10,ecx
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm0,ymm5,ymm0
+       lea       r10d,[rcx+20]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm2,ymm5,ymm2
+       lea       r10d,[rcx+40]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm3,ymm5,ymm3
+       lea       r10d,[rcx+60]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm4,ymm5,ymm4
+       add       ecx,80
+       cmp       ecx,r8d
+       jle       short M00_L01
+M00_L02:
+       vpaddq    ymm0,ymm0,ymm2
+       vpaddq    ymm2,ymm3,ymm4
+       vpaddq    ymm0,ymm2,ymm0
+M00_L03:
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+M00_L04:
+       vmovaps   ymm1,ymm0
+       vextracti128 xmm0,ymm0,1
+       vpaddq    xmm0,xmm0,xmm1
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+M00_L05:
+       cmp       ecx,eax
+       jl        near ptr M00_L14
+M00_L06:
+       mov       rax,[rbx+90]
+       mov       [rax+18],rdx
+       vzeroupper
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M00_L07:
+       xor       ecx,ecx
+       call      qword ptr [7FFD6E557348]
+       mov       rsi,rax
+       jmp       near ptr M00_L00
+M00_L08:
+       movsxd    r8,ecx
+       vmovups   ymm2,[rdx+r8]
+       vpsadbw   ymm2,ymm2,ymm1
+       vpaddq    ymm0,ymm2,ymm0
+       add       ecx,20
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+       jmp       short M00_L04
+M00_L09:
+       cmp       eax,10
+       jl        short M00_L05
+       vxorps    xmm0,xmm0,xmm0
+       lea       rdx,[rsi+10]
+       lea       r8d,[rax-10]
+       test      r8d,r8d
+       jl        short M00_L11
+M00_L10:
+       movsxd    r10,ecx
+       vmovups   xmm1,[rdx+r10]
+       vxorps    xmm2,xmm2,xmm2
+       vpsadbw   xmm1,xmm1,xmm2
+       vpaddq    xmm0,xmm1,xmm0
+       add       ecx,10
+       cmp       ecx,r8d
+       jle       short M00_L10
+M00_L11:
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+       jmp       near ptr M00_L05
+M00_L12:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L12
+       jmp       near ptr M00_L06
+M00_L13:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       r8,rdx
+       mov       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L13
+       jmp       near ptr M00_L06
+M00_L14:
+       test      ecx,ecx
+       jl        short M00_L13
+       mov       r8d,[rsi+8]
+       jmp       short M00_L12
+; Total bytes of code 430
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
+       push      rbp
+       push      r15
+       push      r14
+       push      r13
+       push      r12
+       push      rdi
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       lea       rbp,[rsp+60]
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       mov       rcx,2C499401210
+       mov       rdi,[rcx]
+       test      rdi,rdi
+       je        near ptr M00_L06
+M00_L00:
+       test      rsi,rsi
+       je        near ptr M00_L05
+       xor       r14d,r14d
+       mov       rdx,offset MT_System.Byte[]
+       cmp       [rsi],rdx
+       jne       near ptr M00_L09
+       mov       r15d,[rsi+8]
+       xor       r13d,r13d
+       test      r15d,r15d
+       je        short M00_L02
+       mov       r12,[rdi+18]
+       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rdx
+       jne       short M00_L03
+M00_L01:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jb        short M00_L01
+M00_L02:
+       mov       rcx,[rbx+90]
+       mov       [rcx+18],r14
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       pop       rdi
+       pop       r12
+       pop       r13
+       pop       r14
+       pop       r15
+       pop       rbp
+       ret
+M00_L03:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rcx
+       jne       short M00_L07
+M00_L04:
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jae       short M00_L02
+       jmp       short M00_L03
+M00_L05:
+       mov       ecx,11
+       call      qword ptr [7FFD6E117E58]
+       int       3
+M00_L06:
+       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
+       call      CORINFO_HELP_NEWSFAST
+       mov       rdi,rax
+       mov       rdx,2C499401208
+       mov       rdx,[rdx]
+       mov       rcx,rdi
+       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       call      qword ptr [7FFD6DEF6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,2C499401210
+       mov       rdx,rdi
+       call      CORINFO_HELP_ASSIGN_REF
+       jmp       near ptr M00_L00
+M00_L07:
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       mov       rdx,rax
+       jmp       short M00_L04
+M00_L08:
+       mov       ecx,r13d
+       call      qword ptr [7FFD6E55F348]
+       int       3
+M00_L09:
+       mov       rcx,rsi
+       mov       r11,7FFD6DE409F0
+       call      qword ptr [r11]
+       mov       rcx,rax
+       mov       [rbp-40],rcx
+M00_L10:
+       mov       rcx,[rbp-40]
+       mov       r11,[rcx]
+       mov       r11,7FFD6DE409F8
+       call      qword ptr [r11]
+       test      eax,eax
+       je        short M00_L12
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE40A00
+       call      qword ptr [r11]
+       mov       edx,eax
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       add       rax,r14
+       jo        short M00_L11
+       mov       r14,rax
+       jmp       short M00_L10
+M00_L11:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+M00_L12:
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE40A08
+       call      qword ptr [r11]
+       jmp       near ptr M00_L02
+M00_L13:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+       sub       rsp,28
+       cmp       qword ptr [rbp-40],0
+       je        short M00_L14
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE40A08
+       call      qword ptr [r11]
+M00_L14:
+       nop
+       add       rsp,28
+       ret
+; Total bytes of code 486
+```
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       movzx     eax,dl
+       ret
+; Total bytes of code 4
+```
+```assembly
+; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,r8
+       test      rdx,rdx
+       je        short M02_L00
+       lea       rcx,[rbx+8]
+       call      CORINFO_HELP_ASSIGN_REF
+       mov       [rbx+18],rsi
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M02_L00:
+       call      qword ptr [7FFD6E5D5BD8]
+       int       3
+; Total bytes of code 44
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
+       mov       rax,[rcx+1A8]
+       xor       edx,edx
+       xor       r8d,r8d
+       mov       r10d,[rax+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rax+r8+10]
+       add       rdx,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rax,[rcx+90]
+       mov       [rax+18],rdx
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
+       xor       eax,eax
+       mov       rdx,[rcx+1A8]
+       xor       r8d,r8d
+       mov       r10d,[rdx+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rdx+r8+10]
+       add       rax,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rcx,[rcx+90]
+       mov       [rcx+18],rax
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
        mov       rax,[rcx+1A8]
        test      rax,rax
        je        short M00_L03
@@ -4190,7 +1962,367 @@ M00_L03:
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
 
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       test      rsi,rsi
+       je        near ptr M00_L07
+M00_L00:
+       mov       eax,[rsi+8]
+       xor       ecx,ecx
+       xor       edx,edx
+       cmp       eax,20
+       jl        near ptr M00_L09
+       vxorps    ymm0,ymm0,ymm0
+       vxorps    ymm1,ymm1,ymm1
+       lea       rdx,[rsi+10]
+       cmp       eax,100
+       jl        near ptr M00_L03
+       vxorps    ymm2,ymm2,ymm2
+       vxorps    ymm3,ymm3,ymm3
+       vxorps    ymm4,ymm4,ymm4
+       lea       r8d,[rax-80]
+       test      r8d,r8d
+       jl        short M00_L02
+M00_L01:
+       movsxd    r10,ecx
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm0,ymm5,ymm0
+       lea       r10d,[rcx+20]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm2,ymm5,ymm2
+       lea       r10d,[rcx+40]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm3,ymm5,ymm3
+       lea       r10d,[rcx+60]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm4,ymm5,ymm4
+       add       ecx,80
+       cmp       ecx,r8d
+       jle       short M00_L01
+M00_L02:
+       vpaddq    ymm0,ymm0,ymm2
+       vpaddq    ymm2,ymm3,ymm4
+       vpaddq    ymm0,ymm2,ymm0
+M00_L03:
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+M00_L04:
+       vmovaps   ymm1,ymm0
+       vextracti128 xmm0,ymm0,1
+       vpaddq    xmm0,xmm0,xmm1
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+M00_L05:
+       cmp       ecx,eax
+       jl        near ptr M00_L14
+M00_L06:
+       mov       rax,[rbx+90]
+       mov       [rax+18],rdx
+       vzeroupper
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M00_L07:
+       xor       ecx,ecx
+       call      qword ptr [7FFD6E567330]
+       mov       rsi,rax
+       jmp       near ptr M00_L00
+M00_L08:
+       movsxd    r8,ecx
+       vmovups   ymm2,[rdx+r8]
+       vpsadbw   ymm2,ymm2,ymm1
+       vpaddq    ymm0,ymm2,ymm0
+       add       ecx,20
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+       jmp       short M00_L04
+M00_L09:
+       cmp       eax,10
+       jl        short M00_L05
+       vxorps    xmm0,xmm0,xmm0
+       lea       rdx,[rsi+10]
+       lea       r8d,[rax-10]
+       test      r8d,r8d
+       jl        short M00_L11
+M00_L10:
+       movsxd    r10,ecx
+       vmovups   xmm1,[rdx+r10]
+       vxorps    xmm2,xmm2,xmm2
+       vpsadbw   xmm1,xmm1,xmm2
+       vpaddq    xmm0,xmm1,xmm0
+       add       ecx,10
+       cmp       ecx,r8d
+       jle       short M00_L10
+M00_L11:
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+       jmp       near ptr M00_L05
+M00_L12:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L12
+       jmp       near ptr M00_L06
+M00_L13:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       r8,rdx
+       mov       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L13
+       jmp       near ptr M00_L06
+M00_L14:
+       test      ecx,ecx
+       jl        short M00_L13
+       mov       r8d,[rsi+8]
+       jmp       short M00_L12
+; Total bytes of code 430
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
+       push      rbp
+       push      r15
+       push      r14
+       push      r13
+       push      r12
+       push      rdi
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       lea       rbp,[rsp+60]
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       mov       rcx,1D07CC01210
+       mov       rdi,[rcx]
+       test      rdi,rdi
+       je        near ptr M00_L06
+M00_L00:
+       test      rsi,rsi
+       je        near ptr M00_L05
+       xor       r14d,r14d
+       mov       rdx,offset MT_System.Byte[]
+       cmp       [rsi],rdx
+       jne       near ptr M00_L09
+       mov       r15d,[rsi+8]
+       xor       r13d,r13d
+       test      r15d,r15d
+       je        short M00_L02
+       mov       r12,[rdi+18]
+       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rdx
+       jne       short M00_L03
+M00_L01:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jb        short M00_L01
+M00_L02:
+       mov       rcx,[rbx+90]
+       mov       [rcx+18],r14
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       pop       rdi
+       pop       r12
+       pop       r13
+       pop       r14
+       pop       r15
+       pop       rbp
+       ret
+M00_L03:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rcx
+       jne       short M00_L07
+M00_L04:
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jae       short M00_L02
+       jmp       short M00_L03
+M00_L05:
+       mov       ecx,11
+       call      qword ptr [7FFD6E137E58]
+       int       3
+M00_L06:
+       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
+       call      CORINFO_HELP_NEWSFAST
+       mov       rdi,rax
+       mov       rdx,1D07CC01208
+       mov       rdx,[rdx]
+       mov       rcx,rdi
+       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       call      qword ptr [7FFD6DF16BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,1D07CC01210
+       mov       rdx,rdi
+       call      CORINFO_HELP_ASSIGN_REF
+       jmp       near ptr M00_L00
+M00_L07:
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       mov       rdx,rax
+       jmp       short M00_L04
+M00_L08:
+       mov       ecx,r13d
+       call      qword ptr [7FFD6E57F300]
+       int       3
+M00_L09:
+       mov       rcx,rsi
+       mov       r11,7FFD6DE609F0
+       call      qword ptr [r11]
+       mov       rcx,rax
+       mov       [rbp-40],rcx
+M00_L10:
+       mov       rcx,[rbp-40]
+       mov       r11,[rcx]
+       mov       r11,7FFD6DE609F8
+       call      qword ptr [r11]
+       test      eax,eax
+       je        short M00_L12
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE60A00
+       call      qword ptr [r11]
+       mov       edx,eax
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       add       rax,r14
+       jo        short M00_L11
+       mov       r14,rax
+       jmp       short M00_L10
+M00_L11:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+M00_L12:
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE60A08
+       call      qword ptr [r11]
+       jmp       near ptr M00_L02
+M00_L13:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+       sub       rsp,28
+       cmp       qword ptr [rbp-40],0
+       je        short M00_L14
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE60A08
+       call      qword ptr [r11]
+M00_L14:
+       nop
+       add       rsp,28
+       ret
+; Total bytes of code 486
+```
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       movzx     eax,dl
+       ret
+; Total bytes of code 4
+```
+```assembly
+; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,r8
+       test      rdx,rdx
+       je        short M02_L00
+       lea       rcx,[rbx+8]
+       call      CORINFO_HELP_ASSIGN_REF
+       mov       [rbx+18],rsi
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M02_L00:
+       call      qword ptr [7FFD6E5F5BC0]
+       int       3
+; Total bytes of code 44
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
+       mov       rax,[rcx+1A8]
+       xor       edx,edx
+       xor       r8d,r8d
+       mov       r10d,[rax+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rax+r8+10]
+       add       rdx,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rax,[rcx+90]
+       mov       [rax+18],rdx
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
+       xor       eax,eax
+       mov       rdx,[rcx+1A8]
+       xor       r8d,r8d
+       mov       r10d,[rdx+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rdx+r8+10]
+       add       rax,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rcx,[rcx+90]
+       mov       [rcx+18],rax
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
        mov       rax,[rcx+1A8]
        test      rax,rax
        je        short M00_L03
@@ -4222,7 +2354,367 @@ M00_L03:
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
 
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       test      rsi,rsi
+       je        near ptr M00_L07
+M00_L00:
+       mov       eax,[rsi+8]
+       xor       ecx,ecx
+       xor       edx,edx
+       cmp       eax,20
+       jl        near ptr M00_L09
+       vxorps    ymm0,ymm0,ymm0
+       vxorps    ymm1,ymm1,ymm1
+       lea       rdx,[rsi+10]
+       cmp       eax,100
+       jl        near ptr M00_L03
+       vxorps    ymm2,ymm2,ymm2
+       vxorps    ymm3,ymm3,ymm3
+       vxorps    ymm4,ymm4,ymm4
+       lea       r8d,[rax-80]
+       test      r8d,r8d
+       jl        short M00_L02
+M00_L01:
+       movsxd    r10,ecx
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm0,ymm5,ymm0
+       lea       r10d,[rcx+20]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm2,ymm5,ymm2
+       lea       r10d,[rcx+40]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm3,ymm5,ymm3
+       lea       r10d,[rcx+60]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm4,ymm5,ymm4
+       add       ecx,80
+       cmp       ecx,r8d
+       jle       short M00_L01
+M00_L02:
+       vpaddq    ymm0,ymm0,ymm2
+       vpaddq    ymm2,ymm3,ymm4
+       vpaddq    ymm0,ymm2,ymm0
+M00_L03:
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+M00_L04:
+       vmovaps   ymm1,ymm0
+       vextracti128 xmm0,ymm0,1
+       vpaddq    xmm0,xmm0,xmm1
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+M00_L05:
+       cmp       ecx,eax
+       jl        near ptr M00_L14
+M00_L06:
+       mov       rax,[rbx+90]
+       mov       [rax+18],rdx
+       vzeroupper
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M00_L07:
+       xor       ecx,ecx
+       call      qword ptr [7FFD6E557348]
+       mov       rsi,rax
+       jmp       near ptr M00_L00
+M00_L08:
+       movsxd    r8,ecx
+       vmovups   ymm2,[rdx+r8]
+       vpsadbw   ymm2,ymm2,ymm1
+       vpaddq    ymm0,ymm2,ymm0
+       add       ecx,20
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+       jmp       short M00_L04
+M00_L09:
+       cmp       eax,10
+       jl        short M00_L05
+       vxorps    xmm0,xmm0,xmm0
+       lea       rdx,[rsi+10]
+       lea       r8d,[rax-10]
+       test      r8d,r8d
+       jl        short M00_L11
+M00_L10:
+       movsxd    r10,ecx
+       vmovups   xmm1,[rdx+r10]
+       vxorps    xmm2,xmm2,xmm2
+       vpsadbw   xmm1,xmm1,xmm2
+       vpaddq    xmm0,xmm1,xmm0
+       add       ecx,10
+       cmp       ecx,r8d
+       jle       short M00_L10
+M00_L11:
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+       jmp       near ptr M00_L05
+M00_L12:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L12
+       jmp       near ptr M00_L06
+M00_L13:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       r8,rdx
+       mov       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L13
+       jmp       near ptr M00_L06
+M00_L14:
+       test      ecx,ecx
+       jl        short M00_L13
+       mov       r8d,[rsi+8]
+       jmp       short M00_L12
+; Total bytes of code 430
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
+       push      rbp
+       push      r15
+       push      r14
+       push      r13
+       push      r12
+       push      rdi
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       lea       rbp,[rsp+60]
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       mov       rcx,27C6E801210
+       mov       rdi,[rcx]
+       test      rdi,rdi
+       je        near ptr M00_L06
+M00_L00:
+       test      rsi,rsi
+       je        near ptr M00_L05
+       xor       r14d,r14d
+       mov       rdx,offset MT_System.Byte[]
+       cmp       [rsi],rdx
+       jne       near ptr M00_L09
+       mov       r15d,[rsi+8]
+       xor       r13d,r13d
+       test      r15d,r15d
+       je        short M00_L02
+       mov       r12,[rdi+18]
+       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rdx
+       jne       short M00_L03
+M00_L01:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jb        short M00_L01
+M00_L02:
+       mov       rcx,[rbx+90]
+       mov       [rcx+18],r14
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       pop       rdi
+       pop       r12
+       pop       r13
+       pop       r14
+       pop       r15
+       pop       rbp
+       ret
+M00_L03:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rcx
+       jne       short M00_L07
+M00_L04:
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jae       short M00_L02
+       jmp       short M00_L03
+M00_L05:
+       mov       ecx,11
+       call      qword ptr [7FFD6E127E58]
+       int       3
+M00_L06:
+       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
+       call      CORINFO_HELP_NEWSFAST
+       mov       rdi,rax
+       mov       rdx,27C6E801208
+       mov       rdx,[rdx]
+       mov       rcx,rdi
+       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       call      qword ptr [7FFD6DF06BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,27C6E801210
+       mov       rdx,rdi
+       call      CORINFO_HELP_ASSIGN_REF
+       jmp       near ptr M00_L00
+M00_L07:
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       mov       rdx,rax
+       jmp       short M00_L04
+M00_L08:
+       mov       ecx,r13d
+       call      qword ptr [7FFD6E56F2E8]
+       int       3
+M00_L09:
+       mov       rcx,rsi
+       mov       r11,7FFD6DE509F0
+       call      qword ptr [r11]
+       mov       rcx,rax
+       mov       [rbp-40],rcx
+M00_L10:
+       mov       rcx,[rbp-40]
+       mov       r11,[rcx]
+       mov       r11,7FFD6DE509F8
+       call      qword ptr [r11]
+       test      eax,eax
+       je        short M00_L12
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE50A00
+       call      qword ptr [r11]
+       mov       edx,eax
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       add       rax,r14
+       jo        short M00_L11
+       mov       r14,rax
+       jmp       short M00_L10
+M00_L11:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+M00_L12:
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE50A08
+       call      qword ptr [r11]
+       jmp       near ptr M00_L02
+M00_L13:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+       sub       rsp,28
+       cmp       qword ptr [rbp-40],0
+       je        short M00_L14
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE50A08
+       call      qword ptr [r11]
+M00_L14:
+       nop
+       add       rsp,28
+       ret
+; Total bytes of code 486
+```
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       movzx     eax,dl
+       ret
+; Total bytes of code 4
+```
+```assembly
+; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,r8
+       test      rdx,rdx
+       je        short M02_L00
+       lea       rcx,[rbx+8]
+       call      CORINFO_HELP_ASSIGN_REF
+       mov       [rbx+18],rsi
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M02_L00:
+       call      qword ptr [7FFD6E5E5B78]
+       int       3
+; Total bytes of code 44
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
+       mov       rax,[rcx+1A8]
+       xor       edx,edx
+       xor       r8d,r8d
+       mov       r10d,[rax+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rax+r8+10]
+       add       rdx,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rax,[rcx+90]
+       mov       [rax+18],rdx
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
+       xor       eax,eax
+       mov       rdx,[rcx+1A8]
+       xor       r8d,r8d
+       mov       r10d,[rdx+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rdx+r8+10]
+       add       rax,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rcx,[rcx+90]
+       mov       [rcx+18],rax
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
        mov       rax,[rcx+1A8]
        test      rax,rax
        je        short M00_L03
@@ -4254,7 +2746,367 @@ M00_L03:
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
 
 ```assembly
-; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum()
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       test      rsi,rsi
+       je        near ptr M00_L07
+M00_L00:
+       mov       eax,[rsi+8]
+       xor       ecx,ecx
+       xor       edx,edx
+       cmp       eax,20
+       jl        near ptr M00_L09
+       vxorps    ymm0,ymm0,ymm0
+       vxorps    ymm1,ymm1,ymm1
+       lea       rdx,[rsi+10]
+       cmp       eax,100
+       jl        near ptr M00_L03
+       vxorps    ymm2,ymm2,ymm2
+       vxorps    ymm3,ymm3,ymm3
+       vxorps    ymm4,ymm4,ymm4
+       lea       r8d,[rax-80]
+       test      r8d,r8d
+       jl        short M00_L02
+M00_L01:
+       movsxd    r10,ecx
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm0,ymm5,ymm0
+       lea       r10d,[rcx+20]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm2,ymm5,ymm2
+       lea       r10d,[rcx+40]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm3,ymm5,ymm3
+       lea       r10d,[rcx+60]
+       movsxd    r10,r10d
+       vmovups   ymm5,[rdx+r10]
+       vpsadbw   ymm5,ymm5,ymm1
+       vpaddq    ymm4,ymm5,ymm4
+       add       ecx,80
+       cmp       ecx,r8d
+       jle       short M00_L01
+M00_L02:
+       vpaddq    ymm0,ymm0,ymm2
+       vpaddq    ymm2,ymm3,ymm4
+       vpaddq    ymm0,ymm2,ymm0
+M00_L03:
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+M00_L04:
+       vmovaps   ymm1,ymm0
+       vextracti128 xmm0,ymm0,1
+       vpaddq    xmm0,xmm0,xmm1
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+M00_L05:
+       cmp       ecx,eax
+       jl        near ptr M00_L14
+M00_L06:
+       mov       rax,[rbx+90]
+       mov       [rax+18],rdx
+       vzeroupper
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M00_L07:
+       xor       ecx,ecx
+       call      qword ptr [7FFD6E577348]
+       mov       rsi,rax
+       jmp       near ptr M00_L00
+M00_L08:
+       movsxd    r8,ecx
+       vmovups   ymm2,[rdx+r8]
+       vpsadbw   ymm2,ymm2,ymm1
+       vpaddq    ymm0,ymm2,ymm0
+       add       ecx,20
+       lea       r8d,[rax-20]
+       cmp       ecx,r8d
+       jle       short M00_L08
+       jmp       short M00_L04
+M00_L09:
+       cmp       eax,10
+       jl        short M00_L05
+       vxorps    xmm0,xmm0,xmm0
+       lea       rdx,[rsi+10]
+       lea       r8d,[rax-10]
+       test      r8d,r8d
+       jl        short M00_L11
+M00_L10:
+       movsxd    r10,ecx
+       vmovups   xmm1,[rdx+r10]
+       vxorps    xmm2,xmm2,xmm2
+       vpsadbw   xmm1,xmm1,xmm2
+       vpaddq    xmm0,xmm1,xmm0
+       add       ecx,10
+       cmp       ecx,r8d
+       jle       short M00_L10
+M00_L11:
+       vpsrldq   xmm1,xmm0,8
+       vpaddq    xmm0,xmm1,xmm0
+       vmovq     rdx,xmm0
+       jmp       near ptr M00_L05
+M00_L12:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L12
+       jmp       near ptr M00_L06
+M00_L13:
+       mov       r8d,ecx
+       movzx     r8d,byte ptr [rsi+r8+10]
+       add       r8,rdx
+       mov       rdx,r8
+       inc       ecx
+       cmp       ecx,eax
+       jl        short M00_L13
+       jmp       near ptr M00_L06
+M00_L14:
+       test      ecx,ecx
+       jl        short M00_L13
+       mov       r8d,[rsi+8]
+       jmp       short M00_L12
+; Total bytes of code 430
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
+       push      rbp
+       push      r15
+       push      r14
+       push      r13
+       push      r12
+       push      rdi
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       lea       rbp,[rsp+60]
+       mov       rbx,rcx
+       mov       rsi,[rbx+1A8]
+       mov       rcx,1E3F6401210
+       mov       rdi,[rcx]
+       test      rdi,rdi
+       je        near ptr M00_L06
+M00_L00:
+       test      rsi,rsi
+       je        near ptr M00_L05
+       xor       r14d,r14d
+       mov       rdx,offset MT_System.Byte[]
+       cmp       [rsi],rdx
+       jne       near ptr M00_L09
+       mov       r15d,[rsi+8]
+       xor       r13d,r13d
+       test      r15d,r15d
+       je        short M00_L02
+       mov       r12,[rdi+18]
+       mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rdx
+       jne       short M00_L03
+M00_L01:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jb        short M00_L01
+M00_L02:
+       mov       rcx,[rbx+90]
+       mov       [rcx+18],r14
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       pop       rdi
+       pop       r12
+       pop       r13
+       pop       r14
+       pop       r15
+       pop       rbp
+       ret
+M00_L03:
+       cmp       r13d,r15d
+       jae       near ptr M00_L08
+       mov       edx,r13d
+       movzx     edx,byte ptr [rsi+rdx+10]
+       mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       cmp       r12,rcx
+       jne       short M00_L07
+M00_L04:
+       add       r14,rdx
+       jo        near ptr M00_L13
+       inc       r13d
+       cmp       r13d,r15d
+       jae       short M00_L02
+       jmp       short M00_L03
+M00_L05:
+       mov       ecx,11
+       call      qword ptr [7FFD6E117E58]
+       int       3
+M00_L06:
+       mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
+       call      CORINFO_HELP_NEWSFAST
+       mov       rdi,rax
+       mov       rdx,1E3F6401208
+       mov       rdx,[rdx]
+       mov       rcx,rdi
+       mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       call      qword ptr [7FFD6DEF6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       rcx,1E3F6401210
+       mov       rdx,rdi
+       call      CORINFO_HELP_ASSIGN_REF
+       jmp       near ptr M00_L00
+M00_L07:
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       mov       rdx,rax
+       jmp       short M00_L04
+M00_L08:
+       mov       ecx,r13d
+       call      qword ptr [7FFD6E5474B0]
+       int       3
+M00_L09:
+       mov       rcx,rsi
+       mov       r11,7FFD6DE40918
+       call      qword ptr [r11]
+       mov       rcx,rax
+       mov       [rbp-40],rcx
+M00_L10:
+       mov       rcx,[rbp-40]
+       mov       r11,[rcx]
+       mov       r11,7FFD6DE40920
+       call      qword ptr [r11]
+       test      eax,eax
+       je        short M00_L12
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE40928
+       call      qword ptr [r11]
+       mov       edx,eax
+       mov       rcx,[rdi+8]
+       call      qword ptr [rdi+18]
+       add       rax,r14
+       jo        short M00_L11
+       mov       r14,rax
+       jmp       short M00_L10
+M00_L11:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+M00_L12:
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE40930
+       call      qword ptr [r11]
+       jmp       near ptr M00_L02
+M00_L13:
+       call      CORINFO_HELP_OVERFLOW
+       int       3
+       sub       rsp,28
+       cmp       qword ptr [rbp-40],0
+       je        short M00_L14
+       mov       rcx,[rbp-40]
+       mov       r11,7FFD6DE40930
+       call      qword ptr [r11]
+M00_L14:
+       nop
+       add       rsp,28
+       ret
+; Total bytes of code 486
+```
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+       movzx     eax,dl
+       ret
+; Total bytes of code 4
+```
+```assembly
+; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       rsi,r8
+       test      rdx,rdx
+       je        short M02_L00
+       lea       rcx,[rbx+8]
+       call      CORINFO_HELP_ASSIGN_REF
+       mov       [rbx+18],rsi
+       add       rsp,28
+       pop       rbx
+       pop       rsi
+       ret
+M02_L00:
+       call      qword ptr [7FFD6E5C6568]
+       int       3
+; Total bytes of code 44
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
+       mov       rax,[rcx+1A8]
+       xor       edx,edx
+       xor       r8d,r8d
+       mov       r10d,[rax+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rax+r8+10]
+       add       rdx,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rax,[rcx+90]
+       mov       [rax+18],rdx
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
+       xor       eax,eax
+       mov       rdx,[rcx+1A8]
+       xor       r8d,r8d
+       mov       r10d,[rdx+8]
+       test      r10d,r10d
+       jle       short M00_L01
+       nop       word ptr [rax+rax]
+M00_L00:
+       movzx     r9d,byte ptr [rdx+r8+10]
+       add       rax,r9
+       inc       r8d
+       cmp       r10d,r8d
+       jg        short M00_L00
+M00_L01:
+       mov       rcx,[rcx+90]
+       mov       [rcx+18],rax
+       ret
+; Total bytes of code 61
+```
+
+## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
+
+```assembly
+; DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
        mov       rax,[rcx+1A8]
        test      rax,rax
        je        short M00_L03

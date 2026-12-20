@@ -74,8 +74,8 @@ M00_L01:
 
 ```assembly
 ; DotNetTips.Spargine.Extensions.BenchmarkTests.DataTableExtensionsBenchmark.IsDBNullNonDbNullValue()
-       mov       rax,17F5F400238
-       mov       rdx,1BFF4434EE8
+       mov       rax,29D92000238
+       mov       rdx,2DE27134EE8
        cmp       [rax],rdx
        sete      al
        movzx     eax,al

@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DisassemblyDiagnoser Output DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark-20261215-204919</title>
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark-20261219-193644</title>
 
 <style type="text/css">
     table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -33,258 +33,119 @@ DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fa
 push      rsi
 push      rbx
 sub       rsp,28
-mov       rax,[rcx+1A8]
-test      rax,rax
-je        near ptr 00007FFB9666109E
-mov       edx,[rax+8]
-xor       r8d,r8d
-xor       r10d,r10d
-cmp       edx,20
-jl        near ptr 00007FFB96661202
+mov       rbx,rcx
+mov       rsi,[rbx+1A8]
+test      rsi,rsi
+je        near ptr 00007FFD6E652337
+mov       eax,[rsi+8]
+xor       ecx,ecx
+xor       edx,edx
+cmp       eax,20
+jl        near ptr 00007FFD6E6523C8
 vxorps    ymm0,ymm0,ymm0
 vxorps    ymm1,ymm1,ymm1
-lea       r10,[rax+10]
-cmp       edx,100
-jge       near ptr 00007FFB96661134
-mov       r9d,edx
-sub       r9d,20
-jo        near ptr 00007FFB96661284
-cmp       r8d,r9d
-jg        short 00007FFB9666105B
-test      r8d,r8d
-jl        near ptr 00007FFB96661284
-mov       r11d,r8d
-vmovups   ymm2,[r10+r11]
+lea       rdx,[rsi+10]
+cmp       eax,100
+jge       short 00007FFD6E652347
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jg        short 00007FFD6E6522FE
+movsxd    r10,ecx
+vmovups   ymm2,[rdx+r10]
 vpsadbw   ymm2,ymm2,ymm1
 vpaddq    ymm0,ymm2,ymm0
-add       r8d,20
-jo        near ptr 00007FFB96661284
-cmp       r8d,r9d
-jle       short 00007FFB96661032
+add       ecx,20
+cmp       ecx,r8d
+jle       short 00007FFD6E6522E5
 vmovaps   ymm1,ymm0
 vextracti128 xmm0,ymm0,1
 vpaddq    xmm0,xmm0,xmm1
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        near ptr 00007FFB96661284
-cmp       r8d,edx
-jl        near ptr 00007FFB9666125F
-mov       rax,[rcx+90]
-mov       [rax+18],r10
+vmovq     rdx,xmm0
+cmp       ecx,eax
+jl        near ptr 00007FFD6E652443
+mov       rax,[rbx+90]
+mov       [rax+18],rdx
 vzeroupper
 add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB964DECE8]
-mov       ecx,3
-mov       rdx,7FFB96320D98
-call      qword ptr [7FFB96147798]
-mov       rbx,rax
-mov       ecx,1AD3
-mov       rdx,7FFB96204F28
-call      qword ptr [7FFB96147798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F27840]
-mov       rbx,rax
-mov       ecx,1
-mov       rdx,7FFB96320D98
-call      qword ptr [7FFB96147798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F27840]
-mov       rbx,rax
-mov       rcx,offset MT_System.ArgumentNullException
-call      CORINFO_HELP_NEWSFAST
+xor       ecx,ecx
+call      qword ptr [7FFD6E577270]
 mov       rsi,rax
-call      qword ptr [7FFB965F7060]
-mov       r8,rax
-mov       rdx,rbx
-mov       rcx,rsi
-call      qword ptr [7FFB965F61C0]
-mov       rcx,rsi
-call      CORINFO_HELP_THROW
-int       3
+jmp       near ptr 00007FFD6E6522B9
 vxorps    ymm2,ymm2,ymm2
 vxorps    ymm3,ymm3,ymm3
 vxorps    ymm4,ymm4,ymm4
-jmp       near ptr 00007FFB966611D8
+lea       r8d,[rax-80]
 test      r8d,r8d
-jl        near ptr 00007FFB96661284
-mov       r9d,r8d
-vmovups   ymm5,[r10+r9]
+jl        short 00007FFD6E6523B7
+movsxd    r10,ecx
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm0,ymm5,ymm0
-mov       r9d,r8d
-add       r9d,20
-jo        near ptr 00007FFB96661284
-test      r9d,r9d
-jl        near ptr 00007FFB96661284
-vmovups   ymm5,[r10+r9]
+lea       r10d,[rcx+20]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm2,ymm5,ymm2
-mov       r9d,r8d
-add       r9d,40
-jo        near ptr 00007FFB96661284
-test      r9d,r9d
-jl        near ptr 00007FFB96661284
-vmovups   ymm5,[r10+r9]
+lea       r10d,[rcx+40]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm3,ymm5,ymm3
-mov       r9d,r8d
-add       r9d,60
-jo        near ptr 00007FFB96661284
-test      r9d,r9d
-jl        near ptr 00007FFB96661284
-vmovups   ymm5,[r10+r9]
+lea       r10d,[rcx+60]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm4,ymm5,ymm4
-add       r8d,80
-jo        near ptr 00007FFB96661284
-mov       r9d,edx
-sub       r9d,80
-jo        near ptr 00007FFB96661284
-cmp       r8d,r9d
-jle       near ptr 00007FFB96661145
+add       ecx,80
+cmp       ecx,r8d
+jle       short 00007FFD6E65235C
 vpaddq    ymm0,ymm0,ymm2
 vpaddq    ymm2,ymm3,ymm4
 vpaddq    ymm0,ymm2,ymm0
-jmp       near ptr 00007FFB96661020
-cmp       edx,10
-jl        near ptr 00007FFB96661080
+jmp       near ptr 00007FFD6E6522DC
+cmp       eax,10
+jl        near ptr 00007FFD6E65231A
 vxorps    xmm0,xmm0,xmm0
-lea       r10,[rax+10]
-jmp       short 00007FFB96661235
+lea       rdx,[rsi+10]
+lea       r8d,[rax-10]
 test      r8d,r8d
-jl        short 00007FFB96661284
-mov       r9d,r8d
-vmovups   xmm1,[r10+r9]
+jl        short 00007FFD6E6523FF
+movsxd    r10,ecx
+vmovups   xmm1,[rdx+r10]
 vxorps    xmm2,xmm2,xmm2
 vpsadbw   xmm1,xmm1,xmm2
 vpaddq    xmm0,xmm1,xmm0
-add       r8d,10
-jo        short 00007FFB96661284
-mov       r9d,edx
-sub       r9d,10
-jo        short 00007FFB96661284
-cmp       r8d,r9d
-jle       short 00007FFB96661215
+add       ecx,10
+cmp       ecx,r8d
+jle       short 00007FFD6E6523E2
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        short 00007FFB96661284
-cmp       r8d,edx
-jge       near ptr 00007FFB96661089
-cmp       r8d,[rax+8]
-jae       short 00007FFB9666127E
-mov       r9d,r8d
-movzx     r9d,byte ptr [rax+r9+10]
-add       r10,r9
-jo        short 00007FFB96661284
-add       r8d,1
-jo        short 00007FFB96661284
-jmp       near ptr 00007FFB96661080
-call      CORINFO_HELP_RNGCHKFAIL
-int       3
-call      CORINFO_HELP_OVERFLOW
-int       3
-
-System.String.Concat(System.String, System.String)
-push      r15
-push      r14
-push      r13
-push      rdi
-push      rsi
-push      rbp
-push      rbx
-sub       rsp,20
-mov       rbx,rcx
-mov       rsi,rdx
-test      rbx,rbx
-je        near ptr 00007FFB9666BF7E
-mov       edi,[rbx+8]
-test      edi,edi
-je        near ptr 00007FFB9666BF7E
-test      rsi,rsi
-je        short 00007FFB9666BF6C
-mov       ebp,[rsi+8]
-test      ebp,ebp
-je        short 00007FFB9666BF6C
-mov       r14d,edi
-lea       edx,[r14+rbp]
-test      edx,edx
-jl        near ptr 00007FFB9666BFBD
-movsxd    rdx,edx
-mov       rcx,offset MT_System.String
-call      00007FFBF5BB4D30
-mov       r15,rax
-cmp       [r15],r15b
-lea       r13,[r15+0C]
-mov       rcx,r13
-mov       r8d,edi
-add       r8,r8
-lea       rdx,[rbx+0C]
-call      qword ptr [7FFB95F25818]
-mov       ecx,r14d
-lea       rcx,[r13+rcx*2]
-mov       r8d,ebp
-add       r8,r8
-lea       rdx,[rsi+0C]
-call      qword ptr [7FFB95F25818]
-mov       rax,r15
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rbx
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-test      rsi,rsi
-je        short 00007FFB9666BF92
-mov       ebp,[rsi+8]
-test      ebp,ebp
-sete      al
-movzx     eax,al
-test      eax,eax
-je        short 00007FFB9666BFAB
-mov       rax,20BE01F0008
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rsi
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-call      qword ptr [7FFB965F6130]
-int       3
+vmovq     rdx,xmm0
+jmp       near ptr 00007FFD6E65231A
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E652412
+jmp       near ptr 00007FFD6E652322
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       r8,rdx
+mov       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E652429
+jmp       near ptr 00007FFD6E652322
+test      ecx,ecx
+jl        short 00007FFD6E652429
+mov       r8d,[rsi+8]
+jmp       short 00007FFD6E652412
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -292,258 +153,119 @@ DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fa
 push      rsi
 push      rbx
 sub       rsp,28
-mov       rax,[rcx+1A8]
-test      rax,rax
-je        near ptr 00007FFB96631FBE
-mov       edx,[rax+8]
-xor       r8d,r8d
-xor       r10d,r10d
-cmp       edx,20
-jl        near ptr 00007FFB96632122
+mov       rbx,rcx
+mov       rsi,[rbx+1A8]
+test      rsi,rsi
+je        near ptr 00007FFD6E652937
+mov       eax,[rsi+8]
+xor       ecx,ecx
+xor       edx,edx
+cmp       eax,20
+jl        near ptr 00007FFD6E6529C8
 vxorps    ymm0,ymm0,ymm0
 vxorps    ymm1,ymm1,ymm1
-lea       r10,[rax+10]
-cmp       edx,100
-jge       near ptr 00007FFB96632054
-mov       r9d,edx
-sub       r9d,20
-jo        near ptr 00007FFB966321A4
-cmp       r8d,r9d
-jg        short 00007FFB96631F7B
-test      r8d,r8d
-jl        near ptr 00007FFB966321A4
-mov       r11d,r8d
-vmovups   ymm2,[r10+r11]
+lea       rdx,[rsi+10]
+cmp       eax,100
+jge       short 00007FFD6E652947
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jg        short 00007FFD6E6528FE
+movsxd    r10,ecx
+vmovups   ymm2,[rdx+r10]
 vpsadbw   ymm2,ymm2,ymm1
 vpaddq    ymm0,ymm2,ymm0
-add       r8d,20
-jo        near ptr 00007FFB966321A4
-cmp       r8d,r9d
-jle       short 00007FFB96631F52
+add       ecx,20
+cmp       ecx,r8d
+jle       short 00007FFD6E6528E5
 vmovaps   ymm1,ymm0
 vextracti128 xmm0,ymm0,1
 vpaddq    xmm0,xmm0,xmm1
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        near ptr 00007FFB966321A4
-cmp       r8d,edx
-jl        near ptr 00007FFB9663217F
-mov       rax,[rcx+90]
-mov       [rax+18],r10
+vmovq     rdx,xmm0
+cmp       ecx,eax
+jl        near ptr 00007FFD6E652A43
+mov       rax,[rbx+90]
+mov       [rax+18],rdx
 vzeroupper
 add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB964BF150]
-mov       ecx,3
-mov       rdx,7FFB96300D98
-call      qword ptr [7FFB96127798]
-mov       rbx,rax
-mov       ecx,1AD3
-mov       rdx,7FFB961E4F28
-call      qword ptr [7FFB96127798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F07840]
-mov       rbx,rax
-mov       ecx,1
-mov       rdx,7FFB96300D98
-call      qword ptr [7FFB96127798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F07840]
-mov       rbx,rax
-mov       rcx,offset MT_System.ArgumentNullException
-call      CORINFO_HELP_NEWSFAST
+xor       ecx,ecx
+call      qword ptr [7FFD6E577360]
 mov       rsi,rax
-call      qword ptr [7FFB965D70C0]
-mov       r8,rax
-mov       rdx,rbx
-mov       rcx,rsi
-call      qword ptr [7FFB965D6340]
-mov       rcx,rsi
-call      CORINFO_HELP_THROW
-int       3
+jmp       near ptr 00007FFD6E6528B9
 vxorps    ymm2,ymm2,ymm2
 vxorps    ymm3,ymm3,ymm3
 vxorps    ymm4,ymm4,ymm4
-jmp       near ptr 00007FFB966320F8
+lea       r8d,[rax-80]
 test      r8d,r8d
-jl        near ptr 00007FFB966321A4
-mov       r9d,r8d
-vmovups   ymm5,[r10+r9]
+jl        short 00007FFD6E6529B7
+movsxd    r10,ecx
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm0,ymm5,ymm0
-mov       r9d,r8d
-add       r9d,20
-jo        near ptr 00007FFB966321A4
-test      r9d,r9d
-jl        near ptr 00007FFB966321A4
-vmovups   ymm5,[r10+r9]
+lea       r10d,[rcx+20]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm2,ymm5,ymm2
-mov       r9d,r8d
-add       r9d,40
-jo        near ptr 00007FFB966321A4
-test      r9d,r9d
-jl        near ptr 00007FFB966321A4
-vmovups   ymm5,[r10+r9]
+lea       r10d,[rcx+40]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm3,ymm5,ymm3
-mov       r9d,r8d
-add       r9d,60
-jo        near ptr 00007FFB966321A4
-test      r9d,r9d
-jl        near ptr 00007FFB966321A4
-vmovups   ymm5,[r10+r9]
+lea       r10d,[rcx+60]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm4,ymm5,ymm4
-add       r8d,80
-jo        near ptr 00007FFB966321A4
-mov       r9d,edx
-sub       r9d,80
-jo        near ptr 00007FFB966321A4
-cmp       r8d,r9d
-jle       near ptr 00007FFB96632065
+add       ecx,80
+cmp       ecx,r8d
+jle       short 00007FFD6E65295C
 vpaddq    ymm0,ymm0,ymm2
 vpaddq    ymm2,ymm3,ymm4
 vpaddq    ymm0,ymm2,ymm0
-jmp       near ptr 00007FFB96631F40
-cmp       edx,10
-jl        near ptr 00007FFB96631FA0
+jmp       near ptr 00007FFD6E6528DC
+cmp       eax,10
+jl        near ptr 00007FFD6E65291A
 vxorps    xmm0,xmm0,xmm0
-lea       r10,[rax+10]
-jmp       short 00007FFB96632155
+lea       rdx,[rsi+10]
+lea       r8d,[rax-10]
 test      r8d,r8d
-jl        short 00007FFB966321A4
-mov       r9d,r8d
-vmovups   xmm1,[r10+r9]
+jl        short 00007FFD6E6529FF
+movsxd    r10,ecx
+vmovups   xmm1,[rdx+r10]
 vxorps    xmm2,xmm2,xmm2
 vpsadbw   xmm1,xmm1,xmm2
 vpaddq    xmm0,xmm1,xmm0
-add       r8d,10
-jo        short 00007FFB966321A4
-mov       r9d,edx
-sub       r9d,10
-jo        short 00007FFB966321A4
-cmp       r8d,r9d
-jle       short 00007FFB96632135
+add       ecx,10
+cmp       ecx,r8d
+jle       short 00007FFD6E6529E2
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        short 00007FFB966321A4
-cmp       r8d,edx
-jge       near ptr 00007FFB96631FA9
-cmp       r8d,[rax+8]
-jae       short 00007FFB9663219E
-mov       r9d,r8d
-movzx     r9d,byte ptr [rax+r9+10]
-add       r10,r9
-jo        short 00007FFB966321A4
-add       r8d,1
-jo        short 00007FFB966321A4
-jmp       near ptr 00007FFB96631FA0
-call      CORINFO_HELP_RNGCHKFAIL
-int       3
-call      CORINFO_HELP_OVERFLOW
-int       3
-
-System.String.Concat(System.String, System.String)
-push      r15
-push      r14
-push      r13
-push      rdi
-push      rsi
-push      rbp
-push      rbx
-sub       rsp,20
-mov       rbx,rcx
-mov       rsi,rdx
-test      rbx,rbx
-je        near ptr 00007FFB9663CE7E
-mov       edi,[rbx+8]
-test      edi,edi
-je        near ptr 00007FFB9663CE7E
-test      rsi,rsi
-je        short 00007FFB9663CE6C
-mov       ebp,[rsi+8]
-test      ebp,ebp
-je        short 00007FFB9663CE6C
-mov       r14d,edi
-lea       edx,[r14+rbp]
-test      edx,edx
-jl        near ptr 00007FFB9663CEBD
-movsxd    rdx,edx
-mov       rcx,offset MT_System.String
-call      00007FFBF5BB4D30
-mov       r15,rax
-cmp       [r15],r15b
-lea       r13,[r15+0C]
-mov       rcx,r13
-mov       r8d,edi
-add       r8,r8
-lea       rdx,[rbx+0C]
-call      qword ptr [7FFB95F05818]
-mov       ecx,r14d
-lea       rcx,[r13+rcx*2]
-mov       r8d,ebp
-add       r8,r8
-lea       rdx,[rsi+0C]
-call      qword ptr [7FFB95F05818]
-mov       rax,r15
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rbx
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-test      rsi,rsi
-je        short 00007FFB9663CE92
-mov       ebp,[rsi+8]
-test      ebp,ebp
-sete      al
-movzx     eax,al
-test      eax,eax
-je        short 00007FFB9663CEAB
-mov       rax,223E42D0008
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rsi
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-call      qword ptr [7FFB965D6178]
-int       3
+vmovq     rdx,xmm0
+jmp       near ptr 00007FFD6E65291A
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E652A12
+jmp       near ptr 00007FFD6E652922
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       r8,rdx
+mov       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E652A29
+jmp       near ptr 00007FFD6E652922
+test      ecx,ecx
+jl        short 00007FFD6E652A29
+mov       r8d,[rsi+8]
+jmp       short 00007FFD6E652A12
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -551,257 +273,120 @@ DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fa
 push      rsi
 push      rbx
 sub       rsp,28
-mov       rax,[rcx+1A8]
-test      rax,rax
-je        near ptr 00007FFB95FC7166
-mov       edx,[rax+8]
-xor       r8d,r8d
-xor       r10d,r10d
-cmp       edx,20
-jl        near ptr 00007FFB95FC7225
+mov       rbx,rcx
+mov       rsi,[rbx+1A8]
+test      rsi,rsi
+je        near ptr 00007FFD6E63239E
+mov       eax,[rsi+8]
+xor       ecx,ecx
+xor       edx,edx
+cmp       eax,20
+jl        near ptr 00007FFD6E6323CD
 vxorps    ymm0,ymm0,ymm0
 vxorps    ymm1,ymm1,ymm1
-lea       r10,[rax+10]
-cmp       edx,100
-jl        near ptr 00007FFB95FC710D
+lea       rdx,[rsi+10]
+cmp       eax,100
+jl        near ptr 00007FFD6E63235C
 vxorps    ymm2,ymm2,ymm2
 vxorps    ymm3,ymm3,ymm3
 vxorps    ymm4,ymm4,ymm4
-mov       r9d,edx
-sub       r9d,80
-jo        near ptr 00007FFB95FC72A7
-test      r9d,r9d
-jl        near ptr 00007FFB95FC7101
+lea       r8d,[rax-80]
 test      r8d,r8d
-jl        near ptr 00007FFB95FC72A7
-mov       r11d,r8d
-vmovups   ymm5,[r10+r11]
+jl        short 00007FFD6E632350
+movsxd    r10,ecx
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm0,ymm5,ymm0
-mov       r11d,r8d
-add       r11d,20
-jo        near ptr 00007FFB95FC72A7
-test      r11d,r11d
-jl        near ptr 00007FFB95FC72A7
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+20]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm2,ymm5,ymm2
-mov       r11d,r8d
-add       r11d,40
-jo        near ptr 00007FFB95FC72A7
-test      r11d,r11d
-jl        near ptr 00007FFB95FC72A7
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+40]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm3,ymm5,ymm3
-mov       r11d,r8d
-add       r11d,60
-jo        near ptr 00007FFB95FC72A7
-test      r11d,r11d
-jl        near ptr 00007FFB95FC72A7
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+60]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm4,ymm5,ymm4
-add       r8d,80
-jo        near ptr 00007FFB95FC72A7
-cmp       r8d,r9d
-jle       near ptr 00007FFB95FC7065
+add       ecx,80
+cmp       ecx,r8d
+jle       short 00007FFD6E6322F5
 vpaddq    ymm0,ymm0,ymm2
 vpaddq    ymm2,ymm3,ymm4
 vpaddq    ymm0,ymm2,ymm0
-mov       r9d,edx
-sub       r9d,20
-jo        near ptr 00007FFB95FC72A7
-cmp       r8d,r9d
-jle       near ptr 00007FFB95FC71FC
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E6323AE
 vmovaps   ymm1,ymm0
 vextracti128 xmm0,ymm0,1
 vpaddq    xmm0,xmm0,xmm1
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        near ptr 00007FFB95FC72A7
-cmp       r8d,edx
-jl        near ptr 00007FFB95FC7282
-mov       rax,[rcx+90]
-mov       [rax+18],r10
+vmovq     rdx,xmm0
+cmp       ecx,eax
+jl        near ptr 00007FFD6E632444
+mov       rax,[rbx+90]
+mov       [rax+18],rdx
 vzeroupper
 add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB964CE898]
-mov       ecx,3
-mov       rdx,7FFB96310D98
-call      qword ptr [7FFB96137798]
-mov       rbx,rax
-mov       ecx,1AD3
-mov       rdx,7FFB961F4F28
-call      qword ptr [7FFB96137798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F17840]
-mov       rbx,rax
-mov       ecx,1
-mov       rdx,7FFB96310D98
-call      qword ptr [7FFB96137798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F17840]
-mov       rbx,rax
-mov       rcx,offset MT_System.ArgumentNullException
-call      CORINFO_HELP_NEWSFAST
+xor       ecx,ecx
+call      qword ptr [7FFD6E557360]
 mov       rsi,rax
-call      qword ptr [7FFB965E6A48]
-mov       r8,rax
-mov       rdx,rbx
-mov       rcx,rsi
-call      qword ptr [7FFB965E5BC0]
-mov       rcx,rsi
-call      CORINFO_HELP_THROW
-int       3
-test      r8d,r8d
-jl        near ptr 00007FFB95FC72A7
-mov       r11d,r8d
-vmovups   ymm2,[r10+r11]
+jmp       near ptr 00007FFD6E6322B9
+movsxd    r8,ecx
+vmovups   ymm2,[rdx+r8]
 vpsadbw   ymm2,ymm2,ymm1
 vpaddq    ymm0,ymm2,ymm0
-add       r8d,20
-jo        near ptr 00007FFB95FC72A7
-jmp       near ptr 00007FFB95FC711A
-cmp       edx,10
-jl        near ptr 00007FFB95FC7148
+add       ecx,20
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E6323AE
+jmp       short 00007FFD6E632365
+cmp       eax,10
+jl        short 00007FFD6E632381
 vxorps    xmm0,xmm0,xmm0
-lea       r10,[rax+10]
-jmp       short 00007FFB95FC7258
+lea       rdx,[rsi+10]
+lea       r8d,[rax-10]
 test      r8d,r8d
-jl        short 00007FFB95FC72A7
-mov       r9d,r8d
-vmovups   xmm1,[r10+r9]
+jl        short 00007FFD6E632400
+movsxd    r10,ecx
+vmovups   xmm1,[rdx+r10]
 vxorps    xmm2,xmm2,xmm2
 vpsadbw   xmm1,xmm1,xmm2
 vpaddq    xmm0,xmm1,xmm0
-add       r8d,10
-jo        short 00007FFB95FC72A7
-mov       r9d,edx
-sub       r9d,10
-jo        short 00007FFB95FC72A7
-cmp       r8d,r9d
-jle       short 00007FFB95FC7238
+add       ecx,10
+cmp       ecx,r8d
+jle       short 00007FFD6E6323E3
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        short 00007FFB95FC72A7
-cmp       r8d,edx
-jge       near ptr 00007FFB95FC7151
-cmp       r8d,[rax+8]
-jae       short 00007FFB95FC72A1
-mov       r9d,r8d
-movzx     r9d,byte ptr [rax+r9+10]
-add       r10,r9
-jo        short 00007FFB95FC72A7
-add       r8d,1
-jo        short 00007FFB95FC72A7
-jmp       near ptr 00007FFB95FC7148
-call      CORINFO_HELP_RNGCHKFAIL
-int       3
-call      CORINFO_HELP_OVERFLOW
-int       3
-
-System.String.Concat(System.String, System.String)
-push      r15
-push      r14
-push      r13
-push      rdi
-push      rsi
-push      rbp
-push      rbx
-sub       rsp,20
-mov       rbx,rcx
-mov       rsi,rdx
-test      rbx,rbx
-je        near ptr 00007FFB9664677E
-mov       edi,[rbx+8]
-test      edi,edi
-je        near ptr 00007FFB9664677E
-test      rsi,rsi
-je        short 00007FFB9664676C
-mov       ebp,[rsi+8]
-test      ebp,ebp
-je        short 00007FFB9664676C
-mov       r14d,edi
-lea       edx,[r14+rbp]
-test      edx,edx
-jl        near ptr 00007FFB966467BD
-movsxd    rdx,edx
-mov       rcx,offset MT_System.String
-call      00007FFBF5BB4D30
-mov       r15,rax
-cmp       [r15],r15b
-lea       r13,[r15+0C]
-mov       rcx,r13
-mov       r8d,edi
-add       r8,r8
-lea       rdx,[rbx+0C]
-call      qword ptr [7FFB95F15818]
-mov       ecx,r14d
-lea       rcx,[r13+rcx*2]
-mov       r8d,ebp
-add       r8,r8
-lea       rdx,[rsi+0C]
-call      qword ptr [7FFB95F15818]
-mov       rax,r15
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rbx
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-test      rsi,rsi
-je        short 00007FFB96646792
-mov       ebp,[rsi+8]
-test      ebp,ebp
-sete      al
-movzx     eax,al
-test      eax,eax
-je        short 00007FFB966467AB
-mov       rax,224588C0008
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rsi
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-call      qword ptr [7FFB965E5B18]
-int       3
+vmovq     rdx,xmm0
+jmp       near ptr 00007FFD6E632381
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E632413
+jmp       near ptr 00007FFD6E632389
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       r8,rdx
+mov       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E63242A
+jmp       near ptr 00007FFD6E632389
+test      ecx,ecx
+jl        short 00007FFD6E63242A
+mov       r8d,[rsi+8]
+jmp       short 00007FFD6E632413
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -809,257 +394,120 @@ DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fa
 push      rsi
 push      rbx
 sub       rsp,28
-mov       rax,[rcx+1A8]
-test      rax,rax
-je        near ptr 00007FFB96682006
-mov       edx,[rax+8]
-xor       r8d,r8d
-xor       r10d,r10d
-cmp       edx,20
-jl        near ptr 00007FFB966820C5
+mov       rbx,rcx
+mov       rsi,[rbx+1A8]
+test      rsi,rsi
+je        near ptr 00007FFD6E62277E
+mov       eax,[rsi+8]
+xor       ecx,ecx
+xor       edx,edx
+cmp       eax,20
+jl        near ptr 00007FFD6E6227AD
 vxorps    ymm0,ymm0,ymm0
 vxorps    ymm1,ymm1,ymm1
-lea       r10,[rax+10]
-cmp       edx,100
-jl        near ptr 00007FFB96681FAD
+lea       rdx,[rsi+10]
+cmp       eax,100
+jl        near ptr 00007FFD6E62273C
 vxorps    ymm2,ymm2,ymm2
 vxorps    ymm3,ymm3,ymm3
 vxorps    ymm4,ymm4,ymm4
-mov       r9d,edx
-sub       r9d,80
-jo        near ptr 00007FFB96682147
-test      r9d,r9d
-jl        near ptr 00007FFB96681FA1
+lea       r8d,[rax-80]
 test      r8d,r8d
-jl        near ptr 00007FFB96682147
-mov       r11d,r8d
-vmovups   ymm5,[r10+r11]
+jl        short 00007FFD6E622730
+movsxd    r10,ecx
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm0,ymm5,ymm0
-mov       r11d,r8d
-add       r11d,20
-jo        near ptr 00007FFB96682147
-test      r11d,r11d
-jl        near ptr 00007FFB96682147
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+20]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm2,ymm5,ymm2
-mov       r11d,r8d
-add       r11d,40
-jo        near ptr 00007FFB96682147
-test      r11d,r11d
-jl        near ptr 00007FFB96682147
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+40]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm3,ymm5,ymm3
-mov       r11d,r8d
-add       r11d,60
-jo        near ptr 00007FFB96682147
-test      r11d,r11d
-jl        near ptr 00007FFB96682147
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+60]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm4,ymm5,ymm4
-add       r8d,80
-jo        near ptr 00007FFB96682147
-cmp       r8d,r9d
-jle       near ptr 00007FFB96681F05
+add       ecx,80
+cmp       ecx,r8d
+jle       short 00007FFD6E6226D5
 vpaddq    ymm0,ymm0,ymm2
 vpaddq    ymm2,ymm3,ymm4
 vpaddq    ymm0,ymm2,ymm0
-mov       r9d,edx
-sub       r9d,20
-jo        near ptr 00007FFB96682147
-cmp       r8d,r9d
-jle       near ptr 00007FFB9668209C
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E62278E
 vmovaps   ymm1,ymm0
 vextracti128 xmm0,ymm0,1
 vpaddq    xmm0,xmm0,xmm1
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        near ptr 00007FFB96682147
-cmp       r8d,edx
-jl        near ptr 00007FFB96682122
-mov       rax,[rcx+90]
-mov       [rax+18],r10
+vmovq     rdx,xmm0
+cmp       ecx,eax
+jl        near ptr 00007FFD6E622824
+mov       rax,[rbx+90]
+mov       [rax+18],rdx
 vzeroupper
 add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB964FF150]
-mov       ecx,3
-mov       rdx,7FFB96340D98
-call      qword ptr [7FFB96167798]
-mov       rbx,rax
-mov       ecx,1AD3
-mov       rdx,7FFB96224F28
-call      qword ptr [7FFB96167798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F47840]
-mov       rbx,rax
-mov       ecx,1
-mov       rdx,7FFB96340D98
-call      qword ptr [7FFB96167798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F47840]
-mov       rbx,rax
-mov       rcx,offset MT_System.ArgumentNullException
-call      CORINFO_HELP_NEWSFAST
+xor       ecx,ecx
+call      qword ptr [7FFD6E547348]
 mov       rsi,rax
-call      qword ptr [7FFB96617090]
-mov       r8,rax
-mov       rdx,rbx
-mov       rcx,rsi
-call      qword ptr [7FFB966161F0]
-mov       rcx,rsi
-call      CORINFO_HELP_THROW
-int       3
-test      r8d,r8d
-jl        near ptr 00007FFB96682147
-mov       r11d,r8d
-vmovups   ymm2,[r10+r11]
+jmp       near ptr 00007FFD6E622699
+movsxd    r8,ecx
+vmovups   ymm2,[rdx+r8]
 vpsadbw   ymm2,ymm2,ymm1
 vpaddq    ymm0,ymm2,ymm0
-add       r8d,20
-jo        near ptr 00007FFB96682147
-jmp       near ptr 00007FFB96681FBA
-cmp       edx,10
-jl        near ptr 00007FFB96681FE8
+add       ecx,20
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E62278E
+jmp       short 00007FFD6E622745
+cmp       eax,10
+jl        short 00007FFD6E622761
 vxorps    xmm0,xmm0,xmm0
-lea       r10,[rax+10]
-jmp       short 00007FFB966820F8
+lea       rdx,[rsi+10]
+lea       r8d,[rax-10]
 test      r8d,r8d
-jl        short 00007FFB96682147
-mov       r9d,r8d
-vmovups   xmm1,[r10+r9]
+jl        short 00007FFD6E6227E0
+movsxd    r10,ecx
+vmovups   xmm1,[rdx+r10]
 vxorps    xmm2,xmm2,xmm2
 vpsadbw   xmm1,xmm1,xmm2
 vpaddq    xmm0,xmm1,xmm0
-add       r8d,10
-jo        short 00007FFB96682147
-mov       r9d,edx
-sub       r9d,10
-jo        short 00007FFB96682147
-cmp       r8d,r9d
-jle       short 00007FFB966820D8
+add       ecx,10
+cmp       ecx,r8d
+jle       short 00007FFD6E6227C3
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        short 00007FFB96682147
-cmp       r8d,edx
-jge       near ptr 00007FFB96681FF1
-cmp       r8d,[rax+8]
-jae       short 00007FFB96682141
-mov       r9d,r8d
-movzx     r9d,byte ptr [rax+r9+10]
-add       r10,r9
-jo        short 00007FFB96682147
-add       r8d,1
-jo        short 00007FFB96682147
-jmp       near ptr 00007FFB96681FE8
-call      CORINFO_HELP_RNGCHKFAIL
-int       3
-call      CORINFO_HELP_OVERFLOW
-int       3
-
-System.String.Concat(System.String, System.String)
-push      r15
-push      r14
-push      r13
-push      rdi
-push      rsi
-push      rbp
-push      rbx
-sub       rsp,20
-mov       rbx,rcx
-mov       rsi,rdx
-test      rbx,rbx
-je        near ptr 00007FFB9668C59E
-mov       edi,[rbx+8]
-test      edi,edi
-je        near ptr 00007FFB9668C59E
-test      rsi,rsi
-je        short 00007FFB9668C58C
-mov       ebp,[rsi+8]
-test      ebp,ebp
-je        short 00007FFB9668C58C
-mov       r14d,edi
-lea       edx,[r14+rbp]
-test      edx,edx
-jl        near ptr 00007FFB9668C5DD
-movsxd    rdx,edx
-mov       rcx,offset MT_System.String
-call      00007FFBF5BB4D30
-mov       r15,rax
-cmp       [r15],r15b
-lea       r13,[r15+0C]
-mov       rcx,r13
-mov       r8d,edi
-add       r8,r8
-lea       rdx,[rbx+0C]
-call      qword ptr [7FFB95F45818]
-mov       ecx,r14d
-lea       rcx,[r13+rcx*2]
-mov       r8d,ebp
-add       r8,r8
-lea       rdx,[rsi+0C]
-call      qword ptr [7FFB95F45818]
-mov       rax,r15
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rbx
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-test      rsi,rsi
-je        short 00007FFB9668C5B2
-mov       ebp,[rsi+8]
-test      ebp,ebp
-sete      al
-movzx     eax,al
-test      eax,eax
-je        short 00007FFB9668C5CB
-mov       rax,209C24E0008
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rsi
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-call      qword ptr [7FFB96616148]
-int       3
+vmovq     rdx,xmm0
+jmp       near ptr 00007FFD6E622761
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E6227F3
+jmp       near ptr 00007FFD6E622769
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       r8,rdx
+mov       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E62280A
+jmp       near ptr 00007FFD6E622769
+test      ecx,ecx
+jl        short 00007FFD6E62280A
+mov       r8d,[rsi+8]
+jmp       short 00007FFD6E6227F3
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -1067,257 +515,120 @@ DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fa
 push      rsi
 push      rbx
 sub       rsp,28
-mov       rax,[rcx+1A8]
-test      rax,rax
-je        near ptr 00007FFB96650A06
-mov       edx,[rax+8]
-xor       r8d,r8d
-xor       r10d,r10d
-cmp       edx,20
-jl        near ptr 00007FFB96650AC5
+mov       rbx,rcx
+mov       rsi,[rbx+1A8]
+test      rsi,rsi
+je        near ptr 00007FFD6E6323DE
+mov       eax,[rsi+8]
+xor       ecx,ecx
+xor       edx,edx
+cmp       eax,20
+jl        near ptr 00007FFD6E63240D
 vxorps    ymm0,ymm0,ymm0
 vxorps    ymm1,ymm1,ymm1
-lea       r10,[rax+10]
-cmp       edx,100
-jl        near ptr 00007FFB966509AD
+lea       rdx,[rsi+10]
+cmp       eax,100
+jl        near ptr 00007FFD6E63239C
 vxorps    ymm2,ymm2,ymm2
 vxorps    ymm3,ymm3,ymm3
 vxorps    ymm4,ymm4,ymm4
-mov       r9d,edx
-sub       r9d,80
-jo        near ptr 00007FFB96650B47
-test      r9d,r9d
-jl        near ptr 00007FFB966509A1
+lea       r8d,[rax-80]
 test      r8d,r8d
-jl        near ptr 00007FFB96650B47
-mov       r11d,r8d
-vmovups   ymm5,[r10+r11]
+jl        short 00007FFD6E632390
+movsxd    r10,ecx
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm0,ymm5,ymm0
-mov       r11d,r8d
-add       r11d,20
-jo        near ptr 00007FFB96650B47
-test      r11d,r11d
-jl        near ptr 00007FFB96650B47
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+20]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm2,ymm5,ymm2
-mov       r11d,r8d
-add       r11d,40
-jo        near ptr 00007FFB96650B47
-test      r11d,r11d
-jl        near ptr 00007FFB96650B47
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+40]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm3,ymm5,ymm3
-mov       r11d,r8d
-add       r11d,60
-jo        near ptr 00007FFB96650B47
-test      r11d,r11d
-jl        near ptr 00007FFB96650B47
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+60]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm4,ymm5,ymm4
-add       r8d,80
-jo        near ptr 00007FFB96650B47
-cmp       r8d,r9d
-jle       near ptr 00007FFB96650905
+add       ecx,80
+cmp       ecx,r8d
+jle       short 00007FFD6E632335
 vpaddq    ymm0,ymm0,ymm2
 vpaddq    ymm2,ymm3,ymm4
 vpaddq    ymm0,ymm2,ymm0
-mov       r9d,edx
-sub       r9d,20
-jo        near ptr 00007FFB96650B47
-cmp       r8d,r9d
-jle       near ptr 00007FFB96650A9C
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E6323EE
 vmovaps   ymm1,ymm0
 vextracti128 xmm0,ymm0,1
 vpaddq    xmm0,xmm0,xmm1
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        near ptr 00007FFB96650B47
-cmp       r8d,edx
-jl        near ptr 00007FFB96650B22
-mov       rax,[rcx+90]
-mov       [rax+18],r10
+vmovq     rdx,xmm0
+cmp       ecx,eax
+jl        near ptr 00007FFD6E632484
+mov       rax,[rbx+90]
+mov       [rax+18],rdx
 vzeroupper
 add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB964CECE8]
-mov       ecx,3
-mov       rdx,7FFB96310D98
-call      qword ptr [7FFB96137798]
-mov       rbx,rax
-mov       ecx,1AD3
-mov       rdx,7FFB961F4F28
-call      qword ptr [7FFB96137798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F17840]
-mov       rbx,rax
-mov       ecx,1
-mov       rdx,7FFB96310D98
-call      qword ptr [7FFB96137798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F17840]
-mov       rbx,rax
-mov       rcx,offset MT_System.ArgumentNullException
-call      CORINFO_HELP_NEWSFAST
+xor       ecx,ecx
+call      qword ptr [7FFD6E557348]
 mov       rsi,rax
-call      qword ptr [7FFB965E6F28]
-mov       r8,rax
-mov       rdx,rbx
-mov       rcx,rsi
-call      qword ptr [7FFB965E61C0]
-mov       rcx,rsi
-call      CORINFO_HELP_THROW
-int       3
-test      r8d,r8d
-jl        near ptr 00007FFB96650B47
-mov       r11d,r8d
-vmovups   ymm2,[r10+r11]
+jmp       near ptr 00007FFD6E6322F9
+movsxd    r8,ecx
+vmovups   ymm2,[rdx+r8]
 vpsadbw   ymm2,ymm2,ymm1
 vpaddq    ymm0,ymm2,ymm0
-add       r8d,20
-jo        near ptr 00007FFB96650B47
-jmp       near ptr 00007FFB966509BA
-cmp       edx,10
-jl        near ptr 00007FFB966509E8
+add       ecx,20
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E6323EE
+jmp       short 00007FFD6E6323A5
+cmp       eax,10
+jl        short 00007FFD6E6323C1
 vxorps    xmm0,xmm0,xmm0
-lea       r10,[rax+10]
-jmp       short 00007FFB96650AF8
+lea       rdx,[rsi+10]
+lea       r8d,[rax-10]
 test      r8d,r8d
-jl        short 00007FFB96650B47
-mov       r9d,r8d
-vmovups   xmm1,[r10+r9]
+jl        short 00007FFD6E632440
+movsxd    r10,ecx
+vmovups   xmm1,[rdx+r10]
 vxorps    xmm2,xmm2,xmm2
 vpsadbw   xmm1,xmm1,xmm2
 vpaddq    xmm0,xmm1,xmm0
-add       r8d,10
-jo        short 00007FFB96650B47
-mov       r9d,edx
-sub       r9d,10
-jo        short 00007FFB96650B47
-cmp       r8d,r9d
-jle       short 00007FFB96650AD8
+add       ecx,10
+cmp       ecx,r8d
+jle       short 00007FFD6E632423
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        short 00007FFB96650B47
-cmp       r8d,edx
-jge       near ptr 00007FFB966509F1
-cmp       r8d,[rax+8]
-jae       short 00007FFB96650B41
-mov       r9d,r8d
-movzx     r9d,byte ptr [rax+r9+10]
-add       r10,r9
-jo        short 00007FFB96650B47
-add       r8d,1
-jo        short 00007FFB96650B47
-jmp       near ptr 00007FFB966509E8
-call      CORINFO_HELP_RNGCHKFAIL
-int       3
-call      CORINFO_HELP_OVERFLOW
-int       3
-
-System.String.Concat(System.String, System.String)
-push      r15
-push      r14
-push      r13
-push      rdi
-push      rsi
-push      rbp
-push      rbx
-sub       rsp,20
-mov       rbx,rcx
-mov       rsi,rdx
-test      rbx,rbx
-je        near ptr 00007FFB9665B64E
-mov       edi,[rbx+8]
-test      edi,edi
-je        near ptr 00007FFB9665B64E
-test      rsi,rsi
-je        short 00007FFB9665B63C
-mov       ebp,[rsi+8]
-test      ebp,ebp
-je        short 00007FFB9665B63C
-mov       r14d,edi
-lea       edx,[r14+rbp]
-test      edx,edx
-jl        near ptr 00007FFB9665B68D
-movsxd    rdx,edx
-mov       rcx,offset MT_System.String
-call      00007FFBF5BB4D30
-mov       r15,rax
-cmp       [r15],r15b
-lea       r13,[r15+0C]
-mov       rcx,r13
-mov       r8d,edi
-add       r8,r8
-lea       rdx,[rbx+0C]
-call      qword ptr [7FFB95F15818]
-mov       ecx,r14d
-lea       rcx,[r13+rcx*2]
-mov       r8d,ebp
-add       r8,r8
-lea       rdx,[rsi+0C]
-call      qword ptr [7FFB95F15818]
-mov       rax,r15
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rbx
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-test      rsi,rsi
-je        short 00007FFB9665B662
-mov       ebp,[rsi+8]
-test      ebp,ebp
-sete      al
-movzx     eax,al
-test      eax,eax
-je        short 00007FFB9665B67B
-mov       rax,26FEBA40008
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rsi
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-call      qword ptr [7FFB965E6130]
-int       3
+vmovq     rdx,xmm0
+jmp       near ptr 00007FFD6E6323C1
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E632453
+jmp       near ptr 00007FFD6E6323C9
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       r8,rdx
+mov       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E63246A
+jmp       near ptr 00007FFD6E6323C9
+test      ecx,ecx
+jl        short 00007FFD6E63246A
+mov       r8d,[rsi+8]
+jmp       short 00007FFD6E632453
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -1325,257 +636,120 @@ DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fa
 push      rsi
 push      rbx
 sub       rsp,28
-mov       rax,[rcx+1A8]
-test      rax,rax
-je        near ptr 00007FFB96671FE6
-mov       edx,[rax+8]
-xor       r8d,r8d
-xor       r10d,r10d
-cmp       edx,20
-jl        near ptr 00007FFB966720A5
+mov       rbx,rcx
+mov       rsi,[rbx+1A8]
+test      rsi,rsi
+je        near ptr 00007FFD6E64231E
+mov       eax,[rsi+8]
+xor       ecx,ecx
+xor       edx,edx
+cmp       eax,20
+jl        near ptr 00007FFD6E64234D
 vxorps    ymm0,ymm0,ymm0
 vxorps    ymm1,ymm1,ymm1
-lea       r10,[rax+10]
-cmp       edx,100
-jl        near ptr 00007FFB96671F8D
+lea       rdx,[rsi+10]
+cmp       eax,100
+jl        near ptr 00007FFD6E6422DC
 vxorps    ymm2,ymm2,ymm2
 vxorps    ymm3,ymm3,ymm3
 vxorps    ymm4,ymm4,ymm4
-mov       r9d,edx
-sub       r9d,80
-jo        near ptr 00007FFB96672127
-test      r9d,r9d
-jl        near ptr 00007FFB96671F81
+lea       r8d,[rax-80]
 test      r8d,r8d
-jl        near ptr 00007FFB96672127
-mov       r11d,r8d
-vmovups   ymm5,[r10+r11]
+jl        short 00007FFD6E6422D0
+movsxd    r10,ecx
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm0,ymm5,ymm0
-mov       r11d,r8d
-add       r11d,20
-jo        near ptr 00007FFB96672127
-test      r11d,r11d
-jl        near ptr 00007FFB96672127
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+20]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm2,ymm5,ymm2
-mov       r11d,r8d
-add       r11d,40
-jo        near ptr 00007FFB96672127
-test      r11d,r11d
-jl        near ptr 00007FFB96672127
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+40]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm3,ymm5,ymm3
-mov       r11d,r8d
-add       r11d,60
-jo        near ptr 00007FFB96672127
-test      r11d,r11d
-jl        near ptr 00007FFB96672127
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+60]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm4,ymm5,ymm4
-add       r8d,80
-jo        near ptr 00007FFB96672127
-cmp       r8d,r9d
-jle       near ptr 00007FFB96671EE5
+add       ecx,80
+cmp       ecx,r8d
+jle       short 00007FFD6E642275
 vpaddq    ymm0,ymm0,ymm2
 vpaddq    ymm2,ymm3,ymm4
 vpaddq    ymm0,ymm2,ymm0
-mov       r9d,edx
-sub       r9d,20
-jo        near ptr 00007FFB96672127
-cmp       r8d,r9d
-jle       near ptr 00007FFB9667207C
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E64232E
 vmovaps   ymm1,ymm0
 vextracti128 xmm0,ymm0,1
 vpaddq    xmm0,xmm0,xmm1
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        near ptr 00007FFB96672127
-cmp       r8d,edx
-jl        near ptr 00007FFB96672102
-mov       rax,[rcx+90]
-mov       [rax+18],r10
+vmovq     rdx,xmm0
+cmp       ecx,eax
+jl        near ptr 00007FFD6E6423C4
+mov       rax,[rbx+90]
+mov       [rax+18],rdx
 vzeroupper
 add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB964FF150]
-mov       ecx,3
-mov       rdx,7FFB96340D98
-call      qword ptr [7FFB96167798]
-mov       rbx,rax
-mov       ecx,1AD3
-mov       rdx,7FFB96224F28
-call      qword ptr [7FFB96167798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F47840]
-mov       rbx,rax
-mov       ecx,1
-mov       rdx,7FFB96340D98
-call      qword ptr [7FFB96167798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F47840]
-mov       rbx,rax
-mov       rcx,offset MT_System.ArgumentNullException
-call      CORINFO_HELP_NEWSFAST
+xor       ecx,ecx
+call      qword ptr [7FFD6E567330]
 mov       rsi,rax
-call      qword ptr [7FFB96617090]
-mov       r8,rax
-mov       rdx,rbx
-mov       rcx,rsi
-call      qword ptr [7FFB96616310]
-mov       rcx,rsi
-call      CORINFO_HELP_THROW
-int       3
-test      r8d,r8d
-jl        near ptr 00007FFB96672127
-mov       r11d,r8d
-vmovups   ymm2,[r10+r11]
+jmp       near ptr 00007FFD6E642239
+movsxd    r8,ecx
+vmovups   ymm2,[rdx+r8]
 vpsadbw   ymm2,ymm2,ymm1
 vpaddq    ymm0,ymm2,ymm0
-add       r8d,20
-jo        near ptr 00007FFB96672127
-jmp       near ptr 00007FFB96671F9A
-cmp       edx,10
-jl        near ptr 00007FFB96671FC8
+add       ecx,20
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E64232E
+jmp       short 00007FFD6E6422E5
+cmp       eax,10
+jl        short 00007FFD6E642301
 vxorps    xmm0,xmm0,xmm0
-lea       r10,[rax+10]
-jmp       short 00007FFB966720D8
+lea       rdx,[rsi+10]
+lea       r8d,[rax-10]
 test      r8d,r8d
-jl        short 00007FFB96672127
-mov       r9d,r8d
-vmovups   xmm1,[r10+r9]
+jl        short 00007FFD6E642380
+movsxd    r10,ecx
+vmovups   xmm1,[rdx+r10]
 vxorps    xmm2,xmm2,xmm2
 vpsadbw   xmm1,xmm1,xmm2
 vpaddq    xmm0,xmm1,xmm0
-add       r8d,10
-jo        short 00007FFB96672127
-mov       r9d,edx
-sub       r9d,10
-jo        short 00007FFB96672127
-cmp       r8d,r9d
-jle       short 00007FFB966720B8
+add       ecx,10
+cmp       ecx,r8d
+jle       short 00007FFD6E642363
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        short 00007FFB96672127
-cmp       r8d,edx
-jge       near ptr 00007FFB96671FD1
-cmp       r8d,[rax+8]
-jae       short 00007FFB96672121
-mov       r9d,r8d
-movzx     r9d,byte ptr [rax+r9+10]
-add       r10,r9
-jo        short 00007FFB96672127
-add       r8d,1
-jo        short 00007FFB96672127
-jmp       near ptr 00007FFB96671FC8
-call      CORINFO_HELP_RNGCHKFAIL
-int       3
-call      CORINFO_HELP_OVERFLOW
-int       3
-
-System.String.Concat(System.String, System.String)
-push      r15
-push      r14
-push      r13
-push      rdi
-push      rsi
-push      rbp
-push      rbx
-sub       rsp,20
-mov       rbx,rcx
-mov       rsi,rdx
-test      rbx,rbx
-je        near ptr 00007FFB96680C2E
-mov       edi,[rbx+8]
-test      edi,edi
-je        near ptr 00007FFB96680C2E
-test      rsi,rsi
-je        short 00007FFB96680C1C
-mov       ebp,[rsi+8]
-test      ebp,ebp
-je        short 00007FFB96680C1C
-mov       r14d,edi
-lea       edx,[r14+rbp]
-test      edx,edx
-jl        near ptr 00007FFB96680C6D
-movsxd    rdx,edx
-mov       rcx,offset MT_System.String
-call      00007FFBF5BB4D30
-mov       r15,rax
-cmp       [r15],r15b
-lea       r13,[r15+0C]
-mov       rcx,r13
-mov       r8d,edi
-add       r8,r8
-lea       rdx,[rbx+0C]
-call      qword ptr [7FFB95F45818]
-mov       ecx,r14d
-lea       rcx,[r13+rcx*2]
-mov       r8d,ebp
-add       r8,r8
-lea       rdx,[rsi+0C]
-call      qword ptr [7FFB95F45818]
-mov       rax,r15
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rbx
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-test      rsi,rsi
-je        short 00007FFB96680C42
-mov       ebp,[rsi+8]
-test      ebp,ebp
-sete      al
-movzx     eax,al
-test      eax,eax
-je        short 00007FFB96680C5B
-mov       rax,23527A80008
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rsi
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-call      qword ptr [7FFB96616160]
-int       3
+vmovq     rdx,xmm0
+jmp       near ptr 00007FFD6E642301
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E642393
+jmp       near ptr 00007FFD6E642309
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       r8,rdx
+mov       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E6423AA
+jmp       near ptr 00007FFD6E642309
+test      ecx,ecx
+jl        short 00007FFD6E6423AA
+mov       r8d,[rsi+8]
+jmp       short 00007FFD6E642393
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -1583,257 +757,120 @@ DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fa
 push      rsi
 push      rbx
 sub       rsp,28
-mov       rax,[rcx+1A8]
-test      rax,rax
-je        near ptr 00007FFB966516E6
-mov       edx,[rax+8]
-xor       r8d,r8d
-xor       r10d,r10d
-cmp       edx,20
-jl        near ptr 00007FFB966517A5
+mov       rbx,rcx
+mov       rsi,[rbx+1A8]
+test      rsi,rsi
+je        near ptr 00007FFD6E6324DE
+mov       eax,[rsi+8]
+xor       ecx,ecx
+xor       edx,edx
+cmp       eax,20
+jl        near ptr 00007FFD6E63250D
 vxorps    ymm0,ymm0,ymm0
 vxorps    ymm1,ymm1,ymm1
-lea       r10,[rax+10]
-cmp       edx,100
-jl        near ptr 00007FFB9665168D
+lea       rdx,[rsi+10]
+cmp       eax,100
+jl        near ptr 00007FFD6E63249C
 vxorps    ymm2,ymm2,ymm2
 vxorps    ymm3,ymm3,ymm3
 vxorps    ymm4,ymm4,ymm4
-mov       r9d,edx
-sub       r9d,80
-jo        near ptr 00007FFB96651827
-test      r9d,r9d
-jl        near ptr 00007FFB96651681
+lea       r8d,[rax-80]
 test      r8d,r8d
-jl        near ptr 00007FFB96651827
-mov       r11d,r8d
-vmovups   ymm5,[r10+r11]
+jl        short 00007FFD6E632490
+movsxd    r10,ecx
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm0,ymm5,ymm0
-mov       r11d,r8d
-add       r11d,20
-jo        near ptr 00007FFB96651827
-test      r11d,r11d
-jl        near ptr 00007FFB96651827
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+20]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm2,ymm5,ymm2
-mov       r11d,r8d
-add       r11d,40
-jo        near ptr 00007FFB96651827
-test      r11d,r11d
-jl        near ptr 00007FFB96651827
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+40]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm3,ymm5,ymm3
-mov       r11d,r8d
-add       r11d,60
-jo        near ptr 00007FFB96651827
-test      r11d,r11d
-jl        near ptr 00007FFB96651827
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+60]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm4,ymm5,ymm4
-add       r8d,80
-jo        near ptr 00007FFB96651827
-cmp       r8d,r9d
-jle       near ptr 00007FFB966515E5
+add       ecx,80
+cmp       ecx,r8d
+jle       short 00007FFD6E632435
 vpaddq    ymm0,ymm0,ymm2
 vpaddq    ymm2,ymm3,ymm4
 vpaddq    ymm0,ymm2,ymm0
-mov       r9d,edx
-sub       r9d,20
-jo        near ptr 00007FFB96651827
-cmp       r8d,r9d
-jle       near ptr 00007FFB9665177C
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E6324EE
 vmovaps   ymm1,ymm0
 vextracti128 xmm0,ymm0,1
 vpaddq    xmm0,xmm0,xmm1
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        near ptr 00007FFB96651827
-cmp       r8d,edx
-jl        near ptr 00007FFB96651802
-mov       rax,[rcx+90]
-mov       [rax+18],r10
+vmovq     rdx,xmm0
+cmp       ecx,eax
+jl        near ptr 00007FFD6E632584
+mov       rax,[rbx+90]
+mov       [rax+18],rdx
 vzeroupper
 add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB964DF150]
-mov       ecx,3
-mov       rdx,7FFB96320D98
-call      qword ptr [7FFB96147798]
-mov       rbx,rax
-mov       ecx,1AD3
-mov       rdx,7FFB96204F28
-call      qword ptr [7FFB96147798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F27840]
-mov       rbx,rax
-mov       ecx,1
-mov       rdx,7FFB96320D98
-call      qword ptr [7FFB96147798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F27840]
-mov       rbx,rax
-mov       rcx,offset MT_System.ArgumentNullException
-call      CORINFO_HELP_NEWSFAST
+xor       ecx,ecx
+call      qword ptr [7FFD6E557348]
 mov       rsi,rax
-call      qword ptr [7FFB965F6F40]
-mov       r8,rax
-mov       rdx,rbx
-mov       rcx,rsi
-call      qword ptr [7FFB965F6250]
-mov       rcx,rsi
-call      CORINFO_HELP_THROW
-int       3
-test      r8d,r8d
-jl        near ptr 00007FFB96651827
-mov       r11d,r8d
-vmovups   ymm2,[r10+r11]
+jmp       near ptr 00007FFD6E6323F9
+movsxd    r8,ecx
+vmovups   ymm2,[rdx+r8]
 vpsadbw   ymm2,ymm2,ymm1
 vpaddq    ymm0,ymm2,ymm0
-add       r8d,20
-jo        near ptr 00007FFB96651827
-jmp       near ptr 00007FFB9665169A
-cmp       edx,10
-jl        near ptr 00007FFB966516C8
+add       ecx,20
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E6324EE
+jmp       short 00007FFD6E6324A5
+cmp       eax,10
+jl        short 00007FFD6E6324C1
 vxorps    xmm0,xmm0,xmm0
-lea       r10,[rax+10]
-jmp       short 00007FFB966517D8
+lea       rdx,[rsi+10]
+lea       r8d,[rax-10]
 test      r8d,r8d
-jl        short 00007FFB96651827
-mov       r9d,r8d
-vmovups   xmm1,[r10+r9]
+jl        short 00007FFD6E632540
+movsxd    r10,ecx
+vmovups   xmm1,[rdx+r10]
 vxorps    xmm2,xmm2,xmm2
 vpsadbw   xmm1,xmm1,xmm2
 vpaddq    xmm0,xmm1,xmm0
-add       r8d,10
-jo        short 00007FFB96651827
-mov       r9d,edx
-sub       r9d,10
-jo        short 00007FFB96651827
-cmp       r8d,r9d
-jle       short 00007FFB966517B8
+add       ecx,10
+cmp       ecx,r8d
+jle       short 00007FFD6E632523
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        short 00007FFB96651827
-cmp       r8d,edx
-jge       near ptr 00007FFB966516D1
-cmp       r8d,[rax+8]
-jae       short 00007FFB96651821
-mov       r9d,r8d
-movzx     r9d,byte ptr [rax+r9+10]
-add       r10,r9
-jo        short 00007FFB96651827
-add       r8d,1
-jo        short 00007FFB96651827
-jmp       near ptr 00007FFB966516C8
-call      CORINFO_HELP_RNGCHKFAIL
-int       3
-call      CORINFO_HELP_OVERFLOW
-int       3
-
-System.String.Concat(System.String, System.String)
-push      r15
-push      r14
-push      r13
-push      rdi
-push      rsi
-push      rbp
-push      rbx
-sub       rsp,20
-mov       rbx,rcx
-mov       rsi,rdx
-test      rbx,rbx
-je        near ptr 00007FFB96660BAE
-mov       edi,[rbx+8]
-test      edi,edi
-je        near ptr 00007FFB96660BAE
-test      rsi,rsi
-je        short 00007FFB96660B9C
-mov       ebp,[rsi+8]
-test      ebp,ebp
-je        short 00007FFB96660B9C
-mov       r14d,edi
-lea       edx,[r14+rbp]
-test      edx,edx
-jl        near ptr 00007FFB96660BED
-movsxd    rdx,edx
-mov       rcx,offset MT_System.String
-call      00007FFBF5BB4D30
-mov       r15,rax
-cmp       [r15],r15b
-lea       r13,[r15+0C]
-mov       rcx,r13
-mov       r8d,edi
-add       r8,r8
-lea       rdx,[rbx+0C]
-call      qword ptr [7FFB95F25818]
-mov       ecx,r14d
-lea       rcx,[r13+rcx*2]
-mov       r8d,ebp
-add       r8,r8
-lea       rdx,[rsi+0C]
-call      qword ptr [7FFB95F25818]
-mov       rax,r15
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rbx
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-test      rsi,rsi
-je        short 00007FFB96660BC2
-mov       ebp,[rsi+8]
-test      ebp,ebp
-sete      al
-movzx     eax,al
-test      eax,eax
-je        short 00007FFB96660BDB
-mov       rax,3010E110008
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rsi
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-call      qword ptr [7FFB965F6148]
-int       3
+vmovq     rdx,xmm0
+jmp       near ptr 00007FFD6E6324C1
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E632553
+jmp       near ptr 00007FFD6E6324C9
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       r8,rdx
+mov       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E63256A
+jmp       near ptr 00007FFD6E6324C9
+test      ecx,ecx
+jl        short 00007FFD6E63256A
+mov       r8d,[rsi+8]
+jmp       short 00007FFD6E632553
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -1841,257 +878,120 @@ DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fa
 push      rsi
 push      rbx
 sub       rsp,28
-mov       rax,[rcx+1A8]
-test      rax,rax
-je        near ptr 00007FFB966511A6
-mov       edx,[rax+8]
-xor       r8d,r8d
-xor       r10d,r10d
-cmp       edx,20
-jl        near ptr 00007FFB96651265
+mov       rbx,rcx
+mov       rsi,[rbx+1A8]
+test      rsi,rsi
+je        near ptr 00007FFD6E651D3E
+mov       eax,[rsi+8]
+xor       ecx,ecx
+xor       edx,edx
+cmp       eax,20
+jl        near ptr 00007FFD6E651D6D
 vxorps    ymm0,ymm0,ymm0
 vxorps    ymm1,ymm1,ymm1
-lea       r10,[rax+10]
-cmp       edx,100
-jl        near ptr 00007FFB9665114D
+lea       rdx,[rsi+10]
+cmp       eax,100
+jl        near ptr 00007FFD6E651CFC
 vxorps    ymm2,ymm2,ymm2
 vxorps    ymm3,ymm3,ymm3
 vxorps    ymm4,ymm4,ymm4
-mov       r9d,edx
-sub       r9d,80
-jo        near ptr 00007FFB966512E7
-test      r9d,r9d
-jl        near ptr 00007FFB96651141
+lea       r8d,[rax-80]
 test      r8d,r8d
-jl        near ptr 00007FFB966512E7
-mov       r11d,r8d
-vmovups   ymm5,[r10+r11]
+jl        short 00007FFD6E651CF0
+movsxd    r10,ecx
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm0,ymm5,ymm0
-mov       r11d,r8d
-add       r11d,20
-jo        near ptr 00007FFB966512E7
-test      r11d,r11d
-jl        near ptr 00007FFB966512E7
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+20]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm2,ymm5,ymm2
-mov       r11d,r8d
-add       r11d,40
-jo        near ptr 00007FFB966512E7
-test      r11d,r11d
-jl        near ptr 00007FFB966512E7
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+40]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm3,ymm5,ymm3
-mov       r11d,r8d
-add       r11d,60
-jo        near ptr 00007FFB966512E7
-test      r11d,r11d
-jl        near ptr 00007FFB966512E7
-vmovups   ymm5,[r10+r11]
+lea       r10d,[rcx+60]
+movsxd    r10,r10d
+vmovups   ymm5,[rdx+r10]
 vpsadbw   ymm5,ymm5,ymm1
 vpaddq    ymm4,ymm5,ymm4
-add       r8d,80
-jo        near ptr 00007FFB966512E7
-cmp       r8d,r9d
-jle       near ptr 00007FFB966510A5
+add       ecx,80
+cmp       ecx,r8d
+jle       short 00007FFD6E651C95
 vpaddq    ymm0,ymm0,ymm2
 vpaddq    ymm2,ymm3,ymm4
 vpaddq    ymm0,ymm2,ymm0
-mov       r9d,edx
-sub       r9d,20
-jo        near ptr 00007FFB966512E7
-cmp       r8d,r9d
-jle       near ptr 00007FFB9665123C
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E651D4E
 vmovaps   ymm1,ymm0
 vextracti128 xmm0,ymm0,1
 vpaddq    xmm0,xmm0,xmm1
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        near ptr 00007FFB966512E7
-cmp       r8d,edx
-jl        near ptr 00007FFB966512C2
-mov       rax,[rcx+90]
-mov       [rax+18],r10
+vmovq     rdx,xmm0
+cmp       ecx,eax
+jl        near ptr 00007FFD6E651DE4
+mov       rax,[rbx+90]
+mov       [rax+18],rdx
 vzeroupper
 add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB964CECE8]
-mov       ecx,3
-mov       rdx,7FFB96310D98
-call      qword ptr [7FFB96137798]
-mov       rbx,rax
-mov       ecx,1AD3
-mov       rdx,7FFB961F4F28
-call      qword ptr [7FFB96137798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F17840]
-mov       rbx,rax
-mov       ecx,1
-mov       rdx,7FFB96310D98
-call      qword ptr [7FFB96137798]
-mov       rdx,rax
-mov       rcx,rbx
-call      qword ptr [7FFB95F17840]
-mov       rbx,rax
-mov       rcx,offset MT_System.ArgumentNullException
-call      CORINFO_HELP_NEWSFAST
+xor       ecx,ecx
+call      qword ptr [7FFD6E577348]
 mov       rsi,rax
-call      qword ptr [7FFB965E7090]
-mov       r8,rax
-mov       rdx,rbx
-mov       rcx,rsi
-call      qword ptr [7FFB965E6310]
-mov       rcx,rsi
-call      CORINFO_HELP_THROW
-int       3
-test      r8d,r8d
-jl        near ptr 00007FFB966512E7
-mov       r11d,r8d
-vmovups   ymm2,[r10+r11]
+jmp       near ptr 00007FFD6E651C59
+movsxd    r8,ecx
+vmovups   ymm2,[rdx+r8]
 vpsadbw   ymm2,ymm2,ymm1
 vpaddq    ymm0,ymm2,ymm0
-add       r8d,20
-jo        near ptr 00007FFB966512E7
-jmp       near ptr 00007FFB9665115A
-cmp       edx,10
-jl        near ptr 00007FFB96651188
+add       ecx,20
+lea       r8d,[rax-20]
+cmp       ecx,r8d
+jle       short 00007FFD6E651D4E
+jmp       short 00007FFD6E651D05
+cmp       eax,10
+jl        short 00007FFD6E651D21
 vxorps    xmm0,xmm0,xmm0
-lea       r10,[rax+10]
-jmp       short 00007FFB96651298
+lea       rdx,[rsi+10]
+lea       r8d,[rax-10]
 test      r8d,r8d
-jl        short 00007FFB966512E7
-mov       r9d,r8d
-vmovups   xmm1,[r10+r9]
+jl        short 00007FFD6E651DA0
+movsxd    r10,ecx
+vmovups   xmm1,[rdx+r10]
 vxorps    xmm2,xmm2,xmm2
 vpsadbw   xmm1,xmm1,xmm2
 vpaddq    xmm0,xmm1,xmm0
-add       r8d,10
-jo        short 00007FFB966512E7
-mov       r9d,edx
-sub       r9d,10
-jo        short 00007FFB966512E7
-cmp       r8d,r9d
-jle       short 00007FFB96651278
+add       ecx,10
+cmp       ecx,r8d
+jle       short 00007FFD6E651D83
 vpsrldq   xmm1,xmm0,8
 vpaddq    xmm0,xmm1,xmm0
-vmovq     r10,xmm0
-test      r10,r10
-jl        short 00007FFB966512E7
-cmp       r8d,edx
-jge       near ptr 00007FFB96651191
-cmp       r8d,[rax+8]
-jae       short 00007FFB966512E1
-mov       r9d,r8d
-movzx     r9d,byte ptr [rax+r9+10]
-add       r10,r9
-jo        short 00007FFB966512E7
-add       r8d,1
-jo        short 00007FFB966512E7
-jmp       near ptr 00007FFB96651188
-call      CORINFO_HELP_RNGCHKFAIL
-int       3
-call      CORINFO_HELP_OVERFLOW
-int       3
-
-System.String.Concat(System.String, System.String)
-push      r15
-push      r14
-push      r13
-push      rdi
-push      rsi
-push      rbp
-push      rbx
-sub       rsp,20
-mov       rbx,rcx
-mov       rsi,rdx
-test      rbx,rbx
-je        near ptr 00007FFB9665FC7E
-mov       edi,[rbx+8]
-test      edi,edi
-je        near ptr 00007FFB9665FC7E
-test      rsi,rsi
-je        short 00007FFB9665FC6C
-mov       ebp,[rsi+8]
-test      ebp,ebp
-je        short 00007FFB9665FC6C
-mov       r14d,edi
-lea       edx,[r14+rbp]
-test      edx,edx
-jl        near ptr 00007FFB9665FCBD
-movsxd    rdx,edx
-mov       rcx,offset MT_System.String
-call      00007FFBF5BB4D30
-mov       r15,rax
-cmp       [r15],r15b
-lea       r13,[r15+0C]
-mov       rcx,r13
-mov       r8d,edi
-add       r8,r8
-lea       rdx,[rbx+0C]
-call      qword ptr [7FFB95F15818]
-mov       ecx,r14d
-lea       rcx,[r13+rcx*2]
-mov       r8d,ebp
-add       r8,r8
-lea       rdx,[rsi+0C]
-call      qword ptr [7FFB95F15818]
-mov       rax,r15
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rbx
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-test      rsi,rsi
-je        short 00007FFB9665FC92
-mov       ebp,[rsi+8]
-test      ebp,ebp
-sete      al
-movzx     eax,al
-test      eax,eax
-je        short 00007FFB9665FCAB
-mov       rax,2B128E40008
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-mov       rax,rsi
-add       rsp,20
-pop       rbx
-pop       rbp
-pop       rsi
-pop       rdi
-pop       r13
-pop       r14
-pop       r15
-ret
-call      qword ptr [7FFB965E6148]
-int       3
+vmovq     rdx,xmm0
+jmp       near ptr 00007FFD6E651D21
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E651DB3
+jmp       near ptr 00007FFD6E651D29
+mov       r8d,ecx
+movzx     r8d,byte ptr [rsi+r8+10]
+add       r8,rdx
+mov       rdx,r8
+inc       ecx
+cmp       ecx,eax
+jl        short 00007FFD6E651DCA
+jmp       near ptr 00007FFD6E651D29
+test      ecx,ecx
+jl        short 00007FFD6E651DCA
+mov       r8d,[rsi+8]
+jmp       short 00007FFD6E651DB3
 
 </code></pre></td>
 </tr>
@@ -2114,7 +1014,7 @@ int       3
 <tbody>
 <tr>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
 push      rbp
 push      r15
 push      r14
@@ -2127,33 +1027,33 @@ sub       rsp,28
 lea       rbp,[rsp+60]
 mov       rbx,rcx
 mov       rsi,[rbx+1A8]
-mov       rcx,21428001210
+mov       rcx,20563C01210
 mov       rdi,[rcx]
 test      rdi,rdi
-je        near ptr 00007FFB96657C88
+je        near ptr 00007FFD6E671308
 test      rsi,rsi
-je        near ptr 00007FFB96657CD1
+je        near ptr 00007FFD6E671351
 xor       r14d,r14d
 mov       rdx,offset MT_System.Byte[]
 cmp       [rsi],rdx
-jne       near ptr 00007FFB96657CF3
+jne       near ptr 00007FFD6E671373
 mov       r15d,[rsi+8]
 xor       r13d,r13d
 test      r15d,r15d
-je        short 00007FFB96657C35
-mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+je        short 00007FFD6E6712B5
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       [rdi+18],rdx
-jne       short 00007FFB96657C51
+jne       short 00007FFD6E6712D1
 cmp       r13d,r15d
-jae       near ptr 00007FFB96657CE9
+jae       near ptr 00007FFD6E671369
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
 mov       r12d,edx
 add       r14,r12
-jo        near ptr 00007FFB96657D62
+jo        near ptr 00007FFD6E6713E2
 inc       r13d
 cmp       r13d,r15d
-jb        short 00007FFB96657C10
+jb        short 00007FFD6E671290
 mov       rcx,[rbx+90]
 mov       [rcx+18],r14
 add       rsp,28
@@ -2167,81 +1067,81 @@ pop       r15
 pop       rbp
 ret
 cmp       r13d,r15d
-jae       near ptr 00007FFB96657CE9
+jae       near ptr 00007FFD6E671369
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
-mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       [rdi+18],rcx
-jne       short 00007FFB96657CDD
+jne       short 00007FFD6E67135D
 mov       r12d,edx
 add       r14,r12
-jo        near ptr 00007FFB96657D62
+jo        near ptr 00007FFD6E6713E2
 inc       r13d
 cmp       r13d,r15d
-jae       short 00007FFB96657C35
-jmp       short 00007FFB96657C51
+jae       short 00007FFD6E6712B5
+jmp       short 00007FFD6E6712D1
 mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
 call      CORINFO_HELP_NEWSFAST
 mov       rdi,rax
-mov       rdx,21428001208
+mov       rdx,20563C01208
 mov       rdx,[rdx]
 mov       rcx,rdi
-mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-call      qword ptr [7FFB95F26BB0]
-mov       rcx,21428001210
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+call      qword ptr [7FFD6DF26BB0]
+mov       rcx,20563C01210
 mov       rdx,rdi
 call      CORINFO_HELP_ASSIGN_REF
-jmp       near ptr 00007FFB96657BD5
+jmp       near ptr 00007FFD6E671255
 mov       ecx,11
-call      qword ptr [7FFB9614C6F0]
+call      qword ptr [7FFD6E14C6F0]
 int       3
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 mov       r12,rax
-jmp       short 00007FFB96657C75
+jmp       short 00007FFD6E6712F5
 mov       ecx,r13d
-call      qword ptr [7FFB9660D1E8]
+call      qword ptr [7FFD6E626430]
 int       3
 mov       rcx,rsi
-mov       r11,7FFB95E70A68
+mov       r11,7FFD6DE70AB0
 call      qword ptr [r11]
 mov       rcx,rax
 mov       [rbp-40],rcx
 mov       rcx,[rbp-40]
 mov       r11,[rcx]
-mov       r11,7FFB95E70A70
+mov       r11,7FFD6DE70AB8
 call      qword ptr [r11]
 test      eax,eax
-je        short 00007FFB96657D4C
+je        short 00007FFD6E6713CC
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E70A78
+mov       r11,7FFD6DE70AC0
 call      qword ptr [r11]
 mov       edx,eax
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 add       rax,r14
-jo        short 00007FFB96657D46
+jo        short 00007FFD6E6713C6
 mov       r14,rax
-jmp       short 00007FFB96657D0A
+jmp       short 00007FFD6E67138A
 call      CORINFO_HELP_OVERFLOW
 int       3
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E70A80
+mov       r11,7FFD6DE70AC8
 call      qword ptr [r11]
-jmp       near ptr 00007FFB96657C35
+jmp       near ptr 00007FFD6E6712B5
 call      CORINFO_HELP_OVERFLOW
 int       3
 sub       rsp,28
 cmp       qword ptr [rbp-40],0
-je        short 00007FFB96657D84
+je        short 00007FFD6E671404
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E70A80
+mov       r11,7FFD6DE70AC8
 call      qword ptr [r11]
 nop
 add       rsp,28
 ret
 
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 movzx     eax,dl
 ret
 
@@ -2252,7 +1152,7 @@ sub       rsp,28
 mov       rbx,rcx
 mov       rsi,r8
 test      rdx,rdx
-je        short 00007FFB96650035
+je        short 00007FFD6E6518A5
 lea       rcx,[rbx+8]
 call      CORINFO_HELP_ASSIGN_REF
 mov       [rbx+18],rsi
@@ -2260,12 +1160,12 @@ add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB964DF4C8]
+call      qword ptr [7FFD6E37E7C0]
 int       3
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
 push      rbp
 push      r15
 push      r14
@@ -2278,33 +1178,33 @@ sub       rsp,28
 lea       rbp,[rsp+60]
 mov       rbx,rcx
 mov       rsi,[rbx+1A8]
-mov       rcx,20B18001210
+mov       rcx,1DF36801210
 mov       rdi,[rcx]
 test      rdi,rdi
-je        near ptr 00007FFB95FB9844
+je        near ptr 00007FFD6DFBB184
 test      rsi,rsi
-je        near ptr 00007FFB95FB988D
+je        near ptr 00007FFD6DFBB1CD
 xor       r14d,r14d
 mov       rdx,offset MT_System.Byte[]
 cmp       [rsi],rdx
-jne       near ptr 00007FFB95FB98AF
+jne       near ptr 00007FFD6DFBB1EF
 mov       r15d,[rsi+8]
 xor       r13d,r13d
 test      r15d,r15d
-je        short 00007FFB95FB97F5
+je        short 00007FFD6DFBB135
 mov       r12,[rdi+18]
-mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rdx
-jne       short 00007FFB95FB9811
+jne       short 00007FFD6DFBB151
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FB98A5
+jae       near ptr 00007FFD6DFBB1E5
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
 add       r14,rdx
-jo        near ptr 00007FFB95FB991E
+jo        near ptr 00007FFD6DFBB25E
 inc       r13d
 cmp       r13d,r15d
-jb        short 00007FFB95FB97D3
+jb        short 00007FFD6DFBB113
 mov       rcx,[rbx+90]
 mov       [rcx+18],r14
 add       rsp,28
@@ -2318,80 +1218,80 @@ pop       r15
 pop       rbp
 ret
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FB98A5
+jae       near ptr 00007FFD6DFBB1E5
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
-mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rcx
-jne       short 00007FFB95FB9899
+jne       short 00007FFD6DFBB1D9
 add       r14,rdx
-jo        near ptr 00007FFB95FB991E
+jo        near ptr 00007FFD6DFBB25E
 inc       r13d
 cmp       r13d,r15d
-jae       short 00007FFB95FB97F5
-jmp       short 00007FFB95FB9811
+jae       short 00007FFD6DFBB135
+jmp       short 00007FFD6DFBB151
 mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
 call      CORINFO_HELP_NEWSFAST
 mov       rdi,rax
-mov       rdx,20B18001208
+mov       rdx,1DF36801208
 mov       rdx,[rdx]
 mov       rcx,rdi
-mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-call      qword ptr [7FFB95F06BB0]
-mov       rcx,20B18001210
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+call      qword ptr [7FFD6DF06BB0]
+mov       rcx,1DF36801210
 mov       rdx,rdi
 call      CORINFO_HELP_ASSIGN_REF
-jmp       near ptr 00007FFB95FB9795
+jmp       near ptr 00007FFD6DFBB0D5
 mov       ecx,11
-call      qword ptr [7FFB96127E58]
+call      qword ptr [7FFD6E127E58]
 int       3
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 mov       rdx,rax
-jmp       short 00007FFB95FB9831
+jmp       short 00007FFD6DFBB171
 mov       ecx,r13d
-call      qword ptr [7FFB965D6148]
+call      qword ptr [7FFD6E5E61A8]
 int       3
 mov       rcx,rsi
-mov       r11,7FFB95E509B8
+mov       r11,7FFD6DE509B8
 call      qword ptr [r11]
 mov       rcx,rax
 mov       [rbp-40],rcx
 mov       rcx,[rbp-40]
 mov       r11,[rcx]
-mov       r11,7FFB95E509C0
+mov       r11,7FFD6DE509C0
 call      qword ptr [r11]
 test      eax,eax
-je        short 00007FFB95FB9908
+je        short 00007FFD6DFBB248
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E509C8
+mov       r11,7FFD6DE509C8
 call      qword ptr [r11]
 mov       edx,eax
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 add       rax,r14
-jo        short 00007FFB95FB9902
+jo        short 00007FFD6DFBB242
 mov       r14,rax
-jmp       short 00007FFB95FB98C6
+jmp       short 00007FFD6DFBB206
 call      CORINFO_HELP_OVERFLOW
 int       3
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E509D0
+mov       r11,7FFD6DE509D0
 call      qword ptr [r11]
-jmp       near ptr 00007FFB95FB97F5
+jmp       near ptr 00007FFD6DFBB135
 call      CORINFO_HELP_OVERFLOW
 int       3
 sub       rsp,28
 cmp       qword ptr [rbp-40],0
-je        short 00007FFB95FB9940
+je        short 00007FFD6DFBB280
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E509D0
+mov       r11,7FFD6DE509D0
 call      qword ptr [r11]
 nop
 add       rsp,28
 ret
 
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 movzx     eax,dl
 ret
 
@@ -2402,7 +1302,7 @@ sub       rsp,28
 mov       rbx,rcx
 mov       rsi,r8
 test      rdx,rdx
-je        short 00007FFB96643FF5
+je        short 00007FFD6E655455
 lea       rcx,[rbx+8]
 call      CORINFO_HELP_ASSIGN_REF
 mov       [rbx+18],rsi
@@ -2410,12 +1310,12 @@ add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB965D5A40]
+call      qword ptr [7FFD6E5E5B00]
 int       3
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
 push      rbp
 push      r15
 push      r14
@@ -2428,33 +1328,33 @@ sub       rsp,28
 lea       rbp,[rsp+60]
 mov       rbx,rcx
 mov       rsi,[rbx+1A8]
-mov       rcx,23568001210
+mov       rcx,240ADC01210
 mov       rdi,[rcx]
 test      rdi,rdi
-je        near ptr 00007FFB95FB3144
+je        near ptr 00007FFD6DFCA9C4
 test      rsi,rsi
-je        near ptr 00007FFB95FB318D
+je        near ptr 00007FFD6DFCAA0D
 xor       r14d,r14d
 mov       rdx,offset MT_System.Byte[]
 cmp       [rsi],rdx
-jne       near ptr 00007FFB95FB31AF
+jne       near ptr 00007FFD6DFCAA2F
 mov       r15d,[rsi+8]
 xor       r13d,r13d
 test      r15d,r15d
-je        short 00007FFB95FB30F5
+je        short 00007FFD6DFCA975
 mov       r12,[rdi+18]
-mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rdx
-jne       short 00007FFB95FB3111
+jne       short 00007FFD6DFCA991
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FB31A5
+jae       near ptr 00007FFD6DFCAA25
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
 add       r14,rdx
-jo        near ptr 00007FFB95FB321E
+jo        near ptr 00007FFD6DFCAA9E
 inc       r13d
 cmp       r13d,r15d
-jb        short 00007FFB95FB30D3
+jb        short 00007FFD6DFCA953
 mov       rcx,[rbx+90]
 mov       [rcx+18],r14
 add       rsp,28
@@ -2468,80 +1368,80 @@ pop       r15
 pop       rbp
 ret
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FB31A5
+jae       near ptr 00007FFD6DFCAA25
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
-mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rcx
-jne       short 00007FFB95FB3199
+jne       short 00007FFD6DFCAA19
 add       r14,rdx
-jo        near ptr 00007FFB95FB321E
+jo        near ptr 00007FFD6DFCAA9E
 inc       r13d
 cmp       r13d,r15d
-jae       short 00007FFB95FB30F5
-jmp       short 00007FFB95FB3111
+jae       short 00007FFD6DFCA975
+jmp       short 00007FFD6DFCA991
 mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
 call      CORINFO_HELP_NEWSFAST
 mov       rdi,rax
-mov       rdx,23568001208
+mov       rdx,240ADC01208
 mov       rdx,[rdx]
 mov       rcx,rdi
-mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-call      qword ptr [7FFB95F06BB0]
-mov       rcx,23568001210
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+call      qword ptr [7FFD6DF16BB0]
+mov       rcx,240ADC01210
 mov       rdx,rdi
 call      CORINFO_HELP_ASSIGN_REF
-jmp       near ptr 00007FFB95FB3095
+jmp       near ptr 00007FFD6DFCA915
 mov       ecx,11
-call      qword ptr [7FFB96127E58]
+call      qword ptr [7FFD6E137E58]
 int       3
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 mov       rdx,rax
-jmp       short 00007FFB95FB3131
+jmp       short 00007FFD6DFCA9B1
 mov       ecx,r13d
-call      qword ptr [7FFB965D5B60]
+call      qword ptr [7FFD6E5F6208]
 int       3
 mov       rcx,rsi
-mov       r11,7FFB95E509B0
+mov       r11,7FFD6DE609B0
 call      qword ptr [r11]
 mov       rcx,rax
 mov       [rbp-40],rcx
 mov       rcx,[rbp-40]
 mov       r11,[rcx]
-mov       r11,7FFB95E509B8
+mov       r11,7FFD6DE609B8
 call      qword ptr [r11]
 test      eax,eax
-je        short 00007FFB95FB3208
+je        short 00007FFD6DFCAA88
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E509C0
+mov       r11,7FFD6DE609C0
 call      qword ptr [r11]
 mov       edx,eax
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 add       rax,r14
-jo        short 00007FFB95FB3202
+jo        short 00007FFD6DFCAA82
 mov       r14,rax
-jmp       short 00007FFB95FB31C6
+jmp       short 00007FFD6DFCAA46
 call      CORINFO_HELP_OVERFLOW
 int       3
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E509C8
+mov       r11,7FFD6DE609C8
 call      qword ptr [r11]
-jmp       near ptr 00007FFB95FB30F5
+jmp       near ptr 00007FFD6DFCA975
 call      CORINFO_HELP_OVERFLOW
 int       3
 sub       rsp,28
 cmp       qword ptr [rbp-40],0
-je        short 00007FFB95FB3240
+je        short 00007FFD6DFCAAC0
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E509C8
+mov       r11,7FFD6DE609C8
 call      qword ptr [r11]
 nop
 add       rsp,28
 ret
 
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 movzx     eax,dl
 ret
 
@@ -2552,7 +1452,7 @@ sub       rsp,28
 mov       rbx,rcx
 mov       rsi,r8
 test      rdx,rdx
-je        short 00007FFB9663E315
+je        short 00007FFD6E665A35
 lea       rcx,[rbx+8]
 call      CORINFO_HELP_ASSIGN_REF
 mov       [rbx+18],rsi
@@ -2560,12 +1460,12 @@ add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB965D5440]
+call      qword ptr [7FFD6E5F5B18]
 int       3
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
 push      rbp
 push      r15
 push      r14
@@ -2578,33 +1478,33 @@ sub       rsp,28
 lea       rbp,[rsp+60]
 mov       rbx,rcx
 mov       rsi,[rbx+1A8]
-mov       rcx,20016C01210
+mov       rcx,14C57401210
 mov       rdi,[rcx]
 test      rdi,rdi
-je        near ptr 00007FFB95FB8CA4
+je        near ptr 00007FFD6DFAA1A4
 test      rsi,rsi
-je        near ptr 00007FFB95FB8CED
+je        near ptr 00007FFD6DFAA1ED
 xor       r14d,r14d
 mov       rdx,offset MT_System.Byte[]
 cmp       [rsi],rdx
-jne       near ptr 00007FFB95FB8D0F
+jne       near ptr 00007FFD6DFAA20F
 mov       r15d,[rsi+8]
 xor       r13d,r13d
 test      r15d,r15d
-je        short 00007FFB95FB8C55
+je        short 00007FFD6DFAA155
 mov       r12,[rdi+18]
-mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rdx
-jne       short 00007FFB95FB8C71
+jne       short 00007FFD6DFAA171
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FB8D05
+jae       near ptr 00007FFD6DFAA205
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
 add       r14,rdx
-jo        near ptr 00007FFB95FB8D7E
+jo        near ptr 00007FFD6DFAA27E
 inc       r13d
 cmp       r13d,r15d
-jb        short 00007FFB95FB8C33
+jb        short 00007FFD6DFAA133
 mov       rcx,[rbx+90]
 mov       [rcx+18],r14
 add       rsp,28
@@ -2618,80 +1518,80 @@ pop       r15
 pop       rbp
 ret
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FB8D05
+jae       near ptr 00007FFD6DFAA205
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
-mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rcx
-jne       short 00007FFB95FB8CF9
+jne       short 00007FFD6DFAA1F9
 add       r14,rdx
-jo        near ptr 00007FFB95FB8D7E
+jo        near ptr 00007FFD6DFAA27E
 inc       r13d
 cmp       r13d,r15d
-jae       short 00007FFB95FB8C55
-jmp       short 00007FFB95FB8C71
+jae       short 00007FFD6DFAA155
+jmp       short 00007FFD6DFAA171
 mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
 call      CORINFO_HELP_NEWSFAST
 mov       rdi,rax
-mov       rdx,20016C01208
+mov       rdx,14C57401208
 mov       rdx,[rdx]
 mov       rcx,rdi
-mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-call      qword ptr [7FFB95F06BB0]
-mov       rcx,20016C01210
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+call      qword ptr [7FFD6DEF6BB0]
+mov       rcx,14C57401210
 mov       rdx,rdi
 call      CORINFO_HELP_ASSIGN_REF
-jmp       near ptr 00007FFB95FB8BF5
+jmp       near ptr 00007FFD6DFAA0F5
 mov       ecx,11
-call      qword ptr [7FFB96127E58]
+call      qword ptr [7FFD6E117E58]
 int       3
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 mov       rdx,rax
-jmp       short 00007FFB95FB8C91
+jmp       short 00007FFD6DFAA191
 mov       ecx,r13d
-call      qword ptr [7FFB965D6148]
+call      qword ptr [7FFD6E5D61F0]
 int       3
 mov       rcx,rsi
-mov       r11,7FFB95E509B0
+mov       r11,7FFD6DE409B0
 call      qword ptr [r11]
 mov       rcx,rax
 mov       [rbp-40],rcx
 mov       rcx,[rbp-40]
 mov       r11,[rcx]
-mov       r11,7FFB95E509B8
+mov       r11,7FFD6DE409B8
 call      qword ptr [r11]
 test      eax,eax
-je        short 00007FFB95FB8D68
+je        short 00007FFD6DFAA268
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E509C0
+mov       r11,7FFD6DE409C0
 call      qword ptr [r11]
 mov       edx,eax
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 add       rax,r14
-jo        short 00007FFB95FB8D62
+jo        short 00007FFD6DFAA262
 mov       r14,rax
-jmp       short 00007FFB95FB8D26
+jmp       short 00007FFD6DFAA226
 call      CORINFO_HELP_OVERFLOW
 int       3
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E509C8
+mov       r11,7FFD6DE409C8
 call      qword ptr [r11]
-jmp       near ptr 00007FFB95FB8C55
+jmp       near ptr 00007FFD6DFAA155
 call      CORINFO_HELP_OVERFLOW
 int       3
 sub       rsp,28
 cmp       qword ptr [rbp-40],0
-je        short 00007FFB95FB8DA0
+je        short 00007FFD6DFAA2A0
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E509C8
+mov       r11,7FFD6DE409C8
 call      qword ptr [r11]
 nop
 add       rsp,28
 ret
 
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 movzx     eax,dl
 ret
 
@@ -2702,7 +1602,7 @@ sub       rsp,28
 mov       rbx,rcx
 mov       rsi,r8
 test      rdx,rdx
-je        short 00007FFB96643505
+je        short 00007FFD6E644F65
 lea       rcx,[rbx+8]
 call      CORINFO_HELP_ASSIGN_REF
 mov       [rbx+18],rsi
@@ -2710,12 +1610,12 @@ add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB965D5A40]
+call      qword ptr [7FFD6E5D5B30]
 int       3
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
 push      rbp
 push      r15
 push      r14
@@ -2728,33 +1628,33 @@ sub       rsp,28
 lea       rbp,[rsp+60]
 mov       rbx,rcx
 mov       rsi,[rbx+1A8]
-mov       rcx,24C20001210
+mov       rcx,2C499401210
 mov       rdi,[rcx]
 test      rdi,rdi
-je        near ptr 00007FFB95FC9EF0
+je        near ptr 00007FFD6DFAAF30
 test      rsi,rsi
-je        near ptr 00007FFB95FC9EE4
+je        near ptr 00007FFD6DFAAF24
 xor       r14d,r14d
 mov       rdx,offset MT_System.Byte[]
 cmp       [rsi],rdx
-jne       near ptr 00007FFB95FC9F4F
+jne       near ptr 00007FFD6DFAAF8F
 mov       r15d,[rsi+8]
 xor       r13d,r13d
 test      r15d,r15d
-je        short 00007FFB95FC9E95
+je        short 00007FFD6DFAAED5
 mov       r12,[rdi+18]
-mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rdx
-jne       short 00007FFB95FC9EB1
+jne       short 00007FFD6DFAAEF1
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FC9F45
+jae       near ptr 00007FFD6DFAAF85
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
 add       r14,rdx
-jo        near ptr 00007FFB95FC9FBE
+jo        near ptr 00007FFD6DFAAFFE
 inc       r13d
 cmp       r13d,r15d
-jb        short 00007FFB95FC9E73
+jb        short 00007FFD6DFAAEB3
 mov       rcx,[rbx+90]
 mov       [rcx+18],r14
 add       rsp,28
@@ -2768,80 +1668,80 @@ pop       r15
 pop       rbp
 ret
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FC9F45
+jae       near ptr 00007FFD6DFAAF85
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
-mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rcx
-jne       short 00007FFB95FC9F39
+jne       short 00007FFD6DFAAF79
 add       r14,rdx
-jo        near ptr 00007FFB95FC9FBE
+jo        near ptr 00007FFD6DFAAFFE
 inc       r13d
 cmp       r13d,r15d
-jae       short 00007FFB95FC9E95
-jmp       short 00007FFB95FC9EB1
+jae       short 00007FFD6DFAAED5
+jmp       short 00007FFD6DFAAEF1
 mov       ecx,11
-call      qword ptr [7FFB96137E58]
+call      qword ptr [7FFD6E117E58]
 int       3
 mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
 call      CORINFO_HELP_NEWSFAST
 mov       rdi,rax
-mov       rdx,24C20001208
+mov       rdx,2C499401208
 mov       rdx,[rdx]
 mov       rcx,rdi
-mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-call      qword ptr [7FFB95F16BB0]
-mov       rcx,24C20001210
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+call      qword ptr [7FFD6DEF6BB0]
+mov       rcx,2C499401210
 mov       rdx,rdi
 call      CORINFO_HELP_ASSIGN_REF
-jmp       near ptr 00007FFB95FC9E35
+jmp       near ptr 00007FFD6DFAAE75
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 mov       rdx,rax
-jmp       short 00007FFB95FC9ED1
+jmp       short 00007FFD6DFAAF11
 mov       ecx,r13d
-call      qword ptr [7FFB9656F258]
+call      qword ptr [7FFD6E55F348]
 int       3
 mov       rcx,rsi
-mov       r11,7FFB95E609F0
+mov       r11,7FFD6DE409F0
 call      qword ptr [r11]
 mov       rcx,rax
 mov       [rbp-40],rcx
 mov       rcx,[rbp-40]
 mov       r11,[rcx]
-mov       r11,7FFB95E609F8
+mov       r11,7FFD6DE409F8
 call      qword ptr [r11]
 test      eax,eax
-je        short 00007FFB95FC9FA8
+je        short 00007FFD6DFAAFE8
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E60A00
+mov       r11,7FFD6DE40A00
 call      qword ptr [r11]
 mov       edx,eax
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 add       rax,r14
-jo        short 00007FFB95FC9FA2
+jo        short 00007FFD6DFAAFE2
 mov       r14,rax
-jmp       short 00007FFB95FC9F66
+jmp       short 00007FFD6DFAAFA6
 call      CORINFO_HELP_OVERFLOW
 int       3
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E60A08
+mov       r11,7FFD6DE40A08
 call      qword ptr [r11]
-jmp       near ptr 00007FFB95FC9E95
+jmp       near ptr 00007FFD6DFAAED5
 call      CORINFO_HELP_OVERFLOW
 int       3
 sub       rsp,28
 cmp       qword ptr [rbp-40],0
-je        short 00007FFB95FC9FE0
+je        short 00007FFD6DFAB020
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E60A08
+mov       r11,7FFD6DE40A08
 call      qword ptr [r11]
 nop
 add       rsp,28
 ret
 
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 movzx     eax,dl
 ret
 
@@ -2852,7 +1752,7 @@ sub       rsp,28
 mov       rbx,rcx
 mov       rsi,r8
 test      rdx,rdx
-je        short 00007FFB96652B85
+je        short 00007FFD6E642DA5
 lea       rcx,[rbx+8]
 call      CORINFO_HELP_ASSIGN_REF
 mov       [rbx+18],rsi
@@ -2860,12 +1760,12 @@ add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB965E5B18]
+call      qword ptr [7FFD6E5D5BD8]
 int       3
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
 push      rbp
 push      r15
 push      r14
@@ -2878,33 +1778,33 @@ sub       rsp,28
 lea       rbp,[rsp+60]
 mov       rbx,rcx
 mov       rsi,[rbx+1A8]
-mov       rcx,242A1801210
+mov       rcx,1D07CC01210
 mov       rdi,[rcx]
 test      rdi,rdi
-je        near ptr 00007FFB95FE95F0
+je        near ptr 00007FFD6DFCAD50
 test      rsi,rsi
-je        near ptr 00007FFB95FE95E4
+je        near ptr 00007FFD6DFCAD44
 xor       r14d,r14d
 mov       rdx,offset MT_System.Byte[]
 cmp       [rsi],rdx
-jne       near ptr 00007FFB95FE964F
+jne       near ptr 00007FFD6DFCADAF
 mov       r15d,[rsi+8]
 xor       r13d,r13d
 test      r15d,r15d
-je        short 00007FFB95FE9595
+je        short 00007FFD6DFCACF5
 mov       r12,[rdi+18]
-mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rdx
-jne       short 00007FFB95FE95B1
+jne       short 00007FFD6DFCAD11
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FE9645
+jae       near ptr 00007FFD6DFCADA5
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
 add       r14,rdx
-jo        near ptr 00007FFB95FE96BE
+jo        near ptr 00007FFD6DFCAE1E
 inc       r13d
 cmp       r13d,r15d
-jb        short 00007FFB95FE9573
+jb        short 00007FFD6DFCACD3
 mov       rcx,[rbx+90]
 mov       [rcx+18],r14
 add       rsp,28
@@ -2918,80 +1818,80 @@ pop       r15
 pop       rbp
 ret
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FE9645
+jae       near ptr 00007FFD6DFCADA5
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
-mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rcx
-jne       short 00007FFB95FE9639
+jne       short 00007FFD6DFCAD99
 add       r14,rdx
-jo        near ptr 00007FFB95FE96BE
+jo        near ptr 00007FFD6DFCAE1E
 inc       r13d
 cmp       r13d,r15d
-jae       short 00007FFB95FE9595
-jmp       short 00007FFB95FE95B1
+jae       short 00007FFD6DFCACF5
+jmp       short 00007FFD6DFCAD11
 mov       ecx,11
-call      qword ptr [7FFB96157E58]
+call      qword ptr [7FFD6E137E58]
 int       3
 mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
 call      CORINFO_HELP_NEWSFAST
 mov       rdi,rax
-mov       rdx,242A1801208
+mov       rdx,1D07CC01208
 mov       rdx,[rdx]
 mov       rcx,rdi
-mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-call      qword ptr [7FFB95F36BB0]
-mov       rcx,242A1801210
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+call      qword ptr [7FFD6DF16BB0]
+mov       rcx,1D07CC01210
 mov       rdx,rdi
 call      CORINFO_HELP_ASSIGN_REF
-jmp       near ptr 00007FFB95FE9535
+jmp       near ptr 00007FFD6DFCAC95
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 mov       rdx,rax
-jmp       short 00007FFB95FE95D1
+jmp       short 00007FFD6DFCAD31
 mov       ecx,r13d
-call      qword ptr [7FFB9657EE08]
+call      qword ptr [7FFD6E57F300]
 int       3
 mov       rcx,rsi
-mov       r11,7FFB95E809F0
+mov       r11,7FFD6DE609F0
 call      qword ptr [r11]
 mov       rcx,rax
 mov       [rbp-40],rcx
 mov       rcx,[rbp-40]
 mov       r11,[rcx]
-mov       r11,7FFB95E809F8
+mov       r11,7FFD6DE609F8
 call      qword ptr [r11]
 test      eax,eax
-je        short 00007FFB95FE96A8
+je        short 00007FFD6DFCAE08
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E80A00
+mov       r11,7FFD6DE60A00
 call      qword ptr [r11]
 mov       edx,eax
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 add       rax,r14
-jo        short 00007FFB95FE96A2
+jo        short 00007FFD6DFCAE02
 mov       r14,rax
-jmp       short 00007FFB95FE9666
+jmp       short 00007FFD6DFCADC6
 call      CORINFO_HELP_OVERFLOW
 int       3
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E80A08
+mov       r11,7FFD6DE60A08
 call      qword ptr [r11]
-jmp       near ptr 00007FFB95FE9595
+jmp       near ptr 00007FFD6DFCACF5
 call      CORINFO_HELP_OVERFLOW
 int       3
 sub       rsp,28
 cmp       qword ptr [rbp-40],0
-je        short 00007FFB95FE96E0
+je        short 00007FFD6DFCAE40
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E80A08
+mov       r11,7FFD6DE60A08
 call      qword ptr [r11]
 nop
 add       rsp,28
 ret
 
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 movzx     eax,dl
 ret
 
@@ -3002,7 +1902,7 @@ sub       rsp,28
 mov       rbx,rcx
 mov       rsi,r8
 test      rdx,rdx
-je        short 00007FFB966715E5
+je        short 00007FFD6E663145
 lea       rcx,[rbx+8]
 call      CORINFO_HELP_ASSIGN_REF
 mov       [rbx+18],rsi
@@ -3010,12 +1910,12 @@ add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB96605B00]
+call      qword ptr [7FFD6E5F5BC0]
 int       3
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
 push      rbp
 push      r15
 push      r14
@@ -3028,33 +1928,33 @@ sub       rsp,28
 lea       rbp,[rsp+60]
 mov       rbx,rcx
 mov       rsi,[rbx+1A8]
-mov       rcx,1E919401210
+mov       rcx,27C6E801210
 mov       rdi,[rcx]
 test      rdi,rdi
-je        near ptr 00007FFB95FDA2F0
+je        near ptr 00007FFD6DFBA6D0
 test      rsi,rsi
-je        near ptr 00007FFB95FDA2E4
+je        near ptr 00007FFD6DFBA6C4
 xor       r14d,r14d
 mov       rdx,offset MT_System.Byte[]
 cmp       [rsi],rdx
-jne       near ptr 00007FFB95FDA34F
+jne       near ptr 00007FFD6DFBA72F
 mov       r15d,[rsi+8]
 xor       r13d,r13d
 test      r15d,r15d
-je        short 00007FFB95FDA295
+je        short 00007FFD6DFBA675
 mov       r12,[rdi+18]
-mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rdx
-jne       short 00007FFB95FDA2B1
+jne       short 00007FFD6DFBA691
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FDA345
+jae       near ptr 00007FFD6DFBA725
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
 add       r14,rdx
-jo        near ptr 00007FFB95FDA3BE
+jo        near ptr 00007FFD6DFBA79E
 inc       r13d
 cmp       r13d,r15d
-jb        short 00007FFB95FDA273
+jb        short 00007FFD6DFBA653
 mov       rcx,[rbx+90]
 mov       [rcx+18],r14
 add       rsp,28
@@ -3068,80 +1968,80 @@ pop       r15
 pop       rbp
 ret
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FDA345
+jae       near ptr 00007FFD6DFBA725
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
-mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rcx
-jne       short 00007FFB95FDA339
+jne       short 00007FFD6DFBA719
 add       r14,rdx
-jo        near ptr 00007FFB95FDA3BE
+jo        near ptr 00007FFD6DFBA79E
 inc       r13d
 cmp       r13d,r15d
-jae       short 00007FFB95FDA295
-jmp       short 00007FFB95FDA2B1
+jae       short 00007FFD6DFBA675
+jmp       short 00007FFD6DFBA691
 mov       ecx,11
-call      qword ptr [7FFB96147E58]
+call      qword ptr [7FFD6E127E58]
 int       3
 mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
 call      CORINFO_HELP_NEWSFAST
 mov       rdi,rax
-mov       rdx,1E919401208
+mov       rdx,27C6E801208
 mov       rdx,[rdx]
 mov       rcx,rdi
-mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-call      qword ptr [7FFB95F26BB0]
-mov       rcx,1E919401210
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+call      qword ptr [7FFD6DF06BB0]
+mov       rcx,27C6E801210
 mov       rdx,rdi
 call      CORINFO_HELP_ASSIGN_REF
-jmp       near ptr 00007FFB95FDA235
+jmp       near ptr 00007FFD6DFBA615
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 mov       rdx,rax
-jmp       short 00007FFB95FDA2D1
+jmp       short 00007FFD6DFBA6B1
 mov       ecx,r13d
-call      qword ptr [7FFB9657F210]
+call      qword ptr [7FFD6E56F2E8]
 int       3
 mov       rcx,rsi
-mov       r11,7FFB95E709F0
+mov       r11,7FFD6DE509F0
 call      qword ptr [r11]
 mov       rcx,rax
 mov       [rbp-40],rcx
 mov       rcx,[rbp-40]
 mov       r11,[rcx]
-mov       r11,7FFB95E709F8
+mov       r11,7FFD6DE509F8
 call      qword ptr [r11]
 test      eax,eax
-je        short 00007FFB95FDA3A8
+je        short 00007FFD6DFBA788
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E70A00
+mov       r11,7FFD6DE50A00
 call      qword ptr [r11]
 mov       edx,eax
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 add       rax,r14
-jo        short 00007FFB95FDA3A2
+jo        short 00007FFD6DFBA782
 mov       r14,rax
-jmp       short 00007FFB95FDA366
+jmp       short 00007FFD6DFBA746
 call      CORINFO_HELP_OVERFLOW
 int       3
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E70A08
+mov       r11,7FFD6DE50A08
 call      qword ptr [r11]
-jmp       near ptr 00007FFB95FDA295
+jmp       near ptr 00007FFD6DFBA675
 call      CORINFO_HELP_OVERFLOW
 int       3
 sub       rsp,28
 cmp       qword ptr [rbp-40],0
-je        short 00007FFB95FDA3E0
+je        short 00007FFD6DFBA7C0
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E70A08
+mov       r11,7FFD6DE50A08
 call      qword ptr [r11]
 nop
 add       rsp,28
 ret
 
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 movzx     eax,dl
 ret
 
@@ -3152,7 +2052,7 @@ sub       rsp,28
 mov       rbx,rcx
 mov       rsi,r8
 test      rdx,rdx
-je        short 00007FFB96662725
+je        short 00007FFD6E653095
 lea       rcx,[rbx+8]
 call      CORINFO_HELP_ASSIGN_REF
 mov       [rbx+18],rsi
@@ -3160,12 +2060,12 @@ add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB965F5AD0]
+call      qword ptr [7FFD6E5E5B78]
 int       3
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Enumerable_Sum()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumEnumerable()
 push      rbp
 push      r15
 push      r14
@@ -3178,33 +2078,33 @@ sub       rsp,28
 lea       rbp,[rsp+60]
 mov       rbx,rcx
 mov       rsi,[rbx+1A8]
-mov       rcx,215E2C01210
+mov       rcx,1E3F6401210
 mov       rdi,[rcx]
 test      rdi,rdi
-je        near ptr 00007FFB95FEA4D0
+je        near ptr 00007FFD6DF90270
 test      rsi,rsi
-je        near ptr 00007FFB95FEA4C4
+je        near ptr 00007FFD6DF90264
 xor       r14d,r14d
 mov       rdx,offset MT_System.Byte[]
 cmp       [rsi],rdx
-jne       near ptr 00007FFB95FEA52F
+jne       near ptr 00007FFD6DF902CF
 mov       r15d,[rsi+8]
 xor       r13d,r13d
 test      r15d,r15d
-je        short 00007FFB95FEA475
+je        short 00007FFD6DF90215
 mov       r12,[rdi+18]
-mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rdx
-jne       short 00007FFB95FEA491
+jne       short 00007FFD6DF90231
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FEA525
+jae       near ptr 00007FFD6DF902C5
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
 add       r14,rdx
-jo        near ptr 00007FFB95FEA59E
+jo        near ptr 00007FFD6DF9033E
 inc       r13d
 cmp       r13d,r15d
-jb        short 00007FFB95FEA453
+jb        short 00007FFD6DF901F3
 mov       rcx,[rbx+90]
 mov       [rcx+18],r14
 add       rsp,28
@@ -3218,80 +2118,80 @@ pop       r15
 pop       rbp
 ret
 cmp       r13d,r15d
-jae       near ptr 00007FFB95FEA525
+jae       near ptr 00007FFD6DF902C5
 mov       edx,r13d
 movzx     edx,byte ptr [rsi+rdx+10]
-mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+mov       rcx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 cmp       r12,rcx
-jne       short 00007FFB95FEA519
+jne       short 00007FFD6DF902B9
 add       r14,rdx
-jo        near ptr 00007FFB95FEA59E
+jo        near ptr 00007FFD6DF9033E
 inc       r13d
 cmp       r13d,r15d
-jae       short 00007FFB95FEA475
-jmp       short 00007FFB95FEA491
+jae       short 00007FFD6DF90215
+jmp       short 00007FFD6DF90231
 mov       ecx,11
-call      qword ptr [7FFB96157E58]
+call      qword ptr [7FFD6E117E58]
 int       3
 mov       rcx,offset MT_System.Func<System.Byte, System.Int64>
 call      CORINFO_HELP_NEWSFAST
 mov       rdi,rax
-mov       rdx,215E2C01208
+mov       rdx,1E3F6401208
 mov       rdx,[rdx]
 mov       rcx,rdi
-mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
-call      qword ptr [7FFB95F36BB0]
-mov       rcx,215E2C01210
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
+call      qword ptr [7FFD6DEF6BB0]
+mov       rcx,1E3F6401210
 mov       rdx,rdi
 call      CORINFO_HELP_ASSIGN_REF
-jmp       near ptr 00007FFB95FEA415
+jmp       near ptr 00007FFD6DF901B5
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 mov       rdx,rax
-jmp       short 00007FFB95FEA4B1
+jmp       short 00007FFD6DF90251
 mov       ecx,r13d
-call      qword ptr [7FFB9658F0A8]
+call      qword ptr [7FFD6E5474B0]
 int       3
 mov       rcx,rsi
-mov       r11,7FFB95E809F0
+mov       r11,7FFD6DE40918
 call      qword ptr [r11]
 mov       rcx,rax
 mov       [rbp-40],rcx
 mov       rcx,[rbp-40]
 mov       r11,[rcx]
-mov       r11,7FFB95E809F8
+mov       r11,7FFD6DE40920
 call      qword ptr [r11]
 test      eax,eax
-je        short 00007FFB95FEA588
+je        short 00007FFD6DF90328
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E80A00
+mov       r11,7FFD6DE40928
 call      qword ptr [r11]
 mov       edx,eax
 mov       rcx,[rdi+8]
 call      qword ptr [rdi+18]
 add       rax,r14
-jo        short 00007FFB95FEA582
+jo        short 00007FFD6DF90322
 mov       r14,rax
-jmp       short 00007FFB95FEA546
+jmp       short 00007FFD6DF902E6
 call      CORINFO_HELP_OVERFLOW
 int       3
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E80A08
+mov       r11,7FFD6DE40930
 call      qword ptr [r11]
-jmp       near ptr 00007FFB95FEA475
+jmp       near ptr 00007FFD6DF90215
 call      CORINFO_HELP_OVERFLOW
 int       3
 sub       rsp,28
 cmp       qword ptr [rbp-40],0
-je        short 00007FFB95FEA5C0
+je        short 00007FFD6DF90360
 mov       rcx,[rbp-40]
-mov       r11,7FFB95E80A08
+mov       r11,7FFD6DE40930
 call      qword ptr [r11]
 nop
 add       rsp,28
 ret
 
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSum_Enumerable_Sum>b__7_0(Byte)
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark+<>c.<FastSumEnumerable>b__7_0(Byte)
 movzx     eax,dl
 ret
 
@@ -3302,7 +2202,7 @@ sub       rsp,28
 mov       rbx,rcx
 mov       rsi,r8
 test      rdx,rdx
-je        short 00007FFB966723D5
+je        short 00007FFD6E62CFB5
 lea       rcx,[rbx+8]
 call      CORINFO_HELP_ASSIGN_REF
 mov       [rbx+18],rsi
@@ -3310,7 +2210,7 @@ add       rsp,28
 pop       rbx
 pop       rsi
 ret
-call      qword ptr [7FFB96605B18]
+call      qword ptr [7FFD6E5C6568]
 int       3
 
 </code></pre></td>
@@ -3334,152 +2234,152 @@ int       3
 <tbody>
 <tr>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
 mov       rax,[rcx+1A8]
 xor       edx,edx
 xor       r8d,r8d
 mov       r10d,[rax+8]
 test      r10d,r10d
-jle       short 00007FFB966709F1
+jle       short 00007FFD6E6317B1
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rax+r8+10]
 add       rdx,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB966709E0
+jg        short 00007FFD6E6317A0
 mov       rax,[rcx+90]
 mov       [rax+18],rdx
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
 mov       rax,[rcx+1A8]
 xor       edx,edx
 xor       r8d,r8d
 mov       r10d,[rax+8]
 test      r10d,r10d
-jle       short 00007FFB96641591
+jle       short 00007FFD6E642431
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rax+r8+10]
 add       rdx,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB96641580
+jg        short 00007FFD6E642420
 mov       rax,[rcx+90]
 mov       [rax+18],rdx
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
 mov       rax,[rcx+1A8]
 xor       edx,edx
 xor       r8d,r8d
 mov       r10d,[rax+8]
 test      r10d,r10d
-jle       short 00007FFB96670A31
+jle       short 00007FFD6E641B51
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rax+r8+10]
 add       rdx,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB96670A20
+jg        short 00007FFD6E641B40
 mov       rax,[rcx+90]
 mov       [rax+18],rdx
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
 mov       rax,[rcx+1A8]
 xor       edx,edx
 xor       r8d,r8d
 mov       r10d,[rax+8]
 test      r10d,r10d
-jle       short 00007FFB966507F1
+jle       short 00007FFD6DFA8671
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rax+r8+10]
 add       rdx,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB966507E0
+jg        short 00007FFD6DFA8660
 mov       rax,[rcx+90]
 mov       [rax+18],rdx
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
 mov       rax,[rcx+1A8]
 xor       edx,edx
 xor       r8d,r8d
 mov       r10d,[rax+8]
 test      r10d,r10d
-jle       short 00007FFB95FFA251
+jle       short 00007FFD6DFCAA31
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rax+r8+10]
 add       rdx,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB95FFA240
+jg        short 00007FFD6DFCAA20
 mov       rax,[rcx+90]
 mov       [rax+18],rdx
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
 mov       rax,[rcx+1A8]
 xor       edx,edx
 xor       r8d,r8d
 mov       r10d,[rax+8]
 test      r10d,r10d
-jle       short 00007FFB95FBA1B1
+jle       short 00007FFD6DFBB0B1
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rax+r8+10]
 add       rdx,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB95FBA1A0
+jg        short 00007FFD6DFBB0A0
 mov       rax,[rcx+90]
 mov       [rax+18],rdx
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
 mov       rax,[rcx+1A8]
 xor       edx,edx
 xor       r8d,r8d
 mov       r10d,[rax+8]
 test      r10d,r10d
-jle       short 00007FFB95FD9F11
+jle       short 00007FFD6DFAF751
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rax+r8+10]
 add       rdx,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB95FD9F00
+jg        short 00007FFD6DFAF740
 mov       rax,[rcx+90]
 mov       [rax+18],rdx
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_ForLoop()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForLoop()
 mov       rax,[rcx+1A8]
 xor       edx,edx
 xor       r8d,r8d
 mov       r10d,[rax+8]
 test      r10d,r10d
-jle       short 00007FFB95FDA4B1
+jle       short 00007FFD6DFCAF51
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rax+r8+10]
 add       rdx,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB95FDA4A0
+jg        short 00007FFD6DFCAF40
 mov       rax,[rcx+90]
 mov       [rax+18],rdx
 ret
@@ -3505,152 +2405,152 @@ ret
 <tbody>
 <tr>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
 xor       eax,eax
 mov       rdx,[rcx+1A8]
 xor       r8d,r8d
 mov       r10d,[rdx+8]
 test      r10d,r10d
-jle       short 00007FFB96671091
+jle       short 00007FFD6E631E91
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rdx+r8+10]
 add       rax,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB96671080
+jg        short 00007FFD6E631E80
 mov       rcx,[rcx+90]
 mov       [rcx+18],rax
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
 xor       eax,eax
 mov       rdx,[rcx+1A8]
 xor       r8d,r8d
 mov       r10d,[rdx+8]
 test      r10d,r10d
-jle       short 00007FFB966613D1
+jle       short 00007FFD6E641C91
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rdx+r8+10]
 add       rax,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB966613C0
+jg        short 00007FFD6E641C80
 mov       rcx,[rcx+90]
 mov       [rcx+18],rax
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
 xor       eax,eax
 mov       rdx,[rcx+1A8]
 xor       r8d,r8d
 mov       r10d,[rdx+8]
 test      r10d,r10d
-jle       short 00007FFB95FCA4D1
+jle       short 00007FFD6E660E71
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rdx+r8+10]
 add       rax,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB95FCA4C0
+jg        short 00007FFD6E660E60
 mov       rcx,[rcx+90]
 mov       [rcx+18],rax
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
 xor       eax,eax
 mov       rdx,[rcx+1A8]
 xor       r8d,r8d
 mov       r10d,[rdx+8]
 test      r10d,r10d
-jle       short 00007FFB95FE74B1
+jle       short 00007FFD6E6711D1
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rdx+r8+10]
 add       rax,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB95FE74A0
+jg        short 00007FFD6E6711C0
 mov       rcx,[rcx+90]
 mov       [rcx+18],rax
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
 xor       eax,eax
 mov       rdx,[rcx+1A8]
 xor       r8d,r8d
 mov       r10d,[rdx+8]
 test      r10d,r10d
-jle       short 00007FFB95FEA491
+jle       short 00007FFD6DFCB151
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rdx+r8+10]
 add       rax,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB95FEA480
+jg        short 00007FFD6DFCB140
 mov       rcx,[rcx+90]
 mov       [rcx+18],rax
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
 xor       eax,eax
 mov       rdx,[rcx+1A8]
 xor       r8d,r8d
 mov       r10d,[rdx+8]
 test      r10d,r10d
-jle       short 00007FFB95FE50B1
+jle       short 00007FFD6DFBA7F1
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rdx+r8+10]
 add       rax,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB95FE50A0
+jg        short 00007FFD6DFBA7E0
 mov       rcx,[rcx+90]
 mov       [rcx+18],rax
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
 xor       eax,eax
 mov       rdx,[rcx+1A8]
 xor       r8d,r8d
 mov       r10d,[rdx+8]
 test      r10d,r10d
-jle       short 00007FFB95FEA2B1
+jle       short 00007FFD6DFB4451
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rdx+r8+10]
 add       rax,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB95FEA2A0
+jg        short 00007FFD6DFB4440
 mov       rcx,[rcx+90]
 mov       [rcx+18],rax
 ret
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.Fast_SumForEach_ForComparison()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumForEach()
 xor       eax,eax
 mov       rdx,[rcx+1A8]
 xor       r8d,r8d
 mov       r10d,[rdx+8]
 test      r10d,r10d
-jle       short 00007FFB95FCAA71
+jle       short 00007FFD6DFBA5D1
 nop       word ptr [rax+rax]
 movzx     r9d,byte ptr [rdx+r8+10]
 add       rax,r9
 inc       r8d
 cmp       r10d,r8d
-jg        short 00007FFB95FCAA60
+jg        short 00007FFD6DFBA5C0
 mov       rcx,[rcx+90]
 mov       [rcx+18],rax
 ret
@@ -3676,203 +2576,203 @@ ret
 <tbody>
 <tr>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
 mov       rax,[rcx+1A8]
 test      rax,rax
-je        short 00007FFB96651AFC
+je        short 00007FFD6E641EBC
 lea       rdx,[rax+10]
 mov       eax,[rax+8]
 xor       r8d,r8d
 xor       r10d,r10d
 test      eax,eax
-jle       short 00007FFB96651AF0
+jle       short 00007FFD6E641EB0
 nop       dword ptr [rax]
 movzx     r9d,byte ptr [rdx+r10]
 add       r8,r9
 inc       r10d
 cmp       r10d,eax
-jl        short 00007FFB96651AE0
+jl        short 00007FFD6E641EA0
 mov       rax,[rcx+90]
 mov       [rax+18],r8
 ret
 xor       edx,edx
 xor       eax,eax
-jmp       short 00007FFB96651AD3
+jmp       short 00007FFD6E641E93
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
 mov       rax,[rcx+1A8]
 test      rax,rax
-je        short 00007FFB966507FC
+je        short 00007FFD6E62239C
 lea       rdx,[rax+10]
 mov       eax,[rax+8]
 xor       r8d,r8d
 xor       r10d,r10d
 test      eax,eax
-jle       short 00007FFB966507F0
+jle       short 00007FFD6E622390
 nop       dword ptr [rax]
 movzx     r9d,byte ptr [rdx+r10]
 add       r8,r9
 inc       r10d
 cmp       r10d,eax
-jl        short 00007FFB966507E0
+jl        short 00007FFD6E622380
 mov       rax,[rcx+90]
 mov       [rax+18],r8
 ret
 xor       edx,edx
 xor       eax,eax
-jmp       short 00007FFB966507D3
+jmp       short 00007FFD6E622373
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
 mov       rax,[rcx+1A8]
 test      rax,rax
-je        short 00007FFB966609FC
+je        short 00007FFD6E66005C
 lea       rdx,[rax+10]
 mov       eax,[rax+8]
 xor       r8d,r8d
 xor       r10d,r10d
 test      eax,eax
-jle       short 00007FFB966609F0
+jle       short 00007FFD6E660050
 nop       dword ptr [rax]
 movzx     r9d,byte ptr [rdx+r10]
 add       r8,r9
 inc       r10d
 cmp       r10d,eax
-jl        short 00007FFB966609E0
+jl        short 00007FFD6E660040
 mov       rax,[rcx+90]
 mov       [rax+18],r8
 ret
 xor       edx,edx
 xor       eax,eax
-jmp       short 00007FFB966609D3
+jmp       short 00007FFD6E660033
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
 mov       rax,[rcx+1A8]
 test      rax,rax
-je        short 00007FFB9667085C
+je        short 00007FFD6E67105C
 lea       rdx,[rax+10]
 mov       eax,[rax+8]
 xor       r8d,r8d
 xor       r10d,r10d
 test      eax,eax
-jle       short 00007FFB96670850
+jle       short 00007FFD6E671050
 nop       dword ptr [rax]
 movzx     r9d,byte ptr [rdx+r10]
 add       r8,r9
 inc       r10d
 cmp       r10d,eax
-jl        short 00007FFB96670840
+jl        short 00007FFD6E671040
 mov       rax,[rcx+90]
 mov       [rax+18],r8
 ret
 xor       edx,edx
 xor       eax,eax
-jmp       short 00007FFB96670833
+jmp       short 00007FFD6E671033
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
 mov       rax,[rcx+1A8]
 test      rax,rax
-je        short 00007FFB95FB9E9C
+je        short 00007FFD6DFCB0BC
 lea       rdx,[rax+10]
 mov       eax,[rax+8]
 xor       r8d,r8d
 xor       r10d,r10d
 test      eax,eax
-jle       short 00007FFB95FB9E90
+jle       short 00007FFD6DFCB0B0
 nop       dword ptr [rax]
 movzx     r9d,byte ptr [rdx+r10]
 add       r8,r9
 inc       r10d
 cmp       r10d,eax
-jl        short 00007FFB95FB9E80
+jl        short 00007FFD6DFCB0A0
 mov       rax,[rcx+90]
 mov       [rax+18],r8
 ret
 xor       edx,edx
 xor       eax,eax
-jmp       short 00007FFB95FB9E73
+jmp       short 00007FFD6DFCB093
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
 mov       rax,[rcx+1A8]
 test      rax,rax
-je        short 00007FFB95FBA79C
+je        short 00007FFD6DFBAD7C
 lea       rdx,[rax+10]
 mov       eax,[rax+8]
 xor       r8d,r8d
 xor       r10d,r10d
 test      eax,eax
-jle       short 00007FFB95FBA790
+jle       short 00007FFD6DFBAD70
 nop       dword ptr [rax]
 movzx     r9d,byte ptr [rdx+r10]
 add       r8,r9
 inc       r10d
 cmp       r10d,eax
-jl        short 00007FFB95FBA780
+jl        short 00007FFD6DFBAD60
 mov       rax,[rcx+90]
 mov       [rax+18],r8
 ret
 xor       edx,edx
 xor       eax,eax
-jmp       short 00007FFB95FBA773
+jmp       short 00007FFD6DFBAD53
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
 mov       rax,[rcx+1A8]
 test      rax,rax
-je        short 00007FFB95FD95BC
+je        short 00007FFD6DFA6E7C
 lea       rdx,[rax+10]
 mov       eax,[rax+8]
 xor       r8d,r8d
 xor       r10d,r10d
 test      eax,eax
-jle       short 00007FFB95FD95B0
+jle       short 00007FFD6DFA6E70
 nop       dword ptr [rax]
 movzx     r9d,byte ptr [rdx+r10]
 add       r8,r9
 inc       r10d
 cmp       r10d,eax
-jl        short 00007FFB95FD95A0
+jl        short 00007FFD6DFA6E60
 mov       rax,[rcx+90]
 mov       [rax+18],r8
 ret
 xor       edx,edx
 xor       eax,eax
-jmp       short 00007FFB95FD9593
+jmp       short 00007FFD6DFA6E53
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
-DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSum_Span()
+DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastSumBenchmark.FastSumSpan()
 mov       rax,[rcx+1A8]
 test      rax,rax
-je        short 00007FFB95FC9B5C
+je        short 00007FFD6DF9AEBC
 lea       rdx,[rax+10]
 mov       eax,[rax+8]
 xor       r8d,r8d
 xor       r10d,r10d
 test      eax,eax
-jle       short 00007FFB95FC9B50
+jle       short 00007FFD6DF9AEB0
 nop       dword ptr [rax]
 movzx     r9d,byte ptr [rdx+r10]
 add       r8,r9
 inc       r10d
 cmp       r10d,eax
-jl        short 00007FFB95FC9B40
+jl        short 00007FFD6DF9AEA0
 mov       rax,[rcx+90]
 mov       [rax+18],r8
 ret
 xor       edx,edx
 xor       eax,eax
-jmp       short 00007FFB95FC9B33
+jmp       short 00007FFD6DF9AE93
 
 </code></pre></td>
 </tr>

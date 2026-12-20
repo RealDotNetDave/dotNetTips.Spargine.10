@@ -3,7 +3,7 @@
 // Author           : David McCarter
 // Created          : 11-21-2020
 //
-// Last Modified By : OpenAI Codex
+// Last Modified By : David McCarter
 // Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
