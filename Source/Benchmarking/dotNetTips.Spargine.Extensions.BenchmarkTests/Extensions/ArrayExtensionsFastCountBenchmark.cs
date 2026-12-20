@@ -4,7 +4,7 @@
 // Created          : 12-14-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-19-2026
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsFastCountBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -27,7 +27,7 @@ namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 /// </summary>
 [BenchmarkCategory(Categories.Collections)]
 [MemoryDiagnoser]
-public class ArrayExtensionsFastCountBenchmark : Benchmark
+public class ArrayExtensionsFastCountBenchmark : LargeCountBenchmark
 {
 	private readonly byte _fastCountByteTarget = 42;
 	private readonly double _fastCountDoubleTarget = 42d;
@@ -37,12 +37,6 @@ public class ArrayExtensionsFastCountBenchmark : Benchmark
 	private double[][] _fastCountDoubleArrays = default!;
 	private int[][] _fastCountInt32Arrays = default!;
 	private float[][] _fastCountSingleArrays = default!;
-
-	/// <summary>
-	/// Gets or sets the number of elements in the benchmark arrays.
-	/// </summary>
-	[Params(64, 128, 256, 512, 1024, 2048, 4096, 8192)]
-	public int Count { get; set; }
 
 	[Benchmark(Description = nameof(ArrayExtensions.FastCount) + ": byte[] - Spargine")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType, "FastCount")]
@@ -284,83 +278,23 @@ public class ArrayExtensionsFastCountBenchmark : Benchmark
 		ValidateFastCountBoundaries();
 	}
 
-	private void SetupFastCountArrays()
+	private static void CheckCount<T>(T[] array, T target)
+		where T : unmanaged, INumber<T>
 	{
-		// Index datasets by match percentage to avoid a class-wide Params property.
-		// The four numeric types use identical values and match positions.
-		this._fastCountByteArrays = new byte[101][];
-		this._fastCountInt32Arrays = new int[101][];
-		this._fastCountSingleArrays = new float[101][];
-		this._fastCountDoubleArrays = new double[101][];
-
-		foreach (var matchPercent in new[] { 0, 10, 50, 100 })
+		var expected = 0;
+		foreach (var element in array)
 		{
-			var random = new Random(12345);
-			// Preserve the original floor rounding for fractional match counts.
-			var expected = (int)(((long)this.Count * matchPercent) / 100);
-			var bytes = new byte[this.Count];
-			var integers = new int[this.Count];
-			var singles = new float[this.Count];
-			var doubles = new double[this.Count];
-
-			for (var index = 0; index < bytes.Length; index++)
+			if (element.Equals(target))
 			{
-				var value = random.Next(1, 255);
-				if (value == this._fastCountByteTarget)
-				{
-					value = 43;
-				}
-
-				bytes[index] = index < expected ? this._fastCountByteTarget : (byte)value;
+				expected++;
 			}
+		}
 
-			// Fisher-Yates shuffle: distribute the exact number of matches randomly.
-			for (var index = bytes.Length - 1; index > 0; index--)
-			{
-				var other = random.Next(index + 1);
-				(bytes[index], bytes[other]) = (bytes[other], bytes[index]);
-			}
-
-			for (var index = 0; index < bytes.Length; index++)
-			{
-				integers[index] = bytes[index];
-				singles[index] = bytes[index];
-				doubles[index] = bytes[index];
-			}
-
-			this._fastCountByteArrays[matchPercent] = bytes;
-			this._fastCountInt32Arrays[matchPercent] = integers;
-			this._fastCountSingleArrays[matchPercent] = singles;
-			this._fastCountDoubleArrays[matchPercent] = doubles;
-
-			// Validate against the known count outside the timed benchmark methods.
-			if (bytes.FastCount(this._fastCountByteTarget) != expected ||
-				System.MemoryExtensions.Count((ReadOnlySpan<byte>)bytes, this._fastCountByteTarget) != expected ||
-				Enumerable.Count(bytes, value => value.Equals(this._fastCountByteTarget)) != expected)
-			{
-				throw new InvalidOperationException($"FastCount validation failed for byte[] at {matchPercent}% matches.");
-			}
-
-			if (integers.FastCount(this._fastCountInt32Target) != expected ||
-				System.MemoryExtensions.Count((ReadOnlySpan<int>)integers, this._fastCountInt32Target) != expected ||
-				Enumerable.Count(integers, value => value.Equals(this._fastCountInt32Target)) != expected)
-			{
-				throw new InvalidOperationException($"FastCount validation failed for int[] at {matchPercent}% matches.");
-			}
-
-			if (singles.FastCount(this._fastCountSingleTarget) != expected ||
-				System.MemoryExtensions.Count((ReadOnlySpan<float>)singles, this._fastCountSingleTarget) != expected ||
-				Enumerable.Count(singles, value => value.Equals(this._fastCountSingleTarget)) != expected)
-			{
-				throw new InvalidOperationException($"FastCount validation failed for float[] at {matchPercent}% matches.");
-			}
-
-			if (doubles.FastCount(this._fastCountDoubleTarget) != expected ||
-				System.MemoryExtensions.Count((ReadOnlySpan<double>)doubles, this._fastCountDoubleTarget) != expected ||
-				Enumerable.Count(doubles, value => value.Equals(this._fastCountDoubleTarget)) != expected)
-			{
-				throw new InvalidOperationException($"FastCount validation failed for double[] at {matchPercent}% matches.");
-			}
+		var actual = array.FastCount(target);
+		if (actual != expected)
+		{
+			throw new InvalidOperationException(
+				$"FastCount<{typeof(T).Name}> failed for length {array.Length} and target {target}. Expected {expected}, received {actual}.");
 		}
 	}
 
@@ -465,26 +399,6 @@ public class ArrayExtensionsFastCountBenchmark : Benchmark
 		}
 	}
 
-	private static void CheckCount<T>(T[] array, T target)
-		where T : unmanaged, INumber<T>
-	{
-		var expected = 0;
-		foreach (var element in array)
-		{
-			if (element.Equals(target))
-			{
-				expected++;
-			}
-		}
-
-		var actual = array.FastCount(target);
-		if (actual != expected)
-		{
-			throw new InvalidOperationException(
-				$"FastCount<{typeof(T).Name}> failed for length {array.Length} and target {target}. Expected {expected}, received {actual}.");
-		}
-	}
-
 	private static void ValidateNull<T>()
 		where T : unmanaged, INumber<T>
 	{
@@ -499,5 +413,85 @@ public class ArrayExtensionsFastCountBenchmark : Benchmark
 		}
 
 		throw new InvalidOperationException($"FastCount<{typeof(T).Name}> accepted a null array.");
+	}
+
+	private void SetupFastCountArrays()
+	{
+		// Index datasets by match percentage to avoid a class-wide Params property.
+		// The four numeric types use identical values and match positions.
+		this._fastCountByteArrays = new byte[101][];
+		this._fastCountInt32Arrays = new int[101][];
+		this._fastCountSingleArrays = new float[101][];
+		this._fastCountDoubleArrays = new double[101][];
+
+		foreach (var matchPercent in new[] { 0, 10, 50, 100 })
+		{
+			var random = new Random(12345);
+			// Preserve the original floor rounding for fractional match counts.
+			var expected = (int)(((long)this.Count * matchPercent) / 100);
+			var bytes = new byte[this.Count];
+			var integers = new int[this.Count];
+			var singles = new float[this.Count];
+			var doubles = new double[this.Count];
+
+			for (var index = 0; index < bytes.Length; index++)
+			{
+				var value = random.Next(1, 255);
+				if (value == this._fastCountByteTarget)
+				{
+					value = 43;
+				}
+
+				bytes[index] = index < expected ? this._fastCountByteTarget : (byte)value;
+			}
+
+			// Fisher-Yates shuffle: distribute the exact number of matches randomly.
+			for (var index = bytes.Length - 1; index > 0; index--)
+			{
+				var other = random.Next(index + 1);
+				(bytes[index], bytes[other]) = (bytes[other], bytes[index]);
+			}
+
+			for (var index = 0; index < bytes.Length; index++)
+			{
+				integers[index] = bytes[index];
+				singles[index] = bytes[index];
+				doubles[index] = bytes[index];
+			}
+
+			this._fastCountByteArrays[matchPercent] = bytes;
+			this._fastCountInt32Arrays[matchPercent] = integers;
+			this._fastCountSingleArrays[matchPercent] = singles;
+			this._fastCountDoubleArrays[matchPercent] = doubles;
+
+			// Validate against the known count outside the timed benchmark methods.
+			if (bytes.FastCount(this._fastCountByteTarget) != expected ||
+				System.MemoryExtensions.Count((ReadOnlySpan<byte>)bytes, this._fastCountByteTarget) != expected ||
+				Enumerable.Count(bytes, value => value.Equals(this._fastCountByteTarget)) != expected)
+			{
+				throw new InvalidOperationException($"FastCount validation failed for byte[] at {matchPercent}% matches.");
+			}
+
+			if (integers.FastCount(this._fastCountInt32Target) != expected ||
+				System.MemoryExtensions.Count((ReadOnlySpan<int>)integers, this._fastCountInt32Target) != expected ||
+				Enumerable.Count(integers, value => value.Equals(this._fastCountInt32Target)) != expected)
+			{
+				throw new InvalidOperationException($"FastCount validation failed for int[] at {matchPercent}% matches.");
+			}
+
+			if (singles.FastCount(this._fastCountSingleTarget) != expected ||
+				System.MemoryExtensions.Count((ReadOnlySpan<float>)singles, this._fastCountSingleTarget) != expected ||
+				Enumerable.Count(singles, value => value.Equals(this._fastCountSingleTarget)) != expected)
+			{
+				throw new InvalidOperationException($"FastCount validation failed for float[] at {matchPercent}% matches.");
+			}
+
+			if (doubles.FastCount(this._fastCountDoubleTarget) != expected ||
+				System.MemoryExtensions.Count((ReadOnlySpan<double>)doubles, this._fastCountDoubleTarget) != expected ||
+				Enumerable.Count(doubles, value => value.Equals(this._fastCountDoubleTarget)) != expected)
+			{
+				throw new InvalidOperationException($"FastCount validation failed for double[] at {matchPercent}% matches.");
+			}
+		}
 	}
 }

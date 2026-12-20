@@ -4,7 +4,7 @@
 // Created          : 01-16-2022
 //
 // Last Modified By : David McCarter
-// Last Modified On : 05-21-2026
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="ImmutableArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -104,7 +104,7 @@ public static class ImmutableArrayExtensions
 		/// If the array does not contain any items, it is returned unchanged.
 		/// </remarks>
 		[Pure]
-		[Information(nameof(FastShuffle), "David McCarter", "8/27/2020", "1/21/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(FastShuffle), "David McCarter", "8/27/2020", "1/21/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public ImmutableArray<T> FastShuffle()
 		{
 			collection = collection.ArgumentNotNull();

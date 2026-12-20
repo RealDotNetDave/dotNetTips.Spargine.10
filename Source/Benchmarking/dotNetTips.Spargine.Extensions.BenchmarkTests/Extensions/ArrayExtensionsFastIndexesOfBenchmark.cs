@@ -4,7 +4,7 @@
 // Created          : 12-14-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-19-2026
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsFastIndexesOfBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -28,18 +28,12 @@ namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 [BenchmarkCategory(Categories.Collections)]
 [Config(typeof(QuickRunConfig))]
 [MemoryDiagnoser]
-public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
+public class ArrayExtensionsFastIndexesOfBenchmark : LargeCountBenchmark
 {
 	private byte[][] _fastIndexesOfByteArrays = default!;
 	private double[][] _fastIndexesOfDoubleArrays = default!;
 	private int[][] _fastIndexesOfInt32Arrays = default!;
 	private float[][] _fastIndexesOfSingleArrays = default!;
-
-	/// <summary>
-	/// Gets or sets the number of elements in the benchmark arrays.
-	/// </summary>
-	[Params(64, 128, 256, 512, 1024, 2048, 4096, 8192)]
-	public int Count { get; set; }
 
 	[Benchmark(Description = nameof(ArrayExtensions.FastIndexesOf) + ": byte[] - Spargine")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType, "FastIndexesOf")]

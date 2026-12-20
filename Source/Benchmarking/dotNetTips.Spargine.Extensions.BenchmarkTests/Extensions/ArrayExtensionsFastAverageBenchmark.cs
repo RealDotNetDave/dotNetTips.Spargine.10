@@ -4,7 +4,7 @@
 // Created          : 12-14-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-14-2026
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsFastAverageBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -25,18 +25,13 @@ namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 /// </summary>
 [BenchmarkCategory(Categories.Collections)]
 [MemoryDiagnoser]
-public class ArrayExtensionsFastAverageBenchmark : Benchmark
+public class ArrayExtensionsFastAverageBenchmark : LargeCountBenchmark
 {
 	private byte[] _fastAverageByteArray = default!;
 	private double[] _fastAverageDoubleArray = default!;
 	private int[] _fastAverageInt32Array = default!;
 	private float[] _fastAverageSingleArray = default!;
 
-	/// <summary>
-	/// Gets or sets the number of elements in the benchmark arrays.
-	/// </summary>
-	[Params(64, 128, 256, 512, 1024, 2048, 4096, 8192)]
-	public int Count { get; set; }
 
 	[Benchmark(Description = nameof(ArrayExtensions.FastAverage) + ": byte[] - Spargine")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType, "FastAverage")]

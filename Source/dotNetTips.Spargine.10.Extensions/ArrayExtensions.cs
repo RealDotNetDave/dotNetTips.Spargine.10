@@ -1721,7 +1721,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastCount), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
+		[Information(nameof(FastCount), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public int FastCount(T value)
 		{
 			array = array.ArgumentNotNull();
@@ -1779,7 +1779,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastCountDifferences), author: "David McCarter", createdOn: "12/14/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		[Information(nameof(FastCountDifferences), author: "David McCarter", createdOn: "12/14/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 		public int FastCountDifferences([DisallowNull] T[] other)
 		{
 			array = array.ArgumentNotNull();
@@ -1864,7 +1864,7 @@ public static class ArrayExtensions
 		[Pure]
 		[return: NotNull]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastIndexesOf), author: "David McCarter", createdOn: "12/13/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
+		[Information(nameof(FastIndexesOf), author: "David McCarter", createdOn: "12/13/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public int[] FastIndexesOf(T value)
 		{
 			// FastCount validates the array before either pass reads its length.
@@ -1936,7 +1936,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastMinMax), author: "David McCarter", createdOn: "12/10/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		[Information(nameof(FastMinMax), author: "David McCarter", createdOn: "12/10/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 		public (T Minimum, T Maximum) FastMinMax()
 		{
 			array = array.ArgumentItemsExists();
@@ -1999,7 +1999,7 @@ public static class ArrayExtensions
 		/// </code>
 		/// </example>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastReplace), author: "David McCarter", createdOn: "12/18/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		[Information(nameof(FastReplace), author: "David McCarter", createdOn: "12/18/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 		public void FastReplace(T oldValue, T newValue)
 		{
 			array = array.ArgumentNotNull();
@@ -2137,7 +2137,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public double FastAverage()
 		{
 			array = array.ArgumentItemsExists();
@@ -2158,7 +2158,7 @@ public static class ArrayExtensions
 		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public long FastDotProduct([DisallowNull] byte[] other)
 		{
 			array = array.ArgumentNotNull();
@@ -2217,7 +2217,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastSum), author: "David McCarter", createdOn: "12/9/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
+		[Information(nameof(FastSum), author: "David McCarter", createdOn: "12/9/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public long FastSum()
 		{
 			array = array.ArgumentNotNull();
@@ -2269,7 +2269,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(IsAllZero), author: "David McCarter", createdOn: "12/16/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		[Information(nameof(IsAllZero), author: "David McCarter", createdOn: "12/16/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 		public bool IsAllZero()
 		{
 			array = array.ArgumentNotNull();
@@ -2334,7 +2334,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public double FastAverage()
 		{
 			array = array.ArgumentItemsExists();
@@ -2357,7 +2357,7 @@ public static class ArrayExtensions
 		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public long FastDotProduct([DisallowNull] int[] other)
 		{
 			array = array.ArgumentNotNull();
@@ -2402,7 +2402,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public float FastAverage()
 		{
 			array = array.ArgumentItemsExists();
@@ -2425,7 +2425,7 @@ public static class ArrayExtensions
 		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public float FastDotProduct([DisallowNull] float[] other)
 		{
 			array = array.ArgumentNotNull();
@@ -2473,7 +2473,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
+		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public double FastAverage()
 		{
 			array = array.ArgumentItemsExists();
@@ -2498,7 +2498,7 @@ public static class ArrayExtensions
 		/// <exception cref="ArgumentException">The arrays have different lengths.</exception>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
+		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public double FastDotProduct([DisallowNull] double[] other)
 		{
 			array = array.ArgumentNotNull();

@@ -4,7 +4,7 @@
 // Created          : 12-14-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-14-2026
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsFastCountDifferencesBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -27,7 +27,7 @@ namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 /// </summary>
 [BenchmarkCategory(Categories.Collections)]
 [MemoryDiagnoser]
-public class ArrayExtensionsFastCountDifferencesBenchmark : Benchmark
+public class ArrayExtensionsFastCountDifferencesBenchmark : LargeCountBenchmark
 {
 	private byte[][] _byteLeft = default!;
 	private byte[][] _byteRight = default!;
@@ -37,12 +37,6 @@ public class ArrayExtensionsFastCountDifferencesBenchmark : Benchmark
 	private int[][] _int32Right = default!;
 	private float[][] _singleLeft = default!;
 	private float[][] _singleRight = default!;
-
-	/// <summary>
-	/// Gets or sets the number of elements in each array.
-	/// </summary>
-	[Params(64, 128, 256, 512, 1024, 2048, 4096, 8192)]
-	public int Count { get; set; }
 
 	[Benchmark(Description = nameof(ArrayExtensions.FastCountDifferences) + ": byte[] - Spargine")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType, "FastCountDifferences")]

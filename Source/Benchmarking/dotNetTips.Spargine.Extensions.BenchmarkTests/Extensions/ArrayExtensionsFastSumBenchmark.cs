@@ -4,7 +4,7 @@
 // Created          : 12-14-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-19-2026
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsFastSumBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -25,29 +25,9 @@ namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 /// </summary>
 [BenchmarkCategory(Categories.Collections)]
 [MemoryDiagnoser]
-public class ArrayExtensionsFastSumBenchmark : Benchmark
+public class ArrayExtensionsFastSumBenchmark : LargeCountBenchmark
 {
 	private byte[] _byteArray = default!;
-
-	/// <summary>
-	/// Gets or sets the number of elements in the benchmark arrays.
-	/// </summary>
-	[Params(64, 128, 256, 512, 1024, 2048, 4096, 8192)]
-	public int Count { get; set; }
-
-	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": Managed foreach-loop")]
-	[BenchmarkCategory(Categories.Array, Categories.ValueType, Categories.ForComparison, "FastSum")]
-	public void FastSumForEach()
-	{
-		long sum = 0;
-
-		foreach (var item in this._byteArray)
-		{
-			sum += item;
-		}
-
-		this.Consume(sum);
-	}
 
 	[Benchmark(Baseline = true, Description = nameof(ArrayExtensions.FastSum) + ": byte[]")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType, "FastSum")]
@@ -63,6 +43,20 @@ public class ArrayExtensionsFastSumBenchmark : Benchmark
 		var result = Enumerable.Sum(this._byteArray, static value => (long)value);
 
 		this.Consume(result);
+	}
+
+	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": Managed foreach-loop")]
+	[BenchmarkCategory(Categories.Array, Categories.ValueType, Categories.ForComparison, "FastSum")]
+	public void FastSumForEach()
+	{
+		long sum = 0;
+
+		foreach (var item in this._byteArray)
+		{
+			sum += item;
+		}
+
+		this.Consume(sum);
 	}
 
 	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": Managed for-loop")]

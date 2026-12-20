@@ -4,7 +4,7 @@
 // Created          : 11-13-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-29-2026
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="CollectionBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -164,7 +164,7 @@ public abstract partial class CollectionBenchmark : Benchmark
 		this._coordinateRefArray = Array.Empty<Coordinate>();
 		this._coordinateValArray = Array.Empty<Tester.Models.ValueTypes.Coordinate>();
 		this._personRefList = new List<Person>();
-		this._personValList = new List<DotNetTips.Spargine.Tester.Models.ValueTypes.Person>();
+		this._personValList = new List<Tester.Models.ValueTypes.Person>();
 		this._personRecordList = new List<PersonRecord>();
 
 		this.PersonEmailHalf = string.Empty;
@@ -334,7 +334,7 @@ public abstract partial class CollectionBenchmark : Benchmark
 	/// <param name="count">The number of newly generated <see cref="PersonRecord"/> objects to return. Must be at least one.</param>
 	/// <returns>A new array containing <paramref name="count"/> newly generated <see cref="PersonRecord"/> objects.</returns>
 	/// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="count"/> is less than one.</exception>
-	[Information(nameof(GetPersonRecordCollectionToInsert), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
+	[Information(nameof(GetPersonRecordCollectionToInsert), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	protected virtual PersonRecord[] GetPersonRecordCollectionToInsert(int count)
 	{
 		count = count.ArgumentInRange(1, paramName: nameof(count));
@@ -358,7 +358,7 @@ public abstract partial class CollectionBenchmark : Benchmark
 	/// <param name="count">The number of newly generated <see cref="Person"/> reference objects to return. Must be at least one.</param>
 	/// <returns>A new array containing <paramref name="count"/> newly generated <see cref="Person"/> reference objects.</returns>
 	/// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="count"/> is less than one.</exception>
-	[Information(nameof(GetPersonRefCollectionToInsert), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
+	[Information(nameof(GetPersonRefCollectionToInsert), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	protected virtual Person[] GetPersonRefCollectionToInsert(int count)
 	{
 		count = count.ArgumentInRange(1, paramName: nameof(count));
@@ -382,7 +382,7 @@ public abstract partial class CollectionBenchmark : Benchmark
 	/// <param name="count">The number of newly generated <see cref="Tester.Models.ValueTypes.Person"/> objects to return. Must be at least one.</param>
 	/// <returns>A new array containing <paramref name="count"/> newly generated <see cref="Tester.Models.ValueTypes.Person"/> objects.</returns>
 	/// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="count"/> is less than one.</exception>
-	[Information(nameof(GetPersonValCollectionToInsert), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.New)]
+	[Information(nameof(GetPersonValCollectionToInsert), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	protected virtual Tester.Models.ValueTypes.Person[] GetPersonValCollectionToInsert(int count)
 	{
 		count = count.ArgumentInRange(1, paramName: nameof(count));

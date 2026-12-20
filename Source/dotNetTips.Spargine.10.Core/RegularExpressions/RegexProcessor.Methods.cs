@@ -4,7 +4,7 @@
 // Created          : 03-16-2023
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-03-2026
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="RegexProcessor.Methods.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -28,7 +28,7 @@ using Microsoft.Extensions.Caching.Memory;
 
 namespace DotNetTips.Spargine.Core.RegularExpressions;
 
-[Information("RegexProcessor.Methods", Documentation = "https://bit.ly/SpargineRegexProcessor", Status = Status.UpdateDocumentation)]
+[Information("RegexProcessor.Methods", Status = Status.Available, Documentation = "https://bit.ly/SpargineRegexProcessor")]
 public static partial class RegexProcessor
 {
 	private const string CustomRegexCacheKeyPrefix = "RegexProcessor.CustomRegex|";
@@ -45,7 +45,7 @@ public static partial class RegexProcessor
 	/// The expression supports certain names containing apostrophes, hyphens, and additional name components. This method provides basic name-pattern matching rather than comprehensive validation of personal names across all cultures and languages.
 	/// </remarks>
 	[Information(nameof(ContainsFirstLastName), "David McCarter", "3/16/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool ContainsFirstLastName(string input)
+	public static bool ContainsFirstLastName(string? input)
 	{
 		return input is null ? false : FirstLastNameRegexSingleLine().IsMatch(input);
 	}
@@ -59,7 +59,7 @@ public static partial class RegexProcessor
 	/// Word boundaries are used to identify individual words. This method is useful for determining whether text contains alphabetic words rather than exclusively numeric or special characters.
 	/// </remarks>
 	[Information(nameof(ContainsWord), "David McCarter", "3/16/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool ContainsWord(string input)
+	public static bool ContainsWord(string? input)
 	{
 		return input is null ? false : ContainsWordRegex().IsMatch(input);
 	}
@@ -74,9 +74,9 @@ public static partial class RegexProcessor
 	/// </remarks>
 	/// <exception cref="ArgumentNullException">Thrown if <paramref name="input"/> is <see langword="null"/>.</exception>
 	[Information(nameof(ExtractVersion), "David McCarter", "4/9/2025", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
-	public static string ExtractVersion(string input)
+	public static string ExtractVersion(string? input)
 	{
-		return ExtractVersionRegex().Match(input).Value;
+		return input is null ? string.Empty : ExtractVersionRegex().Match(input).Value;
 	}
 
 	/// <summary>
@@ -94,7 +94,7 @@ public static partial class RegexProcessor
 	/// Patterns are part of the cache key along with options, current culture, and both timeouts. Do not pass untrusted patterns; the match timeout limits execution time but does not make hostile patterns safe.
 	/// </remarks>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(GetCustomRegex), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	[Information(nameof(GetCustomRegex), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 	public static Regex GetCustomRegex(string pattern, RegexOptions options = RegexOptions.None, TimeSpan? cacheTimeout = null, TimeSpan? matchTimeout = null)
 	{
 		pattern = pattern.ArgumentNotNull();
@@ -174,17 +174,17 @@ public static partial class RegexProcessor
 	}
 
 	/// <summary>
-	/// Determines whether the supplied value matches a supported telephone number format.
+	/// Determines whether the supplied input matches a supported telephone number format.
 	/// </summary>
-	/// <param name="value">The telephone number value to check.</param>
-	/// <returns><c>true</c> if <paramref name="value"/> matches a supported telephone number format; otherwise, <c>false</c>.</returns>
+	/// <param name="input">The telephone number input to check.</param>
+	/// <returns><c>true</c> if <paramref name="input"/> matches a supported telephone number format; otherwise, <c>false</c>.</returns>
 	/// <remarks>
 	/// Supported formats can include international dialing prefixes, decimal digits, parentheses, common separators, and optional telephone extensions. Leading and trailing whitespace is ignored using span-based trimming without creating a separate trimmed string. Null and empty values return <see langword="false"/>. This method validates formatting rather than confirming that a telephone number is assigned or operational.
 	/// </remarks>
 	[Information(nameof(HasPhoneNumberFormat), UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool HasPhoneNumberFormat(string? value)
+	public static bool HasPhoneNumberFormat(string? input)
 	{
-		return value is not null && PhoneNumberFormatRegex().IsMatch(value.AsSpan().Trim());
+		return input is not null && PhoneNumberFormatRegex().IsMatch(input.AsSpan().Trim());
 	}
 
 	/// <summary>
@@ -196,7 +196,7 @@ public static partial class RegexProcessor
 	/// Supported patterns include common formats associated with Visa, Mastercard, Discover, and American Express. This method performs pattern-based validation; it does not verify the number using the Luhn algorithm, confirm account validity, or determine whether the card is active.
 	/// </remarks>
 	[Information(nameof(IsCreditCardNumber), "David McCarter", "3/16/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsCreditCardNumber(string input)
+	public static bool IsCreditCardNumber(string? input)
 	{
 		return input is null ? false : CreditCardRegexSingleLine().IsMatch(input);
 	}
@@ -210,7 +210,7 @@ public static partial class RegexProcessor
 	/// Examples include <c>USD</c>, <c>EUR</c>, and <c>GBP</c>. This method validates the format rather than verifying the code against the official list of assigned currencies.
 	/// </remarks>
 	[Information(nameof(IsCurrencyCode), "David McCarter", "3/16/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsCurrencyCode(string input)
+	public static bool IsCurrencyCode(string? input)
 	{
 		return input is null ? false : CurrencyCodeRegexSingleLine().IsMatch(input);
 	}
@@ -224,7 +224,7 @@ public static partial class RegexProcessor
 	/// The expression accommodates common email address structures, including several permitted special characters and IP-address-based domains. Pattern matching does not confirm that an email address exists or can receive messages.
 	/// </remarks>
 	[Information(nameof(IsEmailAddress), "David McCarter", "3/16/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsEmailAddress(string input)
+	public static bool IsEmailAddress(string? input)
 	{
 		return input is null ? false : EmailAddressRegexSingleLine().IsMatch(input);
 	}
@@ -238,7 +238,7 @@ public static partial class RegexProcessor
 	/// Supported formats include the standard hyphen-separated representation and its optional curly-brace form. This method is useful when processing identifiers stored in configuration files, external data sources, or user-provided text.
 	/// </remarks>
 	[Information(nameof(IsGuid), "David McCarter", "3/16/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsGuid(string input)
+	public static bool IsGuid(string? input)
 	{
 		return input is null ? false : GuidRegexSingleLine().IsMatch(input);
 	}
@@ -252,7 +252,7 @@ public static partial class RegexProcessor
 	/// The expression checks four dot-separated numeric components, each in the range from 0 through 255. This method is useful when processing network configuration values, application settings, and diagnostic information.
 	/// </remarks>
 	[Information(nameof(IsIPv4Address), "David McCarter", "10/10/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsIPv4Address(string input)
+	public static bool IsIPv4Address(string? input)
 	{
 		return input is null ? false : IPv4AddressRegex().IsMatch(input);
 	}
@@ -266,7 +266,7 @@ public static partial class RegexProcessor
 	/// The current implementation primarily recognizes expanded IPv6 representations consisting of colon-separated hexadecimal groups. It does not support every valid compressed or alternative IPv6 representation.
 	/// </remarks>
 	[Information(nameof(IsIPv6Address), "David McCarter", "10/10/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsIPv6Address(string input)
+	public static bool IsIPv6Address(string? input)
 	{
 		return input is null ? false : IPv6AddressRegex().IsMatch(input);
 	}
@@ -280,7 +280,7 @@ public static partial class RegexProcessor
 	/// The expression recognizes ISBN-10 and ISBN-13 patterns containing numeric characters and optional hyphens. It performs structural rather than checksum validation and does not support every ISBN-10 representation.
 	/// </remarks>
 	[Information(nameof(IsISBN), "David McCarter", "3/16/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsISBN(string input)
+	public static bool IsISBN(string? input)
 	{
 		return input is null ? false : ISBNRegexSingleLine().IsMatch(input);
 	}
@@ -294,7 +294,7 @@ public static partial class RegexProcessor
 	/// The supported format consists of six hexadecimal character pairs separated by colons or hyphens. This method is useful for processing network device identifiers, hardware information, and network diagnostics.
 	/// </remarks>
 	[Information(nameof(IsMACAddress), "David McCarter", "9/28/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsMACAddress(string input)
+	public static bool IsMACAddress(string? input)
 	{
 		return input is null ? false : MACAddressSingleLine().IsMatch(input);
 	}
@@ -306,7 +306,7 @@ public static partial class RegexProcessor
 	/// <returns><c>true</c> if the input contains a sequence matching the MD5 hash format; otherwise, <c>false</c>.</returns>
 	/// <remarks>This method checks the hash format only; it does not verify integrity or cryptographic authenticity. MD5 is considered cryptographically insecure and should not be used for security-sensitive hashing.</remarks>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(IsMD5Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	[Information(nameof(IsMD5Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 	public static bool IsMD5Hash(string? input)
 	{
 		return input is not null && MD5HashRegexSingleLine().IsMatch(input);
@@ -321,7 +321,7 @@ public static partial class RegexProcessor
 	/// Numeric characters, whitespace, and special characters are not permitted. This method is useful for validating short alphabetic identifiers, abbreviations, and codes.
 	/// </remarks>
 	[Information(nameof(IsOneToSevenAlpha), UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsOneToSevenAlpha(string input)
+	public static bool IsOneToSevenAlpha(string? input)
 	{
 		return input is null ? false : OneTo7AlphaRegexSingleLine().IsMatch(input);
 	}
@@ -335,7 +335,7 @@ public static partial class RegexProcessor
 	/// The expression recognizes supported numeric representations with either an uppercase or lowercase exponent indicator, including positive and negative exponents. Examples include <c>1.25E+10</c> and <c>-3.5e-4</c>.
 	/// </remarks>
 	[Information(nameof(IsScientific), UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsScientific(string input)
+	public static bool IsScientific(string? input)
 	{
 		return input is null ? false : ScientificRegexSingleLine().IsMatch(input);
 	}
@@ -349,7 +349,7 @@ public static partial class RegexProcessor
 	/// This method checks the hash format rather than verifying integrity or cryptographic authenticity. Because SHA-1 is considered cryptographically insecure for many modern security applications, this method is primarily useful when processing legacy hashes and identifiers.
 	/// </remarks>
 	[Information(nameof(IsSHA1Hash), "David McCarter", "9/28/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsSHA1Hash(string input)
+	public static bool IsSHA1Hash(string? input)
 	{
 		return input is null ? false : SHA1HashRegexSingleLine().IsMatch(input);
 	}
@@ -361,7 +361,7 @@ public static partial class RegexProcessor
 	/// <returns><c>true</c> if the input contains a sequence matching the SHA-256 hash format; otherwise, <c>false</c>.</returns>
 	/// <remarks>This method checks the hash format rather than verifying integrity or cryptographic authenticity.</remarks>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(IsSHA256Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	[Information(nameof(IsSHA256Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 	public static bool IsSHA256Hash(string? input)
 	{
 		return input is not null && SHA256HashRegexSingleLine().IsMatch(input);
@@ -374,7 +374,7 @@ public static partial class RegexProcessor
 	/// <returns><c>true</c> if the input contains a sequence matching the SHA-384 hash format; otherwise, <c>false</c>.</returns>
 	/// <remarks>This method checks the hash format rather than verifying integrity or cryptographic authenticity.</remarks>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(IsSHA384Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	[Information(nameof(IsSHA384Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 	public static bool IsSHA384Hash(string? input)
 	{
 		return input is not null && SHA384HashRegexSingleLine().IsMatch(input);
@@ -387,7 +387,7 @@ public static partial class RegexProcessor
 	/// <returns><c>true</c> if the input contains a sequence matching the SHA-512 hash format; otherwise, <c>false</c>.</returns>
 	/// <remarks>This method checks the hash format rather than verifying integrity or cryptographic authenticity.</remarks>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(IsSHA512Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+	[Information(nameof(IsSHA512Hash), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 	public static bool IsSHA512Hash(string? input)
 	{
 		return input is not null && SHA512HashRegexSingleLine().IsMatch(input);
@@ -402,7 +402,7 @@ public static partial class RegexProcessor
 	/// This method can assist with identifying URLs in text, processing configuration values, and performing preliminary input checks. It does not verify whether the destination exists or is accessible.
 	/// </remarks>
 	[Information(nameof(IsUrl), "David McCarter", "3/16/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsUrl(string input)
+	public static bool IsUrl(string? input)
 	{
 		return input is null ? false : UrlRegexSingleLine().IsMatch(input);
 	}
@@ -416,7 +416,7 @@ public static partial class RegexProcessor
 	/// The current implementation recognizes a predefined set of top-level domains, including <c>.com</c>, <c>.org</c>, <c>.net</c>, <c>.mil</c>, and <c>.edu</c>. This method performs pattern-based validation rather than DNS resolution and does not recognize every available top-level domain.
 	/// </remarks>
 	[Information(nameof(IsUrlDomainAddress), "David McCarter", "9/28/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsUrlDomainAddress(string input)
+	public static bool IsUrlDomainAddress(string? input)
 	{
 		return input is null ? false : UrlDomainAddressRegexSingleLine().IsMatch(input);
 	}
@@ -430,7 +430,7 @@ public static partial class RegexProcessor
 	/// The underlying expression accepts both word and non-word characters, including whitespace and special characters. Consequently, this method should not be considered a security-oriented input validation mechanism.
 	/// </remarks>
 	[Information(nameof(IsValidString), "David McCarter", "9/28/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static bool IsValidString(string input)
+	public static bool IsValidString(string? input)
 	{
 		return input is null ? false : StringRegex().IsMatch(input);
 	}
@@ -445,7 +445,7 @@ public static partial class RegexProcessor
 	/// This method is useful for basic text cleanup and formatting. It is not intended to replace a dedicated HTML parser or a security-focused HTML sanitization library.
 	/// </remarks>
 	[Information(nameof(RemoveHtml), "David McCarter", "8/1/2024", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static string? RemoveHtml(string input, string replacement = ControlChars.EmptyString)
+	public static string? RemoveHtml(string? input, in string replacement = ControlChars.EmptyString)
 	{
 		return input is null ? input : RemoveHtmlRegex().Replace(input, replacement);
 	}
@@ -460,7 +460,7 @@ public static partial class RegexProcessor
 	/// This method is useful for normalizing identifiers, generating simplified strings, and preparing text for operations that require alphanumeric content.
 	/// </remarks>
 	[Information(nameof(RemoveSpecialChar), "David McCarter", "8/1/2024", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static string? RemoveSpecialChar(string input, in string replacement = ControlChars.EmptyString)
+	public static string? RemoveSpecialChar(string? input, in string replacement = ControlChars.EmptyString)
 	{
 		return input is null ? input : RemoveSpecialCharRegex().Replace(input, replacement);
 	}
@@ -475,7 +475,7 @@ public static partial class RegexProcessor
 	/// CR and LF characters are removed by default. An alternative such as a space can be supplied to preserve separation between lines. This method is useful when normalizing multiline text, preparing log messages, or converting text into a single-line representation.
 	/// </remarks>
 	[Information(nameof(ReplaceCrLf), "David McCarter", "9/28/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static string? ReplaceCrLf(string input, in string replacement = ControlChars.EmptyString)
+	public static string? ReplaceCrLf(string? input, in string replacement = ControlChars.EmptyString)
 	{
 		return input is null || replacement is null ? input : RemoveCrLfRegex().Replace(input, replacement);
 	}
@@ -490,7 +490,7 @@ public static partial class RegexProcessor
 	/// The expression processes whitespace beyond ordinary spaces, including tabs and newline characters. This method is useful for generating identifiers, normalizing text, and preparing strings for naming conventions that do not permit whitespace.
 	/// </remarks>
 	[Information(nameof(ReplaceSpaces), "David McCarter", "3/16/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static string? ReplaceSpaces(string input, in string replacement = "_")
+	public static string? ReplaceSpaces(string? input, in string replacement = "_")
 	{
 		return input is null || replacement is null ? input : SpacesRegex().Replace(input, replacement);
 	}

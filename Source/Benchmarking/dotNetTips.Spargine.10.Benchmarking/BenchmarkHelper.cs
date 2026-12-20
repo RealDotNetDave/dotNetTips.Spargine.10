@@ -85,7 +85,7 @@ namespace DotNetTips.Spargine.Benchmarking;
 /// </code>
 /// </example>
 /// <seealso cref="Benchmark"/>
-[Information(description: nameof(BenchmarkHelper), Status = Status.UpdateDocumentation, Documentation = "https://bit.ly/BenchmarkLikeDotNetDave")]
+[Information(description: nameof(BenchmarkHelper), Status = Status.Available, Documentation = "https://bit.ly/BenchmarkLikeDotNetDave")]
 public static class BenchmarkHelper
 {
 	/// <summary>
@@ -230,7 +230,7 @@ public static class BenchmarkHelper
 	/// <param name="config">The BenchmarkDotNet configuration. Must not be <c>null</c>.</param>
 	/// <param name="args">The command-line arguments from <c>Program.cs</c>. Must not be <c>null</c>.</param>
 	/// <exception cref="ArgumentNullException">Thrown when <paramref name="config"/> or <paramref name="args"/> is <c>null</c>.</exception>
-	[Information(description: nameof(RunAllBenchmarks), Status = Status.New)]
+	[Information(description: nameof(RunAllBenchmarks), Status = Status.Available)]
 	public static void RunAllBenchmarks([DisallowNull] IConfig config, [DisallowNull] string[] args)
 	{
 		config = config.ArgumentNotNull();
@@ -336,7 +336,7 @@ public static class BenchmarkHelper
 	/// <param name="args">The command-line arguments from <c>Program.cs</c>. Must not be <c>null</c>.</param>
 	/// <param name="benchmarks">One or more benchmark types to run.</param>
 	/// <exception cref="ArgumentNullException">Thrown when an argument is <c>null</c>.</exception>
-	[Information(description: nameof(RunBenchmarks), Status = Status.New)]
+	[Information(description: nameof(RunBenchmarks), Status = Status.Available)]
 	public static void RunBenchmarks([DisallowNull] IConfig config, [DisallowNull] string[] args, [DisallowNull] params Type[] benchmarks)
 	{
 		config = config.ArgumentNotNull();

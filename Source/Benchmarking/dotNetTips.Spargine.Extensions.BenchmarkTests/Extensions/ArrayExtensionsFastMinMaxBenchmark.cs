@@ -4,7 +4,7 @@
 // Created          : 12-14-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-19-2026
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsFastMinMaxBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -30,7 +30,7 @@ namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 [BenchmarkCategory(Categories.Collections)]
 [Config(typeof(MinMaxConfig))]
 [MemoryDiagnoser]
-public class ArrayExtensionsFastMinMaxBenchmark : Benchmark
+public class ArrayExtensionsFastMinMaxBenchmark : LargeCountBenchmark
 {
 	private const int DiagnosticSize = 8192;
 	private double[] _doubleNaN = default!;
@@ -41,12 +41,6 @@ public class ArrayExtensionsFastMinMaxBenchmark : Benchmark
 	private float[] _minMaxSingleArray = default!;
 	private float[] _singleNaN = default!;
 	private float[] _singleZero = default!;
-
-	/// <summary>
-	/// Gets or sets the number of elements in the benchmark arrays.
-	/// </summary>
-	[Params(64, 128, 256, 512, 1024, 2048, 4096, 8192)]
-	public int Count { get; set; }
 
 	[Benchmark(Description = nameof(ArrayExtensions.FastMinMax) + ": byte[] - Spargine")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType, "FastMinMax")]

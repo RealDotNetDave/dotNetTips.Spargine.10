@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-13-2021
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 06-10-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="StringExtensionsCounterBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -14,8 +14,10 @@
 
 using System.Collections.ObjectModel;
 using System.Text;
+
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Diagnostics.Windows.Configs;
+
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Tester;
@@ -30,7 +32,7 @@ namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 [BenchmarkCategory(Categories.Strings)]
 [MemoryDiagnoser]
 [TailCallDiagnoser]
-public class StringExtensionsCounterBenchmark : TinyCollectionBenchmark
+public class StringExtensionsCounterBenchmark : TinyCountBenchmark
 {
 	private static readonly char[] _charList = ['a', 'z'];
 	private string _brotilString = default!;

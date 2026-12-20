@@ -4,7 +4,7 @@
 // Created          : 11-13-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 06-21-2026
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="StringBuilderExtensionsCounterBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -13,8 +13,10 @@
 // ***********************************************************************
 
 using System.Text;
+
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Diagnostics.Windows.Configs;
+
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.Core;
 
@@ -28,7 +30,7 @@ namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 [BenchmarkCategory(Categories.Strings)]
 [MemoryDiagnoser]
 [TailCallDiagnoser]
-public class StringBuilderExtensionsCounterBenchmark : TinyCollectionBenchmark
+public class StringBuilderExtensionsCounterBenchmark : TinyCountBenchmark
 {
 
 	private byte[] _byteArray = default!;
