@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-21-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 10-03-2026
+// Last Modified By : OpenAI Codex
+// Last Modified On : 12-19-2026
 // ***********************************************************************
 // <copyright file="CollectionExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -12,7 +12,7 @@
 // <summary>
 // Extension methods for <see cref="System.Collections.Generic.ICollection{T}"/> providing conditional addition
 // (<c>AddIf</c>), uniqueness-checked insertion (<c>AddIfNotExists</c>), bulk addition (<c>AddRange</c>),
-// upsert operations (<c>Upsert</c>), frozen-set conversion (<c>ToFrozenSet</c>), and zero-copy span
+// upsert operations (<c>Upsert</c>), frozen-set conversion (<c>ToFrozenSet</c>), and span
 // conversions (<c>AsSpan</c>, <c>AsReadOnlySpan</c>). A generic <c>Upsert</c> overload is also provided
 // for collections whose element type implements <see cref="DotNetTips.Spargine.Core.IDataModel{T, TKey}"/>.
 // </summary>
@@ -193,18 +193,16 @@ public static class CollectionExtensions
 		}
 
 		/// <summary>
-		/// Converts an <see cref="ICollection{T}"/> to a <see cref="ReadOnlySpan{T}"/>.
-		/// This method provides an efficient way to access a collection with the performance benefits of a <see cref="ReadOnlySpan{T}"/>.
+		/// Returns a <see cref="ReadOnlySpan{T}"/> over the elements of the collection.
 		/// </summary>
-		/// <returns>
-		/// A <see cref="ReadOnlySpan{T}"/> representing the same elements as the collection.
-		/// </returns>
-		/// <exception cref="ArgumentNullException">Thrown if the collection is <c>null</c>.</exception>
+		/// <returns>A span backed by the original array or list, or by a snapshot for other collections.</returns>
+		/// <exception cref="ArgumentNullException">Thrown when the collection is <c>null</c>.</exception>
 		/// <remarks>
-		/// This method creates a new array from the collection and returns it as a <see cref="ReadOnlySpan{T}"/>.
-		/// This is particularly useful for high-performance scenarios where the overhead of enumeration or random access 
-		/// in a collection needs to be minimized. Note that this method allocates a new array, so the span is a snapshot 
-		/// of the collection at the time of the call.
+		/// Arrays and <see cref="List{T}"/> instances expose their existing storage.
+		/// Changes to source elements are visible through the span.
+		/// Do not add or remove list items while the span is in use.
+		/// Other collections, including <see cref="Collection{T}"/>, copy their elements
+		/// into an array. This is a shallow copy for reference types.
 		/// </remarks>
 		/// <example>
 		/// <code>
@@ -231,14 +229,16 @@ public static class CollectionExtensions
 		}
 
 		/// <summary>
-		/// Converts a <see cref="Collection{T}" /> to <see cref="Span{T}" />.
-		/// This method provides an efficient way to access a <see cref="Collection{T}" /> with the performance benefits of a <see cref="Span{T}" />.
+		/// Returns a <see cref="Span{T}"/> over the elements of the collection.
 		/// </summary>
-		/// <returns>A span representing the same elements as the collection.</returns>
-		/// <exception cref="ArgumentNullException">Thrown when the collection is <see langword="null"/>.</exception>
+		/// <returns>A span backed by the original array or list, or by a snapshot for other collections.</returns>
+		/// <exception cref="ArgumentNullException">Thrown when the collection is <c>null</c>.</exception>
 		/// <remarks>
-		/// Creates a new array copy of the collection. Mutations to the returned
-		/// <see cref="Span{T}"/> do not affect the source collection.
+		/// Arrays and <see cref="List{T}"/> instances expose their existing storage.
+		/// Changes through the span update the source elements.
+		/// Do not add or remove list items while the span is in use.
+		/// Other collections, including <see cref="Collection{T}"/>, copy their elements
+		/// into an array. This is a shallow copy for reference types.
 		/// </remarks>
 		[Pure]
 		[return: NotNull]

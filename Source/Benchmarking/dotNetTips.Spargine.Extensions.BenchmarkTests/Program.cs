@@ -45,10 +45,10 @@ internal sealed class Program
 
 		// Temp tests
 		BenchmarkHelper.RunBenchmarks(config, true,
-typeof(ArrayExtensionsFastCountCandidateBenchmark)
+typeof(ArrayExtensionsFastCountBenchmark)
 		);
 
-		// Group 1: ArrayExtensions: ?? hours - ?? benchmarks
+		// Group 1: ArrayExtensions: ?? hours - ?? benchmarks.
 		//BenchmarkHelper.RunBenchmarks(config, true,
 		//	typeof(ArrayExtensionsCollectionBenchmark),
 		//	typeof(ArrayExtensionsFastDotProductBenchmark),
@@ -58,12 +58,12 @@ typeof(ArrayExtensionsFastCountCandidateBenchmark)
 		//	typeof(ArrayExtensionsFastCountDifferencesBenchmark)
 		//	);
 
-		// Group 1: ArrayExtensions-D: 9:45 hours - 1,183 benchmarks
-		BenchmarkHelper.RunBenchmarks(config, true,
-			typeof(ArrayExtensionsFastIndexesOfBenchmark),
+		// Group 2: ArrayExtensions-D: 11:45 hours - 1,363 benchmarks. FIRST 11 REVIEWED BY AI.
+		BenchmarkHelper.RunBenchmarks(config, saveResults: true, filePrefix: "Group2_ArrayExtensions-D_",
+		 typeof(ArrayExtensionsFastIndexesOfBenchmark),
 			typeof(ArrayExtensionsFastMinMaxBenchmark),
 			typeof(ArrayExtensionsFastSumBenchmark),
-			typeof(ArrayExtensionsFastReplaceBenchmark<>),
+			typeof(ArrayExtensionsFastReplaceBenchmark),
 			typeof(ArrayExtensionsSliceBenchmark),
 			typeof(ArrayExtensionsMutatingCollectionBenchmark),
 			typeof(AssemblyExtensionsBenchmark),
@@ -81,8 +81,8 @@ typeof(ArrayExtensionsFastCountCandidateBenchmark)
 			typeof(DirectoryInfoExtensionsBenchmark)
 		);
 
-		// Group 2: E–H - 10:30 hours, 1,048 benchmarks
-		//BenchmarkHelper.RunBenchmarks(config, true,
+		// Group 3: E–H - 10:30 hours, 1,048 benchmarks
+		//BenchmarkHelper.RunBenchmarks(config, true, filePrefix: "Group3_E–H_",
 		// typeof(EfCoreModelBuilderExtensionsBenchmark),
 		// typeof(EnumExtensionsBenchmark),
 		//	typeof(EnumerableExtensionsCollectionBenchmark),
@@ -98,7 +98,7 @@ typeof(ArrayExtensionsFastCountCandidateBenchmark)
 		//	typeof(HashSetExtensionsMutatingCollectionBenchmark)
 		//);
 
-		// Group 3: L–T - 11 hours, 977 benchmarks
+		// Group 4: L–T - 11 hours, 977 benchmarks
 		//BenchmarkHelper.RunBenchmarks(config, saveResults: true,
 		//  typeof(ImmutableArrayExtensionsBenchmark),
 		//	typeof(LinqExtensionsBenchmark),

@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-21-2020
 //
-// Last Modified By : David McCarter
-// Last Modified On : 12-18-2026
+// Last Modified By : OpenAI Codex
+// Last Modified On : 12-20-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -639,7 +639,7 @@ public static class ArrayExtensions
 	}
 
 	/// <summary>
-	/// Counts occurrences of a floating-point value using vector comparison masks and integer accumulators.
+	/// Counts Int32, Single or Double matches using vector comparison masks and integer accumulators.
 	/// </summary>
 	/// <typeparam name="T">The numeric element type.</typeparam>
 	/// <typeparam name="TCounter">The signed integer accumulator type with the same lane width as the input.</typeparam>
@@ -655,7 +655,7 @@ public static class ArrayExtensions
 		// increments stay in [0, length]. The final narrowing conversion stays checked.
 		unchecked
 		{
-			// Called only for Single/Int32 and Double/Int64 pairs on AVX2 hardware.
+			// Int32 and Single use Int32 counters. Double uses Int64 counters.
 			var width = Vector256<T>.Count;
 			var unrollWidth = 4 * width;
 			var length = array.Length;
@@ -693,8 +693,8 @@ public static class ArrayExtensions
 			// Every lane, partial sum, and final count is bounded by array.Length.
 			var count = int.CreateChecked(Vector256.Sum(count0));
 
-			// The caller routes NaN targets to MemoryExtensions.Count. For every other
-			// Single or Double target, == and Equals agree, including signed zero.
+			// The caller routes NaN targets to MemoryExtensions.Count. For the remaining
+			// inputs, == and Equals agree, including positive and negative zero.
 			for (; index < length; index++)
 			{
 				count += array[index] == value ? 1 : 0;
@@ -1046,26 +1046,30 @@ public static class ArrayExtensions
 	[MethodImpl(MethodImplOptions.AggressiveOptimization)]
 	private static void FastIndexesOfSequential(int[] destination)
 	{
-		var length = destination.Length;
-		var index = 0;
-
-		if (Vector256.IsHardwareAccelerated && length >= 64)
+		// The loop guards keep every store and index increment within the array length.
+		unchecked
 		{
-			var width = Vector256<int>.Count;
-			var indexes = Vector256.Create(0, 1, 2, 3, 4, 5, 6, 7);
-			var increment = Vector256.Create(width);
-			ref var first = ref MemoryMarshal.GetArrayDataReference(destination);
+			var length = destination.Length;
+			var index = 0;
 
-			for (; index <= length - width; index += width)
+			if (Vector256.IsHardwareAccelerated && length >= 64)
 			{
-				indexes.StoreUnsafe(ref first, (nuint)index);
-				indexes += increment;
-			}
-		}
+				var width = Vector256<int>.Count;
+				var indexes = Vector256.Create(0, 1, 2, 3, 4, 5, 6, 7);
+				var increment = Vector256.Create(width);
+				ref var first = ref MemoryMarshal.GetArrayDataReference(destination);
 
-		for (; index < length; index++)
-		{
-			destination[index] = index;
+				for (; index <= length - width; index += width)
+				{
+					indexes.StoreUnsafe(ref first, (nuint)index);
+					indexes += increment;
+				}
+			}
+
+			for (; index < length; index++)
+			{
+				destination[index] = index;
+			}
 		}
 	}
 
@@ -1081,48 +1085,53 @@ public static class ArrayExtensions
 	private static int FastIndexesOfVector256<T>(T[] array, T value, int[] destination)
 		where T : unmanaged, INumber<T>
 	{
-		var width = Vector256<T>.Count;
-		var length = array.Length;
-		var target = Vector256.Create(value);
-		ref var first = ref MemoryMarshal.GetArrayDataReference(array);
-		var index = 0;
-		var written = 0;
-
-		// Extract four independent comparison masks and write indexes in source order.
-		for (; index <= length - (4 * width); index += 4 * width)
+		// Each load fits in the source, and each element contributes at most one index.
+		unchecked
 		{
-			var values0 = Vector256.LoadUnsafe(ref first, (nuint)index);
-			var values1 = Vector256.LoadUnsafe(ref first, (nuint)(index + width));
-			var values2 = Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width)));
-			var values3 = Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width)));
-			var mask0 = Vector256.Equals(values0, target).ExtractMostSignificantBits();
-			var mask1 = Vector256.Equals(values1, target).ExtractMostSignificantBits();
-			var mask2 = Vector256.Equals(values2, target).ExtractMostSignificantBits();
-			var mask3 = Vector256.Equals(values3, target).ExtractMostSignificantBits();
+			var width = Vector256<T>.Count;
+			var unrollWidth = 4 * width;
+			var length = array.Length;
+			var target = Vector256.Create(value);
+			ref var first = ref MemoryMarshal.GetArrayDataReference(array);
+			var index = 0;
+			var written = 0;
 
-			FastIndexesOfWriteMask(mask0, index, destination, ref written);
-			FastIndexesOfWriteMask(mask1, index + width, destination, ref written);
-			FastIndexesOfWriteMask(mask2, index + (2 * width), destination, ref written);
-			FastIndexesOfWriteMask(mask3, index + (3 * width), destination, ref written);
-		}
-
-		// Process remaining complete vectors without reading beyond the array.
-		for (; index <= length - width; index += width)
-		{
-			var values = Vector256.LoadUnsafe(ref first, (nuint)index);
-			var mask = Vector256.Equals(values, target).ExtractMostSignificantBits();
-			FastIndexesOfWriteMask(mask, index, destination, ref written);
-		}
-
-		for (; index < length; index++)
-		{
-			if (array[index].Equals(value))
+			// Extract four independent comparison masks and write indexes in source order.
+			for (; index <= length - unrollWidth; index += unrollWidth)
 			{
-				destination[written++] = index;
-			}
-		}
+				var values0 = Vector256.LoadUnsafe(ref first, (nuint)index);
+				var values1 = Vector256.LoadUnsafe(ref first, (nuint)(index + width));
+				var values2 = Vector256.LoadUnsafe(ref first, (nuint)(index + (2 * width)));
+				var values3 = Vector256.LoadUnsafe(ref first, (nuint)(index + (3 * width)));
+				var mask0 = Vector256.Equals(values0, target).ExtractMostSignificantBits();
+				var mask1 = Vector256.Equals(values1, target).ExtractMostSignificantBits();
+				var mask2 = Vector256.Equals(values2, target).ExtractMostSignificantBits();
+				var mask3 = Vector256.Equals(values3, target).ExtractMostSignificantBits();
 
-		return written;
+				written = FastIndexesOfWriteMask(mask0, index, destination, written);
+				written = FastIndexesOfWriteMask(mask1, index + width, destination, written);
+				written = FastIndexesOfWriteMask(mask2, index + (2 * width), destination, written);
+				written = FastIndexesOfWriteMask(mask3, index + (3 * width), destination, written);
+			}
+
+			// Process remaining complete vectors without reading beyond the array.
+			for (; index <= length - width; index += width)
+			{
+				var values = Vector256.LoadUnsafe(ref first, (nuint)index);
+				var mask = Vector256.Equals(values, target).ExtractMostSignificantBits();
+				written = FastIndexesOfWriteMask(mask, index, destination, written);
+			}
+
+			for (; index < length; index++)
+			{
+				if (array[index].Equals(value))
+				{
+					destination[written++] = index;
+				}
+			}
+
+			return written;
+		}
 	}
 
 	/// <summary>
@@ -1131,15 +1140,22 @@ public static class ArrayExtensions
 	/// <param name="mask">The bit mask identifying matching elements.</param>
 	/// <param name="offset">The source index corresponding to the lowest bit of the mask.</param>
 	/// <param name="destination">The destination array for the indexes.</param>
-	/// <param name="written">The number of indexes already written; updated as indexes are appended.</param>
+	/// <param name="written">The number of indexes already written.</param>
+	/// <returns>The total number of indexes written after processing the mask.</returns>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private static void FastIndexesOfWriteMask(uint mask, int offset, int[] destination, ref int written)
+	private static int FastIndexesOfWriteMask(uint mask, int offset, int[] destination, int written)
 	{
-		while (mask != 0)
+		// Each set bit identifies a valid source lane. Array writes retain their bounds checks.
+		unchecked
 		{
-			destination[written++] = offset + BitOperations.TrailingZeroCount(mask);
-			mask &= mask - 1;
+			while (mask != 0)
+			{
+				destination[written++] = offset + BitOperations.TrailingZeroCount(mask);
+				mask &= mask - 1u;
+			}
 		}
+
+		return written;
 	}
 
 	/// <summary>
@@ -1669,66 +1685,6 @@ public static class ArrayExtensions
 	}
 
 	/// <summary>
-	/// Throws the original localized dot-product length exception outside the hot path.
-	/// </summary>
-	[DoesNotReturn]
-	[MethodImpl(MethodImplOptions.NoInlining)]
-	private static void ThrowDotProductLengthMismatch()
-	{
-		throw new ArgumentException(Resources.ErrorArraysMustHaveSameLength, "other");
-	}
-
-	/// <summary>
-	/// Validates a null action on the exceptional path without inlining the localized error construction.
-	/// </summary>
-	[MethodImpl(MethodImplOptions.NoInlining)]
-	private static Action<T> ValidateActionArgument<T>(Action<T>? action)
-	{
-		return action.ArgumentNotNull();
-	}
-
-	/// <summary>
-	/// Validates a null array on the exceptional path without inlining the localized error construction.
-	/// </summary>
-	[MethodImpl(MethodImplOptions.NoInlining)]
-	private static T[] ValidateArrayArgument<T>(T[]? array)
-	{
-		return array.ArgumentNotNull();
-	}
-
-	/// <summary>
-	/// Validates a null or empty average input on the exceptional path using Spargine's existing validator.
-	/// </summary>
-	[MethodImpl(MethodImplOptions.NoInlining)]
-	private static T[] ValidateAverageArrayArgument<T>(T[]? array)
-	{
-#pragma warning disable CS8604 // Possible null reference argument.
-		return array.ArgumentItemsExists();
-#pragma warning restore CS8604 // Possible null reference argument.
-	}
-
-	/// <summary>
-	/// Validates the second dot-product operand on the exceptional path.
-	/// The parameter name matches the original ArgumentNotNull call.
-	/// </summary>
-	[MethodImpl(MethodImplOptions.NoInlining)]
-	private static T[] ValidateDotProductOtherArgument<T>(T[]? other)
-	{
-		return other.ArgumentNotNull();
-	}
-
-	/// <summary>
-	/// Preserves the original Spargine range validation and its exception behavior for invalid selections.
-	/// </summary>
-	[MethodImpl(MethodImplOptions.NoInlining)]
-	private static (int StartIndex, int Count) ValidateSelectionRange(int length, int startIndex, int count)
-	{
-		startIndex = startIndex.ArgumentInRange(0, max: length - 1);
-		count = count.ArgumentInRange(min: 1, max: length - startIndex);
-		return (startIndex, count);
-	}
-
-	/// <summary>
 	/// Provides extension methods for arrays of unmanaged numeric types.
 	/// </summary>
 	/// <typeparam name="T">The numeric element type.</typeparam>
@@ -1742,15 +1698,12 @@ public static class ArrayExtensions
 		/// <param name="value">The numeric value to count.</param>
 		/// <returns>The number of matching elements, or zero if the array is empty or no elements match.</returns>
 		/// <remarks>
-		/// <para>Single and Double arrays containing at least 64 elements use four-way
-		/// unrolled 256-bit SIMD comparisons and integer vector accumulators on AVX2
-		/// hardware. Comparison masks are subtracted from Int32 or Int64 accumulators,
-		/// avoiding a population count for each vector. A final horizontal sum and
-		/// scalar remainder loop produce the result.</para>
-		/// <para>Byte, Int32, other unmanaged numeric types, shorter arrays, and
-		/// platforms without AVX2 use the built-in MemoryExtensions.Count method.
-		/// The 64-element threshold is provisional and based on the smallest array
-		/// size tested during algorithm benchmarking.</para>
+		/// <para>On AVX2 hardware, Single and Double arrays of at least 8 elements and
+		/// Int32 arrays of at least 128 elements use 256-bit SIMD comparisons. Matching
+		/// lanes are counted with integer accumulators. A scalar loop handles any
+		/// elements left after the last complete vector.</para>
+		/// <para>Shorter arrays, other numeric types (including Byte), NaN search values,
+		/// and platforms without AVX2 use MemoryExtensions.Count.</para>
 		/// <para>Equality follows <see cref="IEquatable{T}.Equals(T)"/> semantics.
 		/// Positive and negative zero compare equal, and a NaN search value matches
 		/// NaN elements through the built-in fallback. Infinity is compared normally.</para>
@@ -1771,19 +1724,25 @@ public static class ArrayExtensions
 		[Information(nameof(FastCount), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public int FastCount(T value)
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
+			array = array.ArgumentNotNull();
 
-			if (array.Length >= 64 && Avx2.IsSupported && Vector256.IsHardwareAccelerated)
+			const int floatingPointThreshold = 8;
+			const int int32Threshold = 128;
+			var length = array.Length;
+
+			if (Avx2.IsSupported && Vector256.IsHardwareAccelerated)
 			{
-				if (typeof(T) == typeof(float) && !T.IsNaN(value))
+				if (typeof(T) == typeof(int) && length >= int32Threshold)
 				{
 					return FastCountVector256<T, int>(array, value);
 				}
 
-				if (typeof(T) == typeof(double) && !T.IsNaN(value))
+				if (typeof(T) == typeof(float) && length >= floatingPointThreshold && !T.IsNaN(value))
+				{
+					return FastCountVector256<T, int>(array, value);
+				}
+
+				if (typeof(T) == typeof(double) && length >= floatingPointThreshold && !T.IsNaN(value))
 				{
 					return FastCountVector256<T, long>(array, value);
 				}
@@ -1905,11 +1864,10 @@ public static class ArrayExtensions
 		[Pure]
 		[return: NotNull]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastIndexesOf), author: "David McCarter", createdOn: "12/13/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.New)]
+		[Information(nameof(FastIndexesOf), author: "David McCarter", createdOn: "12/13/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public int[] FastIndexesOf(T value)
 		{
-			array = array.ArgumentNotNull();
-
+			// FastCount validates the array before either pass reads its length.
 			var count = array.FastCount(value);
 
 			if (count == 0)
@@ -2182,10 +2140,7 @@ public static class ArrayExtensions
 		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public double FastAverage()
 		{
-			if (array is null || array.Length == 0)
-			{
-				array = ValidateAverageArrayArgument(array);
-			}
+			array = array.ArgumentItemsExists();
 
 			return (double)FastSumByteCore(array) / array.Length;
 		}
@@ -2206,19 +2161,13 @@ public static class ArrayExtensions
 		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public long FastDotProduct([DisallowNull] byte[] other)
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
+			array = array.ArgumentNotNull();
+			other = other.ArgumentNotNull();
 
-			if (other is null)
-			{
-				other = ValidateDotProductOtherArgument(other);
-			}
 
 			if (array.Length != other.Length)
 			{
-				ThrowDotProductLengthMismatch();
+				ExceptionThrower.ThrowArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
 			}
 
 			return Avx2.IsSupported && array.Length >= 64
@@ -2271,10 +2220,7 @@ public static class ArrayExtensions
 		[Information(nameof(FastSum), author: "David McCarter", createdOn: "12/9/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public long FastSum()
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
+			array = array.ArgumentNotNull();
 
 			return FastSumByteCore(array);
 		}
@@ -2391,10 +2337,7 @@ public static class ArrayExtensions
 		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public double FastAverage()
 		{
-			if (array is null || array.Length == 0)
-			{
-				array = ValidateAverageArrayArgument(array);
-			}
+			array = array.ArgumentItemsExists();
 
 			return Vector256.IsHardwareAccelerated && array.Length >= 64
 				? FastAverageInt32(array)
@@ -2417,19 +2360,12 @@ public static class ArrayExtensions
 		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public long FastDotProduct([DisallowNull] int[] other)
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
-
-			if (other is null)
-			{
-				other = ValidateDotProductOtherArgument(other);
-			}
+			array = array.ArgumentNotNull();
+			other = other.ArgumentNotNull();
 
 			if (array.Length != other.Length)
 			{
-				ThrowDotProductLengthMismatch();
+				ExceptionThrower.ThrowArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
 			}
 
 			return Avx2.IsSupported && array.Length >= 64
@@ -2469,10 +2405,7 @@ public static class ArrayExtensions
 		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public float FastAverage()
 		{
-			if (array is null || array.Length == 0)
-			{
-				array = ValidateAverageArrayArgument(array);
-			}
+			array = array.ArgumentItemsExists();
 
 			return Vector256.IsHardwareAccelerated && array.Length >= 64
 				? FastAverageSingle(array)
@@ -2495,19 +2428,12 @@ public static class ArrayExtensions
 		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public float FastDotProduct([DisallowNull] float[] other)
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
-
-			if (other is null)
-			{
-				other = ValidateDotProductOtherArgument(other);
-			}
+			array = array.ArgumentNotNull();
+			other = other.ArgumentNotNull();
 
 			if (array.Length != other.Length)
 			{
-				ThrowDotProductLengthMismatch();
+				ExceptionThrower.ThrowArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
 			}
 
 			return !Fma.IsSupported || array.Length < 64
@@ -2550,10 +2476,7 @@ public static class ArrayExtensions
 		[Information(nameof(FastAverage), author: "David McCarter", createdOn: "12/11/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public double FastAverage()
 		{
-			if (array is null || array.Length == 0)
-			{
-				array = ValidateAverageArrayArgument(array);
-			}
+			array = array.ArgumentItemsExists();
 
 			var average = Vector256.IsHardwareAccelerated && array.Length >= 64
 				? FastAverageDouble(array)
@@ -2578,19 +2501,12 @@ public static class ArrayExtensions
 		[Information(nameof(FastDotProduct), author: "David McCarter", createdOn: "12/15/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.New)]
 		public double FastDotProduct([DisallowNull] double[] other)
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
-
-			if (other is null)
-			{
-				other = ValidateDotProductOtherArgument(other);
-			}
+			array = array.ArgumentNotNull();
+			other = other.ArgumentNotNull();
 
 			if (array.Length != other.Length)
 			{
-				ThrowDotProductLengthMismatch();
+				ExceptionThrower.ThrowArgumentException(Resources.ErrorArraysMustHaveSameLength, nameof(other));
 			}
 
 			return !Fma.IsSupported || array.Length < 64
@@ -2782,16 +2698,12 @@ public static class ArrayExtensions
 		[Information(nameof(FastSelectItems), author: "David McCarter", createdOn: "7/28/2025", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public T[] FastSelectItems(int startIndex, int count)
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
+			array = array.ArgumentNotNull();
 
 			var length = array.Length;
-			if (startIndex < 0 || startIndex >= length || count < 1 || count > length - startIndex)
-			{
-				(startIndex, count) = ValidateSelectionRange(length, startIndex, count);
-			}
+			startIndex = startIndex.ArgumentInRange(0, max: length - 1);
+			count = count.ArgumentInRange(min: 1, max: length - startIndex);
+
 
 			// Retain the existing ArraySegment copy implementation.
 			return new ArraySegment<T>(array, startIndex, count).ToArray();
@@ -2895,10 +2807,7 @@ public static class ArrayExtensions
 		[Information(nameof(AsReadOnlySpan), "David McCarter", "5/30/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public ReadOnlySpan<T> AsReadOnlySpan()
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
+			array = array.ArgumentNotNull();
 
 			return array;
 		}
@@ -2925,10 +2834,7 @@ public static class ArrayExtensions
 		[Information(nameof(FastClone), author: "David McCarter", createdOn: "7/30/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public T[] FastClone()
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
+			array = array.ArgumentNotNull();
 
 			return (T[])array.Clone();
 		}
@@ -2954,10 +2860,7 @@ public static class ArrayExtensions
 		[Information(nameof(FastLongCount), "David McCarter", "1/9/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public long FastLongCount()
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
+			array = array.ArgumentNotNull();
 
 			return array.LongLength;
 		}
@@ -2988,15 +2891,8 @@ public static class ArrayExtensions
 		[Information(nameof(FastProcessor), author: "David McCarter", createdOn: "11/8/2021", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public void FastProcessor([DisallowNull] Action<T> action)
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
-
-			if (action is null)
-			{
-				action = ValidateActionArgument(action);
-			}
+			array = array.ArgumentNotNull();
+			action = action.ArgumentNotNull();
 
 			ref var arrayStart = ref MemoryMarshal.GetArrayDataReference(array);
 			var arrayLength = array.Length;
@@ -3190,15 +3086,8 @@ public static class ArrayExtensions
 		[Information(nameof(PerformAction), "David McCarter", "1/4/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public void PerformAction([DisallowNull] Action<T> action)
 		{
-			if (array is null)
-			{
-				array = ValidateArrayArgument(array);
-			}
-
-			if (action is null)
-			{
-				action = ValidateActionArgument(action);
-			}
+			array = array.ArgumentNotNull();
+			action = action.ArgumentNotNull();
 
 			var span = array.AsSpan();
 

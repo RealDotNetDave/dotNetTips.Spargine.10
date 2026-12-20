@@ -3,8 +3,8 @@
 // Author           : Copilot Agent
 // Created          : 05-08-2026
 //
-// Last Modified By : David McCarter
-// Last Modified On : 10-02-2026
+// Last Modified By : OpenAI Codex
+// Last Modified On : 12-19-2026
 // ***********************************************************************
 // <copyright file="CollectionExtensionsMutatingCollectionBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -12,9 +12,15 @@
 // <summary>Benchmarks for CollectionExtensions methods that mutate collections.</summary>
 // ***********************************************************************
 
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+
 using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnostics.Windows.Configs;
+using BenchmarkDotNet.Filters;
+
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
 
@@ -23,278 +29,331 @@ using DotNetTips.Spargine.Tester.Models.RefTypes;
 namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 
 /// <summary>
-/// Class CollectionExtensionsMutatingCollectionBenchmark.
-/// Implements the <see cref="LargeCollectionBenchmark" />
+/// Measures repeatable operations on pre-sized collections. A cycle includes
+/// the indicated undo or refill. Existing items use the last source element.
+/// Set SPARGINE_COLLECTION_MUTATING_QUICK=1 to run eight representative cases.
 /// </summary>
-/// <seealso cref="LargeCollectionBenchmark" />
 [BenchmarkCategory(Categories.Collections)]
 [MemoryDiagnoser]
 [TailCallDiagnoser]
+[Config(typeof(QuickRunConfig))]
 public class CollectionExtensionsMutatingCollectionBenchmark : LargeCollectionBenchmark
 {
-	private Person _existingPerson = default!;
-	private Collection<Person> _peopleRefCollection = default!;
-	private HashSet<Person> _peopleRefHashSet = default!;
-	private List<Person> _peopleRefList = default!;
-	private HashSet<Person> _personHashSetFromCacheToInsert = default!;
-	private Person[] _personArrayFromCacheToInsert;
-	private Person[] _personArrayToInsert;
-	private Person _personToInsert = default!;
+	private const int ConditionBatch = 32;
+	private readonly bool[] _falseConditions = new bool[ConditionBatch];
+	private readonly bool[] _trueConditions = new bool[ConditionBatch];
+	private Person[] _source = default!;
+	private Person[] _halfRange = default!;
+	private Person[] _fullRange = default!;
+	private HashSet<Person> _halfRangeSet = default!;
+	private Person _existing = default!;
+	private Person _newItem = default!;
+	private List<Person> _list = default!;
+	private List<Person> _backing = default!;
+	private Collection<Person> _collection = default!;
+	private HashSet<Person> _set = default!;
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddIf) + ": Condition False")]
+	[Benchmark(OperationsPerInvoke = ConditionBatch, Description = "AddIf: List, false")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void AddIfConditionFalse()
+	public int AddIfConditionFalse()
 	{
-		this._peopleRefList.AddIf(this._personToInsert, false);
-
-		this.Consume(this._peopleRefList);
+		return this.RunConditions(this._falseConditions);
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddIf) + ": Condition True")]
+	[Benchmark(OperationsPerInvoke = ConditionBatch, Description = "AddIf: List, true + undo")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void AddIfConditionTrue()
+	public int AddIfConditionTrue()
 	{
-		this._peopleRefList.AddIf(this._personToInsert, true);
-
-		this.Consume(this._peopleRefList);
+		return this.RunConditions(this._trueConditions);
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddIfNotExists) + ": Existing Item")]
+	[Benchmark(Description = "AddIfNotExists: List, existing last item")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void AddIfNotExistsExistingItem()
+	public bool AddIfNotExistsExistingItem()
 	{
-		var person = this._existingPerson;
-
-		var result = this._peopleRefList.AddIfNotExists(person);
-
-		this.Consume(result);
+		return CollectionExtensions.AddIfNotExists(this._list, this._existing);
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddIfNotExists) + ": Existing Item - Collection")]
+	[Benchmark(Description = "AddIfNotExists: Collection, existing last item")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void AddIfNotExistsExistingItemCollection()
+	public bool AddIfNotExistsExistingItemCollection()
 	{
-		var person = this._existingPerson;
-
-		var result = this._peopleRefCollection.AddIfNotExists(person);
-
-		this.Consume(result);
+		return CollectionExtensions.AddIfNotExists(this._collection, this._existing);
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddIfNotExists) + ": Existing Item - HashSet")]
+	[Benchmark(Description = "AddIfNotExists: HashSet, existing last item")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void AddIfNotExistsExistingItemHashSet()
+	public bool AddIfNotExistsExistingItemHashSet()
 	{
-		var person = this._existingPerson;
-
-		var result = this._peopleRefHashSet.AddIfNotExists(person);
-
-		this.Consume(result);
+		return CollectionExtensions.AddIfNotExists(this._set, this._existing);
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddIfNotExists) + ": New Item")]
+	[Benchmark(Description = "AddIfNotExists: List, new + undo")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void AddIfNotExistsNewItem()
+	public bool AddIfNotExistsNewItem()
 	{
-		var person = this._personToInsert;
+		var added = CollectionExtensions.AddIfNotExists(this._list, this._newItem);
+		this._list.RemoveAt(this._source.Length);
 
-		var result = this._peopleRefList.AddIfNotExists(person);
-
-		this.Consume(result);
+		return added;
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddIfNotExists) + ": New Item - Collection")]
+	[Benchmark(Description = "AddIfNotExists: Collection, new + undo")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void AddIfNotExistsNewItemCollection()
+	public bool AddIfNotExistsNewItemCollection()
 	{
-		var person = this._personToInsert;
+		var added = CollectionExtensions.AddIfNotExists(this._collection, this._newItem);
+		this._backing.RemoveAt(this._source.Length);
 
-		var result = this._peopleRefCollection.AddIfNotExists(person);
-
-		this.Consume(result);
+		return added;
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddIfNotExists) + ": New Item - HashSet")]
+	[Benchmark(Description = "AddIfNotExists: HashSet, new + undo")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void AddIfNotExistsNewItemHashSet()
+	public bool AddIfNotExistsNewItemHashSet()
 	{
-		var person = this._personToInsert;
+		var added = CollectionExtensions.AddIfNotExists(this._set, this._newItem);
+		_ = this._set.Remove(this._newItem);
 
-		var result = this._peopleRefHashSet.AddIfNotExists(person);
-
-		this.Consume(result);
+		return added;
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddRange) + ": Collection")]
-	public void AddRangeCollection()
-	{
-		var result = this._peopleRefCollection.AddRange(this.GetPersonRefCollectionToInsert(), true);
-
-		this.Consume(result);
-	}
-
-	[Benchmark(Description = nameof(CollectionExtensions.AddRange) + ": Collection - Non-Unique")]
-	public void AddRangeCollectionNonUnique()
-	{
-		var result = this._peopleRefCollection.AddRange(this.GetPersonRefCollectionToInsert(), false);
-
-		this.Consume(result);
-	}
-
-	[Benchmark(Description = nameof(CollectionExtensions.AddRange) + ": HashSet")]
-	public void AddRangeHashSet()
-	{
-		var result = this._peopleRefHashSet.AddRange(this.GetPersonRefCollectionToInsert(), true);
-
-		this.Consume(result);
-	}
-
-	[Benchmark(Description = nameof(CollectionExtensions.AddRange) + ": HashSet - Non-Unique")]
-	public void AddRangeHashSetNonUnique()
-	{
-		var result = this._peopleRefHashSet.AddRange(this.GetPersonRefCollectionToInsert(), false);
-
-		this.Consume(result);
-	}
-
-	[Benchmark(Description = nameof(CollectionExtensions.AddRangeIfNotExists) + ": New Items from cache (array)")]
+	[Benchmark(Description = "AddRange: List, ensureUnique=true, half + undo")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void AddRangeIfNotExistsNewItems_FromCache()
+	public bool AddRangeList()
 	{
-		var result = this._peopleRefCollection.AddRangeIfNotExists(this._personArrayFromCacheToInsert);
+		var added = CollectionExtensions.AddRange(this._list, this._halfRange, true);
+		this._list.RemoveRange(this._source.Length, this._halfRange.Length);
 
-		this.Consume(result);
+		return added;
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddRangeIfNotExists) + ": New Items (array)")]
+	[Benchmark(Description = "AddRange: List, ensureUnique=false, half + undo")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void AddRangeIfNotExistsNewItems()
+	public bool AddRangeListNonUnique()
 	{
-		var result = this._peopleRefCollection.AddRangeIfNotExists(this._personArrayToInsert);
+		var added = CollectionExtensions.AddRange(this._list, this._halfRange, false);
+		this._list.RemoveRange(this._source.Length, this._halfRange.Length);
 
-		this.Consume(result);
+		return added;
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddRangeIfNotExists) + ": New Items from cache (hashset)")]
+	[Benchmark(Description = "AddRange: Collection, ensureUnique=true, half + undo")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void AddRangeIfNotExistsNewItems_HashSet()
+	public bool AddRangeCollection()
 	{
-		var result = this._peopleRefCollection.AddRangeIfNotExists(this._personHashSetFromCacheToInsert);
+		var added = CollectionExtensions.AddRange(this._collection, this._halfRange, true);
+		this._backing.RemoveRange(this._source.Length, this._halfRange.Length);
 
-		this.Consume(result);
+		return added;
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.AddRange) + ": List")]
-	public void AddRangeList()
-	{
-		var result = this._peopleRefList.AddRange(this.GetPersonRefCollectionToInsert(), true);
-
-		this.Consume(result);
-	}
-
-	[Benchmark(Description = nameof(CollectionExtensions.AddRange) + ": List - Non-Unique")]
-	public void AddRangeListNonUnique()
-	{
-		var result = this._peopleRefList.AddRange(this.GetPersonRefCollectionToInsert(), false);
-
-		this.Consume(result);
-	}
-
-	[Benchmark(Description = nameof(CollectionExtensions.RemoveWhere))]
+	[Benchmark(Description = "AddRange: Collection, ensureUnique=false, half + undo")]
 	[BenchmarkCategory(Categories.Collections)]
-	public void RemoveWhere()
+	public bool AddRangeCollectionNonUnique()
 	{
-		var result = this._peopleRefCollection.RemoveWhere(static person => person is not null);
+		var added = CollectionExtensions.AddRange(this._collection, this._halfRange, false);
+		this._backing.RemoveRange(this._source.Length, this._halfRange.Length);
 
-		this.Consume(result);
+		return added;
 	}
 
-	[IterationSetup]
-	public void Reset()
+	[Benchmark(Description = "AddRange: HashSet, ensureUnique=true, half + undo")]
+	[BenchmarkCategory(Categories.Collections)]
+	public bool AddRangeHashSet()
 	{
-		var people = this.GetPersonRefArray();
-		this._peopleRefList = [.. people];
-		this._peopleRefCollection = new Collection<Person>([.. people]);
-		this._peopleRefHashSet = [.. people];
+		var added = CollectionExtensions.AddRange(this._set, this._halfRange, true);
+		foreach (var person in this._halfRange)
+		{
+			_ = this._set.Remove(person);
+		}
+
+		return added;
 	}
 
-	/// <summary>
-	/// Setups this instance.
-	/// </summary>
+	[Benchmark(Description = "AddRange: HashSet, ensureUnique=false, half + undo")]
+	[BenchmarkCategory(Categories.Collections)]
+	public bool AddRangeHashSetNonUnique()
+	{
+		var added = CollectionExtensions.AddRange(this._set, this._halfRange, false);
+		foreach (var person in this._halfRange)
+		{
+			_ = this._set.Remove(person);
+		}
+
+		return added;
+	}
+
+	[Benchmark(Description = "AddRangeIfNotExists: full array to Collection + undo")]
+	[BenchmarkCategory(Categories.Collections)]
+	public int AddRangeIfNotExistsNewItems()
+	{
+		var added = this._collection.AddRangeIfNotExists(this._fullRange);
+		this._backing.RemoveRange(this._source.Length, added);
+
+		return added;
+	}
+
+	[Benchmark(Description = "AddRangeIfNotExists: half array to Collection + undo")]
+	[BenchmarkCategory(Categories.Collections)]
+	public int AddRangeIfNotExistsNewItemsFromCache()
+	{
+		var added = this._collection.AddRangeIfNotExists(this._halfRange);
+		this._backing.RemoveRange(this._source.Length, added);
+
+		return added;
+	}
+
+	[Benchmark(Description = "AddRangeIfNotExists: half HashSet to Collection + undo")]
+	[BenchmarkCategory(Categories.Collections)]
+	public int AddRangeIfNotExistsNewItemsHashSet()
+	{
+		var added = this._collection.AddRangeIfNotExists(this._halfRangeSet);
+		this._backing.RemoveRange(this._source.Length, added);
+
+		return added;
+	}
+
+	[Benchmark(Description = "RemoveWhere: all + refill")]
+	[BenchmarkCategory(Categories.Collections)]
+	public int RemoveWhere()
+	{
+		var removed = this._collection.RemoveWhere(static person => person is not null);
+		this._backing.AddRange(this._source);
+
+		return removed;
+	}
+
+	[Benchmark(Description = "Upsert: List, existing last item")]
+	[BenchmarkCategory(Categories.Collections)]
+	public int UpsertExistingItem()
+	{
+		CollectionExtensions.Upsert(this._list, this._existing);
+		var count = this._list.Count;
+
+		return count;
+	}
+
+	[Benchmark(Description = "Upsert: Collection, existing last item")]
+	[BenchmarkCategory(Categories.Collections)]
+	public int UpsertExistingItemCollection()
+	{
+		CollectionExtensions.Upsert(this._collection, this._existing);
+		var count = this._collection.Count;
+
+		return count;
+	}
+
+	[Benchmark(Description = "Upsert: HashSet, existing last item")]
+	[BenchmarkCategory(Categories.Collections)]
+	public int UpsertExistingItemHashSet()
+	{
+		CollectionExtensions.Upsert(this._set, this._existing);
+		var count = this._set.Count;
+
+		return count;
+	}
+
+	[Benchmark(Description = "Upsert: List, new + undo")]
+	[BenchmarkCategory(Categories.Collections)]
+	public int UpsertNewItem()
+	{
+		CollectionExtensions.Upsert(this._list, this._newItem);
+		var count = this._list.Count;
+		this._list.RemoveAt(this._source.Length);
+
+		return count;
+	}
+
+	[Benchmark(Description = "Upsert: Collection, new + undo")]
+	[BenchmarkCategory(Categories.Collections)]
+	public int UpsertNewItemCollection()
+	{
+		CollectionExtensions.Upsert(this._collection, this._newItem);
+		var count = this._collection.Count;
+		this._backing.RemoveAt(this._source.Length);
+
+		return count;
+	}
+
+	[Benchmark(Description = "Upsert: HashSet, new + undo")]
+	[BenchmarkCategory(Categories.Collections)]
+	public int UpsertNewItemHashSet()
+	{
+		CollectionExtensions.Upsert(this._set, this._newItem);
+		var count = this._set.Count;
+		_ = this._set.Remove(this._newItem);
+
+		return count;
+	}
+
 	public override void Setup()
 	{
 		base.Setup();
 
-		this._existingPerson = this.PersonRef01;
-		this._personToInsert = this.GetPersonRefCollectionToInsert()[0];
-		this._personHashSetFromCacheToInsert = [.. this.GetPersonRefCollectionToInsert()];
-		this._personArrayFromCacheToInsert = this.GetPersonRefCollectionToInsert();
-		this._personArrayToInsert = this.GetPersonRefCollectionToInsert(this.Count);
+		this._source = this.GetPersonRefArray();
+		this._halfRange = this.GetPersonRefCollectionToInsert();
+		this._fullRange = this.GetPersonRefCollectionToInsert(this.Count);
+		this._halfRangeSet = new HashSet<Person>(this._halfRange);
+		this._set = new HashSet<Person>(this._source);
+
+		if (this._source.Length != this.Count || this._set.Count != this.Count ||
+			this._halfRange.Length != this.Count / 2 || this._halfRangeSet.Count != this._halfRange.Length ||
+			this._fullRange.Length != this.Count || new HashSet<Person>(this._fullRange).Count != this.Count ||
+			this._set.Contains(null!) || this._halfRangeSet.Contains(null!) || Array.IndexOf(this._fullRange, null) >= 0 ||
+			this._set.Overlaps(this._halfRange) || this._set.Overlaps(this._fullRange))
+		{
+			throw new InvalidOperationException("Expected distinct, non-null inputs with no overlap between source and insert ranges.");
+		}
+
+		// Collection<T> upsert removes and appends. Selecting the last item preserves order.
+		this._existing = this._source[^1];
+		this._newItem = this._halfRange[0];
+		Array.Fill(this._trueConditions, true);
+
+		// Reserve room for all inserts. Hold the wrapper's backing list for efficient undo.
+		var capacity = this._source.Length + this._fullRange.Length;
+		this._list = new List<Person>(capacity);
+		this._list.AddRange(this._source);
+		this._backing = new List<Person>(capacity);
+		this._backing.AddRange(this._source);
+		this._collection = new Collection<Person>(this._backing);
+		_ = this._set.EnsureCapacity(capacity);
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.Upsert) + ": Existing Item")]
-	[BenchmarkCategory(Categories.Collections)]
-	public void UpsertExistingItem()
+	private int RunConditions(bool[] conditions)
 	{
-		var person = this._existingPerson;
+		var added = 0;
+		var count = this._source.Length;
 
-		this._peopleRefList.Upsert(person);
+		foreach (var condition in conditions)
+		{
+			this._list.AddIf(this._newItem, condition);
 
-		this.Consume(this._peopleRefList);
+			if (this._list.Count != count)
+			{
+				added++;
+				this._list.RemoveAt(count);
+			}
+		}
+
+		return added;
 	}
 
-	[Benchmark(Description = nameof(CollectionExtensions.Upsert) + ": Existing Item - Collection")]
-	[BenchmarkCategory(Categories.Collections)]
-	public void UpsertExistingItemCollection()
+	private sealed class QuickRunConfig : ManualConfig
 	{
-		var person = this._existingPerson;
-
-		this._peopleRefCollection.Upsert(person);
-
-		this.Consume(this._peopleRefCollection);
-	}
-
-	[Benchmark(Description = nameof(CollectionExtensions.Upsert) + ": Existing Item - HashSet")]
-	[BenchmarkCategory(Categories.Collections)]
-	public void UpsertExistingItemHashSet()
-	{
-		var person = this._existingPerson;
-
-		this._peopleRefHashSet.Upsert(person);
-
-		this.Consume(this._peopleRefHashSet);
-	}
-
-	[Benchmark(Description = nameof(CollectionExtensions.Upsert) + ": New Item")]
-	[BenchmarkCategory(Categories.Collections)]
-	public void UpsertNewItem()
-	{
-		var person = this._personToInsert;
-
-		this._peopleRefList.Upsert(person);
-
-		this.Consume(this._peopleRefList);
-	}
-
-	[Benchmark(Description = nameof(CollectionExtensions.Upsert) + ": New Item - Collection")]
-	[BenchmarkCategory(Categories.Collections)]
-	public void UpsertNewItemCollection()
-	{
-		var person = this._personToInsert;
-
-		this._peopleRefCollection.Upsert(person);
-
-		this.Consume(this._peopleRefCollection);
-	}
-
-	[Benchmark(Description = nameof(CollectionExtensions.Upsert) + ": New Item - HashSet")]
-	[BenchmarkCategory(Categories.Collections)]
-	public void UpsertNewItemHashSet()
-	{
-		var person = this._personToInsert;
-
-		this._peopleRefHashSet.Upsert(person);
-
-		this.Consume(this._peopleRefHashSet);
+		public QuickRunConfig()
+		{
+			if (Environment.GetEnvironmentVariable("SPARGINE_COLLECTION_MUTATING_QUICK") == "1")
+			{
+				_ = this.AddFilter(new SimpleFilter(static benchmark =>
+					(int)benchmark.Parameters[nameof(Count)] == 256 &&
+					benchmark.Descriptor.WorkloadMethod.Name is
+						nameof(AddIfConditionFalse) or nameof(AddIfConditionTrue) or
+						nameof(AddIfNotExistsExistingItem) or nameof(AddIfNotExistsNewItem) or
+						nameof(AddRangeHashSet) or nameof(AddRangeIfNotExistsNewItems) or
+						nameof(RemoveWhere) or nameof(UpsertExistingItemCollection)));
+			}
+		}
 	}
 }

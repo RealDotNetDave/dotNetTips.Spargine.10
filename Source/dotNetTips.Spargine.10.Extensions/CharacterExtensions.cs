@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 06-25-2025
 //
-// Last Modified By : David McCarter
-// Last Modified On : 12-02-2026
+// Last Modified By : OpenAI Codex
+// Last Modified On : 12-19-2026
 // ***********************************************************************
 // <copyright file="CharacterExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -166,13 +166,14 @@ public static class CharacterExtensions
 		/// <c>true</c> if the character is an ASCII whitespace character; otherwise, <c>false</c>.
 		/// </value>
 		/// <remarks>
-		/// This property checks if the character is a whitespace character using <see cref="char.IsWhiteSpace(char)"/>.
+		/// ASCII whitespace consists of U+0009 through U+000D and U+0020.
+		/// Use <see cref="char.IsWhiteSpace(char)"/> for Unicode whitespace.
 		/// </remarks>
 		[Information(nameof(get_IsAsciiWhitespace), author: "David McCarter", createdOn: "6/10/2021", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public bool IsAsciiWhitespace
 		{
 			[MethodImpl(MethodImplOptions.AggressiveInlining)]
-			get => char.IsWhiteSpace(character);
+			get => character is ' ' or (>= '\t' and <= '\r');
 		}
 
 	}

@@ -4,20 +4,22 @@
 // Created          : 05-08-2026
 //
 // Last Modified By : Copilot Agent
-// Last Modified On : 06-10-2026
+// Last Modified On : 12-19-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsMutatingCollectionBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
 // </copyright>
 // <summary>
-// Benchmark tests for ArrayExtensions methods that mutate collections,
-// including AddFirst*, AddLast*, Remove*, Upsert*, and in-place processing methods.
-// Uses [IterationSetup] to reset collections before each iteration.
+// Measures operations that return new arrays and in-place phone updates.
+// Each phone benchmark restores the original phone number on its second pass.
 // </summary>
 // ***********************************************************************
 
 using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnostics.Windows.Configs;
+using BenchmarkDotNet.Filters;
+
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
 
@@ -26,22 +28,23 @@ using DotNetTips.Spargine.Tester.Models.RefTypes;
 namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 
 /// <summary>
-/// Class ArrayExtensionsMutatingCollectionBenchmark.
-/// Benchmark tests for ArrayExtensions methods that mutate or structurally modify collections.
-/// Collections are reset before each iteration via <see cref="Reset"/>.
-/// Implements the <see cref="LargeCollectionBenchmark" />
+/// Measures array additions, removals, upsert misses and phone updates.
+/// Set SPARGINE_MUTATING_QUICK=1 to run six selected cases per job.
 /// </summary>
-/// <seealso cref="LargeCollectionBenchmark" />
+[Config(typeof(QuickRunConfig))]
 [BenchmarkCategory(Categories.Collections)]
 [MemoryDiagnoser]
 [TailCallDiagnoser]
 public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchmark
 {
+	private const string OriginalPhone = "5555555555";
+	private const string UpdatedPhone = "5555555556";
+	private Person[] _peopleForProcessing = default!;
 	private PersonRecord[] _personRecordArray = default!;
 	private Person[] _personRefArray = default!;
 	private Spargine.Tester.Models.ValueTypes.Person[] _personValArray = default!;
 
-	[Benchmark(Description = nameof(ArrayExtensions.AddFirst) + " : Reference")]
+	[Benchmark(Description = nameof(ArrayExtensions.AddFirst) + ": Reference")]
 	[BenchmarkCategory(Categories.Array, Categories.ReferenceType)]
 	public void AddFirstRef()
 	{
@@ -50,7 +53,7 @@ public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchma
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = nameof(ArrayExtensions.AddFirst) + " : Value")]
+	[Benchmark(Description = nameof(ArrayExtensions.AddFirst) + ": Value")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType)]
 	public void AddFirstVal()
 	{
@@ -59,7 +62,7 @@ public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchma
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = nameof(ArrayExtensions.AddLast) + " : Reference")]
+	[Benchmark(Description = nameof(ArrayExtensions.AddLast) + ": Reference")]
 	[BenchmarkCategory(Categories.Array, Categories.ReferenceType)]
 	public void AddLastRef()
 	{
@@ -68,7 +71,7 @@ public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchma
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = nameof(ArrayExtensions.AddLast) + " : Value")]
+	[Benchmark(Description = nameof(ArrayExtensions.AddLast) + ": Value")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType)]
 	public void AddLastVal()
 	{
@@ -77,32 +80,40 @@ public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchma
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = "Process Collection: FastProcessor()")]
+	// Count one complete traversal as an operation. Both traversals change every
+	// phone number so repeated invocations cannot take the setter's equality shortcut.
+	[Benchmark(OperationsPerInvoke = 2, Description = "Process Collection: FastProcessor()")]
 	[BenchmarkCategory(Categories.Array, Categories.ReferenceType)]
-	public void ProcessCollection_FastProcessor()
+	public void ProcessCollectionFastProcessor()
 	{
-		var people = this._personRefArray;
+		var people = this._peopleForProcessing;
 
-		people.FastProcessor(person => person.Phone = "5555555555");
+		people.FastProcessor(static person => person.Phone = UpdatedPhone);
+		people.FastProcessor(static person => person.Phone = OriginalPhone);
 
 		this.Consume(people);
 	}
 
-	[Benchmark(Description = "Process Collection: foreach()")]
+	[Benchmark(OperationsPerInvoke = 2, Description = "Process Collection: indexed for-loop")]
 	[BenchmarkCategory(Categories.Array, Categories.ReferenceType, Categories.ForComparison)]
-	public void ProcessCollection_ForComparison()
+	public void ProcessCollectionForLoop()
 	{
-		var people = this._personRefArray;
+		var people = this._peopleForProcessing;
 
 		for (var index = 0; index < people.Length; index++)
 		{
-			people[index].Phone = "5555555555";
+			people[index].Phone = UpdatedPhone;
+		}
+
+		for (var index = 0; index < people.Length; index++)
+		{
+			people[index].Phone = OriginalPhone;
 		}
 
 		this.Consume(people);
 	}
 
-	[Benchmark(Description = nameof(ArrayExtensions.RemoveFirst) + " : Reference")]
+	[Benchmark(Description = nameof(ArrayExtensions.RemoveFirst) + ": Reference")]
 	[BenchmarkCategory(Categories.Array, Categories.ReferenceType)]
 	public void RemoveFirstRef()
 	{
@@ -111,7 +122,7 @@ public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchma
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = nameof(ArrayExtensions.RemoveFirst) + " : Value")]
+	[Benchmark(Description = nameof(ArrayExtensions.RemoveFirst) + ": Value")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType)]
 	public void RemoveFirstVal()
 	{
@@ -120,7 +131,7 @@ public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchma
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = nameof(ArrayExtensions.RemoveLast) + " : Reference")]
+	[Benchmark(Description = nameof(ArrayExtensions.RemoveLast) + ": Reference")]
 	[BenchmarkCategory(Categories.Array, Categories.ReferenceType)]
 	public void RemoveLastRef()
 	{
@@ -129,7 +140,7 @@ public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchma
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = nameof(ArrayExtensions.RemoveLast) + " : Value")]
+	[Benchmark(Description = nameof(ArrayExtensions.RemoveLast) + ": Value")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType)]
 	public void RemoveLastVal()
 	{
@@ -139,19 +150,7 @@ public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchma
 	}
 
 	/// <summary>
-	/// Resets the collections before each benchmark iteration to ensure mutations from the
-	/// previous iteration do not affect subsequent results.
-	/// </summary>
-	[IterationSetup]
-	public void Reset()
-	{
-		this._personRecordArray = this.GetPersonRecordArray();
-		this._personRefArray = this.GetPersonRefArray();
-		this._personValArray = this.GetPersonValArray();
-	}
-
-	/// <summary>
-	/// Initializes all collection fields. Called once per benchmark job by BenchmarkDotNet.
+	/// Prepares stable inputs once per case. The structural operations return new arrays.
 	/// </summary>
 	public override void Setup()
 	{
@@ -160,18 +159,29 @@ public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchma
 		this._personRecordArray = this.GetPersonRecordArray();
 		this._personRefArray = this.GetPersonRefArray();
 		this._personValArray = this.GetPersonValArray();
+
+		// Preserve the original upsert workload, which searches for an absent item.
+		ValidateMissingItem(this._personRecordArray, this.PersonRecord01);
+		ValidateMissingItem(this._personRefArray, this.PersonRef01);
+		ValidateMissingItem(this._personValArray, this.PersonVal01);
+
+		this._peopleForProcessing = this.GetPersonRefArray();
+		foreach (var person in this._peopleForProcessing)
+		{
+			person.Phone = OriginalPhone;
+		}
 	}
 
-	[Benchmark(Description = nameof(ArrayExtensions.Upsert) + ": Record")]
+	[Benchmark(Description = nameof(ArrayExtensions.Upsert) + ": Record (append)")]
 	[BenchmarkCategory(Categories.Array, Categories.RecordType)]
-	public void UpsertRecordRecord()
+	public void UpsertRecord()
 	{
 		var result = this._personRecordArray.Upsert(this.PersonRecord01);
 
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = nameof(ArrayExtensions.Upsert) + " : Reference")]
+	[Benchmark(Description = nameof(ArrayExtensions.Upsert) + ": Reference (append)")]
 	[BenchmarkCategory(Categories.Array, Categories.ReferenceType)]
 	public void UpsertRef()
 	{
@@ -180,7 +190,7 @@ public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchma
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = nameof(ArrayExtensions.Upsert) + " : Value")]
+	[Benchmark(Description = nameof(ArrayExtensions.Upsert) + ": Value (append)")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType)]
 	public void UpsertVal()
 	{
@@ -189,4 +199,36 @@ public class ArrayExtensionsMutatingCollectionBenchmark : LargeCollectionBenchma
 		this.Consume(result);
 	}
 
+	private static void ValidateMissingItem<T>(T[] source, T item)
+	{
+		if (System.MemoryExtensions.IndexOf(source.AsSpan(), item) >= 0)
+		{
+			throw new InvalidOperationException($"The {typeof(T).FullName} upsert benchmark requires an absent item.");
+		}
+	}
+
+	private sealed class QuickRunConfig : ManualConfig
+	{
+		public QuickRunConfig()
+		{
+			if (Environment.GetEnvironmentVariable("SPARGINE_MUTATING_QUICK") == "1")
+			{
+				_ = this.AddFilter(new SimpleFilter(static benchmark =>
+				{
+					var method = benchmark.Descriptor.WorkloadMethod.Name;
+					var count = (int)benchmark.Parameters[nameof(Count)];
+
+					return (method, count) switch
+					{
+						(nameof(AddFirstRef), 64) => true,
+						(nameof(AddLastVal), 8192) => true,
+						(nameof(RemoveFirstRef), 1024) => true,
+						(nameof(UpsertRecord), 1024) => true,
+						(nameof(ProcessCollectionFastProcessor) or nameof(ProcessCollectionForLoop), 2048) => true,
+						_ => false
+					};
+				}));
+			}
+		}
+	}
 }

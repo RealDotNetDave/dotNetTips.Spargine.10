@@ -4,7 +4,7 @@
 // Created          : 12-14-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-14-2026
+// Last Modified On : 12-19-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsFastSumBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -21,7 +21,7 @@ using DotNetTips.Spargine.Benchmarking;
 namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 
 /// <summary>
-/// Measures FastSum performance across large numeric arrays.
+/// Compares 64-bit sums of the same byte array at each length.
 /// </summary>
 [BenchmarkCategory(Categories.Collections)]
 [MemoryDiagnoser]
@@ -37,7 +37,7 @@ public class ArrayExtensionsFastSumBenchmark : Benchmark
 
 	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": Managed foreach-loop")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType, Categories.ForComparison, "FastSum")]
-	public void Fast_SumForEach_ForComparison()
+	public void FastSumForEach()
 	{
 		long sum = 0;
 
@@ -49,7 +49,7 @@ public class ArrayExtensionsFastSumBenchmark : Benchmark
 		this.Consume(sum);
 	}
 
-	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": byte[]")]
+	[Benchmark(Baseline = true, Description = nameof(ArrayExtensions.FastSum) + ": byte[]")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType, "FastSum")]
 	public void FastSum()
 	{
@@ -58,7 +58,7 @@ public class ArrayExtensionsFastSumBenchmark : Benchmark
 
 	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": Enumerable.Sum()")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType, Categories.ForComparison, "FastSum")]
-	public void FastSum_Enumerable_Sum()
+	public void FastSumEnumerable()
 	{
 		var result = Enumerable.Sum(this._byteArray, static value => (long)value);
 
@@ -67,7 +67,7 @@ public class ArrayExtensionsFastSumBenchmark : Benchmark
 
 	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": Managed for-loop")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType, Categories.ForComparison, "FastSum")]
-	public void FastSum_ForLoop()
+	public void FastSumForLoop()
 	{
 		var array = this._byteArray;
 		long sum = 0;
@@ -82,7 +82,7 @@ public class ArrayExtensionsFastSumBenchmark : Benchmark
 
 	[Benchmark(Description = nameof(ArrayExtensions.FastSum) + ": ReadOnlySpan for-loop")]
 	[BenchmarkCategory(Categories.Array, Categories.ValueType, Categories.ForComparison, "FastSum")]
-	public void FastSum_Span()
+	public void FastSumSpan()
 	{
 		ReadOnlySpan<byte> span = this._byteArray;
 		long sum = 0;
@@ -99,12 +99,39 @@ public class ArrayExtensionsFastSumBenchmark : Benchmark
 	{
 		base.Setup();
 
+		ValidateBoundarySums();
+
 		this._byteArray = new byte[this.Count];
 		new Random(12345).NextBytes(this._byteArray);
 
 		if (this._byteArray.FastSum() != Enumerable.Sum(this._byteArray, static value => (long)value))
 		{
-			throw new InvalidOperationException("FastSum validation failed for byte[].");
+			throw new InvalidOperationException($"FastSum validation failed for {this.Count} bytes.");
+		}
+	}
+
+	private static void ValidateBoundarySums()
+	{
+		// Exercise the scalar tail and lengths around the 16, 32 and 256 byte thresholds.
+		// A distinct last byte makes a skipped or repeated tail visible.
+		ReadOnlySpan<int> lengths = [0, 1, 15, 16, 17, 31, 32, 33, 63, 65, 127, 129, 255, 256, 257, 1025];
+
+		foreach (var length in lengths)
+		{
+			var data = new byte[length];
+			if (length > 0)
+			{
+				Array.Fill(data, byte.MaxValue);
+				data[^1] = 1;
+			}
+
+			var expected = length == 0 ? 0L : ((length - 1L) * byte.MaxValue) + 1L;
+			var actual = data.FastSum();
+
+			if (actual != expected)
+			{
+				throw new InvalidOperationException($"FastSum returned {actual} for {length} bytes. Expected {expected}.");
+			}
 		}
 	}
 }

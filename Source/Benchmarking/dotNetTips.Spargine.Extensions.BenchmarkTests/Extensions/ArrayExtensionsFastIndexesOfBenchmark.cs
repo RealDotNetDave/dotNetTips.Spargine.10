@@ -4,7 +4,7 @@
 // Created          : 12-14-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-14-2026
+// Last Modified On : 12-19-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsFastIndexesOfBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -13,6 +13,8 @@
 // ***********************************************************************
 
 using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Configs;
+using BenchmarkDotNet.Filters;
 
 using DotNetTips.Spargine.Benchmarking;
 
@@ -24,6 +26,7 @@ namespace DotNetTips.Spargine.Extensions.BenchmarkTests;
 /// Measures FastIndexesOf performance across large numeric arrays.
 /// </summary>
 [BenchmarkCategory(Categories.Collections)]
+[Config(typeof(QuickRunConfig))]
 [MemoryDiagnoser]
 public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 {
@@ -44,7 +47,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Byte(int matchPercent)
+	public void FastIndexesOfByte(int matchPercent)
 	{
 		this.Consume(this._fastIndexesOfByteArrays[matchPercent].FastIndexesOf((byte)42));
 	}
@@ -55,7 +58,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Byte_Enumerable(int matchPercent)
+	public void FastIndexesOfByteEnumerable(int matchPercent)
 	{
 		byte target = 42;
 		var result = this._fastIndexesOfByteArrays[matchPercent]
@@ -73,7 +76,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Byte_ForLoop(int matchPercent)
+	public void FastIndexesOfByteForLoop(int matchPercent)
 	{
 		var array = this._fastIndexesOfByteArrays[matchPercent];
 		const byte target = 42;
@@ -96,7 +99,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Double(int matchPercent)
+	public void FastIndexesOfDouble(int matchPercent)
 	{
 		this.Consume(this._fastIndexesOfDoubleArrays[matchPercent].FastIndexesOf(42));
 	}
@@ -107,7 +110,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Double_Enumerable(int matchPercent)
+	public void FastIndexesOfDoubleEnumerable(int matchPercent)
 	{
 		var target = 42d;
 		var result = this._fastIndexesOfDoubleArrays[matchPercent]
@@ -125,7 +128,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Double_ForLoop(int matchPercent)
+	public void FastIndexesOfDoubleForLoop(int matchPercent)
 	{
 		var array = this._fastIndexesOfDoubleArrays[matchPercent];
 		var result = new List<int>();
@@ -147,7 +150,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Int32(int matchPercent)
+	public void FastIndexesOfInt32(int matchPercent)
 	{
 		this.Consume(this._fastIndexesOfInt32Arrays[matchPercent].FastIndexesOf(42));
 	}
@@ -158,7 +161,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Int32_Enumerable(int matchPercent)
+	public void FastIndexesOfInt32Enumerable(int matchPercent)
 	{
 		var target = 42;
 		var result = this._fastIndexesOfInt32Arrays[matchPercent]
@@ -176,7 +179,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Int32_ForLoop(int matchPercent)
+	public void FastIndexesOfInt32ForLoop(int matchPercent)
 	{
 		var array = this._fastIndexesOfInt32Arrays[matchPercent];
 		var result = new List<int>();
@@ -198,7 +201,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Single(int matchPercent)
+	public void FastIndexesOfSingle(int matchPercent)
 	{
 		this.Consume(this._fastIndexesOfSingleArrays[matchPercent].FastIndexesOf(42));
 	}
@@ -209,7 +212,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Single_Enumerable(int matchPercent)
+	public void FastIndexesOfSingleEnumerable(int matchPercent)
 	{
 		var target = 42f;
 		var result = this._fastIndexesOfSingleArrays[matchPercent]
@@ -227,7 +230,7 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 	[Arguments(10)]
 	[Arguments(50)]
 	[Arguments(100)]
-	public void FastIndexesOf_Single_ForLoop(int matchPercent)
+	public void FastIndexesOfSingleForLoop(int matchPercent)
 	{
 		var array = this._fastIndexesOfSingleArrays[matchPercent];
 		var result = new List<int>();
@@ -325,6 +328,34 @@ public class ArrayExtensionsFastIndexesOfBenchmark : Benchmark
 			if (!System.MemoryExtensions.SequenceEqual((ReadOnlySpan<int>)expected, singles.FastIndexesOf(42)))
 			{
 				throw new InvalidOperationException($"FastIndexesOf validation failed for float[] at {matchPercent}% matches.");
+			}
+		}
+	}
+
+	/// <summary>
+	/// Set SPARGINE_FASTINDEXESOF_QUICK=1 before launching this class to select
+	/// four partial-match cases and two controls per job. All cases run by default.
+	/// </summary>
+	private sealed class QuickRunConfig : ManualConfig
+	{
+		public QuickRunConfig()
+		{
+			if (Environment.GetEnvironmentVariable("SPARGINE_FASTINDEXESOF_QUICK") == "1")
+			{
+				_ = this.AddFilter(new SimpleFilter(static benchmark =>
+				{
+					var method = benchmark.Descriptor.WorkloadMethod.Name;
+					var length = (int)benchmark.Parameters[nameof(Count)];
+					var percent = (int)benchmark.Parameters["matchPercent"];
+
+					return (method, length, percent) switch
+					{
+						(nameof(FastIndexesOfByte), 8192, 0) => true,
+						(nameof(FastIndexesOfInt32), 256, 100) => true,
+						(nameof(FastIndexesOfByte) or nameof(FastIndexesOfDouble), 1024 or 8192, 50) => true,
+						_ => false
+					};
+				}));
 			}
 		}
 	}
