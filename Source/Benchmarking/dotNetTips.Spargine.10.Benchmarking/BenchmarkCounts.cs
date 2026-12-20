@@ -10,7 +10,7 @@
 //     McCarter Consulting (David McCarter)
 // </copyright>
 // <summary>
-// Supplies shared count ranges for boundary, memory and large object heap benchmarks.
+// Supplies standard, boundary, memory and large object heap benchmark counts.
 // </summary>
 // ***********************************************************************
 using System.Runtime.CompilerServices;
@@ -27,6 +27,24 @@ namespace DotNetTips.Spargine.Benchmarking;
 [Information(Documentation = "https://bit.ly/BenchmarkLikeDotNetDave", Status = Status.New)]
 public static class BenchmarkCounts
 {
+	/// <summary>
+	/// Gets the standard tiny counts. Preserve these values for comparisons with historical reports.
+	/// </summary>
+	public static IReadOnlyList<int> Tiny { get; } =
+		[2, 4, 8, 16, 32, 64, 128, 256];
+
+	/// <summary>
+	/// Gets the standard small counts. Preserve these values for comparisons with historical reports.
+	/// </summary>
+	public static IReadOnlyList<int> Small { get; } =
+		[16, 32, 64, 128, 256, 512, 1_024, 2_048];
+
+	/// <summary>
+	/// Gets the standard large counts. Preserve these values for comparisons with historical reports.
+	/// </summary>
+	public static IReadOnlyList<int> Large { get; } =
+		[64, 128, 256, 512, 1_024, 2_048, 4_096, 8_192];
+
 	/// <summary>
 	/// Gets a single element and the counts immediately below, at and above selected powers of two.
 	/// </summary>

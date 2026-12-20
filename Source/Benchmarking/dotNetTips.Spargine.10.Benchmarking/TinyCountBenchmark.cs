@@ -9,7 +9,9 @@
 // <copyright file="TinyCountBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
-// <summary></summary>
+// <summary>
+// Provides the standard tiny counts for benchmarks that supply their own data.
+// </summary>
 // ***********************************************************************
 
 using BenchmarkDotNet.Attributes;
@@ -22,8 +24,7 @@ using DotNetTips.Spargine.Core.DataAnnotations;
 namespace DotNetTips.Spargine.Benchmarking;
 
 /// <summary>
-/// Class TinyCountBenchmark.
-/// Implements the <see cref="Benchmark" />
+/// Provides the standard tiny counts for benchmarks that supply their own data.
 /// </summary>
 /// <seealso cref="Benchmark" />
 [Information(Status = Status.New, Documentation = "https://bit.ly/BenchmarkLikeDotNetDave")]
@@ -31,16 +32,13 @@ public class TinyCountBenchmark : Benchmark
 {
 
 	/// <summary>
-	/// Gets or sets the collection count for the benchmark. This value determines the size of the collection to be used in the benchmark tests.
-	/// Valid values are 2, 4, 8, 16, 32, 64, 128, and 256, allowing for a range of small collection sizes to be tested.
+	/// Gets or sets the number of elements selected from <see cref="BenchmarkCounts.Tiny"/>.
 	/// </summary>
-	/// <value>The collection count.</value>
-	[Params(2, 4, 8, 16, 32, 64, 128, 256)]
+	[ParamsSource(typeof(BenchmarkCounts), nameof(BenchmarkCounts.Tiny))]
 	public int Count { get; set; }
 
 	/// <summary>
-	/// Performs setup operations specific to TinyCountBenchmark. This includes logging the current count before and after the base setup is called,
-	/// and adjusting the MaxCount property to match the current Count. This method is called automatically by the BenchmarkDotNet framework before each benchmark run.
+	/// Logs the selected count and runs the standard benchmark setup.
 	/// </summary>
 	public override void Setup()
 	{

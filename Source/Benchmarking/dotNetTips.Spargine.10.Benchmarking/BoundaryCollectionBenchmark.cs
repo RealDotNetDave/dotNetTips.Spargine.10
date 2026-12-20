@@ -17,7 +17,6 @@ using BenchmarkDotNet.Attributes;
 
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.DataAnnotations;
-using DotNetTips.Spargine.Tester.Models.RefTypes;
 
 namespace DotNetTips.Spargine.Benchmarking;
 
@@ -48,17 +47,4 @@ public class BoundaryCollectionBenchmark : CollectionBenchmark
 		this.MaxCount = this.Count;
 		base.Setup();
 	}
-
-	// A single element gives a half count of zero. The data generator can substitute sample data for zero.
-	/// <inheritdoc/>
-	protected override PersonRecord[] GetPersonRecordCollectionToInsert() =>
-		this.HalfCount == 0 ? [] : base.GetPersonRecordCollectionToInsert();
-
-	/// <inheritdoc/>
-	protected override Person[] GetPersonRefCollectionToInsert() =>
-		this.HalfCount == 0 ? [] : base.GetPersonRefCollectionToInsert();
-
-	/// <inheritdoc/>
-	protected override Tester.Models.ValueTypes.Person[] GetPersonValCollectionToInsert() =>
-		this.HalfCount == 0 ? [] : base.GetPersonValCollectionToInsert();
 }

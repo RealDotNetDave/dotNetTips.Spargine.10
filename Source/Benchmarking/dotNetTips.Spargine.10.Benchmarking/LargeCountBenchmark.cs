@@ -9,7 +9,9 @@
 // <copyright file="LargeCountBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
-// <summary></summary>
+// <summary>
+// Provides the standard large counts for benchmarks that supply their own data.
+// </summary>
 // ***********************************************************************
 
 using BenchmarkDotNet.Attributes;
@@ -22,8 +24,7 @@ using DotNetTips.Spargine.Core.DataAnnotations;
 namespace DotNetTips.Spargine.Benchmarking;
 
 /// <summary>
-/// Class LargeCountBenchmark.
-/// Implements the <see cref="Benchmark" />
+/// Provides the standard large counts for benchmarks that supply their own data.
 /// </summary>
 /// <seealso cref="Benchmark" />
 [Information(Status = Status.New, Documentation = "https://bit.ly/BenchmarkLikeDotNetDave")]
@@ -31,16 +32,13 @@ public class LargeCountBenchmark : Benchmark
 {
 
 	/// <summary>
-	/// Gets or sets the collection count for the benchmark. This value determines the size of the collection to be used in the benchmark tests.
-	/// Valid values are 64, 128, 256, 512, 1,024, 2,048, 4,096, and 8,192, allowing for a range of large collection sizes to be tested.
+	/// Gets or sets the number of elements selected from <see cref="BenchmarkCounts.Large"/>.
 	/// </summary>
-	/// <value>The collection count.</value>
-	[Params(64, 128, 256, 512, 1024, 2048, 4096, 8192)]
+	[ParamsSource(typeof(BenchmarkCounts), nameof(BenchmarkCounts.Large))]
 	public int Count { get; set; }
 
 	/// <summary>
-	/// Performs setup operations specific to LargeCountBenchmark. This includes logging the current count before and after the base setup is called,
-	/// and adjusting the MaxCount property to match the current Count. This method is called automatically by the BenchmarkDotNet framework before each benchmark run.
+	/// Logs the selected count and runs the standard benchmark setup.
 	/// </summary>
 	public override void Setup()
 	{

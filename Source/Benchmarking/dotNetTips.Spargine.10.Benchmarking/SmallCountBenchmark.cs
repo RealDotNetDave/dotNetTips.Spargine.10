@@ -9,7 +9,9 @@
 // <copyright file="SmallCountBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
-// <summary></summary>
+// <summary>
+// Provides the standard small counts for benchmarks that supply their own data.
+// </summary>
 // ***********************************************************************
 
 using BenchmarkDotNet.Attributes;
@@ -22,8 +24,7 @@ using DotNetTips.Spargine.Core.DataAnnotations;
 namespace DotNetTips.Spargine.Benchmarking;
 
 /// <summary>
-/// Class SmallCountBenchmark.
-/// Implements the <see cref="Benchmark" />
+/// Provides the standard small counts for benchmarks that supply their own data.
 /// </summary>
 /// <seealso cref="Benchmark" />
 [Information(Status = Status.New, Documentation = "https://bit.ly/BenchmarkLikeDotNetDave")]
@@ -31,16 +32,13 @@ public class SmallCountBenchmark : Benchmark
 {
 
 	/// <summary>
-	/// Gets or sets the collection count for the benchmark. This value determines the size of the collection to be used in the benchmark tests.
-	/// Valid values are 16, 32, 64, 128, 256, 512, 1024, and 2048, allowing for a range of small collection sizes to be tested.
+	/// Gets or sets the number of elements selected from <see cref="BenchmarkCounts.Small"/>.
 	/// </summary>
-	/// <value>The collection count.</value>
-	[Params(16, 32, 64, 128, 256, 512, 1024, 2048)]
+	[ParamsSource(typeof(BenchmarkCounts), nameof(BenchmarkCounts.Small))]
 	public int Count { get; set; }
 
 	/// <summary>
-	/// Performs setup operations specific to SmallCountBenchmark. This includes logging the current count before and after the base setup is called,
-	/// and adjusting the MaxCount property to match the current Count. This method is called automatically by the BenchmarkDotNet framework before each benchmark run.
+	/// Logs the selected count and runs the standard benchmark setup.
 	/// </summary>
 	public override void Setup()
 	{

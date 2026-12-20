@@ -10,14 +10,10 @@
 //     McCarter Consulting (David McCarter)
 // </copyright>
 // <summary>
-// Benchmark base class for large collection sizes with parameterized
-// counts of 64, 128, 256, 512, 1,024, 2,048, 4,096, and 8,192
-// elements, inheriting preloaded collection support from
-// CollectionBenchmark.
+// Provides the standard large counts for benchmarks that preload person and coordinate collections.
 // </summary>
 // ***********************************************************************
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Loggers;
 
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.DataAnnotations;
@@ -27,31 +23,25 @@ using DotNetTips.Spargine.Core.DataAnnotations;
 namespace DotNetTips.Spargine.Benchmarking;
 
 /// <summary>
-/// Provides benchmark tests for large collections, with count values ranging from 64 to 8,192.
-/// This class is designed to measure the performance of operations on collections of varying large sizes,
-/// helping to identify the most efficient data structures and algorithms for use cases involving large datasets.
+/// Provides the standard large counts for benchmarks that preload person and coordinate collections.
 /// </summary>
 [Information(Documentation = "https://bit.ly/BenchmarkLikeDotNetDave", Status = Status.Available)]
 public class LargeCollectionBenchmark : CollectionBenchmark
 {
 
 	/// <summary>
-	/// Initializes a new instance of the <see cref="LargeCollectionBenchmark"/> class with a maximum count of 8,192.
-	/// This constructor also logs the maximum count information using the <see cref="ConsoleLogger"/>.
+	/// Initializes a new instance of the <see cref="LargeCollectionBenchmark"/> class using the maximum value in <see cref="BenchmarkCounts.Large"/>.
 	/// </summary>
-	public LargeCollectionBenchmark() : base(8192) => LogInfo($"Max Count={this.MaxCount}: {nameof(LargeCollectionBenchmark)}.");
+	public LargeCollectionBenchmark() : base(BenchmarkCounts.Large[^1]) => LogInfo($"Max Count={this.MaxCount}: {nameof(LargeCollectionBenchmark)}.");
 
 	/// <summary>
-	/// Gets or sets the collection count for the benchmark. This value determines the size of the collection to be used in the benchmark tests.
-	/// Valid values are 64, 128, 256, 512, 1,024, 2,048, 4,096, and 8,192, allowing for a range of large collection sizes to be tested.
+	/// Gets or sets the number of elements selected from <see cref="BenchmarkCounts.Large"/>.
 	/// </summary>
-	/// <value>The collection count.</value>
-	[Params(64, 128, 256, 512, 1024, 2048, 4096, 8192)]
+	[ParamsSource(typeof(BenchmarkCounts), nameof(BenchmarkCounts.Large))]
 	public int Count { get; set; }
 
 	/// <summary>
-	/// Performs setup operations specific to LargeCollectionBenchmark. This includes logging the current count before and after the base setup is called,
-	/// and adjusting the MaxCount property to match the current Count. This method is called automatically by the BenchmarkDotNet framework before each benchmark run.
+	/// Sets the collection size before the inherited setup loads the test data.
 	/// </summary>
 	public override void Setup()
 	{

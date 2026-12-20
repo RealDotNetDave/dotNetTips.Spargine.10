@@ -166,6 +166,7 @@ public abstract partial class CollectionBenchmark : Benchmark
 		this._personRefList = new List<Person>();
 		this._personValList = new List<Tester.Models.ValueTypes.Person>();
 		this._personRecordList = new List<PersonRecord>();
+		this.ClearInsertCollections();
 
 		this.PersonEmailHalf = string.Empty;
 		this.PersonEmailLast = string.Empty;
@@ -183,12 +184,15 @@ public abstract partial class CollectionBenchmark : Benchmark
 	}
 
 	/// <summary>
-	/// Reloads the coordinate and person collections and refreshes the lookup values.
-	/// This is useful for tests that need to repopulate the internal caches deterministically.
+	/// Reloads the coordinate, person and insertion collections and refreshes the lookup values.
 	/// </summary>
 	[Information(nameof(ReloadCollections), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public void ReloadCollections()
 	{
+		this.HalfCount = this.MaxCount / 2;
+
+		// ***DO NOT ADD ANY COLLECTION GENERATION ABOVE THIS LINE***
+
 		this.LoadCoordinateCollections();
 		this.LoadPersonCollections();
 
@@ -204,6 +208,8 @@ public abstract partial class CollectionBenchmark : Benchmark
 		this.PersonRefLookupLast = this._personRefList[^1];
 		this.PersonValLookupHalf = this._personValList[this.HalfCount];
 		this.PersonValLookupLast = this._personValList[^1];
+
+		this.LoadInsertCollections();
 	}
 
 	/// <summary>
@@ -213,31 +219,7 @@ public abstract partial class CollectionBenchmark : Benchmark
 	public override void Setup()
 	{
 		base.Setup();
-
-		this.HalfCount = this.MaxCount / 2;
-
-		// ***DO NOT ADD ANY COLLECTION GENERATION ABOVE THIS LINE***
-
-		// Load collections.
-		this.LoadCoordinateCollections();
-		this.LoadPersonCollections();
-
-		// Load lookup values directly from source lists (no clone needed for read-only access)
-		this.PersonEmailHalf = this._personRefList[this.HalfCount].Email;
-		this.PersonEmailLast = this._personRefList[^1].Email;
-		this.PersonFirstNameHalf = this._personRefList[this.HalfCount].FirstName;
-		this.PersonFirstNameLast = this._personRefList[^1].FirstName;
-		this.PersonLastNameHalf = this._personRefList[this.HalfCount].LastName;
-		this.PersonLastNameLast = this._personRefList[^1].LastName;
-		this.PersonRecordLookupHalf = this._personRecordList[this.HalfCount];
-		this.PersonRecordLookupLast = this._personRecordList[^1];
-		this.PersonRefLookupHalf = this._personRefList[this.HalfCount];
-		this.PersonRefLookupLast = this._personRefList[^1];
-		this.PersonValLookupHalf = this._personValList[this.HalfCount];
-		this.PersonValLookupLast = this._personValList[^1];
-
-		// Load insert collections
-		this.LoadInsertCollections();
+		this.ReloadCollections();
 	}
 
 	/// <summary>
@@ -390,16 +372,27 @@ public abstract partial class CollectionBenchmark : Benchmark
 		return [.. RandomData.GeneratePersonValCollection(count)];
 	}
 
+	private void ClearInsertCollections()
+	{
+		this._peopleRefToInsert = [];
+		this._peopleValToInsert = [];
+		this._peopleRecordToInsert = [];
+	}
+
 	/// <summary>
-	/// Loads collections of people objects for insertion into benchmarks.
-	/// This method generates collections of reference type, value type, and record type people objects
-	/// using the specified count and assigns them to the corresponding fields.
+	/// Prepares one insertion collection per person type, each with <see cref="HalfCount"/> elements.
 	/// </summary>
 	private void LoadInsertCollections()
 	{
 		LogInfo(string.Create(CultureInfo.InvariantCulture, $"Loading Insert Collections. Count={this.HalfCount}: {nameof(CollectionBenchmark)}."));
 
-		// Load people objects
+		// The generators substitute two items for zero. A single-element case needs empty insert arrays.
+		if (this.HalfCount == 0)
+		{
+			this.ClearInsertCollections();
+			return;
+		}
+
 		this._peopleRefToInsert = [.. RandomData.GeneratePersonRefCollection(this.HalfCount)];
 
 		this._peopleValToInsert = [.. RandomData.GeneratePersonValCollection(this.HalfCount)];

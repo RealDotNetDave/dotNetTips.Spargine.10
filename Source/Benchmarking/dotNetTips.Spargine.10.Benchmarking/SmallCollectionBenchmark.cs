@@ -10,14 +10,11 @@
 //     McCarter Consulting (David McCarter)
 // </copyright>
 // <summary>
-// Benchmark base class for small collection sizes with parameterized
-// counts of 16, 32, 64, 128, 256, 512, 1,024, and 2,048 elements,
-// inheriting preloaded collection support from CollectionBenchmark.
+// Provides the standard small counts for benchmarks that preload person and coordinate collections.
 // </summary>
 // ***********************************************************************
 
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Loggers;
 
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Core.DataAnnotations;
@@ -27,31 +24,25 @@ using DotNetTips.Spargine.Core.DataAnnotations;
 namespace DotNetTips.Spargine.Benchmarking;
 
 /// <summary>
-/// Provides benchmark tests for small collections, with count values ranging from 16 to 2,048.
-/// This class is designed to measure the performance of operations on collections of varying small sizes,
-/// helping to identify the most efficient data structures and algorithms for use cases involving small datasets.
+/// Provides the standard small counts for benchmarks that preload person and coordinate collections.
 /// </summary>
 [Information(Documentation = "https://bit.ly/BenchmarkLikeDotNetDave", Status = Status.Available)]
 public class SmallCollectionBenchmark : CollectionBenchmark
 {
 
 	/// <summary>
-	/// Initializes a new instance of the <see cref="SmallCollectionBenchmark"/> class with a maximum count of 2,048.
-	/// This constructor also logs the maximum count information using the <see cref="ConsoleLogger"/>.
+	/// Initializes a new instance of the <see cref="SmallCollectionBenchmark"/> class using the maximum value in <see cref="BenchmarkCounts.Small"/>.
 	/// </summary>
-	public SmallCollectionBenchmark() : base(2048) => LogInfo($"Max Count={this.MaxCount}: {nameof(SmallCollectionBenchmark)}.");
+	public SmallCollectionBenchmark() : base(BenchmarkCounts.Small[^1]) => LogInfo($"Max Count={this.MaxCount}: {nameof(SmallCollectionBenchmark)}.");
 
 	/// <summary>
-	/// Gets or sets the collection count for the benchmark. This value determines the size of the collection to be used in the benchmark tests.
-	/// Valid values are 16, 32, 64, 128, 256, 512, 1024, and 2048, allowing for a range of small collection sizes to be tested.
+	/// Gets or sets the number of elements selected from <see cref="BenchmarkCounts.Small"/>.
 	/// </summary>
-	/// <value>The collection count.</value>
-	[Params(16, 32, 64, 128, 256, 512, 1024, 2048)]
+	[ParamsSource(typeof(BenchmarkCounts), nameof(BenchmarkCounts.Small))]
 	public int Count { get; set; }
 
 	/// <summary>
-	/// Performs setup operations specific to SmallCollectionBenchmark. This includes logging the current count before and after the base setup is called,
-	/// and adjusting the MaxCount property to match the current Count. This method is called automatically by the BenchmarkDotNet framework before each benchmark run.
+	/// Sets the collection size before the inherited setup loads the test data.
 	/// </summary>
 	public override void Setup()
 	{
