@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 11-21-2020
 //
-// Last Modified By : OpenAI Codex
-// Last Modified On : 12-19-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-21-2026
 // ***********************************************************************
 // <copyright file="CollectionExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -54,9 +54,6 @@ public static class CollectionExtensions
 	/// <param name="item">
 	/// The item to upsert. If <see langword="null"/>, no operation is performed.
 	/// </param>
-	/// <exception cref="ArgumentNullException">
-	/// Thrown when <paramref name="collection"/> is <see langword="null"/>.
-	/// </exception>
 	/// <exception cref="NotSupportedException">
 	/// Thrown by the underlying collection when remove/add operations are not supported.
 	/// </exception>
@@ -64,15 +61,13 @@ public static class CollectionExtensions
 	/// This method performs a linear search to find an existing item with the same <c>Id</c>, removes it if found,
 	/// and then adds <paramref name="item"/>. This guarantees at most one item with the same identifier in the collection.
 	/// </remarks>
-	[Information(nameof(Upsert), "David McCarter", "5/2/2021", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+	[Information(nameof(Upsert), "David McCarter", "5/2/2021", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 	public static void Upsert<T, TKey>([DisallowNull] this ICollection<T> collection, [AllowNull] T item) where T : IDataModel<T, TKey> where TKey : notnull
 	{
-		if (item is null)
+		if (item is null || collection is null)
 		{
 			return;
 		}
-
-		collection = collection.ArgumentNotNull();
 
 		CollectionExtensionsHelper.RemoveItemById<T, TKey>(collection, item);
 
@@ -126,7 +121,6 @@ public static class CollectionExtensions
 		/// </param>
 		/// <returns><c>true</c> if the item was added to the collection; <c>false</c> if the item already exists or is <c>null</c>.</returns>
 		/// <exception cref="ArgumentReadOnlyException">Thrown if the collection is read-only.</exception>
-		/// <exception cref="ArgumentNullException">Thrown if the collection is <c>null</c>.</exception>
 		/// <example>
 		/// <code>
 		/// // With custom comparer
@@ -140,10 +134,10 @@ public static class CollectionExtensions
 		/// </code>
 		/// </example>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(AddIfNotExists), author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(AddIfNotExists), author: "David McCarter", createdOn: "7/15/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public bool AddIfNotExists([AllowNull] T item, IEqualityComparer<T>? comparer = null)
 		{
-			if (item is null)
+			if (item is null || collection is null)
 			{
 				return false;
 			}
@@ -174,17 +168,15 @@ public static class CollectionExtensions
 		/// // myCollection now contains the unique items from newItems.
 		/// </code>
 		/// </example>
-		/// <exception cref="ArgumentNullException">Thrown when the collection is <see langword="null"/>.</exception>
 		/// <exception cref="ArgumentReadOnlyException">Thrown when the collection is a fixed-size array.</exception>
-		[Information(nameof(AddRange), "David McCarter", "11/7/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(AddRange), "David McCarter", "11/7/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public bool AddRange([DisallowNull] IEnumerable<T> items, bool ensureUnique = true, [AllowNull] IEqualityComparer<T>? comparer = null)
 		{
-			if (items is null)
+			if (items is null || collection is null)
 			{
 				return false;
 			}
 
-			ArgumentNullException.ThrowIfNull(collection);
 			CollectionExtensionsHelper.ThrowIfArray(collection);
 
 			return !ensureUnique
@@ -230,7 +222,6 @@ public static class CollectionExtensions
 		/// Returns a <see cref="Span{T}"/> over the elements of the collection.
 		/// </summary>
 		/// <returns>A span backed by the original array or list, or by a snapshot for other collections.</returns>
-		/// <exception cref="ArgumentNullException">Thrown when the collection is <c>null</c>.</exception>
 		/// <remarks>
 		/// Arrays and <see cref="List{T}"/> instances expose their existing storage.
 		/// Changes through the span update the source elements.
@@ -285,18 +276,16 @@ public static class CollectionExtensions
 		/// replacement) and <see cref="HashSet{T}"/> (Remove + Add). All other <see cref="ICollection{T}"/>
 		/// implementations use a generic Remove-then-Add path.
 		/// </remarks>
-		/// <exception cref="ArgumentNullException">Thrown if the collection is <c>null</c>.</exception>
 		/// <exception cref="ArgumentReadOnlyException">Thrown if the collection is read-only.</exception>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(Upsert), "David McCarter", "11/21/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(Upsert), "David McCarter", "11/21/2020", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public void Upsert([AllowNull] T item)
 		{
-			if (item is null)
+			if (item is null || collection is null)
 			{
 				return;
 			}
 
-			ArgumentNullException.ThrowIfNull(collection);
 			CollectionExtensionsHelper.ThrowIfArray(collection);
 			CollectionExtensionsHelper.DispatchUpsert(collection, item);
 		}

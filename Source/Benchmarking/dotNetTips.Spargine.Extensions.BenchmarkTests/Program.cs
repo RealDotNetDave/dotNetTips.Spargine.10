@@ -50,6 +50,7 @@ internal sealed class Program
 
 		//REDO:
 		//ArrayExtensionsCollectionBenchmark
+		//CollectionExtensionsCollectionBenchmark
 
 		// Group 1: ArrayExtensions: 13:30 hours - 1,644 benchmarks.
 		//BenchmarkHelper.RunBenchmarks(config, true, filePrefix: "Group1_ArrayExtensions_",

@@ -4,7 +4,7 @@
 // Created          : 12-17-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 09-09-2026
+// Last Modified On : 12-21-2026
 // ***********************************************************************
 // <copyright file="ListExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -18,6 +18,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
+
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
@@ -967,16 +968,6 @@ public class ListExtensionsTests
 
 		// Assert
 		Assert.AreEqual(hashCode1, hashCode2, "Hash codes should be equal for the same list contents.");
-	}
-
-	[TestMethod]
-	public void GenerateHashCodeWithNullListTest()
-	{
-		// Arrange
-		List<int> nullList = null;
-
-		// Act & Assert
-		Assert.ThrowsExactly<ArgumentNullException>(() => nullList.GenerateHashCode(), "Expected an ArgumentNullException for a null list.");
 	}
 
 	[TestMethod]

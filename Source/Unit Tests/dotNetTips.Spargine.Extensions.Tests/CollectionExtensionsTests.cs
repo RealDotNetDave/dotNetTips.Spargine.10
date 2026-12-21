@@ -3,19 +3,22 @@
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 09-07-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-21-2026
 // ***********************************************************************
 // <copyright file="CollectionExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
 // </copyright>
-// <summary>Tests collection extensions, including conditional additions, set insertion,
-// buffered removal semantics, and first-element fast paths.</summary>
+// <summary>
+// Tests collection extensions, including conditional additions, set insertion,
+// buffered removal semantics, and first-element fast paths.
+// </summary>
 // ***********************************************************************
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+
 using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester;
@@ -31,146 +34,6 @@ public class CollectionExtensionsTests
 {
 
 	private const int Count = 100;
-
-	[TestMethod]
-	public void AddIf_FalseConditionWithArray_DoesNotValidateOrModifyCollection()
-	{
-		var person = RandomData.GeneratePerson<Person>();
-		ICollection<Person> collection = new[] { person };
-
-		CollectionExtensions.AddIf(collection, person, false);
-
-		Assert.HasCount(1, collection);
-		Assert.AreSame(person, collection.First());
-	}
-
-	[TestMethod]
-	public void AddRangeIfNotExists_HashSet_PreservesComparerAndCountsDistinctAdditions()
-	{
-		ICollection<string?> collection = new HashSet<string?>(StringComparer.OrdinalIgnoreCase) { "existing" };
-
-		var added = CollectionExtensions.AddRangeIfNotExists(collection, ["EXISTING", "new", "NEW", null, null]);
-
-		Assert.AreEqual(2, added);
-		Assert.HasCount(3, collection);
-		Assert.Contains("new", collection);
-		Assert.IsTrue(collection.Contains(null));
-	}
-
-	[TestMethod]
-	public void AddRangeIfNotExists_HashSetSelfSource_ReturnsZero()
-	{
-		ICollection<Person> collection = new HashSet<Person>(RandomData.GeneratePersonRefCollection(Count));
-		var originalCount = collection.Count;
-
-		var added = CollectionExtensions.AddRangeIfNotExists(collection, collection);
-
-		Assert.AreEqual(0, added);
-		Assert.HasCount(originalCount, collection);
-	}
-
-	[TestMethod]
-	public void AddRangeIfNotExists_EmptyHashSetWithEmptySource_ReturnsZero()
-	{
-		ICollection<Person> collection = new HashSet<Person>();
-
-		Assert.AreEqual(0, CollectionExtensions.AddRangeIfNotExists(collection, Array.Empty<Person>()));
-		Assert.IsEmpty(collection);
-	}
-
-	[TestMethod]
-	public void AddRangeIfNotExists_NullItems_ThrowsArgumentNullException()
-	{
-		ICollection<Person> collection = new HashSet<Person>();
-
-		Assert.ThrowsExactly<ArgumentNullException>(() => CollectionExtensions.AddRangeIfNotExists(collection, null!));
-		Assert.IsEmpty(collection);
-	}
-
-	[TestMethod]
-	public void RemoveWhere_EmptyCollection_DoesNotInvokePredicate()
-	{
-		ICollection<Person> collection = new List<Person>();
-		var calls = 0;
-
-		var removed = CollectionExtensions.RemoveWhere(collection, person =>
-		{
-			calls++;
-			return true;
-		});
-
-		Assert.AreEqual(0, removed);
-		Assert.AreEqual(0, calls);
-	}
-
-	[TestMethod]
-	public void RemoveWhere_AllMatch_EvaluatesBeforeRemoving()
-	{
-		ICollection<Person> collection = RandomData.GeneratePersonRefCollection(Count).ToList();
-		var calls = 0;
-
-		var removed = CollectionExtensions.RemoveWhere(collection, person =>
-		{
-			Assert.HasCount(Count, collection);
-			calls++;
-			return true;
-		});
-
-		Assert.AreEqual(Count, removed);
-		Assert.AreEqual(Count, calls);
-		Assert.IsEmpty(collection);
-	}
-
-	[TestMethod]
-	public void RemoveWhere_NullPredicate_ThrowsArgumentNullException()
-	{
-		ICollection<Person> collection = new List<Person>();
-
-		Assert.ThrowsExactly<ArgumentNullException>(() => CollectionExtensions.RemoveWhere(collection, null!));
-	}
-
-	[TestMethod]
-	public void RemoveWhere_ReadOnlyCollectionWithoutMatches_ReturnsZero()
-	{
-		ICollection<Person> collection = new ReadOnlyCollection<Person>(RandomData.GeneratePersonRefCollection(Count).ToList());
-
-		Assert.AreEqual(0, CollectionExtensions.RemoveWhere(collection, static person => false));
-		Assert.HasCount(Count, collection);
-	}
-
-	[TestMethod]
-	public void TryGetFirst_EmptyList_ReturnsFalseAndDefault()
-	{
-		IEnumerable<Person> source = new List<Person>();
-
-		Assert.IsFalse(CollectionExtensions.TryGetFirst(source, out var first));
-		Assert.IsNull(first);
-	}
-
-	[TestMethod]
-	public void TryGetFirst_EmptyNonList_ReturnsFalseAndDefault()
-	{
-		IEnumerable<Person> source = new LinkedList<Person>();
-
-		Assert.IsFalse(CollectionExtensions.TryGetFirst(source, out var first));
-		Assert.IsNull(first);
-	}
-
-	[TestMethod]
-	public void TryGetFirst_NonListWithItem_ReturnsFirstItem()
-	{
-		var person = RandomData.GeneratePerson<Person>();
-		IEnumerable<Person> source = new LinkedList<Person>(new[] { person });
-
-		Assert.IsTrue(CollectionExtensions.TryGetFirst(source, out var first));
-		Assert.AreSame(person, first);
-	}
-
-	[TestMethod]
-	public void TryGetFirst_NullSource_ThrowsArgumentNullException()
-	{
-		Assert.ThrowsExactly<ArgumentNullException>(() => CollectionExtensions.TryGetFirst<Person>(null!, out _));
-	}
 
 	[TestMethod]
 	public void AddIf_Array_ThrowsArgumentReadOnlyException()
@@ -190,6 +53,18 @@ public class CollectionExtensionsTests
 		people.AddIf(person, false);
 
 		Assert.AreEqual(Count, people.Count);
+	}
+
+	[TestMethod]
+	public void AddIf_FalseConditionWithArray_DoesNotValidateOrModifyCollection()
+	{
+		var person = RandomData.GeneratePerson<Person>();
+		ICollection<Person> collection = new[] { person };
+
+		CollectionExtensions.AddIf(collection, person, false);
+
+		Assert.HasCount(1, collection);
+		Assert.AreSame(person, collection.First());
 	}
 
 	[TestMethod]
@@ -375,6 +250,49 @@ public class CollectionExtensionsTests
 	}
 
 	[TestMethod]
+	public void AddRangeIfNotExists_EmptyHashSetWithEmptySource_ReturnsZero()
+	{
+		ICollection<Person> collection = new HashSet<Person>();
+
+		Assert.AreEqual(0, CollectionExtensions.AddRangeIfNotExists(collection, Array.Empty<Person>()));
+		Assert.IsEmpty(collection);
+	}
+
+	[TestMethod]
+	public void AddRangeIfNotExists_HashSet_PreservesComparerAndCountsDistinctAdditions()
+	{
+		ICollection<string?> collection = new HashSet<string?>(StringComparer.OrdinalIgnoreCase) { "existing" };
+
+		var added = CollectionExtensions.AddRangeIfNotExists(collection, ["EXISTING", "new", "NEW", null, null]);
+
+		Assert.AreEqual(2, added);
+		Assert.HasCount(3, collection);
+		Assert.Contains("new", collection);
+		Assert.IsTrue(collection.Contains(null));
+	}
+
+	[TestMethod]
+	public void AddRangeIfNotExists_HashSetSelfSource_ReturnsZero()
+	{
+		ICollection<Person> collection = new HashSet<Person>(RandomData.GeneratePersonRefCollection(Count));
+		var originalCount = collection.Count;
+
+		var added = CollectionExtensions.AddRangeIfNotExists(collection, collection);
+
+		Assert.AreEqual(0, added);
+		Assert.HasCount(originalCount, collection);
+	}
+
+	[TestMethod]
+	public void AddRangeIfNotExists_NullItems_ThrowsArgumentNullException()
+	{
+		ICollection<Person> collection = new HashSet<Person>();
+
+		Assert.ThrowsExactly<ArgumentNullException>(() => CollectionExtensions.AddRangeIfNotExists(collection, null!));
+		Assert.IsEmpty(collection);
+	}
+
+	[TestMethod]
 	public void AddRangeTest()
 	{
 		var people = RandomData.GeneratePersonRefCollection(500).ToList();
@@ -442,6 +360,40 @@ public class CollectionExtensionsTests
 	}
 
 	[TestMethod]
+	public void RemoveWhere_AllMatch_EvaluatesBeforeRemoving()
+	{
+		ICollection<Person> collection = RandomData.GeneratePersonRefCollection(Count).ToList();
+		var calls = 0;
+
+		var removed = CollectionExtensions.RemoveWhere(collection, person =>
+		{
+			Assert.HasCount(Count, collection);
+			calls++;
+			return true;
+		});
+
+		Assert.AreEqual(Count, removed);
+		Assert.AreEqual(Count, calls);
+		Assert.IsEmpty(collection);
+	}
+
+	[TestMethod]
+	public void RemoveWhere_EmptyCollection_DoesNotInvokePredicate()
+	{
+		ICollection<Person> collection = new List<Person>();
+		var calls = 0;
+
+		var removed = CollectionExtensions.RemoveWhere(collection, person =>
+		{
+			calls++;
+			return true;
+		});
+
+		Assert.AreEqual(0, removed);
+		Assert.AreEqual(0, calls);
+	}
+
+	[TestMethod]
 	public void RemoveWhere_NoMatches_ReturnsZero()
 	{
 		var collection = new List<int> { 1, 3, 5 };
@@ -450,6 +402,23 @@ public class CollectionExtensionsTests
 
 		Assert.AreEqual(0, removed);
 		Assert.AreEqual(3, collection.Count);
+	}
+
+	[TestMethod]
+	public void RemoveWhere_NullPredicate_ThrowsArgumentNullException()
+	{
+		ICollection<Person> collection = new List<Person>();
+
+		Assert.ThrowsExactly<ArgumentNullException>(() => CollectionExtensions.RemoveWhere(collection, null!));
+	}
+
+	[TestMethod]
+	public void RemoveWhere_ReadOnlyCollectionWithoutMatches_ReturnsZero()
+	{
+		ICollection<Person> collection = new ReadOnlyCollection<Person>(RandomData.GeneratePersonRefCollection(Count).ToList());
+
+		Assert.AreEqual(0, CollectionExtensions.RemoveWhere(collection, static person => false));
+		Assert.HasCount(Count, collection);
 	}
 
 	[TestMethod]
@@ -549,6 +518,24 @@ public class CollectionExtensionsTests
 	}
 
 	[TestMethod]
+	public void TryGetFirst_EmptyList_ReturnsFalseAndDefault()
+	{
+		IEnumerable<Person> source = new List<Person>();
+
+		Assert.IsFalse(CollectionExtensions.TryGetFirst(source, out var first));
+		Assert.IsNull(first);
+	}
+
+	[TestMethod]
+	public void TryGetFirst_EmptyNonList_ReturnsFalseAndDefault()
+	{
+		IEnumerable<Person> source = new LinkedList<Person>();
+
+		Assert.IsFalse(CollectionExtensions.TryGetFirst(source, out var first));
+		Assert.IsNull(first);
+	}
+
+	[TestMethod]
 	public void TryGetFirst_HasItems_ReturnsFirstItem()
 	{
 		IEnumerable<int> source = new[] { 42, 100 };
@@ -568,6 +555,22 @@ public class CollectionExtensionsTests
 
 		Assert.IsTrue(result);
 		Assert.AreEqual("alpha", first);
+	}
+
+	[TestMethod]
+	public void TryGetFirst_NonListWithItem_ReturnsFirstItem()
+	{
+		var person = RandomData.GeneratePerson<Person>();
+		IEnumerable<Person> source = new LinkedList<Person>(new[] { person });
+
+		Assert.IsTrue(CollectionExtensions.TryGetFirst(source, out var first));
+		Assert.AreSame(person, first);
+	}
+
+	[TestMethod]
+	public void TryGetFirst_NullSource_ThrowsArgumentNullException()
+	{
+		Assert.ThrowsExactly<ArgumentNullException>(() => CollectionExtensions.TryGetFirst<Person>(null!, out _));
 	}
 
 	[TestMethod]
@@ -772,17 +775,6 @@ public class CollectionExtensionsTests
 		// Assert
 		Assert.HasCount(Count + 1, people);
 		Assert.IsTrue(people.Any(p => p.Id.Equals(newPerson.Id)));
-	}
-
-	[TestMethod]
-	public void UpsertWithDataModelKey_NullCollection_ShouldThrowArgumentNullException()
-	{
-		// Arrange
-		ICollection<Person> nullCollection = null;
-		var person = RandomData.GeneratePerson<Person>();
-
-		// Act & Assert
-		Assert.ThrowsExactly<ArgumentNullException>(() => CollectionExtensions.Upsert<Person, string>(nullCollection, person));
 	}
 
 	[TestMethod]

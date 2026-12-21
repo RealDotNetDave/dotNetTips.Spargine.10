@@ -1,4 +1,4 @@
-# DotNetTips.Spargine.10.Extensions - 2026.10.12.2
+# DotNetTips.Spargine.10.Extensions - 2026.10.12.16
 
 ## DotNetTips.Spargine.Extensions.ArrayExtensions
 
@@ -85,8 +85,8 @@
 ### System.ReadOnlySpan<T> AsReadOnlySpan(T[] array)
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AsReadOnlySpan
@@ -95,8 +95,8 @@
 ### System.ReadOnlySpan<T0> AsReadOnlySpan()
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AsReadOnlySpan
@@ -122,11 +122,91 @@
 * **Description:** BytesToString
 * **Modified By:** David McCarter
 
+### System.Double FastAverage(System.Byte[] array)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastAverage
+* **Modified By:** David McCarter
+
+### System.Double FastAverage(System.Int32[] array)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastAverage
+* **Modified By:** David McCarter
+
+### System.Single FastAverage(System.Single[] array)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastAverage
+* **Modified By:** David McCarter
+
+### System.Double FastAverage(System.Double[] array)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastAverage
+* **Modified By:** David McCarter
+
+### System.Double FastAverage()
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastAverage
+* **Modified By:** David McCarter
+
+### System.Double FastAverage()
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastAverage
+* **Modified By:** David McCarter
+
+### System.Single FastAverage()
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastAverage
+* **Modified By:** David McCarter
+
+### System.Double FastAverage()
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastAverage
+* **Modified By:** David McCarter
+
 ### T[] FastClone(T[] array)
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastClone
@@ -135,8 +215,8 @@
 ### T0[] FastClone()
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastClone
@@ -158,11 +238,131 @@
 * **Unit Test Status:** Completed
 * **Description:** FastConvertToBytes
 
+### System.Int32 FastCount(T[] array, T value)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastCount
+* **Modified By:** David McCarter
+
+### System.Int32 FastCount(T0 value)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastCount
+* **Modified By:** David McCarter
+
+### System.Int32 FastCountDifferences(T[] array, T[] other)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastCountDifferences
+* **Modified By:** David McCarter
+
+### System.Int32 FastCountDifferences(T0[] other)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastCountDifferences
+* **Modified By:** David McCarter
+
+### System.Int64 FastDotProduct(System.Byte[] array, System.Byte[] other)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastDotProduct
+* **Modified By:** David McCarter
+
+### System.Int64 FastDotProduct(System.Int32[] array, System.Int32[] other)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastDotProduct
+* **Modified By:** David McCarter
+
+### System.Single FastDotProduct(System.Single[] array, System.Single[] other)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastDotProduct
+* **Modified By:** David McCarter
+
+### System.Double FastDotProduct(System.Double[] array, System.Double[] other)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastDotProduct
+* **Modified By:** David McCarter
+
+### System.Int64 FastDotProduct(System.Byte[] other)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastDotProduct
+* **Modified By:** David McCarter
+
+### System.Int64 FastDotProduct(System.Int32[] other)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastDotProduct
+* **Modified By:** David McCarter
+
+### System.Single FastDotProduct(System.Single[] other)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastDotProduct
+* **Modified By:** David McCarter
+
+### System.Double FastDotProduct(System.Double[] other)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastDotProduct
+* **Modified By:** David McCarter
+
 ### System.Byte[] FastHashData(System.Byte[] array)
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastHashData
@@ -172,17 +372,37 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastHashData
 * **Modified By:** David McCarter
 
+### System.Int32[] FastIndexesOf(T[] array, T value)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastIndexesOf
+* **Modified By:** David McCarter
+
+### System.Int32[] FastIndexesOf(T0 value)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastIndexesOf
+* **Modified By:** David McCarter
+
 ### System.Int64 FastLongCount(T[] array)
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastLongCount
@@ -191,18 +411,38 @@
 ### System.Int64 FastLongCount()
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastLongCount
 * **Modified By:** David McCarter
 
+### System.ValueTuple<T, T> FastMinMax(T[] array)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastMinMax
+* **Modified By:** David McCarter
+
+### System.ValueTuple<T0, T0> FastMinMax()
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastMinMax
+* **Modified By:** David McCarter
+
 ### System.Void FastProcessor(T[] array, System.Action<T> action)
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastProcessor
@@ -211,18 +451,38 @@
 ### System.Void FastProcessor(System.Action<T0> action)
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastProcessor
 * **Modified By:** David McCarter
 
+### System.Void FastReplace(T[] array, T oldValue, T newValue)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastReplace
+* **Modified By:** David McCarter
+
+### System.Void FastReplace(T0 oldValue, T0 newValue)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastReplace
+* **Modified By:** David McCarter
+
 ### T[] FastSelectItems(T[] array, System.Int32 startIndex, System.Int32 count)
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastSelectItems
@@ -231,8 +491,8 @@
 ### T0[] FastSelectItems(System.Int32 startIndex, System.Int32 count)
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastSelectItems
@@ -318,6 +578,26 @@
 * **Description:** FastSliceToSpan
 * **Modified By:** David McCarter
 
+### System.Int64 FastSum(System.Byte[] array)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastSum
+* **Modified By:** David McCarter
+
+### System.Int64 FastSum()
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** FastSum
+* **Modified By:** David McCarter
+
 ### System.Int32 GenerateHashCode(T[] array)
 
 * **Status:** Available
@@ -356,6 +636,26 @@
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** IndexOf
+* **Modified By:** David McCarter
+
+### System.Boolean IsAllZero(System.Byte[] array)
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** IsAllZero
+* **Modified By:** David McCarter
+
+### System.Boolean IsAllZero()
+
+* **Status:** Available
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** Completed
+* **Author:** David McCarter
+* **Description:** IsAllZero
 * **Modified By:** David McCarter
 
 ### System.Boolean IsNotEmpty(T[] array)
@@ -441,8 +741,8 @@
 ### System.Void PerformAction(T[] array, System.Action<T> action)
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** PerformAction
@@ -451,8 +751,8 @@
 ### System.Void PerformAction(System.Action<T0> action)
 
 * **Status:** Available
-* **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** PerformAction
@@ -815,7 +1115,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AddIfNotExists
@@ -825,7 +1125,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AddIfNotExists
@@ -835,7 +1135,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AddRange
@@ -845,7 +1145,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AddRange
@@ -875,7 +1175,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AsReadOnlySpan
@@ -885,7 +1185,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AsReadOnlySpan
@@ -895,7 +1195,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AsSpan
@@ -905,7 +1205,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AsSpan
@@ -975,7 +1275,7 @@
 
 * **Status:** Available
 * **Optimization Status:** None
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** Upsert
@@ -985,7 +1285,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** Upsert
@@ -995,7 +1295,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** Upsert
@@ -2103,7 +2403,7 @@
 ### System.Boolean FastAny(System.Collections.Generic.IEnumerable<T> collection, System.Func<T, System.Boolean> accumulatorPredicate)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2113,7 +2413,7 @@
 ### System.Boolean FastAny(System.Func<T0, System.Boolean> accumulatorPredicate)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2123,7 +2423,7 @@
 ### System.Boolean FastContains(System.Collections.Generic.IEnumerable<T> list, T searchItem, System.Collections.Generic.IComparer<T> comparer)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2133,7 +2433,7 @@
 ### System.Boolean FastContains(T0 searchItem, System.Collections.Generic.IComparer<T0> comparer)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2143,7 +2443,7 @@
 ### System.Collections.Generic.IEnumerable<T> FastDistinct(System.Collections.Generic.IEnumerable<T> collection, System.Collections.Generic.IEqualityComparer<T> comparer)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2153,7 +2453,7 @@
 ### System.Collections.Generic.IEnumerable<T0> FastDistinct(System.Collections.Generic.IEqualityComparer<T0> comparer)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2163,7 +2463,7 @@
 ### System.Int64 FastLongCount(System.Collections.Generic.IEnumerable<T> collection)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2173,7 +2473,7 @@
 ### System.Int64 FastLongCount(System.Collections.Generic.IEnumerable<T> collection, System.Func<T, System.Boolean> accumulatorPredicate)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2183,7 +2483,7 @@
 ### System.Int64 FastLongCount()
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2193,7 +2493,7 @@
 ### System.Int64 FastLongCount(System.Func<T0, System.Boolean> accumulatorPredicate)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2203,7 +2503,7 @@
 ### System.Void FastProcessor(System.Collections.Generic.IEnumerable<T> collection, System.Action<T> action)
 
 * **Status:** Available
-* **Optimization Status:** None
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2213,7 +2513,7 @@
 ### System.Collections.ObjectModel.ReadOnlyCollection<T> FastProcessor(System.Collections.Generic.IEnumerable<T> collection, System.Func<T, T> action)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2223,7 +2523,7 @@
 ### System.Void FastProcessor(System.Action<T0> action)
 
 * **Status:** Available
-* **Optimization Status:** None
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2233,7 +2533,7 @@
 ### System.Collections.ObjectModel.ReadOnlyCollection<T0> FastProcessor(System.Func<T0, T0> action)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2243,7 +2543,7 @@
 ### System.Collections.Generic.IEnumerable<T> FastShuffle(System.Collections.Generic.IEnumerable<T> collection, System.Int32 count)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2253,7 +2553,7 @@
 ### System.Collections.Generic.IEnumerable<T> FastShuffle(System.Collections.Generic.IEnumerable<T> collection)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2263,7 +2563,7 @@
 ### System.Collections.Generic.IEnumerable<T0> FastShuffle(System.Int32 count)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2273,7 +2573,7 @@
 ### System.Collections.Generic.IEnumerable<T0> FastShuffle()
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -2482,7 +2782,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** Join
@@ -2492,7 +2792,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** Join
@@ -3569,7 +3869,7 @@
 ### System.Collections.Immutable.ImmutableArray<T> FastShuffle(System.Collections.Immutable.ImmutableArray<T> collection)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -3579,7 +3879,7 @@
 ### System.Collections.Immutable.ImmutableArray<T0> FastShuffle()
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -3652,24 +3952,40 @@
 ### System.Linq.IQueryable<T> If(System.Linq.IQueryable<T> input, System.Boolean should, System.Func<System.Linq.IQueryable<T>, System.Linq.IQueryable<T>>[] transformsFunction)
 
 * **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** None
+* **Optimization Status:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Code Credit:** Original code from https://github.com/exceptionnotfound/ConditionalLinqQueryEngine
 * **Description:** If
 * **Modified By:** David McCarter
+
+### System.Linq.IQueryable<T> If(System.Linq.IQueryable<T> input, System.Boolean should, System.ReadOnlySpan<System.Func<System.Linq.IQueryable<T>, System.Linq.IQueryable<T>>> transformsFunction)
+
+* **Status:** Available
+* **Optimization Status:** Completed
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Description:** If
 
 ### System.Collections.Generic.IEnumerable<T> If(System.Collections.Generic.IEnumerable<T> input, System.Boolean should, System.Func<System.Collections.Generic.IEnumerable<T>, System.Collections.Generic.IEnumerable<T>>[] transformsFunction)
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Code Credit:** Original code from https://github.com/exceptionnotfound/ConditionalLinqQueryEngine
 * **Description:** If
 * **Modified By:** David McCarter
+
+### System.Collections.Generic.IEnumerable<T> If(System.Collections.Generic.IEnumerable<T> input, System.Boolean should, System.ReadOnlySpan<System.Func<System.Collections.Generic.IEnumerable<T>, System.Collections.Generic.IEnumerable<T>>> transformsFunction)
+
+* **Status:** Available
+* **Optimization Status:** Completed
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Description:** If
 
 *****
 ## DotNetTips.Spargine.Extensions.ListExtensions
@@ -3742,7 +4058,7 @@
 
 * **Status:** Available
 * **Optimization Status:** None
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AsReadOnlySpan
@@ -3752,7 +4068,7 @@
 
 * **Status:** Available
 * **Optimization Status:** None
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AsReadOnlySpan
@@ -3762,7 +4078,7 @@
 
 * **Status:** Available
 * **Optimization Status:** None
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AsSpan
@@ -3772,7 +4088,7 @@
 
 * **Status:** Available
 * **Optimization Status:** None
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** AsSpan
@@ -3821,7 +4137,7 @@
 ### System.Collections.Generic.List<T> FastShuffle(System.Collections.Generic.List<T> list)
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -3831,7 +4147,7 @@
 ### System.Collections.Generic.List<T0> FastShuffle()
 
 * **Status:** Available
-* **Optimization Status:** Completed
+* **Optimization Status:** Optimize
 * **BenchMarkStatus:** Completed
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
@@ -3842,7 +4158,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Code Credit:** From .NET Core source.
@@ -3853,7 +4169,7 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Code Credit:** From .NET Core source.
@@ -6810,12 +7126,18 @@
 ### System.String CombineToString(System.String input, System.String[] args)
 
 * **Status:** Available
-* **Optimization Status:** None
-* **BenchMarkStatus:** Completed
+* **Optimization Status:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
-* **Author:** David McCarter
-* **Description:** Concat
-* **Modified By:** David McCarter
+* **Description:** CombineToString
+
+### System.String CombineToString(System.String input, System.ReadOnlySpan<System.String> args)
+
+* **Status:** Available
+* **Optimization Status:** Completed
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Description:** CombineToString
 
 ### System.String ComputeHash(System.String input, DotNetTips.Spargine.Extensions.HashType hashType)
 
@@ -6957,21 +7279,33 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
-* **Author:** Copilot Agent
 * **Description:** FormatCurrentCulture
-* **Modified By:** Copilot Agent
+
+### System.String FormatCurrentCulture(System.String format, System.ReadOnlySpan<System.Object> args)
+
+* **Status:** Available
+* **Optimization Status:** Completed
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Description:** FormatCurrentCulture
 
 ### System.String FormatInvariant(System.String format, System.Object[] args)
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
-* **Author:** Copilot Agent
 * **Description:** FormatInvariant
-* **Modified By:** Copilot Agent
+
+### System.String FormatInvariant(System.String format, System.ReadOnlySpan<System.Object> args)
+
+* **Status:** Available
+* **Optimization Status:** Completed
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Description:** FormatInvariant
 
 ### System.String FromBase64(System.String base64Input)
 
@@ -7218,11 +7552,17 @@
 
 * **Status:** Available
 * **Optimization Status:** Completed
-* **BenchMarkStatus:** Completed
+* **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
-* **Author:** Copilot Agent
 * **Description:** JoinFormatted
-* **Modified By:** Copilot Agent
+
+### System.String JoinFormatted(System.String format, System.String delimiter, System.ReadOnlySpan<System.Object> args)
+
+* **Status:** Available
+* **Optimization Status:** Completed
+* **BenchMarkStatus:** Check Performance
+* **Unit Test Status:** Completed
+* **Description:** JoinFormatted
 
 ### System.String RemoveCRLF(System.String input, System.String replacement)
 
@@ -7993,4 +8333,4 @@
 * **Modified By:** David McCarter
 
 *****
-**Generated by Spargine - dotNetTips.com on 12/4/2026 6:30:39 PM UTC**
+**Generated by Spargine - dotNetTips.com on 12/21/2026 12:43:02 PM UTC**

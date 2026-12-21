@@ -321,12 +321,9 @@ public static class InformationAttributeDocGenerator
 		}
 
 		// Check if any of the members of the type have the InformationAttribute
-		if (type.GetMembers().Any(member => Attribute.IsDefined(member, typeof(InformationAttribute))))
-		{
-			return true;
-		}
-
-		return type.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic)
+		return type.GetMembers().Any(member => Attribute.IsDefined(member, typeof(InformationAttribute)))
+			? true
+			: type.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic)
 			.Any(nestedType => IsExtensionBlockImplementation(nestedType) && HasInformationAttribute(nestedType));
 	}
 

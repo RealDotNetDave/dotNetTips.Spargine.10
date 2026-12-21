@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 05-01-2025
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 12-04-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-21-2026
 // ***********************************************************************
 // <copyright file="AssemblyHelperTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -1313,16 +1313,6 @@ stopwatch.ElapsedMilliseconds, $"Method took too long to complete: {stopwatch.El
 		// Assert
 		Assert.IsNotNull(result);
 		Assert.AreEqual(new Version(0, 0), result, "Expected default version 0.0, but got a different result.");
-	}
-
-	[TestMethod]
-	public void VersionParseSafe_NullInput_ThrowsArgumentNullException()
-	{
-		// Act & Assert
-		Assert.ThrowsExactly<TargetInvocationException>(() =>
-			typeof(AssemblyHelper)
-				.GetMethod("VersionParseSafe", BindingFlags.NonPublic | BindingFlags.Static)!
-				.Invoke(null, new object[] { null! }));
 	}
 
 	[TestMethod]

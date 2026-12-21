@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-20-2026
+// Last Modified On : 12-21-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -316,23 +316,23 @@ public static class ArrayExtensions
 			{
 				var a0 = Vector256.LoadUnsafe(ref firstLeft, (nuint)index).AsByte();
 				var b0 = Vector256.LoadUnsafe(ref firstRight, (nuint)index).AsByte();
-				count0 = count0 - Avx2.CompareEqual(a0, b0);
+				count0 -= Avx2.CompareEqual(a0, b0);
 				var a1 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + width)).AsByte();
 				var b1 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + width)).AsByte();
-				count1 = count1 - Avx2.CompareEqual(a1, b1);
+				count1 -= Avx2.CompareEqual(a1, b1);
 				var a2 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (2 * width))).AsByte();
 				var b2 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (2 * width))).AsByte();
-				count2 = count2 - Avx2.CompareEqual(a2, b2);
+				count2 -= Avx2.CompareEqual(a2, b2);
 				var a3 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (3 * width))).AsByte();
 				var b3 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (3 * width))).AsByte();
-				count3 = count3 - Avx2.CompareEqual(a3, b3);
+				count3 -= Avx2.CompareEqual(a3, b3);
 			}
 
 			// Reduce each accumulator separately: adding byte vectors could overflow.
-			total = total + Avx2.SumAbsoluteDifferences(count0, Vector256<byte>.Zero).AsUInt64();
-			total = total + Avx2.SumAbsoluteDifferences(count1, Vector256<byte>.Zero).AsUInt64();
-			total = total + Avx2.SumAbsoluteDifferences(count2, Vector256<byte>.Zero).AsUInt64();
-			total = total + Avx2.SumAbsoluteDifferences(count3, Vector256<byte>.Zero).AsUInt64();
+			total += Avx2.SumAbsoluteDifferences(count0, Vector256<byte>.Zero).AsUInt64();
+			total += Avx2.SumAbsoluteDifferences(count1, Vector256<byte>.Zero).AsUInt64();
+			total += Avx2.SumAbsoluteDifferences(count2, Vector256<byte>.Zero).AsUInt64();
+			total += Avx2.SumAbsoluteDifferences(count3, Vector256<byte>.Zero).AsUInt64();
 		}
 
 		for (; index <= left.Length - width; index += width)
@@ -340,7 +340,7 @@ public static class ArrayExtensions
 			var a = Vector256.LoadUnsafe(ref firstLeft, (nuint)index).AsByte();
 			var b = Vector256.LoadUnsafe(ref firstRight, (nuint)index).AsByte();
 			var equal = Vector256<byte>.Zero - Avx2.CompareEqual(a, b);
-			total = total + Avx2.SumAbsoluteDifferences(equal, Vector256<byte>.Zero).AsUInt64();
+			total += Avx2.SumAbsoluteDifferences(equal, Vector256<byte>.Zero).AsUInt64();
 		}
 
 		return index - int.CreateChecked(Vector256.Sum(total)) + FastCountDifferencesScalar(left, right, index);
@@ -447,16 +447,16 @@ public static class ArrayExtensions
 		{
 			var a0 = Vector256.LoadUnsafe(ref firstLeft, (nuint)index).AsInt32();
 			var b0 = Vector256.LoadUnsafe(ref firstRight, (nuint)index).AsInt32();
-			count0 = count0 - Avx2.CompareEqual(a0, b0);
+			count0 -= Avx2.CompareEqual(a0, b0);
 			var a1 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + width)).AsInt32();
 			var b1 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + width)).AsInt32();
-			count1 = count1 - Avx2.CompareEqual(a1, b1);
+			count1 -= Avx2.CompareEqual(a1, b1);
 			var a2 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (2 * width))).AsInt32();
 			var b2 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (2 * width))).AsInt32();
-			count2 = count2 - Avx2.CompareEqual(a2, b2);
+			count2 -= Avx2.CompareEqual(a2, b2);
 			var a3 = Vector256.LoadUnsafe(ref firstLeft, (nuint)(index + (3 * width))).AsInt32();
 			var b3 = Vector256.LoadUnsafe(ref firstRight, (nuint)(index + (3 * width))).AsInt32();
-			count3 = count3 - Avx2.CompareEqual(a3, b3);
+			count3 -= Avx2.CompareEqual(a3, b3);
 		}
 
 		count0 = count0 + count1 + (count2 + count3);
@@ -465,7 +465,7 @@ public static class ArrayExtensions
 		{
 			var a0 = Vector256.LoadUnsafe(ref firstLeft, (nuint)index).AsInt32();
 			var b0 = Vector256.LoadUnsafe(ref firstRight, (nuint)index).AsInt32();
-			count0 = count0 - Avx2.CompareEqual(a0, b0);
+			count0 -= Avx2.CompareEqual(a0, b0);
 		}
 
 		return index - Vector256.Sum(count0) + FastCountDifferencesScalar(left, right, index);
@@ -759,7 +759,7 @@ public static class ArrayExtensions
 				sum += Vector256.Sum(low + high);
 			}
 
-			return FastDotProductScalarInteger<byte>(left, right, index, sum);
+			return FastDotProductScalarInteger(left, right, index, sum);
 		}
 	}
 
@@ -1185,7 +1185,7 @@ public static class ArrayExtensions
 				var values = Vector256.LoadUnsafe(ref first, (nuint)index).AsSingle();
 				minimum = Avx.Min(minimum.AsSingle(), values).As<float, T>();
 				maximum = Avx.Max(maximum.AsSingle(), values).As<float, T>();
-				nanMask = nanMask | Avx.CompareUnordered(values, values);
+				nanMask |= Avx.CompareUnordered(values, values);
 			}
 
 			if (Avx.MoveMask(nanMask) != 0)
@@ -1202,7 +1202,7 @@ public static class ArrayExtensions
 				var values = Vector256.LoadUnsafe(ref first, (nuint)index).AsDouble();
 				minimum = Avx.Min(minimum.AsDouble(), values).As<double, T>();
 				maximum = Avx.Max(maximum.AsDouble(), values).As<double, T>();
-				nanMask = nanMask | Avx.CompareUnordered(values, values);
+				nanMask |= Avx.CompareUnordered(values, values);
 			}
 
 			if (Avx.MoveMask(nanMask) != 0)
@@ -1779,7 +1779,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastCountDifferences), author: "David McCarter", createdOn: "12/14/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
+		[Information(nameof(FastCountDifferences), author: "David McCarter", createdOn: "12/14/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 		public int FastCountDifferences([DisallowNull] T[] other)
 		{
 			array = array.ArgumentNotNull();
@@ -1800,12 +1800,9 @@ public static class ArrayExtensions
 			{
 				if (typeof(T) == typeof(byte) && array.Length >= 32)
 				{
-					if (array.Length >= 512)
-					{
-						return FastCountDifferencesBytePeriodic(array, other);
-					}
-
-					return array.Length >= 128 ? FastCountDifferencesByteSad(array, other) : FastCountDifferencesBytePopCount(array, other);
+					return array.Length >= 512
+						? FastCountDifferencesBytePeriodic(array, other)
+						: array.Length >= 128 ? FastCountDifferencesByteSad(array, other) : FastCountDifferencesBytePopCount(array, other);
 				}
 
 				if (array.Length >= 64)
@@ -1936,7 +1933,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastMinMax), author: "David McCarter", createdOn: "12/10/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
+		[Information(nameof(FastMinMax), author: "David McCarter", createdOn: "12/10/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 		public (T Minimum, T Maximum) FastMinMax()
 		{
 			array = array.ArgumentItemsExists();
@@ -1963,14 +1960,11 @@ public static class ArrayExtensions
 				}
 			}
 
-			if (Avx.IsSupported && Sse2.IsSupported &&
+			return Avx.IsSupported && Sse2.IsSupported &&
 				((typeof(T) == typeof(float) && length >= 8) ||
-				 (typeof(T) == typeof(double) && length >= 4)))
-			{
-				return FastMinMaxFloatingPoint(array);
-			}
-
-			return FastMinMaxScalar(array);
+				 (typeof(T) == typeof(double) && length >= 4))
+				? FastMinMaxFloatingPoint(array)
+				: FastMinMaxScalar(array);
 		}
 
 		/// <summary>
@@ -1999,7 +1993,7 @@ public static class ArrayExtensions
 		/// </code>
 		/// </example>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastReplace), author: "David McCarter", createdOn: "12/18/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
+		[Information(nameof(FastReplace), author: "David McCarter", createdOn: "12/18/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 		public void FastReplace(T oldValue, T newValue)
 		{
 			array = array.ArgumentNotNull();
@@ -2244,10 +2238,10 @@ public static class ArrayExtensions
 		[Pure]
 		[return: NotNull]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(FastHashData), author: "David McCarter", createdOn: "3/11/2024", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(FastHashData), author: "David McCarter", createdOn: "3/11/2024", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public byte[] FastHashData()
 		{
-			return SHA256.HashData(array.ArgumentNotNull());
+			return SHA256.HashData(array);
 		}
 		/// <summary>
 		/// Determines whether the byte array contains only zero values.
@@ -2269,7 +2263,7 @@ public static class ArrayExtensions
 		/// </example>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(IsAllZero), author: "David McCarter", createdOn: "12/16/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
+		[Information(nameof(IsAllZero), author: "David McCarter", createdOn: "12/16/2026", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.Available)]
 		public bool IsAllZero()
 		{
 			array = array.ArgumentNotNull();

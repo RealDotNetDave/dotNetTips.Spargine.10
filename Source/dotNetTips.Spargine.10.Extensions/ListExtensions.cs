@@ -4,7 +4,7 @@
 // Created          : 02-14-2018
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-20-2026
+// Last Modified On : 12-21-2026
 // ***********************************************************************
 // <copyright file="ListExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -164,11 +164,9 @@ public static class ListExtensions
 		/// <returns>A <see cref="ReadOnlySpan{T}"/> over the list.</returns>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(AsReadOnlySpan), "David McCarter", "5/30/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(AsReadOnlySpan), "David McCarter", "5/30/2023", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public ReadOnlySpan<T> AsReadOnlySpan()
 		{
-			list = list.ArgumentNotNull();
-
 			return CollectionsMarshal.AsSpan(list);
 		}
 
@@ -178,11 +176,9 @@ public static class ListExtensions
 		/// <returns>A <see cref="Span{T}"/> over the list.</returns>
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(AsSpan), "David McCarter", "8/3/2022", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(AsSpan), "David McCarter", "8/3/2022", UnitTestStatus = UnitTestStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public Span<T> AsSpan()
 		{
-			list = list.ArgumentNotNull();
-
 			return CollectionsMarshal.AsSpan(list);
 		}
 
@@ -220,11 +216,9 @@ public static class ListExtensions
 		/// <returns>A hash code representing the contents of the list.</returns>
 		/// <exception cref="ArgumentNullException">Thrown if the list is null.</exception>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[Information(nameof(GenerateHashCode), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
+		[Information(nameof(GenerateHashCode), author: "David McCarter", createdOn: "7/15/2020", CodeCredit = "From .NET Core source.", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public int GenerateHashCode([AllowNull] IEqualityComparer<T>? comparer = null)
 		{
-			list = list.ArgumentNotNull();
-
 			var hash = new HashCode();
 
 			foreach (var item in list.AsReadOnlySpan())
