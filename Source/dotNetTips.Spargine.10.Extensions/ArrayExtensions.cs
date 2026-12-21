@@ -3086,12 +3086,12 @@ public static class ArrayExtensions
 		[Information(nameof(PerformAction), "David McCarter", "1/4/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.CheckPerformance, Status = Status.Available)]
 		public void PerformAction([DisallowNull] Action<T> action)
 		{
-			array = array.ArgumentNotNull();
 			action = action.ArgumentNotNull();
 
 			var span = array.AsSpan();
+			var length = span.Length;
 
-			for (var index = 0; index < span.Length; index++)
+			for (var index = 0; index < length; index++)
 			{
 				action(span[index]);
 			}

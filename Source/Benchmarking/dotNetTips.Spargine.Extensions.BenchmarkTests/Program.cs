@@ -48,14 +48,17 @@ internal sealed class Program
 		//typeof(ArrayExtensionsFastCountBenchmark)
 		//		);
 
-		// Group 1: ArrayExtensions: ?? hours - ?? benchmarks.
-		BenchmarkHelper.RunBenchmarks(config, true, filePrefix: "Group1_ArrayExtensions_",
-			typeof(ArrayExtensionsCollectionBenchmark),
-			typeof(ArrayExtensionsFastDotProductBenchmark),
-			typeof(ArrayExtensionsFastAverageBenchmark),
-			typeof(ArrayExtensionsFastCountBenchmark),
-			typeof(ArrayExtensionsFastCountDifferencesBenchmark)
-			);
+		//REDO:
+		//ArrayExtensionsCollectionBenchmark
+
+		// Group 1: ArrayExtensions: 13:30 hours - 1,644 benchmarks.
+		//BenchmarkHelper.RunBenchmarks(config, true, filePrefix: "Group1_ArrayExtensions_",
+		//	typeof(ArrayExtensionsCollectionBenchmark),
+		//	typeof(ArrayExtensionsFastDotProductBenchmark),
+		//	typeof(ArrayExtensionsFastAverageBenchmark),
+		//	typeof(ArrayExtensionsFastCountBenchmark),
+		//	typeof(ArrayExtensionsFastCountDifferencesBenchmark)
+		//	);
 
 		// Group 2: ArrayExtensions-D: 11:45 hours - 1,363 benchmarks. FIRST 11 REVIEWED BY AI.
 		//BenchmarkHelper.RunBenchmarks(config, saveResults: true, filePrefix: "Group2_ArrayExtensions-D_",
@@ -81,21 +84,21 @@ internal sealed class Program
 		//);
 
 		// Group 3: E–H - 10:30 hours, 1,048 benchmarks
-		//BenchmarkHelper.RunBenchmarks(config, true, filePrefix: "Group3_E–H_",
-		// typeof(EfCoreModelBuilderExtensionsBenchmark),
-		// typeof(EnumExtensionsBenchmark),
-		//	typeof(EnumerableExtensionsCollectionBenchmark),
-		//	typeof(EnumerableExtensionsConvertingCollectionBenchmark),
-		//	typeof(EnumerableExtensionsCountCollectionBenchmark),
-		//	typeof(EnumerableExtensionsDistinctCollectionBenchmark),
-		//	typeof(EnumerableExtensionsMutatingCollectionBenchmark),
-		//	typeof(ExceptionExtensionsBenchmark),
-		//	typeof(FileInfoExtensionsBenchmark),
-		//	typeof(HashSetExtensionsCollectionBenchmark),
-		//	typeof(HttpClientExtensionsBenchmark),
-		//	typeof(HttpRequestExtensionsBenchmark),
-		//	typeof(HashSetExtensionsMutatingCollectionBenchmark)
-		//);
+		BenchmarkHelper.RunBenchmarks(config, true, filePrefix: "Group3_E–H_",
+		 typeof(EfCoreModelBuilderExtensionsBenchmark),
+		 typeof(EnumExtensionsBenchmark),
+			typeof(EnumerableExtensionsCollectionBenchmark),
+			typeof(EnumerableExtensionsConvertingCollectionBenchmark),
+			typeof(EnumerableExtensionsCountCollectionBenchmark),
+			typeof(EnumerableExtensionsDistinctCollectionBenchmark),
+			typeof(EnumerableExtensionsMutatingCollectionBenchmark),
+			typeof(ExceptionExtensionsBenchmark),
+			typeof(FileInfoExtensionsBenchmark),
+			typeof(HashSetExtensionsCollectionBenchmark),
+			typeof(HttpClientExtensionsBenchmark),
+			typeof(HttpRequestExtensionsBenchmark),
+			typeof(HashSetExtensionsMutatingCollectionBenchmark)
+		);
 
 		// Group 4: L–T - 11 hours, 977 benchmarks
 		//BenchmarkHelper.RunBenchmarks(config, saveResults: true,
