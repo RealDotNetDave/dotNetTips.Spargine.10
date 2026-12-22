@@ -707,7 +707,7 @@ public abstract class Benchmark
 	[Information(nameof(CreateTemporaryDirectory), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.NotRequired, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	public DirectoryInfo CreateTemporaryDirectory()
 	{
-		var directory = Directory.CreateTempSubdirectory();
+		var directory = Directory.CreateTempSubdirectory("dotnettips");
 
 		this._temporaryDirectories.Add(directory.FullName);
 

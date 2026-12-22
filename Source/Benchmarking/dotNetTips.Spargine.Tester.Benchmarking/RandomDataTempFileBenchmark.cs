@@ -13,6 +13,7 @@
 // ***********************************************************************
 
 using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Loggers;
 
 using DotNetTips.Spargine.Benchmarking;
 
@@ -23,7 +24,6 @@ namespace DotNetTips.Spargine.Tester.BenchmarkTests;
 /// File removal runs outside the timed workload and only inside this case's private directory.
 /// </summary>
 [BenchmarkCategory(Categories.Collections, Categories.IO)]
-[MemoryDiagnoser]
 [InvocationCount(256, 1)]
 public class RandomDataTempFileBenchmark : LargeCountBenchmark
 {
@@ -35,10 +35,15 @@ public class RandomDataTempFileBenchmark : LargeCountBenchmark
 	[IterationCleanup]
 	public void DeleteGeneratedFiles()
 	{
+		var fileCount = 0;
+
 		foreach (var file in Directory.EnumerateFiles(this._directory, "*.dotnettips.temp"))
 		{
 			File.Delete(file);
+			fileCount++;
 		}
+
+		ConsoleLogger.Default.WriteLine(LogKind.Info, $"Files deleted: {fileCount}.");
 	}
 
 	[Benchmark(Description = nameof(RandomData.GenerateTempFile))]
@@ -51,6 +56,9 @@ public class RandomDataTempFileBenchmark : LargeCountBenchmark
 	public override void Setup()
 	{
 		base.Setup();
+
 		this._directory = this.CreateTemporaryDirectory().FullName;
+
+		ConsoleLogger.Default.WriteLine(LogKind.Info, $"Temp Directory: {this._directory}");
 	}
 }
