@@ -12,15 +12,15 @@
        lea       rdx,[rbp-10]
        mov       rax,[rbp+10]
        mov       rcx,[rax+1A8]
-       call      qword ptr [7FFAB582FE28]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.TryGetBody(Microsoft.AspNetCore.Http.HttpRequest, Byte[] ByRef)
+       call      qword ptr [7FFA3E08CC90]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.TryGetBody(Microsoft.AspNetCore.Http.HttpRequest, Byte[] ByRef)
        mov       [rbp-4],eax
        mov       rcx,[rbp+10]
        mov       edx,[rbp-4]
-       call      qword ptr [7FFAB582FDF8]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Boolean, System.Private.CoreLib]](Boolean)
+       call      qword ptr [7FFA3E08CC60]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Boolean, System.Private.CoreLib]](Boolean)
        mov       rax,[rbp-10]
        mov       edx,[rax+8]
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFAB582FE10]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FFA3E08CC78]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Int32, System.Private.CoreLib]](Int32)
        nop
        add       rsp,30
        pop       rbp
@@ -47,18 +47,18 @@
        vmovdqa   xmmword ptr [rbp-10],xmm4
        mov       [rbp+10],rcx
        mov       [rbp+18],rdx
-       mov       rax,2A9B8392D28
+       mov       rax,2458AB52DD8
        mov       [rsp+20],rax
        mov       rdx,[rbp+10]
-       mov       rcx,7FFAB58D6000
+       mov       rcx,7FFA3E0F9F48
        xor       r8d,r8d
-       mov       r9,2A9B8380008
-       call      qword ptr [7FFAB559E6A0]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
+       mov       r9,2458AB40008
+       call      qword ptr [7FFA3DDEE6A0]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
        mov       [rbp+10],rax
        mov       rax,[rbp+10]
        mov       [rbp-20],rax
        mov       rcx,[rbp-20]
-       mov       rdx,7FFAB5A7C5B8
+       mov       rdx,7FFA3E2B5480
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rcx,[rbp-20]
        mov       rax,[rbp-20]
@@ -74,12 +74,12 @@
        mov       [rbp-18],rax
        jmp       short M01_L01
 M01_L00:
-       mov       rcx,7FFAB5A7C6C0
+       mov       rcx,7FFA3E2B5588
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp-10]
        mov       [rbp-28],rax
        mov       rcx,[rbp-28]
-       mov       rdx,7FFAB5A7C6C8
+       mov       rdx,7FFA3E2B5590
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rcx,[rbp-28]
        mov       rax,[rbp-28]
@@ -90,24 +90,24 @@ M01_L00:
 M01_L01:
        cmp       qword ptr [rbp-18],0
        jne       short M01_L02
-       mov       rcx,7FFAB5A7C7D0
+       mov       rcx,7FFA3E2B5698
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFAB582FE70]
+       call      qword ptr [7FFA3E08CCD8]
        mov       [rbp-30],rax
        mov       rcx,[rbp-30]
-       mov       rdx,2A9B8392D50
-       call      qword ptr [7FFAB5825470]
+       mov       rdx,2458AB52E00
+       call      qword ptr [7FFA3E00E298]
 M01_L02:
-       mov       rcx,7FFAB5A7C7D4
+       mov       rcx,7FFA3E2B569C
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFAB582FE88]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.<TryGetBody>g__GetBytes|10_0(Microsoft.AspNetCore.Http.HttpRequest)
+       call      qword ptr [7FFA3E08CCF0]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.<TryGetBody>g__GetBytes|10_0(Microsoft.AspNetCore.Http.HttpRequest)
        mov       rcx,[rbp+18]
        mov       rdx,rax
        call      CORINFO_HELP_CHECKED_ASSIGN_REF
        mov       rax,[rbp+18]
        mov       rcx,[rax]
-       call      qword ptr [7FFAB582FE58]; DotNetTips.Spargine.Extensions.ArrayExtensions.IsNotEmpty[[System.Byte, System.Private.CoreLib]](Byte[])
+       call      qword ptr [7FFA3E08CCC0]; DotNetTips.Spargine.Extensions.ArrayExtensions.IsNotEmpty[[System.Byte, System.Private.CoreLib]](Byte[])
        nop
        add       rsp,60
        pop       rbp
@@ -124,12 +124,12 @@ M01_L02:
        mov       [rbp+10],rcx
        mov       [rbp+18],edx
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFAB582FFC0]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
+       call      qword ptr [7FFA3E08CE28]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
        mov       [rbp-8],rax
        mov       rcx,[rbp-8]
        lea       rdx,[rbp+18]
        cmp       [rcx],ecx
-       call      qword ptr [7FFAB582FF90]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Boolean, System.Private.CoreLib]](Boolean ByRef)
+       call      qword ptr [7FFA3E08CDF8]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Boolean, System.Private.CoreLib]](Boolean ByRef)
        nop
        add       rsp,30
        pop       rbp
@@ -146,12 +146,12 @@ M01_L02:
        mov       [rbp+10],rcx
        mov       [rbp+18],edx
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFAB582FFC0]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
+       call      qword ptr [7FFA3E08CE28]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
        mov       [rbp-8],rax
        mov       rcx,[rbp-8]
        lea       rdx,[rbp+18]
        cmp       [rcx],ecx
-       call      qword ptr [7FFAB582FFD8]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Int32, System.Private.CoreLib]](Int32 ByRef)
+       call      qword ptr [7FFA3E08CE40]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Int32, System.Private.CoreLib]](Int32 ByRef)
        nop
        add       rsp,30
        pop       rbp
@@ -173,16 +173,16 @@ M01_L02:
        mov       rax,[rbp+10]
        mov       rdx,[rax+1A8]
        lea       r8,[rbp-10]
-       mov       rcx,7FFAB58A5B60
-       call      qword ptr [7FFAB583CA80]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.TryGetBody[[System.__Canon, System.Private.CoreLib]](Microsoft.AspNetCore.Http.HttpRequest, System.__Canon ByRef)
+       mov       rcx,7FFA3E13A5A0
+       call      qword ptr [7FFA3E144138]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.TryGetBody[[System.__Canon, System.Private.CoreLib]](Microsoft.AspNetCore.Http.HttpRequest, System.__Canon ByRef)
        mov       [rbp-4],eax
        mov       rcx,[rbp+10]
        mov       edx,[rbp-4]
-       call      qword ptr [7FFAB583CAB0]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Boolean, System.Private.CoreLib]](Boolean)
+       call      qword ptr [7FFA3E144168]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Boolean, System.Private.CoreLib]](Boolean)
        mov       rcx,[rbp+10]
        mov       r8,[rbp-10]
-       mov       rdx,7FFAB58A5CE0
-       call      qword ptr [7FFAB583CAC8]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
+       mov       rdx,7FFA3E13A720
+       call      qword ptr [7FFA3E144180]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
        nop
        add       rsp,30
        pop       rbp
@@ -225,20 +225,20 @@ M01_L02:
        mov       [rbp+10],rcx
        mov       [rbp+18],rdx
        mov       [rbp+20],r8
-       mov       rax,1B794C02D28
+       mov       rax,262A0882DD8
        mov       [rsp+20],rax
        mov       rdx,[rbp+18]
-       mov       rcx,7FFAB58A5D68
+       mov       rcx,7FFA3E13A7A8
        xor       r8d,r8d
-       mov       r9,1B794BF0008
-       call      qword ptr [7FFAB559E6A0]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
+       mov       r9,262A0870008
+       call      qword ptr [7FFA3DDFE6A0]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
        mov       [rbp+18],rax
        lea       rdx,[rbp-10]
        mov       rcx,[rbp+18]
-       call      qword ptr [7FFAB583CB58]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.TryGetBody(Microsoft.AspNetCore.Http.HttpRequest, Byte[] ByRef)
+       call      qword ptr [7FFA3E144210]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.TryGetBody(Microsoft.AspNetCore.Http.HttpRequest, Byte[] ByRef)
        test      eax,eax
        jne       short M01_L00
-       mov       rcx,7FFAB5A74EE0
+       mov       rcx,7FFA3E2FF1C8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp+20]
        xor       ecx,ecx
@@ -248,10 +248,10 @@ M01_L02:
        pop       rbp
        ret
 M01_L00:
-       call      qword ptr [7FFAB573F948]; System.Text.Encoding.get_UTF8()
+       call      qword ptr [7FFA3DF9F990]; System.Text.Encoding.get_UTF8()
        mov       [rbp-38],rax
        mov       rcx,[rbp-38]
-       mov       rdx,7FFAB5A74EE8
+       mov       rdx,7FFA3E2FF1D0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-38]
        mov       [rbp-40],rax
@@ -273,14 +273,14 @@ M01_L00:
        jmp       short M01_L02
 M01_L01:
        mov       rcx,[rbp+10]
-       mov       rdx,7FFAB5886518
-       call      qword ptr [7FFAB5437B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       mov       rdx,7FFA3E117A00
+       call      qword ptr [7FFA3DC87B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
        mov       [rbp-28],rax
 M01_L02:
        mov       rcx,[rbp-28]
        mov       rdx,[rbp-18]
        xor       r8d,r8d
-       call      qword ptr [7FFAB583CB10]; System.Text.Json.JsonSerializer.Deserialize[[System.__Canon, System.Private.CoreLib]](System.String, System.Text.Json.JsonSerializerOptions)
+       call      qword ptr [7FFA3E1441C8]; System.Text.Json.JsonSerializer.Deserialize[[System.__Canon, System.Private.CoreLib]](System.String, System.Text.Json.JsonSerializerOptions)
        mov       rcx,[rbp+20]
        mov       rdx,rax
        call      CORINFO_HELP_CHECKED_ASSIGN_REF
@@ -290,7 +290,7 @@ M01_L02:
        movzx     eax,al
        mov       [rbp-1C],eax
 M01_L03:
-       mov       rcx,7FFAB5A74FF4
+       mov       rcx,7FFA3E2FF2DC
        call      CORINFO_HELP_COUNTPROFILE32
        mov       eax,[rbp-1C]
        add       rsp,70
@@ -298,7 +298,7 @@ M01_L03:
        ret
        sub       rsp,28
        mov       [rbp-30],rcx
-       mov       rcx,7FFAB5A74FF0
+       mov       rcx,7FFA3E2FF2D8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp+20]
        xor       ecx,ecx
@@ -320,12 +320,12 @@ M01_L03:
        mov       [rbp+10],rcx
        mov       [rbp+18],edx
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFAB583D248]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
+       call      qword ptr [7FFA3E144900]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
        mov       [rbp-8],rax
        mov       rcx,[rbp-8]
        lea       rdx,[rbp+18]
        cmp       [rcx],ecx
-       call      qword ptr [7FFAB583D218]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Boolean, System.Private.CoreLib]](Boolean ByRef)
+       call      qword ptr [7FFA3E1448D0]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Boolean, System.Private.CoreLib]](Boolean ByRef)
        nop
        add       rsp,30
        pop       rbp
@@ -354,18 +354,18 @@ M01_L03:
        jmp       short M03_L01
 M03_L00:
        mov       rcx,[rbp+18]
-       mov       rdx,7FFAB5888C58
-       call      qword ptr [7FFAB5437B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       mov       rdx,7FFA3E11A2A8
+       call      qword ptr [7FFA3DC87B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
        mov       [rbp-10],rax
 M03_L01:
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFAB583D248]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
+       call      qword ptr [7FFA3E144900]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
        mov       [rbp-18],rax
        mov       rcx,[rbp-18]
        lea       r8,[rbp+20]
        mov       rdx,[rbp-10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFAB583D260]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
+       call      qword ptr [7FFA3E144918]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
        nop
        add       rsp,40
        pop       rbp
@@ -384,21 +384,21 @@ M03_L01:
        mov       [rbp-4],eax
        mov       [rbp-10],rax
        mov       [rbp+10],rcx
-       mov       rax,17390C00DD8
+       mov       rax,18268400DD8
        mov       r8,[rax]
        lea       r9,[rbp-10]
        mov       rax,[rbp+10]
        mov       rdx,[rax+1A8]
-       mov       rcx,7FFAB58E0AC0
-       call      qword ptr [7FFAB58D4EE8]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.TryGetBody[[System.__Canon, System.Private.CoreLib]](Microsoft.AspNetCore.Http.HttpRequest, System.Text.Json.Serialization.Metadata.JsonTypeInfo`1<System.__Canon>, System.__Canon ByRef)
+       mov       rcx,7FFA3E1310B8
+       call      qword ptr [7FFA3E124678]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.TryGetBody[[System.__Canon, System.Private.CoreLib]](Microsoft.AspNetCore.Http.HttpRequest, System.Text.Json.Serialization.Metadata.JsonTypeInfo`1<System.__Canon>, System.__Canon ByRef)
        mov       [rbp-4],eax
        mov       rcx,[rbp+10]
        mov       edx,[rbp-4]
-       call      qword ptr [7FFAB58D4F18]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Boolean, System.Private.CoreLib]](Boolean)
+       call      qword ptr [7FFA3E1246A8]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Boolean, System.Private.CoreLib]](Boolean)
        mov       rcx,[rbp+10]
        mov       r8,[rbp-10]
-       mov       rdx,7FFAB58E0C40
-       call      qword ptr [7FFAB58D4F30]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
+       mov       rdx,7FFA3E131238
+       call      qword ptr [7FFA3E1246C0]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)
        nop
        add       rsp,30
        pop       rbp
@@ -445,13 +445,13 @@ M03_L01:
        mov       [rbp+18],rdx
        mov       [rbp+20],r8
        mov       [rbp+28],r9
-       mov       rax,1B425B12D28
+       mov       rax,1C2FD372DD8
        mov       [rsp+20],rax
        mov       rdx,[rbp+18]
-       mov       rcx,7FFAB58E0CC8
+       mov       rcx,7FFA3E1312C0
        xor       r8d,r8d
-       mov       r9,1B425B00008
-       call      qword ptr [7FFAB556F240]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
+       mov       r9,1C2FD360008
+       call      qword ptr [7FFA3DDDF240]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
        mov       [rbp+18],rax
        mov       rax,[rbp+10]
        mov       rax,[rax+18]
@@ -464,24 +464,24 @@ M03_L01:
        jmp       short M01_L01
 M01_L00:
        mov       rcx,[rbp+10]
-       mov       rdx,7FFAB58C4028
-       call      qword ptr [7FFAB5407B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       mov       rdx,7FFA3E10C7D8
+       call      qword ptr [7FFA3DC67B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
        mov       [rbp-28],rax
 M01_L01:
-       mov       rax,1B425B12D50
+       mov       rax,1C2FD372E00
        mov       [rsp+20],rax
        mov       rcx,[rbp-28]
        mov       rdx,[rbp+20]
        xor       r8d,r8d
-       mov       r9,1B425B00008
-       call      qword ptr [7FFAB556F240]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
+       mov       r9,1C2FD360008
+       call      qword ptr [7FFA3DDDF240]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
        mov       [rbp+20],rax
        lea       rdx,[rbp-10]
        mov       rcx,[rbp+18]
-       call      qword ptr [7FFAB58D5110]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.TryGetBody(Microsoft.AspNetCore.Http.HttpRequest, Byte[] ByRef)
+       call      qword ptr [7FFA3E1248A0]; DotNetTips.Spargine.Extensions.HttpRequestExtensions.TryGetBody(Microsoft.AspNetCore.Http.HttpRequest, Byte[] ByRef)
        test      eax,eax
        jne       short M01_L02
-       mov       rcx,7FFAB5A99D70
+       mov       rcx,7FFA3E2F58C8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp+28]
        xor       ecx,ecx
@@ -491,10 +491,10 @@ M01_L01:
        pop       rbp
        ret
 M01_L02:
-       call      qword ptr [7FFAB57844F8]; System.Text.Encoding.get_UTF8()
+       call      qword ptr [7FFA3DFF4540]; System.Text.Encoding.get_UTF8()
        mov       [rbp-40],rax
        mov       rcx,[rbp-40]
-       mov       rdx,7FFAB5A99D78
+       mov       rdx,7FFA3E2F58D0
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rax,[rbp-40]
        mov       [rbp-48],rax
@@ -516,14 +516,14 @@ M01_L02:
        jmp       short M01_L04
 M01_L03:
        mov       rcx,[rbp+10]
-       mov       rdx,7FFAB58C40E0
-       call      qword ptr [7FFAB5407B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       mov       rdx,7FFA3E10C890
+       call      qword ptr [7FFA3DC67B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
        mov       [rbp-30],rax
 M01_L04:
        mov       rcx,[rbp-30]
        mov       rdx,[rbp-18]
        mov       r8,[rbp+20]
-       call      qword ptr [7FFAB58D50C8]; System.Text.Json.JsonSerializer.Deserialize[[System.__Canon, System.Private.CoreLib]](System.String, System.Text.Json.Serialization.Metadata.JsonTypeInfo`1<System.__Canon>)
+       call      qword ptr [7FFA3E124858]; System.Text.Json.JsonSerializer.Deserialize[[System.__Canon, System.Private.CoreLib]](System.String, System.Text.Json.Serialization.Metadata.JsonTypeInfo`1<System.__Canon>)
        mov       rcx,[rbp+28]
        mov       rdx,rax
        call      CORINFO_HELP_CHECKED_ASSIGN_REF
@@ -533,7 +533,7 @@ M01_L04:
        movzx     eax,al
        mov       [rbp-1C],eax
 M01_L05:
-       mov       rcx,7FFAB5A99E84
+       mov       rcx,7FFA3E2F59DC
        call      CORINFO_HELP_COUNTPROFILE32
        mov       eax,[rbp-1C]
        add       rsp,80
@@ -541,7 +541,7 @@ M01_L05:
        ret
        sub       rsp,28
        mov       [rbp-38],rcx
-       mov       rcx,7FFAB5A99E80
+       mov       rcx,7FFA3E2F59D8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,[rbp+28]
        xor       ecx,ecx
@@ -563,12 +563,12 @@ M01_L05:
        mov       [rbp+10],rcx
        mov       [rbp+18],edx
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFAB58D57B8]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
+       call      qword ptr [7FFA3E124F48]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
        mov       [rbp-8],rax
        mov       rcx,[rbp-8]
        lea       rdx,[rbp+18]
        cmp       [rcx],ecx
-       call      qword ptr [7FFAB58D5788]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Boolean, System.Private.CoreLib]](Boolean ByRef)
+       call      qword ptr [7FFA3E124F18]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Boolean, System.Private.CoreLib]](Boolean ByRef)
        nop
        add       rsp,30
        pop       rbp
@@ -597,18 +597,18 @@ M01_L05:
        jmp       short M03_L01
 M03_L00:
        mov       rcx,[rbp+18]
-       mov       rdx,7FFAB58CB120
-       call      qword ptr [7FFAB5407B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       mov       rdx,7FFA3E10F138
+       call      qword ptr [7FFA3DC67B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
        mov       [rbp-10],rax
 M03_L01:
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFAB58D57B8]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
+       call      qword ptr [7FFA3E124F48]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
        mov       [rbp-18],rax
        mov       rcx,[rbp-18]
        lea       r8,[rbp+20]
        mov       rdx,[rbp-10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFAB58D57D0]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
+       call      qword ptr [7FFA3E124F60]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
        nop
        add       rsp,40
        pop       rbp
@@ -628,16 +628,16 @@ M03_L01:
        vxorps    xmm4,xmm4,xmm4
        vmovdqu   ymmword ptr [rbp-20],ymm4
        mov       [rbp+10],rcx
-       call      qword ptr [7FFAB580FF78]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create()
+       call      qword ptr [7FFA3E09CD98]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create()
        mov       [rbp-18],rax
        mov       rax,[rbp+10]
        mov       [rbp-28],rax
        mov       dword ptr [rbp-20],0FFFFFFFF
        lea       rdx,[rbp-28]
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFAB580FF60]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start[[DotNetTips.Spargine.Extensions.BenchmarkTests.HttpRequestExtensionsBenchmark+<GetRawBodyBytesAsync>d__4, DotNetTips.Spargine.Extensions.BenchmarkTests]](<GetRawBodyBytesAsync>d__4 ByRef)
+       call      qword ptr [7FFA3E09CD80]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start[[DotNetTips.Spargine.Extensions.BenchmarkTests.HttpRequestExtensionsBenchmark+<GetRawBodyBytesAsync>d__4, DotNetTips.Spargine.Extensions.BenchmarkTests]](<GetRawBodyBytesAsync>d__4 ByRef)
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFAB580FF90]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task()
+       call      qword ptr [7FFA3E09CDB0]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task()
        nop
        add       rsp,50
        pop       rbp
@@ -654,10 +654,10 @@ M03_L01:
        mov       [rbp+10],rcx
        mov       rcx,[rbp+10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFAB580C738]; System.Threading.Tasks.Task.GetAwaiter()
+       call      qword ptr [7FFA3E095530]; System.Threading.Tasks.Task.GetAwaiter()
        mov       [rbp-8],rax
        lea       rcx,[rbp-8]
-       call      qword ptr [7FFAB580C750]; System.Runtime.CompilerServices.TaskAwaiter.GetResult()
+       call      qword ptr [7FFA3E095548]; System.Runtime.CompilerServices.TaskAwaiter.GetResult()
        nop
        add       rsp,30
        pop       rbp
@@ -678,7 +678,7 @@ M03_L01:
        mov       [rbp+10],rcx
        mov       [rbp+18],rdx
        mov       rcx,[rbp+18]
-       call      qword ptr [7FFAB580FFA8]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.Extensions.BenchmarkTests.HttpRequestExtensionsBenchmark+<GetRawBodyBytesAsync>d__4, DotNetTips.Spargine.Extensions.BenchmarkTests]](<GetRawBodyBytesAsync>d__4 ByRef)
+       call      qword ptr [7FFA3E09CDC8]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.Extensions.BenchmarkTests.HttpRequestExtensionsBenchmark+<GetRawBodyBytesAsync>d__4, DotNetTips.Spargine.Extensions.BenchmarkTests]](<GetRawBodyBytesAsync>d__4 ByRef)
        nop
        add       rsp,20
        pop       rbp
@@ -694,7 +694,7 @@ M03_L01:
        mov       rsi,[rbx]
        test      rsi,rsi
        je        short M04_L00
-       mov       rcx,7FFAB5A55120
+       mov       rcx,7FFA3E2CB5F0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,rsi
        add       rsp,28
@@ -702,15 +702,15 @@ M03_L01:
        pop       rsi
        ret
 M04_L00:
-       mov       rcx,7FFAB5A55124
+       mov       rcx,7FFA3E2CB5F4
        call      CORINFO_HELP_COUNTPROFILE32
-       mov       rcx,7FFAB5A55120
+       mov       rcx,7FFA3E2CB5F0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,rbx
        add       rsp,28
        pop       rbx
        pop       rsi
-       jmp       qword ptr [7FFAB59CCB40]
+       jmp       qword ptr [7FFA3E1C73C0]
 ; Total bytes of code 87
 ```
 ```assembly
@@ -729,7 +729,7 @@ M04_L00:
        ret
 M06_L00:
        xor       edx,edx
-       jmp       qword ptr [7FFAB59CC9D8]
+       jmp       qword ptr [7FFA3E1C7228]
 ; Total bytes of code 29
 ```
 
@@ -745,16 +745,16 @@ M06_L00:
        vxorps    xmm4,xmm4,xmm4
        vmovdqu   ymmword ptr [rbp-20],ymm4
        mov       [rbp+10],rcx
-       call      qword ptr [7FFAB581FF90]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create()
+       call      qword ptr [7FFA3E09CD80]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create()
        mov       [rbp-18],rax
        mov       rax,[rbp+10]
        mov       [rbp-28],rax
        mov       dword ptr [rbp-20],0FFFFFFFF
        lea       rdx,[rbp-28]
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFAB581FF78]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start[[DotNetTips.Spargine.Extensions.BenchmarkTests.HttpRequestExtensionsBenchmark+<GetRawBodyStringAsync>d__5, DotNetTips.Spargine.Extensions.BenchmarkTests]](<GetRawBodyStringAsync>d__5 ByRef)
+       call      qword ptr [7FFA3E09CD68]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start[[DotNetTips.Spargine.Extensions.BenchmarkTests.HttpRequestExtensionsBenchmark+<GetRawBodyStringAsync>d__5, DotNetTips.Spargine.Extensions.BenchmarkTests]](<GetRawBodyStringAsync>d__5 ByRef)
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFAB581FFA8]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task()
+       call      qword ptr [7FFA3E09CD98]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task()
        nop
        add       rsp,50
        pop       rbp
@@ -771,10 +771,10 @@ M06_L00:
        mov       [rbp+10],rcx
        mov       rcx,[rbp+10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFAB581C738]; System.Threading.Tasks.Task.GetAwaiter()
+       call      qword ptr [7FFA3E095518]; System.Threading.Tasks.Task.GetAwaiter()
        mov       [rbp-8],rax
        lea       rcx,[rbp-8]
-       call      qword ptr [7FFAB581C750]; System.Runtime.CompilerServices.TaskAwaiter.GetResult()
+       call      qword ptr [7FFA3E095530]; System.Runtime.CompilerServices.TaskAwaiter.GetResult()
        nop
        add       rsp,30
        pop       rbp
@@ -795,7 +795,7 @@ M06_L00:
        mov       [rbp+10],rcx
        mov       [rbp+18],rdx
        mov       rcx,[rbp+18]
-       call      qword ptr [7FFAB581FFC0]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.Extensions.BenchmarkTests.HttpRequestExtensionsBenchmark+<GetRawBodyStringAsync>d__5, DotNetTips.Spargine.Extensions.BenchmarkTests]](<GetRawBodyStringAsync>d__5 ByRef)
+       call      qword ptr [7FFA3E09CDB0]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.Extensions.BenchmarkTests.HttpRequestExtensionsBenchmark+<GetRawBodyStringAsync>d__5, DotNetTips.Spargine.Extensions.BenchmarkTests]](<GetRawBodyStringAsync>d__5 ByRef)
        nop
        add       rsp,20
        pop       rbp
@@ -811,7 +811,7 @@ M06_L00:
        mov       rsi,[rbx]
        test      rsi,rsi
        je        short M04_L00
-       mov       rcx,7FFAB5A85B38
+       mov       rcx,7FFA3E2E8C70
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,rsi
        add       rsp,28
@@ -819,15 +819,15 @@ M06_L00:
        pop       rsi
        ret
 M04_L00:
-       mov       rcx,7FFAB5A85B3C
+       mov       rcx,7FFA3E2E8C74
        call      CORINFO_HELP_COUNTPROFILE32
-       mov       rcx,7FFAB5A85B38
+       mov       rcx,7FFA3E2E8C70
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,rbx
        add       rsp,28
        pop       rbx
        pop       rsi
-       jmp       qword ptr [7FFAB595DB90]
+       jmp       qword ptr [7FFA3E1CC9A8]
 ; Total bytes of code 87
 ```
 ```assembly
@@ -846,7 +846,7 @@ M04_L00:
        ret
 M06_L00:
        xor       edx,edx
-       jmp       qword ptr [7FFAB595D2D8]
+       jmp       qword ptr [7FFA3E1CC018]
 ; Total bytes of code 29
 ```
 

@@ -1,1 +1,1 @@
-## DotNetTips.Spargine.Extensions.BenchmarkTests.FileInfoExtensionsBenchmark-20261218-033613
+## DotNetTips.Spargine.Extensions.BenchmarkTests.FileInfoExtensionsBenchmark-20261222-031057
