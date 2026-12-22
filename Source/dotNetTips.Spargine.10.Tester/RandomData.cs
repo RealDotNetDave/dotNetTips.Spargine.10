@@ -4,7 +4,7 @@
 // Created          : 01-19-2019
 //
 // Last Modified By : David McCarter
-// Last Modified On : 10-02-2026
+// Last Modified On : 12-21-2026
 // ***********************************************************************
 // <copyright file="RandomData.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) dotNetTips.com - McCarter Consulting. All rights reserved.
@@ -34,7 +34,6 @@ using DotNetTips.Spargine.Tester.Models.RefTypes;
 using DotNetTips.Spargine.Tester.Properties;
 
 using Microsoft.Extensions.ObjectPool;
-using Microsoft.VisualBasic;
 
 using Address = DotNetTips.Spargine.Tester.Models.RefTypes.Address;
 
@@ -50,6 +49,8 @@ namespace DotNetTips.Spargine.Tester;
 /// Utilizes <see cref="RandomNumberGenerator"/> for generating cryptographically secure random data where necessary.
 /// This class is designed to be thread-safe and efficient in generating large volumes of random data.
 /// </remarks>
+[SuppressMessage("Maintainability", "CA1506:Avoid excessive class coupling",
+	Justification = "RandomData intentionally provides a centralized API for generating diverse test data types. Its dependencies are necessary to support the breadth of supported data generation scenarios.")]
 [Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineTester")]
 public static class RandomData
 {
@@ -127,7 +128,7 @@ public static class RandomData
 	/// <summary>
 	/// A lazy-loaded array of domain extensions.
 	/// </summary>
-	private static readonly Lazy<string[]> _domainExtensions = Resources.DomainExtentions.Split(Core.ControlChars.Comma, StringSplitOptions.RemoveEmptyEntries).ToLazy();
+	private static readonly Lazy<string[]> _domainExtensions = Resources.DomainExtentions.Split(ControlChars.Comma, StringSplitOptions.RemoveEmptyEntries).ToLazy();
 
 	/// <summary>
 	/// Cached composite format for the enum-without-values error message.
@@ -142,12 +143,13 @@ public static class RandomData
 	/// <summary>
 	/// A lazy-loaded array of first names.
 	/// </summary>
-	private static readonly Lazy<string[]> _firstNames = Resources.FirstNames.Split(Core.ControlChars.Comma, StringSplitOptions.TrimEntries).ToLazy();
+	private static readonly Lazy<string[]> _firstNames = Resources.FirstNames.Split(ControlChars.Comma, StringSplitOptions.TrimEntries).ToLazy();
 
 	/// <summary>
 	/// A lazy-loaded array of last names.
 	/// </summary>
-	private static readonly Lazy<string[]> _lastNames = Resources.LastNames.Split(Core.ControlChars.Comma, StringSplitOptions.TrimEntries).ToLazy();
+	private static readonly Lazy<string[]> _lastNames = Resources.LastNames.Split(ControlChars.Comma, StringSplitOptions.TrimEntries).ToLazy();
+
 
 	/// <summary>
 	/// Pre-built flat arrays for O(1) direct-indexed random selection of country/state/city.
@@ -216,6 +218,11 @@ public static class RandomData
 	/// Cached system temp path — never changes at runtime, avoids repeated OS calls.
 	/// </summary>
 	private static readonly string _tempPath = Path.GetTempPath();
+
+	// Unique pools make each pair of indices identify exactly one PersonName.
+	private static readonly Lazy<(string[] First, string[] Last)> _uniqueNames = new(() =>
+		(_firstNames.Value.Distinct(StringComparer.Ordinal).ToArray(),
+		 _lastNames.Value.Distinct(StringComparer.Ordinal).ToArray()));
 
 	/// <summary>
 	/// A thread-local RandomNumberGenerator instance for non-zero byte generation, avoiding lock contention.
@@ -412,14 +419,16 @@ public static class RandomData
 	/// Generates a random character within a specified range.
 	/// </summary>
 	/// <param name="minValue">The minimum value of the character to generate.</param>
-	/// <param name="maxValue">The maximum value of the character to generate.</param>
+	/// <param name="maxValue">The inclusive maximum character.</param>
 	/// <returns>A random character between <paramref name="minValue"/> and <paramref name="maxValue"/>.</returns>
 	/// <example>Output: 65 'A'</example>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(GenerateCharacter), "David McCarter", "1/19/2019", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static char GenerateCharacter(char minValue, char maxValue)
 	{
-		return (char)GenerateInteger(minValue, maxValue);
+		ArgumentOutOfRangeException.ThrowIfLessThan(maxValue, minValue);
+
+		return (char)RandomNumberGenerator.GetInt32(minValue, maxValue + 1);
 	}
 
 	/// <summary>
@@ -447,6 +456,7 @@ public static class RandomData
 	public static T GenerateCoordinate<T>() where T : ICoordinate, new()
 	{
 		Span<int> values = stackalloc int[3];
+
 		RandomNumberGenerator.Fill(MemoryMarshal.AsBytes(values));
 
 		return new() { X = values[0], Y = values[1], Z = values[2] };
@@ -643,7 +653,7 @@ public static class RandomData
 	{
 		var extensions = _domainExtensions.Value;
 
-		return extensions[GenerateInteger(0, extensions.Length - 1)];
+		return extensions[GenerateInteger(0, extensions.Length)];
 	}
 
 	/// <summary>
@@ -821,7 +831,7 @@ public static class RandomData
 	/// </summary>
 	/// <returns>A string representing a random first name.</returns>
 	/// <remarks>
-	/// This method selects a random first name from a predefined list using the PickRandom{T}(IEnumerable{T}) extension method on <see cref="_firstNames"/>.
+	/// Any entry in the first name pool can be selected.
 	/// </remarks>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(GenerateFirstName), "David McCarter", "3/11/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
@@ -829,7 +839,7 @@ public static class RandomData
 	{
 		var names = _firstNames.Value;
 
-		return names[GenerateInteger(0, names.Length - 1)];
+		return names[GenerateInteger(0, names.Length)];
 	}
 
 	/// <summary>
@@ -887,6 +897,7 @@ public static class RandomData
 	public static string GenerateIPv4Address()
 	{
 		Span<byte> octets = stackalloc byte[4];
+
 		RandomNumberGenerator.Fill(octets);
 
 		return $"{octets[0]}.{octets[1]}.{octets[2]}.{octets[3]}";
@@ -901,6 +912,7 @@ public static class RandomData
 	public static string GenerateIPv6Address()
 	{
 		Span<byte> bytes = stackalloc byte[16];
+
 		RandomNumberGenerator.Fill(bytes);
 
 		return $"{bytes[0]:x2}{bytes[1]:x2}:{bytes[2]:x2}{bytes[3]:x2}:{bytes[4]:x2}{bytes[5]:x2}:{bytes[6]:x2}{bytes[7]:x2}:{bytes[8]:x2}{bytes[9]:x2}:{bytes[10]:x2}{bytes[11]:x2}:{bytes[12]:x2}{bytes[13]:x2}:{bytes[14]:x2}{bytes[15]:x2}";
@@ -921,28 +933,28 @@ public static class RandomData
 
 		try
 		{
-			_ = sb.Append(Core.ControlChars.StartBrace);
+			_ = sb.Append(ControlChars.StartBrace);
 
 			for (var propertyIndex = 0; propertyIndex < propertyCount; propertyIndex++)
 			{
 				if (propertyIndex > 0)
 				{
-					_ = sb.Append(Core.ControlChars.Comma);
+					_ = sb.Append(ControlChars.Comma);
 				}
 
 				var key = GenerateWord(5, 10, 'a', 'z');
 				var value = GenerateWord(5, 15, 'a', 'z');
 
-				_ = sb.Append(Core.ControlChars.Quote);
+				_ = sb.Append(ControlChars.Quote);
 				_ = sb.Append(key);
-				_ = sb.Append(Core.ControlChars.Quote);
-				_ = sb.Append(Core.ControlChars.Colon);
-				_ = sb.Append(Core.ControlChars.Quote);
+				_ = sb.Append(ControlChars.Quote);
+				_ = sb.Append(ControlChars.Colon);
+				_ = sb.Append(ControlChars.Quote);
 				_ = sb.Append(value);
-				_ = sb.Append(Core.ControlChars.Quote);
+				_ = sb.Append(ControlChars.Quote);
 			}
 
-			_ = sb.Append(Core.ControlChars.EndBrace);
+			_ = sb.Append(ControlChars.EndBrace);
 
 			return sb.ToString();
 		}
@@ -968,7 +980,7 @@ public static class RandomData
 	/// </summary>
 	/// <returns>A string representing a random last name.</returns>
 	/// <remarks>
-	/// This method selects a random last name from a predefined list using the PickRandom{T}System.Collections.Generic.IEnumerable{T} extension method on <see cref="_lastNames"/>.
+	/// Any entry in the last name pool can be selected.
 	/// </remarks>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(GenerateLastName), "David McCarter", "3/11/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
@@ -976,7 +988,7 @@ public static class RandomData
 	{
 		var names = _lastNames.Value;
 
-		return names[GenerateInteger(0, names.Length - 1)];
+		return names[GenerateInteger(0, names.Length)];
 	}
 
 	/// <summary>
@@ -1104,7 +1116,7 @@ public static class RandomData
 			{
 				if (sentenceIndex > 0)
 				{
-					_ = sb.Append(Core.ControlChars.Space);
+					_ = sb.Append(ControlChars.Space);
 				}
 
 				_ = sb.Append(GenerateSentence(wordsPerSentence));
@@ -1137,30 +1149,41 @@ public static class RandomData
 	}
 
 	/// <summary>
-	/// Generates a collection of <see cref="PersonName"/> objects.
+	/// Generates distinct first and last name pairs in random selection order.
 	/// </summary>
-	/// <param name="count">The number of <see cref="PersonName"/> objects to generate. Default is 1.</param>
-	/// <returns>A read-only collection of <see cref="PersonName"/> objects.</returns>
-	/// <remarks>
-	/// This method leverages <see cref="GenerateFirstName"/> and <see cref="GenerateLastName"/> to create each <see cref="PersonName"/>.
-	/// </remarks>
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	/// <param name="count">The number of names. Values below one use the default of two.</param>
+	/// <returns>A read-only collection containing exactly the requested number of unique pairs.</returns>
+	/// <exception cref="ArgumentOutOfRangeException">The request exceeds the available distinct pairs.</exception>
+	[SuppressMessage("Security", "CA5394:Do not use insecure randomness", Justification = "Sampling synthetic test names does not require cryptographic randomness.")]
 	[Information(nameof(GeneratePersonNames), "David McCarter", "12/15/2023", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static ReadOnlyCollection<PersonName> GeneratePersonNames(int count = 2)
 	{
 		count = count.ArgumentInRange(min: 1, defaultValue: 2);
 
-		var names = new List<PersonName>(count);
+		var (first, last) = _uniqueNames.Value;
+		var remaining = (long)first.Length * last.Length;
+		ArgumentOutOfRangeException.ThrowIfGreaterThan(count, remaining, nameof(count));
 
-		for (var nameIndex = 0; nameIndex < count; nameIndex++)
+		// A partial Fisher-Yates shuffle samples pairs without replacement. Only moved indices
+		// occupy storage, even when the complete Cartesian product is very large.
+		var moved = new Dictionary<long, long>(count);
+		var names = new PersonName[count];
+
+		for (var index = 0; index < names.Length; index++)
 		{
-			if (names.AddIfNotExists(GeneratePersonNameInternal()) is false)
+			var slot = Random.Shared.NextInt64(remaining);
+			var pair = moved.GetValueOrDefault(slot, slot);
+			remaining--;
+
+			if (slot != remaining)
 			{
-				nameIndex--;
+				moved[slot] = moved.GetValueOrDefault(remaining, remaining);
 			}
+
+			names[index] = new PersonName(first[(int)(pair / last.Length)], last[(int)(pair % last.Length)]);
 		}
 
-		return names.ToReadOnlyCollection();
+		return Array.AsReadOnly(names);
 	}
 
 	/// <summary>
@@ -1286,7 +1309,7 @@ public static class RandomData
 		fileNameLength = fileNameLength.ArgumentInRange(min: 1, max: 256);
 		extension = extension.ArgumentNotNullOrEmpty(defaultValue: DefaultFileExtension);
 
-		var fileName = string.Concat(GenerateFileNameWord(fileNameLength), Core.ControlChars.Dot.ToString(), extension);
+		var fileName = string.Concat(GenerateFileNameWord(fileNameLength), ControlChars.Dot.ToString(), extension);
 
 		return Path.Combine(_tempPath, fileName);
 	}
@@ -1307,7 +1330,7 @@ public static class RandomData
 		fileNameLength = fileNameLength.ArgumentInRange(min: 1, max: 256);
 		extension = extension.ArgumentNotNullOrEmpty(defaultValue: DefaultFileExtension);
 
-		var fileName = string.Concat(GenerateFileNameWord(fileNameLength), Core.ControlChars.Dot.ToString(), extension);
+		var fileName = string.Concat(GenerateFileNameWord(fileNameLength), ControlChars.Dot.ToString(), extension);
 
 		return Path.Combine(path, fileName);
 	}
@@ -1449,12 +1472,12 @@ public static class RandomData
 				}
 				else
 				{
-					_ = sb.Append(Core.ControlChars.Space);
+					_ = sb.Append(ControlChars.Space);
 					_ = sb.Append(word);
 				}
 			}
 
-			_ = sb.Append(Core.ControlChars.Dot);
+			_ = sb.Append(ControlChars.Dot);
 
 			return sb.ToString();
 		}
@@ -1470,13 +1493,25 @@ public static class RandomData
 	/// <param name="fileLength">The length of the file in characters. Default is <see cref="DefaultFileLength"/>.</param>
 	/// <returns>The path to the generated temporary file.</returns>
 	/// <example>Output: C:\\Users\\user folder\\AppData\\Local\\Temp\\OFQCKBRAKQ.dotnettips.temp</example>
-	[SuppressMessage("Security", "CA5394:Do not use insecure randomness", Justification = "Random.Shared is appropriate here — file content generation is non-security random sampling, not cryptographic.")]
 	[Information(nameof(GenerateTempFile), "David McCarter", "1/19/2019", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static string GenerateTempFile(int fileLength = DefaultFileLength)
+	public static string GenerateTempFile(int fileLength = DefaultFileLength) =>
+		GenerateTempFile(_tempPath, fileLength);
+
+	/// <summary>
+	/// Writes a new file of random lowercase ASCII letters in an existing directory.
+	/// The caller owns the file and is responsible for deleting it.
+	/// </summary>
+	/// <param name="directoryPath">The destination directory.</param>
+	/// <param name="fileLength">The requested byte length. Nonpositive values use the default length.</param>
+	/// <returns>The generated file path.</returns>
+	[Information(nameof(GenerateTempFile), Status = Status.New)]
+	[SuppressMessage("Security", "CA5394:Do not use insecure randomness", Justification = "The contents are synthetic test data.")]
+	public static string GenerateTempFile(string directoryPath, int fileLength)
 	{
+		ArgumentException.ThrowIfNullOrWhiteSpace(directoryPath);
 		fileLength = fileLength.ArgumentInRange(min: 1, defaultValue: DefaultFileLength);
 
-		var fileName = GenerateRandomFileName();
+		var fileName = GenerateRandomFileName(directoryPath);
 		var buffer = ArrayPool<byte>.Shared.Rent(fileLength);
 
 		try
@@ -1491,7 +1526,7 @@ public static class RandomData
 				content[byteIndex] = (byte)('a' + (content[byteIndex] % 26));
 			}
 
-			using var stream = new FileStream(fileName, FileMode.Create, FileAccess.Write, FileShare.None);
+			using var stream = new FileStream(fileName, FileMode.CreateNew, FileAccess.Write, FileShare.None);
 
 			stream.Write(content);
 		}
@@ -1653,7 +1688,7 @@ public static class RandomData
 	/// <param name="length">The length of the word to generate. Default is 1.</param>
 	/// <returns>A randomly generated word of the specified length.</returns>
 	/// <remarks>
-	/// This method utilizes <see cref="GenerateWord(int, int)"/> internally to generate a word within a specific range.
+	/// The default character range is lowercase a through z.
 	/// </remarks>
 	/// <example>Output: mL_g[E_E_CsoJvjshI]CFjFKa</example>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1667,7 +1702,7 @@ public static class RandomData
 	/// Generates a random word with a length between the specified minimum and maximum lengths.
 	/// </summary>
 	/// <param name="minLength">The minimum length of the word.</param>
-	/// <param name="maxLength">The maximum length of the word.</param>
+	/// <param name="maxLength">The exclusive upper length bound. Equal bounds give a fixed length.</param>
 	/// <returns>A randomly generated word.</returns>
 	/// <example>Output: anvpwufadtxpfysguavguwm</example>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1682,71 +1717,47 @@ public static class RandomData
 	/// </summary>
 	/// <param name="length">The length of the word to generate.</param>
 	/// <param name="minCharacter">The minimum character to use for word generation. Default is 'a'.</param>
-	/// <param name="maxCharacter">The maximum character to use for word generation. Default is 'Z'.</param>
+	/// <param name="maxCharacter">The inclusive maximum UTF-16 code unit. The default is 'z'.</param>
 	/// <returns>A randomly generated word.</returns>
 	/// <remarks>
-	/// This method utilizes the <see cref="Random"/> class for generating random characters within the specified range.
+	/// Ranges may include unpaired surrogates. Use printable bounds when the result must be human-readable.
 	/// </remarks>
-	/// <example>Output: LBEEUMHHHK</example>
+	/// <exception cref="ArgumentOutOfRangeException">The last character precedes the first.</exception>
+	/// <example>Output: lbeeumhhhk</example>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(GenerateWord), "David McCarter", "1/19/2019", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static string GenerateWord(int length = 1, char minCharacter = 'a', char maxCharacter = 'Z')
+	public static string GenerateWord(int length = 1, char minCharacter = DefaultMinCharacter, char maxCharacter = DefaultMaxCharacter)
 	{
 		length = length.ArgumentInRange(min: 1, defaultValue: 1);
 
-		var range = maxCharacter - minCharacter + 1;
+		ArgumentOutOfRangeException.ThrowIfLessThan(maxCharacter, minCharacter);
 
-		// stackalloc for small words (no heap); ArrayPool for large words to avoid untracked allocations.
-		const int stackAllocThreshold = 256;
-
-		if (length <= stackAllocThreshold)
-		{
-			Span<byte> randomBytes = stackalloc byte[length];
-			Span<char> chars = stackalloc char[length];
-
-			RandomNumberGenerator.Fill(randomBytes);
-			FillWordChars(chars, randomBytes, minCharacter, range);
-
-			return new string(chars);
-		}
-
-		var rentedBytes = ArrayPool<byte>.Shared.Rent(length);
-		var rentedChars = ArrayPool<char>.Shared.Rent(length);
-
-		try
-		{
-			RandomNumberGenerator.Fill(rentedBytes.AsSpan(0, length));
-			FillWordChars(rentedChars.AsSpan(0, length), rentedBytes.AsSpan(0, length), minCharacter, range);
-
-			return new string(rentedChars, 0, length);
-		}
-		finally
-		{
-			ArrayPool<byte>.Shared.Return(rentedBytes);
-			ArrayPool<char>.Shared.Return(rentedChars);
-		}
+		return string.Create(length, (minCharacter, maxCharacter), static (destination, bounds) =>
+			FillWordChars(destination, bounds.minCharacter, bounds.maxCharacter));
 	}
 
 	/// <summary>
 	/// Generates a word with a random length within the specified range and character limits.
 	/// </summary>
 	/// <param name="minLength">The minimum length of the word. Must be greater than 0.</param>
-	/// <param name="maxLength">The maximum length of the word. Must be greater than or equal to <paramref name="minLength"/>.</param>
-	/// <param name="minCharacter">The minimum ASCII character to use for the word. Default is 'a'.</param>
-	/// <param name="maxCharacter">The maximum ASCII character to use for the word. Default is 'Z'.</param>
+	/// <param name="maxLength">The exclusive upper length bound. Equal bounds give a fixed length.</param>
+	/// <param name="minCharacter">The minimum UTF-16 code unit to use for the word. Default is 'a'.</param>
+	/// <param name="maxCharacter">The inclusive maximum UTF-16 code unit. The default is 'z'.</param>
 	/// <returns>A randomly generated word.</returns>
 	/// <remarks>
-	/// This method utilizes the <see cref="Random"/> class for generating random characters within the specified range.
+	/// Ranges may include unpaired surrogates. Use printable bounds when the result must be human-readable.
 	/// </remarks>
-	/// <example>Output: ACRNFTPAE</example>
+	/// <exception cref="ArgumentOutOfRangeException">The last character precedes the first.</exception>
+	/// <example>Output: acrnftpae</example>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(GenerateWord), "David McCarter", "1/19/2019", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
-	public static string GenerateWord(int minLength = 1, int maxLength = 1, char minCharacter = 'a', char maxCharacter = 'Z')
+	public static string GenerateWord(int minLength = 1, int maxLength = 1, char minCharacter = DefaultMinCharacter, char maxCharacter = DefaultMaxCharacter)
 	{
 		minLength = minLength.ArgumentInRange(1, defaultValue: 1);
 		maxLength = maxLength.ArgumentInRange(1, defaultValue: 1);
 
-		return GenerateWord(GenerateInteger(minLength, maxLength), minCharacter, maxCharacter);
+		var length = maxLength <= minLength ? minLength : RandomNumberGenerator.GetInt32(minLength, maxLength);
+		return GenerateWord(length, minCharacter, maxCharacter);
 	}
 
 	/// <summary>
@@ -1757,14 +1768,8 @@ public static class RandomData
 	/// <param name="maxLength">The maximum length of each word. Default is 1.</param>
 	/// <returns>A <see cref="ReadOnlyCollection{String}"/> containing the generated words.</returns>
 	/// <remarks>
-	/// This method utilizes <see cref="GenerateWord(int, int)"/> to generate each word in the collection.
+	/// Word lengths include both endpoints. Each word contains lowercase letters.
 	/// </remarks>
-	/// <example>
-	/// Output:
-	/// [0]: "oKcMYETNvpiByRQVa^"
-	/// [1]: "mnM\\wQwuluQ^VFxpOJEgLX"
-	/// [2]: "Ad\\kCOMkmdK"
-	/// </example>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(GenerateWords), "David McCarter", "1/19/2019", UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 	public static ReadOnlyCollection<string> GenerateWords(int count = 1, int minLength = 1, int maxLength = 1)
@@ -1773,40 +1778,29 @@ public static class RandomData
 		minLength = minLength.ArgumentInRange(min: 1, defaultValue: 1);
 		maxLength = maxLength.ArgumentInRange(min: 1, defaultValue: 1);
 
-		const char minChar = DefaultMinCharacter;
-		const char maxChar = DefaultMaxCharacter;
-		const int range = maxChar - minChar + 1;
+		ArgumentOutOfRangeException.ThrowIfLessThan(maxLength, minLength);
 
-		var (lengths, totalBytes) = ComputeWordLengths(count, minLength, maxLength);
-
-		var rentedByteBuffer = ArrayPool<byte>.Shared.Rent(totalBytes);
-
-		// Rent a single char buffer sized to the largest word; reuse it for every word to
-		// avoid allocating a new char[] on each loop iteration (Issue 4).
-		var rentedCharBuffer = ArrayPool<char>.Shared.Rent(maxLength);
+		var (lengths, totalChars) = ComputeWordLengths(count, minLength, maxLength);
+		var rented = ArrayPool<char>.Shared.Rent(totalChars);
 
 		try
 		{
-			RandomNumberGenerator.Fill(rentedByteBuffer.AsSpan(0, totalBytes));
-
+			var characters = rented.AsSpan(0, totalChars);
+			FillWordChars(characters, DefaultMinCharacter, DefaultMaxCharacter);
 			var strings = new string[count];
-			var byteOffset = 0;
+			var offset = 0;
 
-			for (var wordIndex = 0; wordIndex < count; wordIndex++)
+			for (var index = 0; index < count; index++)
 			{
-				var length = lengths[wordIndex];
-				var charSpan = rentedCharBuffer.AsSpan(0, length);
-				FillWordChars(charSpan, rentedByteBuffer.AsSpan(byteOffset, length), minChar, range);
-				strings[wordIndex] = new string(charSpan);
-				byteOffset += length;
+				strings[index] = new string(characters.Slice(offset, lengths[index]));
+				offset += lengths[index];
 			}
 
-			return new ReadOnlyCollection<string>(strings);
+			return Array.AsReadOnly(strings);
 		}
 		finally
 		{
-			ArrayPool<byte>.Shared.Return(rentedByteBuffer);
-			ArrayPool<char>.Shared.Return(rentedCharBuffer);
+			ArrayPool<char>.Shared.Return(rented);
 		}
 	}
 
@@ -1886,20 +1880,20 @@ public static class RandomData
 			Address1: GenerateAddressLineOne(addressLength),
 			Address2: GenerateAddressLineTwo(addressLength),
 			CityName: GetCityName(city),
-			CountryName: country.Name ?? Core.ControlChars.EmptyString,
+			CountryName: country.Name ?? ControlChars.EmptyString,
 			CountyProvince: GenerateWord(countyProvinceLength),
 			Phone: GenerateNumber(country.PhoneNumberLength),
 			PostalCode: GeneratePostalCode(country, city),
 			StateName: GetStateName(state));
 	}
 
-	/// <summary>Pre-computes per-word lengths and the total byte count needed for <see cref="GenerateWords"/>.</summary>
+	/// <summary>Pre-computes per-word lengths and the total character count needed for <see cref="GenerateWords"/>.</summary>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(ComputeWordLengths), UnitTestStatus = UnitTestStatus.NotRequired, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
-	private static (int[] Lengths, int TotalBytes) ComputeWordLengths(int count, int minLength, int maxLength)
+	private static (int[] Lengths, int TotalChars) ComputeWordLengths(int count, int minLength, int maxLength)
 	{
 		var lengths = new int[count];
-		var totalBytes = 0;
+		var totalChars = 0;
 
 		for (var i = 0; i < count; i++)
 		{
@@ -1908,10 +1902,10 @@ public static class RandomData
 				: RandomNumberGenerator.GetInt32(minLength, maxLength + 1);
 
 			lengths[i] = len;
-			totalBytes += len;
+			totalChars = checked(totalChars + len);
 		}
 
-		return (lengths, totalBytes);
+		return (lengths, totalChars);
 	}
 
 	/// <summary>Iterates the format string and fills the StringBuilder with generated postal-code characters.</summary>
@@ -1925,14 +1919,45 @@ public static class RandomData
 		}
 	}
 
-	/// <summary>Fills <paramref name="chars"/> from <paramref name="randomBytes"/> using the given character range.</summary>
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(FillWordChars), UnitTestStatus = UnitTestStatus.NotRequired, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
-	private static void FillWordChars(Span<char> chars, ReadOnlySpan<byte> randomBytes, char minCharacter, int range)
+	/// <summary>Fills an inclusive range of UTF-16 code units without modulo bias.</summary>
+	[Information(nameof(FillWordChars), Status = Status.Available)]
+	private static void FillWordChars(Span<char> chars, char minCharacter, char maxCharacter)
 	{
-		for (var i = 0; i < chars.Length; i++)
+		if (minCharacter == maxCharacter)
 		{
-			chars[i] = (char)(minCharacter + (randomBytes[i] % range));
+			chars.Fill(minCharacter);
+			return;
+		}
+
+		if (minCharacter == DefaultMinCharacter && maxCharacter == DefaultMaxCharacter)
+		{
+			RandomNumberGenerator.GetItems<char>("abcdefghijklmnopqrstuvwxyz".AsSpan(), chars);
+			return;
+		}
+
+		const int DomainSize = char.MaxValue + 1;
+		var range = maxCharacter - minCharacter + 1;
+		if (range == DomainSize)
+		{
+			RandomNumberGenerator.Fill(MemoryMarshal.AsBytes(chars));
+			return;
+		}
+
+		// Reject the incomplete final bucket. Compact accepted samples in place and refill the tail.
+		var limit = DomainSize - (DomainSize % range);
+		while (!chars.IsEmpty)
+		{
+			RandomNumberGenerator.Fill(MemoryMarshal.AsBytes(chars));
+			var written = 0;
+			foreach (var sample in chars)
+			{
+				if (sample < limit)
+				{
+					chars[written++] = (char)(minCharacter + (sample % range));
+				}
+			}
+
+			chars = chars[written..];
 		}
 	}
 
@@ -2005,12 +2030,6 @@ public static class RandomData
 		}
 	}
 
-	/// <summary>Generates a single <see cref="PersonName"/> from the internal name pools.</summary>
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	[Information(nameof(GeneratePersonNameInternal), UnitTestStatus = UnitTestStatus.NotRequired, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
-	private static PersonName GeneratePersonNameInternal() =>
-		new(_firstNames.Value.PickRandom() ?? Core.ControlChars.EmptyString, _lastNames.Value.PickRandom() ?? Core.ControlChars.EmptyString);
-
 	/// <summary>
 	/// Generates a <see cref="PersonRecord"/> with random data.
 	/// </summary>
@@ -2028,7 +2047,7 @@ public static class RandomData
 
 		var person = new PersonRecord()
 		{
-			Addresses = [with([.. GenerateAddressCollection<AddressRecord>(personData.Country, addressCount, addressLength, countyProvinceLength)])],
+			Addresses = GenerateAddressCollection<AddressRecord>(personData.Country, addressCount, addressLength, countyProvinceLength),
 			BornOn = personData.BornOn,
 			CellPhone = personData.CellPhone,
 			Email = personData.Email,
@@ -2125,7 +2144,7 @@ public static class RandomData
 			return string.Empty;
 		}
 
-		var postalFormats = _postalFormatsCache.GetOrAdd(country, static c => c.PostalFormat!.Split(Core.ControlChars.Comma));
+		var postalFormats = _postalFormatsCache.GetOrAdd(country, static c => c.PostalFormat!.Split(ControlChars.Comma));
 
 		var format = postalFormats.PickRandom();
 		var sb = _stringBuilderPool.Get().SetCapacity(format.Length);
@@ -2153,7 +2172,7 @@ public static class RandomData
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(GetCityName), UnitTestStatus = UnitTestStatus.NotRequired, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	private static string GetCityName(City? city) =>
-		city?.Name ?? Core.ControlChars.EmptyString;
+		city?.Name ?? ControlChars.EmptyString;
 
 	/// <summary>Returns the phone number length for the given country, or the default of 10.</summary>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2170,32 +2189,32 @@ public static class RandomData
 	{
 		if (country is null)
 		{
-			return Core.ControlChars.EmptyString;
+			return ControlChars.EmptyString;
 		}
 
 		var phoneCodeString = GetPhoneCodeString(country);
 
 		if (string.IsNullOrEmpty(phoneCodeString))
 		{
-			return Core.ControlChars.EmptyString;
+			return ControlChars.EmptyString;
 		}
 
-		var parts = _phoneCodeCache.GetOrAdd(country, static c => c.PhoneCode!.Split(Core.ControlChars.Comma));
+		var parts = _phoneCodeCache.GetOrAdd(country, static c => c.PhoneCode!.Split(ControlChars.Comma));
 
-		return parts.PickRandom() ?? Core.ControlChars.EmptyString;
+		return parts.PickRandom() ?? ControlChars.EmptyString;
 	}
 
 	/// <summary>Returns the raw phone code string for the given country (comma-separated list), or empty string if not available.</summary>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(GetPhoneCodeString), UnitTestStatus = UnitTestStatus.NotRequired, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	private static string GetPhoneCodeString(Country? country) =>
-		country?.PhoneCode ?? Core.ControlChars.EmptyString;
+		country?.PhoneCode ?? ControlChars.EmptyString;
 
 	/// <summary>Returns the state name or empty string.</summary>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(GetStateName), UnitTestStatus = UnitTestStatus.NotRequired, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
 	private static string GetStateName(State? state) =>
-		state?.Name ?? Core.ControlChars.EmptyString;
+		state?.Name ?? ControlChars.EmptyString;
 
 	/// <summary>Selects a random word from the provided collection of words.</summary>
 	/// <param name="words">
@@ -2210,7 +2229,7 @@ public static class RandomData
 	/// <exception cref="ArgumentException">
 	/// Thrown when the <paramref name="words"/> collection is empty.
 	/// </exception>
-	private static string Of([NotNull] params ReadOnlyCollection<string> words) => words[GenerateInteger(0, words.Count - 1)];
+	private static string Of([NotNull] params ReadOnlyCollection<string> words) => words[GenerateInteger(0, words.Count)];
 
 	/// <summary>Picks a random state and city from the country.</summary>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]

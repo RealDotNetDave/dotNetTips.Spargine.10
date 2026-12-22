@@ -13,7 +13,9 @@
 // ***********************************************************************
 
 using System.Diagnostics;
+
 using BenchmarkDotNet.Attributes;
+
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
 using DotNetTips.Spargine.Tester.Models.RefTypes.Comparers;

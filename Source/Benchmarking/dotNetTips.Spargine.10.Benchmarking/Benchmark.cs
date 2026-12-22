@@ -4,7 +4,7 @@
 // Created          : 11-13-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-20-2026
+// Last Modified On : 12-21-2026
 // ***********************************************************************
 // <copyright file="Benchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -48,18 +48,16 @@ namespace DotNetTips.Spargine.Benchmarking;
 /// methods for consuming objects, generating random data, and updating test entities. 
 /// It also includes properties for accessing various test data and configurations.
 /// Additional BenchmarkDotNet attributes can be added as needed.[AsciiDocExporter],
-/// [Atlassian], [ConcurrencyVisualizerProfiler], [CsvMeasurementsExporter], [Full],
-/// [GitHub], [HardwareCounters], [HtmlExporter], [KurtosisColumn], [LogicalGroupColumn],
-/// [MemoryDiagnoser], [MValueColumn] [NamespaceColumn], [NativeMemoryProfiler],
-/// [PlainExporter], [RankColumn], [SkewnessColumn], [StatisticalTestColumn], [StackOverflow],
-/// [TailCallDiagnoser], [ThreadingDiagnoser]
-/// Note: [MemoryDiagnoser] was removed from base class since it was causing issues with benchmark tests. 
+/// [Atlassian], [ConcurrencyVisualizerProfiler], [ConfidenceIntervalErrorColumn],
+/// [CsvMeasurementsExporter], [CsvExporter], [Full], [GitHub], [HardwareCounters], [HtmlExporter],
+/// [KurtosisColumn], [LogicalGroupColumn], [MemoryDiagnoser], [MValueColumn],
+/// [NamespaceColumn], [NativeMemoryProfiler], [PlainExporter], [RankColumn], [SkewnessColumn],
+/// [StatisticalTestColumn], [StackOverflow], [TailCallDiagnoser], [ThreadingDiagnoser]
+/// *Note: [MemoryDiagnoser] was removed from base class since it was causing issues with benchmark tests. 
 /// </summary>
 [AllStatisticsColumn]
 [BaselineColumn]
 [CategoriesColumn]
-[ConfidenceIntervalErrorColumn]
-[CsvExporter]
 [DisassemblyDiagnoser(printSource: true, exportGithubMarkdown: true, exportCombinedDisassemblyReport: true, exportDiff: true, exportHtml: true)]
 [EvaluateOverhead]
 [ExceptionDiagnoser]

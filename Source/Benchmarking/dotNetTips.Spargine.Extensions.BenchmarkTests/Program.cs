@@ -84,46 +84,46 @@ internal sealed class Program
 		//	typeof(DirectoryInfoExtensionsBenchmark)
 		//);
 
-		// Group 3: E–H - 10:30 hours, 1,048 benchmarks
-		BenchmarkHelper.RunBenchmarks(config, true, filePrefix: "Group3_E–H_",
-		 typeof(EfCoreModelBuilderExtensionsBenchmark),
-		 typeof(EnumExtensionsBenchmark),
-			typeof(EnumerableExtensionsCollectionBenchmark),
-			typeof(EnumerableExtensionsConvertingCollectionBenchmark),
-			typeof(EnumerableExtensionsCountCollectionBenchmark),
-			typeof(EnumerableExtensionsDistinctCollectionBenchmark),
-			typeof(EnumerableExtensionsMutatingCollectionBenchmark),
-			typeof(ExceptionExtensionsBenchmark),
-			typeof(FileInfoExtensionsBenchmark),
-			typeof(HashSetExtensionsCollectionBenchmark),
-			typeof(HttpClientExtensionsBenchmark),
-			typeof(HttpRequestExtensionsBenchmark),
-			typeof(HashSetExtensionsMutatingCollectionBenchmark)
-		);
+		// Group 3: E–H - 10:15 hours, 952 benchmarks
+		//BenchmarkHelper.RunBenchmarks(config, true, filePrefix: "Group3_E–H_",
+		// typeof(EfCoreModelBuilderExtensionsBenchmark),
+		// typeof(EnumExtensionsBenchmark),
+		//	typeof(EnumerableExtensionsCollectionBenchmark),
+		//	typeof(EnumerableExtensionsConvertingCollectionBenchmark),
+		//	typeof(EnumerableExtensionsCountCollectionBenchmark),
+		//	typeof(EnumerableExtensionsDistinctCollectionBenchmark),
+		//	typeof(EnumerableExtensionsMutatingCollectionBenchmark),
+		//	typeof(ExceptionExtensionsBenchmark),
+		//	typeof(FileInfoExtensionsBenchmark),
+		//	typeof(HashSetExtensionsCollectionBenchmark),
+		//	typeof(HttpClientExtensionsBenchmark),
+		//	typeof(HttpRequestExtensionsBenchmark),
+		//	typeof(HashSetExtensionsMutatingCollectionBenchmark)
+		//);
 
 		// Group 4: L–T - 11 hours, 977 benchmarks
-		//BenchmarkHelper.RunBenchmarks(config, saveResults: true,
-		//  typeof(ImmutableArrayExtensionsBenchmark),
-		//	typeof(LinqExtensionsBenchmark),
-		//	typeof(ListExtensionsAddRemoveCollectionBenchmark),
-		//	typeof(ListExtensionsCollectionBenchmark),
-		//	typeof(MemoryExtensionsBenchmark),
-		//	typeof(MessagePackExtensionsBenchmark),
-		//	typeof(NumericExtensionsBenchmark),
-		//	typeof(ObjectExtensionsBenchmark),
-		//	typeof(OpenTelemetryExtensionsBenchmark),
-		//	typeof(ObservableCollectionExtensionsCollectionBenchmark),
-		//	typeof(ReadOnlyCollectionExtensionsBenchmark),
-		//	typeof(ReadOnlyMemoryExtensionsBenchmark),
-		//	typeof(ReadOnlySpanExtensionsBenchmark),
-		//	typeof(SortedDictionaryExtensionsBenchmark),
-		//	typeof(SortedSetExtensionsBenchmark),
-		//	typeof(StreamExtensionsBenchmark),
-		//	typeof(StringBuilderExtensionsCounterBenchmark),
-		//	typeof(StringExtensionsBenchmark),
-		//	typeof(StringExtensionsCounterBenchmark),
-		//	typeof(TaskExtensionsBenchmark),
-		//	typeof(TypeExtensionsBenchmark)
-		//);
+		BenchmarkHelper.RunBenchmarks(config, saveResults: true, filePrefix: "Group4_L–T_",
+		  typeof(ImmutableArrayExtensionsBenchmark),
+			typeof(LinqExtensionsBenchmark),
+			typeof(ListExtensionsAddRemoveCollectionBenchmark),
+			typeof(ListExtensionsCollectionBenchmark),
+			typeof(MemoryExtensionsBenchmark),
+			typeof(MessagePackExtensionsBenchmark),
+			typeof(NumericExtensionsBenchmark),
+			typeof(ObjectExtensionsBenchmark),
+			typeof(OpenTelemetryExtensionsBenchmark),
+			typeof(ObservableCollectionExtensionsCollectionBenchmark),
+			typeof(ReadOnlyCollectionExtensionsBenchmark),
+			typeof(ReadOnlyMemoryExtensionsBenchmark),
+			typeof(ReadOnlySpanExtensionsBenchmark),
+			typeof(SortedDictionaryExtensionsBenchmark),
+			typeof(SortedSetExtensionsBenchmark),
+			typeof(StreamExtensionsBenchmark),
+			typeof(StringBuilderExtensionsCounterBenchmark),
+			typeof(StringExtensionsBenchmark),
+			typeof(StringExtensionsCounterBenchmark),
+			typeof(TaskExtensionsBenchmark),
+			typeof(TypeExtensionsBenchmark)
+		);
 	}
 }

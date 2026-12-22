@@ -4,51 +4,43 @@
 // Created          : 08-02-2022
 //
 // Last Modified By : David McCarter
-// Last Modified On : 06-21-2026
+// Last Modified On : 12-21-2026
 // ***********************************************************************
 // <copyright file="RandomDataCollectionsBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
 // </copyright>
-// <summary></summary>
+// <summary>Measures count-dependent data generation.</summary>
 // ***********************************************************************
 
-using System.Collections.ObjectModel;
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Diagnostics.Windows.Configs;
 using DotNetTips.Spargine.Benchmarking;
-using DotNetTips.Spargine.Extensions;
 using DotNetTips.Spargine.Tester.Data;
 using DotNetTips.Spargine.Tester.Data.Models;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
-using Microsoft.VSDiagnostics;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
 namespace DotNetTips.Spargine.Tester.BenchmarkTests;
 
 /// <summary>
-/// Class RandomDataCollectionsBenchmark.
+/// Measures data generation using the historical large counts without preloading collections.
 /// </summary>
 [BenchmarkCategory(Categories.Collections)]
-[CPUUsageDiagnoser]
 [MemoryDiagnoser]
-[TailCallDiagnoser]
-public class RandomDataCollectionsBenchmark : LargeCollectionBenchmark
+public class RandomDataCollectionsBenchmark : LargeCountBenchmark
 {
-	private readonly Country DefaultCountry = CountryRepository.GetCountry(CountryName.UnitedStates);
-	private Collection<Models.ValueTypes.Coordinate> _coordinateCollection;
-	private Collection<PersonRecord> _personRecordCollection;
-	private Collection<Person> _personRefCollection;
+	private readonly Country DefaultCountry = CountryRepository.GetCountry(CountryName.UnitedStates)
+		?? throw new System.InvalidOperationException("The United States benchmark country could not be loaded.");
 
-	[Benchmark(Description = nameof(RandomData.GenerateAddressCollection))]
+	[Benchmark(Description = nameof(RandomData.GenerateAddressCollection) + ": Ref")]
 	public void GenerateAddressCollectionRef()
 	{
-		var result = RandomData.GenerateAddressCollection<Address>(this.DefaultCountry);
+		var result = RandomData.GenerateAddressCollection<Address>(this.DefaultCountry, this.Count);
 
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = nameof(RandomData.GenerateAddressCollection))]
+	[Benchmark(Description = nameof(RandomData.GenerateAddressCollection) + ": Record")]
 	public void GenerateAddressRecordCollection()
 	{
 		var result = RandomData.GenerateAddressCollection<AddressRecord>(this.DefaultCountry, this.Count);
@@ -104,14 +96,6 @@ public class RandomDataCollectionsBenchmark : LargeCollectionBenchmark
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = nameof(RandomData.GeneratePerson) + ": Record")]
-	public void GeneratePersonRecord()
-	{
-		var result = RandomData.GeneratePerson<PersonRecord>();
-
-		this.Consume(result);
-	}
-
 	[Benchmark(Description = nameof(RandomData.GeneratePersonRecordCollection))]
 	public void GeneratePersonRecordCollection()
 	{
@@ -136,15 +120,6 @@ public class RandomDataCollectionsBenchmark : LargeCollectionBenchmark
 		this.Consume(result);
 	}
 
-	[Benchmark(Description = nameof(RandomData.GenerateTempFile))]
-	[BenchmarkCategory(Categories.IO)]
-	public void GenerateTempFile()
-	{
-		var fileName = RandomData.GenerateTempFile(this.Count);
-
-		this.Consume(fileName);
-	}
-
 	[Benchmark(Description = nameof(RandomData.GenerateWord))]
 	public void GenerateWord()
 	{
@@ -163,7 +138,7 @@ public class RandomDataCollectionsBenchmark : LargeCollectionBenchmark
 	[Benchmark(Description = nameof(RandomData.GenerateWord) + ": MIN AND MAX LENGTH")]
 	public void GenerateWordMinMaxLength()
 	{
-		var result = RandomData.GenerateWord(this.Count, 100);
+		var result = RandomData.GenerateWord(this.Count, this.Count + 100);
 
 		this.Consume(result);
 	}
@@ -171,7 +146,7 @@ public class RandomDataCollectionsBenchmark : LargeCollectionBenchmark
 	[Benchmark(Description = nameof(RandomData.GenerateWord) + ": MIN AND MAX LENGTH + CHAR")]
 	public void GenerateWordMinMaxLengthChar()
 	{
-		var result = RandomData.GenerateWord(this.Count, 100, char.MinValue, char.MaxValue);
+		var result = RandomData.GenerateWord(this.Count, this.Count + 100, char.MinValue, char.MaxValue);
 
 		this.Consume(result);
 	}
@@ -183,40 +158,4 @@ public class RandomDataCollectionsBenchmark : LargeCollectionBenchmark
 
 		this.Consume(result);
 	}
-
-	[Benchmark(Description = "OrderBy(): Ref")]
-	public void PersonOrderByBenchmark()
-	{
-		var result = this._personRefCollection.OrderBy(p => p.LastName);
-
-		this.Consume(result);
-	}
-
-	[Benchmark(Description = "OrderBy(): Record")]
-	[BenchmarkCategory(Categories.RecordType)]
-	public void PersonRecordOrderBy()
-	{
-		var result = this._personRecordCollection.OrderBy(p => p.LastName);
-
-		this.Consume(result);
-	}
-
-	[Benchmark(Description = "OrderBy(): Val")]
-	[BenchmarkCategory(Categories.ValueType)]
-	public void PersonValOrderBy()
-	{
-		var result = this._personRecordCollection.OrderBy(p => p.LastName);
-
-		this.Consume(result);
-	}
-
-	public override void Setup()
-	{
-		base.Setup();
-
-		this._coordinateCollection = this.GetCoordinateValArray().ToCollection();
-		this._personRecordCollection = this.GetPersonRecordArray().ToCollection();
-		this._personRefCollection = this.GetPersonRefArray().ToCollection();
-	}
-
 }

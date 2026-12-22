@@ -10,7 +10,7 @@
 //     David McCarter
 // </copyright>
 // <summary>
-// Benchmark Runtime: 3:15 hours
+// Benchmark Runtime: 4:20 hours
 // Benchmark count: 326 benchmarks.
 // </summary>
 // ***********************************************************************
@@ -49,9 +49,7 @@ internal sealed class Program
 
 		// Run Selected Tests
 		//BenchmarkHelper.RunBenchmarks(config, true,
-		//	typeof(PersonComparerByIdThenLastNameBenchmark), typeof(PersonComparerByLastNameBenchmark),
-		//	typeof(PersonComparerByLastNameThenFirstNameBenchmark), typeof(PersonValComparerByIdThenLastNameBenchmark), typeof(PersonValComparerByLastNameBenchmark),
-		//	typeof(PersonValComparerByLastNameThenFirstNameBenchmark)
+		//	typeof(UnitTesterBenchmark)
 		//	);
 
 	}
