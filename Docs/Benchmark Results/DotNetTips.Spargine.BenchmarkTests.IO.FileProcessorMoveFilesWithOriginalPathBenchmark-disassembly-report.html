@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileProcessorMoveFilesWithOriginalPathBenchmark-20261209-181546</title>
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileProcessorMoveFilesWithOriginalPathBenchmark-20261223-145130</title>
 
 <style type="text/css">
     table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -14,7 +14,7 @@
 <body>
 <table>
 <thead>
-<tr><th colspan="1">DotNetTips.Spargine.BenchmarkTests.IO.FileProcessorMoveFilesWithOriginalPathBenchmark-20261209-181546</th></tr>
+<tr><th colspan="1">DotNetTips.Spargine.BenchmarkTests.IO.FileProcessorMoveFilesWithOriginalPathBenchmark-20261223-145130</th></tr>
 <tr>
 <th>MoveFilesWithOriginalPath .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
 </tr>
@@ -45,63 +45,64 @@ mov       rdi,[rbx+1B8]
 mov       r14,[rbx+1A8]
 cmp       [rsi],sil
 test      r14,r14
-je        near ptr 00007FFDEADB73A7
+je        near ptr 00007FFC0FE12BC7
 test      rdi,rdi
-je        near ptr 00007FFDEADB74A0
-mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<RemoveNulls>d__33<System.IO.FileInfo>
+je        near ptr 00007FFC0FE12CB9
+mov       r15,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<RemoveNulls>d__33<System.IO.FileInfo>
+mov       rcx,r15
 call      CORINFO_HELP_NEWSFAST
-mov       r15,rax
-mov       dword ptr [r15+28],0FFFFFFFE
+mov       r13,rax
+mov       dword ptr [r13+28],0FFFFFFFE
 call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
-mov       [r15+2C],eax
-lea       rcx,[r15+18]
+mov       [r13+2C],eax
+lea       rcx,[r13+18]
 mov       rdx,rdi
 call      CORINFO_HELP_ASSIGN_REF
 mov       rcx,offset MT_System.Collections.Generic.HashSet<System.IO.FileInfo>
 call      CORINFO_HELP_NEWSFAST
 mov       rdi,rax
-mov       rcx,19773400288
+mov       rcx,1F4078002C0
 mov       rdx,[rcx]
 lea       rcx,[rdi+18]
 call      CORINFO_HELP_ASSIGN_REF
-cmp       dword ptr [r15+28],0FFFFFFFE
-jne       near ptr 00007FFDEADB743D
-mov       r13d,[r15+2C]
+cmp       dword ptr [r13+28],0FFFFFFFE
+jne       near ptr 00007FFC0FE12C5D
+mov       r12d,[r13+2C]
 call      CORINFO_HELP_GETCURRENTMANAGEDTHREADID
-cmp       r13d,eax
-jne       near ptr 00007FFDEADB743D
+cmp       r12d,eax
+jne       near ptr 00007FFC0FE12C5D
 xor       ecx,ecx
-mov       [r15+28],ecx
-mov       r13,r15
-mov       rdx,[r15+18]
-lea       rcx,[r13+10]
+mov       [r13+28],ecx
+mov       r12,r13
+mov       rdx,[r13+18]
+lea       rcx,[r12+10]
 call      CORINFO_HELP_ASSIGN_REF
-mov       [rbp-0A0],r13
+mov       [rbp-0A0],r12
 mov       rcx,[rbp-0A0]
 mov       [rbp-0A8],rcx
 mov       edx,[rcx+28]
 test      edx,edx
-je        near ptr 00007FFDEADB6912
+je        near ptr 00007FFC0FE12136
 cmp       edx,1
-jne       near ptr 00007FFDEADB69F3
+jne       near ptr 00007FFC0FE12217
 mov       dword ptr [rcx+28],0FFFFFFFD
 mov       rdx,[rbp-0A8]
 mov       rax,[rdx+20]
 mov       rdx,offset MT_System.Collections.Generic.List<System.IO.FileInfo>+Enumerator
 cmp       [rax],rdx
-jne       near ptr 00007FFDEADB6AED
+jne       near ptr 00007FFC0FE1230D
 lea       r15,[rax+8]
 mov       rdx,[r15]
 mov       rax,rdx
 mov       r8d,[r15+10]
 cmp       r8d,[rdx+14]
-jne       near ptr 00007FFDEADB6B0A
+jne       near ptr 00007FFC0FE1232A
 mov       edx,[r15+14]
 cmp       edx,[rax+10]
-jae       near ptr 00007FFDEADB699F
+jae       near ptr 00007FFC0FE121C3
 mov       rax,[rax+8]
 cmp       edx,[rax+8]
-jae       near ptr 00007FFDEADB6B11
+jae       near ptr 00007FFC0FE12331
 mov       edx,edx
 mov       rdx,[rax+rdx*8+10]
 lea       rcx,[r15+8]
@@ -111,29 +112,29 @@ mov       rcx,[rbp-0A8]
 mov       rcx,[rcx+20]
 mov       r11,offset MT_System.Collections.Generic.List<System.IO.FileInfo>+Enumerator
 cmp       [rcx],r11
-jne       near ptr 00007FFDEADB6AD8
+jne       near ptr 00007FFC0FE122F8
 mov       rdx,[rcx+10]
 test      rdx,rdx
-je        near ptr 00007FFDEADB685A
+je        near ptr 00007FFC0FE1207E
 mov       rax,[rbp-0A8]
 lea       rcx,[rax+8]
 call      CORINFO_HELP_ASSIGN_REF
 mov       rcx,[rbp-0A8]
 mov       dword ptr [rcx+28],1
 mov       r15d,1
-jmp       near ptr 00007FFDEADB6B2C
+jmp       near ptr 00007FFC0FE1234C
 mov       dword ptr [rcx+28],0FFFFFFFF
 mov       r15,[rcx+10]
 mov       rdx,r15
 test      rdx,rdx
-je        near ptr 00007FFDEADB69FB
+je        near ptr 00007FFC0FE1221F
 lea       rcx,[rcx+10]
 call      CORINFO_HELP_ASSIGN_REF
 mov       rcx,offset MT_System.Collections.Generic.List<System.IO.FileInfo>
 cmp       [r15],rcx
-jne       near ptr 00007FFDEADB6AC0
+jne       near ptr 00007FFC0FE122E0
 cmp       dword ptr [r15+10],0
-je        near ptr 00007FFDEADB6A91
+je        near ptr 00007FFC0FE122B5
 mov       rcx,offset MT_System.Collections.Generic.List<System.IO.FileInfo>+Enumerator
 call      CORINFO_HELP_NEWSFAST
 mov       r13,rax
@@ -150,7 +151,7 @@ lea       rcx,[rcx+20]
 mov       rdx,r13
 call      CORINFO_HELP_ASSIGN_REF
 mov       rcx,[rbp-0A0]
-jmp       near ptr 00007FFDEADB6853
+jmp       near ptr 00007FFC0FE12077
 xor       edx,edx
 mov       [r15+8],rdx
 mov       dword ptr [r15+14],0FFFFFFFF
@@ -159,111 +160,110 @@ mov       dword ptr [r11+28],0FFFFFFFF
 mov       r11,[rbp-0A8]
 mov       r11,[r11+20]
 test      r11,r11
-je        short 00007FFDEADB69DF
+je        short 00007FFC0FE12203
 mov       rax,offset MT_System.Collections.Generic.List<System.IO.FileInfo>+Enumerator
 cmp       [r11],rax
-jne       near ptr 00007FFDEADB6B17
+jne       near ptr 00007FFC0FE12337
 mov       rax,[rbp-0A8]
 xor       edx,edx
 mov       [rax+20],rdx
 mov       rcx,[rbp-0A0]
 xor       r15d,r15d
-jmp       near ptr 00007FFDEADB6B2C
-call      qword ptr [7FFDEABEEC70]
-mov       ecx,65
-mov       rdx,7FFDEAA35978
-call      qword ptr [7FFDEA857798]
+jmp       near ptr 00007FFC0FE1234C
+call      qword ptr [7FFC0FC2F690]
+mov       ecx,71
+mov       rdx,7FFC0FA62178
+call      qword ptr [7FFC0F877798]
 mov       r13,rax
 mov       ecx,1AD3
-mov       rdx,7FFDEA914F20
-call      qword ptr [7FFDEA857798]
+mov       rdx,7FFC0F951A60
+call      qword ptr [7FFC0F877798]
 mov       rdx,rax
 mov       rcx,r13
-call      qword ptr [7FFDEA637840]
+call      qword ptr [7FFC0F657858]
 mov       r14,rax
 mov       ecx,1
-mov       rdx,7FFDEAA35978
-call      qword ptr [7FFDEA857798]
+mov       rdx,7FFC0FA62178
+call      qword ptr [7FFC0F877798]
 mov       rdx,rax
 mov       rcx,r14
-call      qword ptr [7FFDEA637840]
+call      qword ptr [7FFC0F657858]
 mov       rsi,rax
 mov       rcx,offset MT_System.ArgumentNullException
 call      CORINFO_HELP_NEWSFAST
 mov       rbx,rax
-call      qword ptr [7FFDEACFFBB8]
+call      qword ptr [7FFC0FE94D98]
 mov       r8,rax
 mov       rdx,rsi
 mov       rcx,rbx
-call      qword ptr [7FFDEACFDBF0]
+call      qword ptr [7FFC0FC2F498]
 mov       rcx,rbx
 call      CORINFO_HELP_THROW
 int       3
 mov       rcx,offset MT_System.SZGenericArrayEnumerator<System.IO.FileInfo>
 call      System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-mov       rcx,19773400460
+mov       rcx,1F4078004F8
 mov       r13,[rcx]
-jmp       near ptr 00007FFDEADB6980
-nop       dword ptr [rax]
-nop       dword ptr [rax]
+jmp       near ptr 00007FFC0FE121A4
+nop       word ptr [rax+rax]
 mov       rcx,r15
-mov       r11,7FFDEA5810A0
+mov       r11,7FFC0F5A1138
 call      qword ptr [r11]
 mov       r13,rax
-jmp       near ptr 00007FFDEADB6980
-mov       r11,7FFDEA5810B0
+jmp       near ptr 00007FFC0FE121A4
+mov       r11,7FFC0F5A1148
 call      qword ptr [r11]
 mov       rdx,rax
-jmp       near ptr 00007FFDEADB68E0
+jmp       near ptr 00007FFC0FE12104
 mov       rcx,rax
-mov       r11,7FFDEA5810A8
+mov       r11,7FFC0F5A1140
 call      qword ptr [r11]
 test      eax,eax
-jne       near ptr 00007FFDEADB68BE
-jmp       near ptr 00007FFDEADB69AD
-call      qword ptr [7FFDEA85C138]
+jne       near ptr 00007FFC0FE120E2
+jmp       near ptr 00007FFC0FE121D1
+call      qword ptr [7FFC0F87C138]
 int       3
 call      CORINFO_HELP_RNGCHKFAIL
 int       3
 mov       rcx,r11
-mov       r11,7FFDEA5810B8
+mov       r11,7FFC0F5A1150
 call      qword ptr [r11]
-jmp       near ptr 00007FFDEADB69DF
+jmp       near ptr 00007FFC0FE12203
 test      r15d,r15d
-je        near ptr 00007FFDEADB71BF
+je        near ptr 00007FFC0FE129DF
 mov       rcx,[rbp-0A0]
 mov       r15,[rcx+8]
 cmp       qword ptr [rdi+8],0
-je        near ptr 00007FFDEADB6CEE
+je        near ptr 00007FFC0FE1250E
 mov       r13,[rdi+10]
 mov       r12,[rdi+18]
 xor       eax,eax
 mov       [rbp-5C],eax
 test      r15,r15
-je        near ptr 00007FFDEADB7072
+je        near ptr 00007FFC0FE12892
 mov       rdx,offset MT_System.Collections.Generic.ObjectEqualityComparer<System.IO.FileInfo>
 cmp       [r12],rdx
-jne       near ptr 00007FFDEADB709C
+jne       near ptr 00007FFC0FE128BC
 mov       [rbp-70],r15
 xor       edx,edx
 mov       [rbp-78],rdx
 lea       rdx,[rbp-70]
 cmp       qword ptr [rbp-78],0
-jne       short 00007FFDEADB6BA1
+jne       short 00007FFC0FE123C1
 mov       rdx,[rbp-70]
 mov       [rbp-78],rdx
 lea       rdx,[rbp-78]
 cmp       qword ptr [rbp-78],0
-je        near ptr 00007FFDEADB707F
+je        near ptr 00007FFC0FE1289F
 mov       rdx,[rdx]
 mov       [rbp-0D0],rdx
 mov       r8,offset MT_System.IO.FileInfo
 cmp       [rdx],r8
-jne       near ptr 00007FFDEADB7087
+jne       near ptr 00007FFC0FE128A7
 mov       rcx,rdx
-call      00007FFE4A250F30
+call      00007FFC6F250F30
 test      eax,eax
-je        near ptr 00007FFDEADB6D86
+je        near ptr 00007FFC0FE125A6
 mov       r8d,eax
 xor       ecx,ecx
 mov       [rbp-78],rcx
@@ -279,43 +279,43 @@ mov       r10d,r11d
 imul      r8,r10
 shr       r8,20
 cmp       r8d,r11d
-jae       near ptr 00007FFDEADB71B9
+jae       near ptr 00007FFC0FE129D9
 mov       r8d,r8d
 lea       r10,[rdx+r8*4+10]
 mov       [rbp-0B8],r10
 mov       r9d,[r10]
 dec       r9d
-js        short 00007FFDEADB6C64
+js        short 00007FFC0FE12484
 cmp       r9d,[r13+8]
-jae       near ptr 00007FFDEADB71B9
+jae       near ptr 00007FFC0FE129D9
 mov       edx,r9d
 shl       rdx,4
 lea       r9,[r13+rdx+10]
 mov       [rbp-0C0],r9
 cmp       [r9+8],eax
-je        near ptr 00007FFDEADB6D98
+je        near ptr 00007FFC0FE125B8
 mov       r9d,[r9+0C]
 mov       edx,[rbp-5C]
 inc       edx
 mov       [rbp-5C],edx
 cmp       [r13+8],edx
-jb        near ptr 00007FFDEADB71B2
+jb        near ptr 00007FFC0FE129D2
 test      r9d,r9d
 mov       eax,[rbp-60]
-jge       short 00007FFDEADB6C1F
+jge       short 00007FFC0FE1243F
 cmp       dword ptr [rdi+30],0
-jg        near ptr 00007FFDEADB70B7
+jg        near ptr 00007FFC0FE128D7
 mov       r8d,[rdi+28]
 mov       [rbp-64],r8d
 cmp       [r13+8],r8d
-je        near ptr 00007FFDEADB6DC2
+je        near ptr 00007FFC0FE125E2
 mov       r8d,[rbp-64]
 mov       r13d,r8d
 lea       r8d,[r13+1]
 mov       [rdi+28],r8d
 mov       r8,[rdi+10]
 cmp       r13d,[r8+8]
-jae       near ptr 00007FFDEADB71B9
+jae       near ptr 00007FFC0FE129D9
 mov       r9d,r13d
 shl       r9,4
 mov       [rbp-0B0],r8
@@ -333,18 +333,18 @@ mov       rdx,[rbp-0B8]
 mov       [rdx],r13d
 inc       dword ptr [rdi+34]
 cmp       dword ptr [rbp-5C],64
-jbe       near ptr 00007FFDEADB6831
-jmp       near ptr 00007FFDEADB716C
-mov       rax,7FFE3B661690
+jbe       near ptr 00007FFC0FE12055
+jmp       near ptr 00007FFC0FE1298C
+mov       rax,7FFC6E441690
 xor       edx,edx
 mov       r8d,48
 mov       r13d,[rax+rdx]
 test      r13d,r13d
-jge       short 00007FFDEADB6D17
+jge       short 00007FFC0FE12537
 add       rdx,4
 dec       r8d
-jne       short 00007FFDEADB6D00
-jmp       near ptr 00007FFDEADB7023
+jne       short 00007FFC0FE12520
+jmp       near ptr 00007FFC0FE12843
 movsxd    rdx,r13d
 mov       rcx,offset MT_System.Int32[]
 call      CORINFO_HELP_NEWARR_1_VC
@@ -366,25 +366,25 @@ xor       edx,edx
 div       rcx
 inc       rax
 mov       [rdi+20],rax
-jmp       near ptr 00007FFDEADB6B4B
+jmp       near ptr 00007FFC0FE1236B
 mov       rcx,[rbp-0D0]
-call      qword ptr [7FFDEA63E970]
-jmp       near ptr 00007FFDEADB6BCE
+call      qword ptr [7FFC0F65E988]
+jmp       near ptr 00007FFC0FE123EE
 mov       rdx,[r9]
 mov       rcx,r12
 mov       r8,r15
-mov       r11,7FFDEA581098
+mov       r11,7FFC0F5A1130
 call      qword ptr [r11]
 test      eax,eax
 mov       r9,[rbp-0C0]
-jne       near ptr 00007FFDEADB6831
-jmp       near ptr 00007FFDEADB6C46
+jne       near ptr 00007FFC0FE12055
+jmp       near ptr 00007FFC0FE12466
 mov       r10d,[rdi+28]
 lea       r9d,[r10+r10]
 cmp       r9d,7FFFFFC3
-ja        near ptr 00007FFDEADB70EE
+ja        near ptr 00007FFC0FE1290E
 mov       ecx,r9d
-call      qword ptr [7FFDEA635A88]
+call      qword ptr [7FFC0F655A88]
 mov       r13d,eax
 movsxd    rdx,r13d
 mov       rcx,offset MT_System.Collections.Generic.HashSet<System.IO.FileInfo>+Entry[]
@@ -396,28 +396,28 @@ mov       rcx,[rdi+10]
 mov       rdx,rcx
 mov       [rbp-0E0],rdx
 test      rdx,rdx
-je        near ptr 00007FFDEADB7119
+je        near ptr 00007FFC0FE12939
 mov       rcx,[rdx]
 cmp       rcx,[rax]
-jne       near ptr 00007FFDEADB7117
+jne       near ptr 00007FFC0FE12937
 cmp       dword ptr [rcx+4],18
-jne       near ptr 00007FFDEADB7115
+jne       near ptr 00007FFC0FE12935
 cmp       r10d,[rdx+8]
-ja        near ptr 00007FFDEADB7113
+ja        near ptr 00007FFC0FE12933
 cmp       r10d,[rax+8]
-ja        near ptr 00007FFDEADB7111
+ja        near ptr 00007FFC0FE12931
 mov       r8d,r10d
 movzx     r9d,word ptr [rcx]
 imul      r8,r9
 add       rdx,10
 lea       r9,[rax+10]
 test      dword ptr [rcx],1000000
-je        near ptr 00007FFDEADB6F9F
+je        near ptr 00007FFC0FE127BF
 mov       rax,[rbp-0D8]
 cmp       r8,4000
-jbe       near ptr 00007FFDEADB6F85
+jbe       near ptr 00007FFC0FE127A5
 mov       rcx,r9
-call      qword ptr [7FFDEACF4870]
+call      qword ptr [7FFC0FD34FA8]
 movsxd    rdx,r13d
 mov       rcx,offset MT_System.Int32[]
 call      CORINFO_HELP_NEWARR_1_VC
@@ -433,15 +433,15 @@ mov       [rdi+20],rax
 xor       ecx,ecx
 mov       r13d,[rbp-7C]
 test      r13d,r13d
-jle       near ptr 00007FFDEADB7017
+jle       near ptr 00007FFC0FE12837
 mov       r8,[rbp-0D8]
 cmp       [r8+8],r13d
-jl        near ptr 00007FFDEADB6FAD
+jl        near ptr 00007FFC0FE127CD
 mov       edx,ecx
 shl       rdx,4
 lea       rdx,[r8+rdx+10]
 cmp       dword ptr [rdx+0C],0FFFFFFFF
-jl        short 00007FFDEADB6F2E
+jl        short 00007FFC0FE1274E
 mov       eax,[rdx+8]
 mov       r10,[rdi+8]
 mov       r9d,eax
@@ -453,7 +453,7 @@ mov       r11d,eax
 imul      r9,r11
 shr       r9,20
 cmp       r9d,eax
-jae       near ptr 00007FFDEADB71B9
+jae       near ptr 00007FFC0FE129D9
 mov       r9d,r9d
 lea       rax,[r10+r9*4+10]
 mov       r10d,[rax]
@@ -463,7 +463,7 @@ lea       edx,[rcx+1]
 mov       [rax],edx
 inc       ecx
 cmp       ecx,r13d
-jl        short 00007FFDEADB6ED8
+jl        short 00007FFC0FE126F8
 lea       rcx,[rdi+10]
 mov       rdx,r8
 call      CORINFO_HELP_ASSIGN_REF
@@ -477,28 +477,28 @@ mov       eax,[rcx+8]
 imul      rdx,rax
 shr       rdx,20
 cmp       edx,[rcx+8]
-jae       near ptr 00007FFDEADB71B9
+jae       near ptr 00007FFC0FE129D9
 mov       edx,edx
 lea       r10,[rcx+rdx*4+10]
 mov       rax,r10
 mov       [rbp-0B8],rax
 mov       eax,r13d
-jmp       near ptr 00007FFDEADB6C80
+jmp       near ptr 00007FFC0FE124A0
 mov       rcx,r9
-call      00007FFE4A2506F0
-cmp       dword ptr [7FFE4A593B10],0
-je        near ptr 00007FFDEADB6E81
-jmp       near ptr 00007FFDEADB7107
+call      00007FFC6F2506F0
+cmp       dword ptr [7FFC6F593B10],0
+je        near ptr 00007FFC0FE126A1
+jmp       near ptr 00007FFC0FE12927
 mov       rcx,r9
-call      qword ptr [7FFDEA635818]
-jmp       near ptr 00007FFDEADB6E81
+call      qword ptr [7FFC0F655818]
+jmp       near ptr 00007FFC0FE126A1
 cmp       ecx,[r8+8]
-jae       near ptr 00007FFDEADB71B9
+jae       near ptr 00007FFC0FE129D9
 mov       eax,ecx
 shl       rax,4
 lea       rdx,[r8+rax+10]
 cmp       dword ptr [rdx+0C],0FFFFFFFF
-jl        short 00007FFDEADB700B
+jl        short 00007FFC0FE1282B
 mov       eax,[rdx+8]
 mov       r10,[rdi+8]
 mov       r9d,eax
@@ -509,7 +509,7 @@ mov       eax,[r10+8]
 imul      r9,rax
 shr       r9,20
 cmp       r9d,[r10+8]
-jae       near ptr 00007FFDEADB71B9
+jae       near ptr 00007FFC0FE129D9
 mov       eax,r9d
 lea       rax,[r10+rax*4+10]
 mov       r10d,[rax]
@@ -519,16 +519,16 @@ lea       edx,[rcx+1]
 mov       [rax],edx
 inc       ecx
 cmp       ecx,r13d
-jl        short 00007FFDEADB6FAD
-jmp       near ptr 00007FFDEADB6F35
+jl        short 00007FFC0FE127CD
+jmp       near ptr 00007FFC0FE12755
 mov       r8,[rbp-0D8]
-jmp       near ptr 00007FFDEADB6F35
+jmp       near ptr 00007FFC0FE12755
 mov       r13d,1
-jmp       short 00007FFDEADB705A
+jmp       short 00007FFC0FE1287A
 mov       ecx,r13d
-call      qword ptr [7FFDEACF6C58]
+call      qword ptr [7FFC0FD34FF0]
 test      eax,eax
-je        short 00007FFDEADB7056
+je        short 00007FFC0FE12876
 lea       ecx,[r13-1]
 mov       edx,288DF0CB
 mov       eax,edx
@@ -539,37 +539,37 @@ sar       edx,4
 add       edx,eax
 imul      edx,65
 sub       ecx,edx
-jne       short 00007FFDEADB7065
+jne       short 00007FFC0FE12885
 add       r13d,2
 cmp       r13d,7FFFFFFF
-jl        short 00007FFDEADB702B
-jmp       short 00007FFDEADB706A
-jmp       near ptr 00007FFDEADB6D17
+jl        short 00007FFC0FE1284B
+jmp       short 00007FFC0FE1288A
+jmp       near ptr 00007FFC0FE12537
 xor       r13d,r13d
-jmp       near ptr 00007FFDEADB6D17
+jmp       near ptr 00007FFC0FE12537
 xor       edx,edx
 xor       r10d,r10d
 mov       eax,r10d
-jmp       near ptr 00007FFDEADB6BDA
+jmp       near ptr 00007FFC0FE123FA
 xor       r8d,r8d
-jmp       near ptr 00007FFDEADB6BD1
+jmp       near ptr 00007FFC0FE123F1
 mov       rcx,rdx
 mov       rdx,[rdx]
 mov       rdx,[rdx+40]
 call      qword ptr [rdx+18]
 mov       r8d,eax
-jmp       near ptr 00007FFDEADB6BD1
+jmp       near ptr 00007FFC0FE123F1
 mov       rcx,r12
 mov       rdx,r15
-mov       r11,7FFDEA581090
+mov       r11,7FFC0F5A1128
 call      qword ptr [r11]
 mov       r8d,eax
-jmp       near ptr 00007FFDEADB6BD7
+jmp       near ptr 00007FFC0FE123F7
 mov       r8d,[rdi+2C]
 dec       dword ptr [rdi+30]
 mov       r9d,[rdi+2C]
 cmp       r9d,[r13+8]
-jae       near ptr 00007FFDEADB71B9
+jae       near ptr 00007FFC0FE129D9
 shl       r9,4
 mov       r9d,[r13+r9+1C]
 neg       r9d
@@ -578,29 +578,29 @@ mov       [rdi+2C],r9d
 mov       ecx,r8d
 mov       r8,r13
 mov       r13d,ecx
-jmp       near ptr 00007FFDEADB6C93
+jmp       near ptr 00007FFC0FE124B3
 cmp       r10d,7FFFFFC3
-jge       short 00007FFDEADB7102
+jge       short 00007FFC0FE12922
 mov       r13d,7FFFFFC3
-jmp       near ptr 00007FFDEADB6DE3
-jmp       near ptr 00007FFDEADB6DD7
+jmp       near ptr 00007FFC0FE12603
+jmp       near ptr 00007FFC0FE125F7
 call      CORINFO_HELP_POLL_GC
-jmp       near ptr 00007FFDEADB6E81
-jmp       short 00007FFDEADB7120
-jmp       short 00007FFDEADB7120
-jmp       short 00007FFDEADB7120
-jmp       short 00007FFDEADB7120
+jmp       near ptr 00007FFC0FE126A1
+jmp       short 00007FFC0FE12940
+jmp       short 00007FFC0FE12940
+jmp       short 00007FFC0FE12940
+jmp       short 00007FFC0FE12940
 xor       ecx,ecx
 mov       [rbp-80],ecx
-jmp       short 00007FFDEADB7135
+jmp       short 00007FFC0FE12955
 mov       rcx,rdx
 xor       edx,edx
-call      qword ptr [7FFDEAC76940]
+call      qword ptr [7FFC0FCA7390]
 mov       [rbp-80],eax
 mov       rax,[rbp-0D8]
 mov       rcx,rax
 xor       edx,edx
-call      qword ptr [7FFDEAC76940]
+call      qword ptr [7FFC0FCA7390]
 mov       r9d,eax
 mov       eax,[rbp-7C]
 mov       [rsp+20],eax
@@ -609,53 +609,53 @@ mov       [rsp+28],ecx
 mov       rcx,[rbp-0E0]
 mov       edx,[rbp-80]
 mov       r8,[rbp-0D8]
-call      qword ptr [7FFDEAC76958]
-jmp       near ptr 00007FFDEADB6E81
+call      qword ptr [7FFC0FCA73A8]
+jmp       near ptr 00007FFC0FE126A1
 mov       r13,[rbp-0B0]
 mov       rdx,r12
 mov       rcx,offset MT_System.Collections.Generic.NonRandomizedStringEqualityComparer
 call      System.Runtime.CompilerServices.CastHelpers.IsInstanceOfClass(Void*, System.Object)
 test      rax,rax
-je        near ptr 00007FFDEADB6831
+je        near ptr 00007FFC0FE12055
 mov       edx,[r13+8]
 mov       rcx,rdi
 mov       r8d,1
-call      qword ptr [7FFDEA9C7F48]
+call      qword ptr [7FFC0F9ECC00]
 mov       rcx,rdi
 mov       rdx,r15
-call      qword ptr [7FFDEA63E988]
-jmp       near ptr 00007FFDEADB6831
-call      qword ptr [7FFDEA857A08]
+call      qword ptr [7FFC0F65E9A0]
+jmp       near ptr 00007FFC0FE12055
+call      qword ptr [7FFC0F877A08]
 int       3
 call      CORINFO_HELP_RNGCHKFAIL
 int       3
 mov       rcx,[rbp-0A0]
 mov       r15d,[rcx+28]
 cmp       r15d,0FFFFFFFD
-je        near ptr 00007FFDEADB745F
+je        near ptr 00007FFC0FE12C78
 cmp       r15d,1
-je        near ptr 00007FFDEADB745F
+je        near ptr 00007FFC0FE12C78
 xor       eax,eax
 mov       [rcx+20],rax
 mov       dword ptr [rcx+28],0FFFFFFFE
 mov       ecx,[rdi+28]
 test      ecx,ecx
-jle       short 00007FFDEADB7205
+jle       short 00007FFC0FE12A25
 mov       rax,[rdi+10]
 mov       eax,[rax+8]
 cdq
 idiv      ecx
 cmp       eax,3
-jg        near ptr 00007FFDEADB7471
+jg        near ptr 00007FFC0FE12C8A
 mov       rcx,offset MT_System.Collections.Generic.List<System.IO.FileInfo>
 call      CORINFO_HELP_NEWSFAST
 mov       r13,rax
 mov       rcx,rdi
-mov       r11,7FFDEA5810E0
+mov       r11,7FFC0F5A1178
 call      qword ptr [r11]
 mov       r15d,eax
 test      r15d,r15d
-je        near ptr 00007FFDEADB7484
+je        near ptr 00007FFC0FE12C9D
 movsxd    rdx,r15d
 mov       rcx,offset MT_System.IO.FileInfo[]
 call      CORINFO_HELP_NEWARR_1_PTR
@@ -664,27 +664,27 @@ mov       rdx,rax
 call      CORINFO_HELP_ASSIGN_REF
 mov       rdx,[r13+8]
 mov       rcx,rdi
-mov       r11,7FFDEA5810E8
+mov       r11,7FFC0F5A1180
 xor       r8d,r8d
 call      qword ptr [r11]
 mov       [r13+10],r15d
 cmp       dword ptr [r13+10],0
-je        near ptr 00007FFDEADB74A0
+je        near ptr 00007FFC0FE12CB9
 test      r13,r13
-je        near ptr 00007FFDEADB74A8
+je        near ptr 00007FFC0FE12CC1
 mov       byte ptr [rbp-40],1
 mov       byte ptr [rbp-48],0
 lea       r8,[rbp-48]
 lea       rdx,[rbp-40]
 mov       rcx,r14
-mov       r9,1D7F23D0008
-call      qword ptr [7FFDEAC7F138]
+mov       r9,23486630008
+call      qword ptr [7FFC0FD34318]
 mov       rcx,[r14+8]
-call      qword ptr [7FFDEAC7F150]
+call      qword ptr [7FFC0FD34330]
 mov       rdi,rax
 xor       r14d,r14d
 cmp       qword ptr [rsi+8],0
-jne       near ptr 00007FFDEADB74AF
+jne       near ptr 00007FFC0FE12CC8
 xor       r15d,r15d
 mov       r12d,[r13+10]
 cmp       qword ptr [rbp-50],0
@@ -694,22 +694,22 @@ mov       [rbp-54],eax
 mov       rcx,offset MT_System.Collections.Generic.HashSet<System.String>
 call      CORINFO_HELP_NEWSFAST
 mov       [rbp-90],rax
-mov       rdx,1975D400070
+mov       rdx,1F3F1800070
 mov       rdx,[rdx]
 mov       rcx,rax
-call      qword ptr [7FFDEA63DBC0]
+call      qword ptr [7FFC0F65DBD8]
 mov       rax,[rbp-90]
 mov       [rbp-98],rax
 xor       r8d,r8d
 test      r12d,r12d
-jle       short 00007FFDEADB7373
+jle       short 00007FFC0FE12B93
 cmp       dword ptr [rbp-54],0
-jne       near ptr 00007FFDEADB74D9
+jne       near ptr 00007FFC0FE12CF2
 mov       rcx,r13
 mov       [rbp-58],r8d
 mov       edx,r8d
 cmp       [rcx],ecx
-call      qword ptr [7FFDEA723578]
+call      qword ptr [7FFC0F743578]
 mov       rdx,rax
 mov       rax,[rbp-98]
 mov       [rsp+20],rax
@@ -717,20 +717,20 @@ mov       [rsp+28],r15
 mov       rcx,rsi
 mov       r8,rdi
 mov       r9d,1
-call      qword ptr [7FFDEAC7F1C8]
+call      qword ptr [7FFC0FD343A8]
 add       r14d,eax
-jo        near ptr 00007FFDEADB7505
+jo        near ptr 00007FFC0FE12D1E
 mov       r8d,[rbp-58]
 add       r8d,1
-jo        near ptr 00007FFDEADB7505
+jo        near ptr 00007FFC0FE12D1E
 cmp       r8d,r12d
-jl        short 00007FFDEADB7315
+jl        short 00007FFC0FE12B35
 mov       ecx,r14d
 mov       [rbp-88],ecx
 mov       rcx,[rbx+90]
 lea       rdx,[rbp-88]
 cmp       [rcx],ecx
-call      qword ptr [7FFDEACF56B0]
+call      qword ptr [7FFC0FD3C648]
 nop
 add       rsp,0D8
 pop       rbx
@@ -742,84 +742,84 @@ pop       r14
 pop       r15
 pop       rbp
 ret
-call      qword ptr [7FFDEABEEC70]
+call      qword ptr [7FFC0FC2F690]
 mov       ecx,7CD
-mov       rdx,7FFDEAA34A30
-call      qword ptr [7FFDEA857798]
+mov       rdx,7FFC0FA61230
+call      qword ptr [7FFC0F877798]
 mov       rbx,rax
 mov       ecx,1AD3
-mov       rdx,7FFDEA914F20
-call      qword ptr [7FFDEA857798]
+mov       rdx,7FFC0F951A60
+call      qword ptr [7FFC0F877798]
 mov       rdx,rax
 mov       rcx,rbx
-call      qword ptr [7FFDEA637840]
+call      qword ptr [7FFC0F657858]
 mov       rbx,rax
 mov       ecx,1
-mov       rdx,7FFDEAA34A30
-call      qword ptr [7FFDEA857798]
+mov       rdx,7FFC0FA61230
+call      qword ptr [7FFC0F877798]
 mov       rdx,rax
 mov       rcx,rbx
-call      qword ptr [7FFDEA637840]
+call      qword ptr [7FFC0F657858]
 mov       rbx,rax
 mov       rcx,offset MT_System.ArgumentNullException
 call      CORINFO_HELP_NEWSFAST
 mov       rsi,rax
-call      qword ptr [7FFDEACFFBB8]
+call      qword ptr [7FFC0FE94D98]
 mov       r8,rax
 mov       rdx,rbx
 mov       rcx,rsi
-call      qword ptr [7FFDEACFDBF0]
+call      qword ptr [7FFC0FC2F498]
 mov       rcx,rsi
 call      CORINFO_HELP_THROW
 int       3
-mov       rcx,offset MT_DotNetTips.Spargine.Extensions.EnumerableExtensions+<RemoveNulls>d__33<System.IO.FileInfo>
+mov       rcx,r15
 call      CORINFO_HELP_NEWSFAST
-mov       r13,rax
-mov       rcx,r13
+mov       r12,rax
+mov       rcx,r12
 xor       edx,edx
-call      qword ptr [7FFDEAC7F2D0]
-jmp       near ptr 00007FFDEADB681D
-call      qword ptr [7FFDEAC7F360]
+call      qword ptr [7FFC0FD344B0]
+jmp       near ptr 00007FFC0FE12040
+call      qword ptr [7FFC0FD34540]
 mov       rcx,[rbp-0A0]
-jmp       near ptr 00007FFDEADB71DE
+jmp       near ptr 00007FFC0FE129FE
 mov       edx,ecx
 sub       edx,[rdi+30]
 mov       rcx,rdi
-call      qword ptr [7FFDEAE94630]
-jmp       near ptr 00007FFDEADB7205
-mov       rcx,19773400280
+call      qword ptr [7FFC0FE97390]
+jmp       near ptr 00007FFC0FE12A25
+mov       rcx,1F4078002B8
 mov       rdx,[rcx]
 lea       rcx,[r13+8]
 call      CORINFO_HELP_ASSIGN_REF
-jmp       near ptr 00007FFDEADB726C
+jmp       near ptr 00007FFC0FE12A8C
 int       3
 xor       r13d,r13d
-jmp       near ptr 00007FFDEADB7277
+jmp       near ptr 00007FFC0FE12A97
 xor       ecx,ecx
-jmp       near ptr 00007FFDEADB7376
+jmp       near ptr 00007FFC0FE12B96
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Diagnostics.PerformanceStopwatch
 call      CORINFO_HELP_NEWSFAST
 mov       r15,rax
 mov       rcx,r15
-mov       rdx,1D7F23E1A70
-call      qword ptr [7FFDEAC7F468]
-jmp       near ptr 00007FFDEADB72C1
+mov       rdx,23486641AC8
+call      qword ptr [7FFC0FD34648]
+jmp       near ptr 00007FFC0FE12AE1
 cmp       qword ptr [rbp-50],0
-je        near ptr 00007FFDEADB731F
+je        near ptr 00007FFC0FE12B3F
 mov       rcx,[rbp-50]
 cmp       dword ptr [rcx+20],0
 setne     cl
 movzx     ecx,cl
 test      ecx,ecx
-je        near ptr 00007FFDEADB731F
+je        near ptr 00007FFC0FE12B3F
 lea       rcx,[rbp-50]
-call      qword ptr [7FFDEAE94B58]
+call      qword ptr [7FFC0FE97990]
 int       3
 call      CORINFO_HELP_OVERFLOW
 int       3
 sub       rsp,38
 mov       rcx,[rbp-0A8]
-call      qword ptr [7FFDEACDBD90]
+call      qword ptr [7FFC0FD2AB18]
 nop
 add       rsp,38
 ret
@@ -827,10 +827,10 @@ sub       rsp,38
 mov       rcx,[rbp-0A0]
 mov       r15d,[rcx+28]
 cmp       r15d,0FFFFFFFD
-je        short 00007FFDEADB753D
+je        short 00007FFC0FE12D56
 cmp       r15d,1
-jne       short 00007FFDEADB754A
-call      qword ptr [7FFDEAC7F360]
+jne       short 00007FFC0FE12D63
+call      qword ptr [7FFC0FD34540]
 mov       rcx,[rbp-0A0]
 xor       r8d,r8d
 mov       [rcx+20],r8
@@ -851,35 +851,35 @@ sub       rsp,28
 mov       rsi,rcx
 mov       rbx,rdx
 test      rsi,rsi
-je        near ptr 00007FFDEAD6A389
+je        near ptr 00007FFC0FDC1209
 mov       edi,[rsi+8]
 test      edi,edi
-je        short 00007FFDEAD6A389
+je        short 00007FFC0FDC1209
 test      rbx,rbx
-je        near ptr 00007FFDEAD6A3C4
+je        near ptr 00007FFC0FDC1244
 mov       ebp,[rbx+8]
 test      ebp,ebp
-je        near ptr 00007FFDEAD6A3C4
+je        near ptr 00007FFC0FDC1244
 mov       r14d,edi
 lea       edx,[r14+rbp]
 test      edx,edx
-jl        near ptr 00007FFDEAD6A3D4
+jl        near ptr 00007FFC0FDC1254
 movsxd    rdx,edx
 mov       rcx,offset MT_System.String
-call      00007FFE4A2D4D30
+call      00007FFC6F2D4D30
 mov       r15,rax
 cmp       [r15],r15b
 lea       rcx,[r15+0C]
 mov       r8d,edi
 add       r8,r8
 lea       rdx,[rsi+0C]
-call      qword ptr [7FFDEA635818]
+call      qword ptr [7FFC0F655818]
 mov       ecx,r14d
 lea       rcx,[r15+rcx*2+0C]
 mov       r8d,ebp
 add       r8,r8
 lea       rdx,[rbx+0C]
-call      qword ptr [7FFDEA635818]
+call      qword ptr [7FFC0F655818]
 mov       rax,r15
 add       rsp,28
 pop       rbx
@@ -890,14 +890,14 @@ pop       r14
 pop       r15
 ret
 test      rbx,rbx
-je        short 00007FFDEAD6A39D
+je        short 00007FFC0FDC121D
 mov       ebp,[rbx+8]
 test      ebp,ebp
 sete      al
 movzx     eax,al
 test      eax,eax
-je        short 00007FFDEAD6A3B4
-mov       rax,1D7F23D0008
+je        short 00007FFC0FDC1234
+mov       rax,23486630008
 add       rsp,28
 pop       rbx
 pop       rbp
@@ -924,7 +924,7 @@ pop       rdi
 pop       r14
 pop       r15
 ret
-call      qword ptr [7FFDEACF5FC8]
+call      qword ptr [7FFC0FD36388]
 int       3
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
@@ -932,9 +932,9 @@ mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFDEAD6CC41
+jne       short 00007FFC0FDAD511
 ret
-jmp       qword ptr [7FFDEA635C38]
+jmp       qword ptr [7FFC0F655C38]
 
 System.Runtime.CompilerServices.RuntimeHelpers.<GetHashCode>g__GetHashCodeWorker|15_0(System.Object)
 push      rbp
@@ -957,21 +957,21 @@ mov       [rbp-58],rcx
 mov       rcx,rbp
 mov       [rbp-48],rcx
 cmp       qword ptr [rbp+10],0
-je        short 00007FFDEAD7EAB1
+je        short 00007FFC0FDC4171
 lea       rcx,[rbp+10]
-mov       rax,7FFDEA789CB0
+mov       rax,7FFC0F7A9CB0
 mov       [rbp-60],rax
-lea       rax,[7FFDEAD7EA85]
+lea       rax,[7FFC0FDC4145]
 mov       [rbp-50],rax
 lea       rax,[rbp-70]
 mov       [rbx+8],rax
 mov       byte ptr [rbx+4],0
-mov       rax,7FFE4A27AA40
+mov       rax,7FFC6F27AA40
 call      rax
 mov       byte ptr [rbx+4],1
-cmp       dword ptr [7FFE4A593B10],0
-je        short 00007FFDEAD7EA98
-call      qword ptr [7FFE4A582648]
+cmp       dword ptr [7FFC6F593B10],0
+je        short 00007FFC0FDC4158
+call      qword ptr [7FFC6F582648]
 mov       rcx,[rbp-68]
 mov       [rbx+8],rcx
 add       rsp,58
@@ -985,7 +985,7 @@ pop       r15
 pop       rbp
 ret
 xor       eax,eax
-jmp       short 00007FFDEAD7EAA0
+jmp       short 00007FFC0FDC4160
 
 System.Collections.HashHelpers.GetPrime(Int32)
 push      rsi
@@ -993,18 +993,18 @@ push      rbx
 sub       rsp,28
 mov       ebx,ecx
 test      ebx,ebx
-jl        short 00007FFDEAD8C05D
-mov       rcx,7FFE3B661690
+jl        short 00007FFC0FDE347D
+mov       rcx,7FFC6E441690
 xor       eax,eax
 mov       edx,48
 nop       dword ptr [rax]
 mov       r8d,[rcx+rax]
 cmp       r8d,ebx
-jge       short 00007FFDEAD8C053
+jge       short 00007FFC0FDE3473
 add       rax,4
 dec       edx
-jne       short 00007FFDEAD8C040
-jmp       short 00007FFDEAD8C08A
+jne       short 00007FFC0FDE3460
+jmp       short 00007FFC0FDE34AA
 mov       eax,r8d
 add       rsp,28
 pop       rbx
@@ -1013,20 +1013,20 @@ ret
 mov       rcx,offset MT_System.ArgumentException
 call      CORINFO_HELP_NEWSFAST
 mov       rbx,rax
-call      qword ptr [7FFDEACF6C40]
+call      qword ptr [7FFC0FD34FD8]
 mov       rdx,rax
 mov       rcx,rbx
-call      qword ptr [7FFDEA9C4450]
+call      qword ptr [7FFC0F9E50F8]
 mov       rcx,rbx
 call      CORINFO_HELP_THROW
 int       3
 mov       esi,ebx
 or        esi,1
-jmp       short 00007FFDEAD8C0BD
+jmp       short 00007FFC0FDE34DD
 mov       ecx,esi
-call      qword ptr [7FFDEACF6C58]
+call      qword ptr [7FFC0FD34FF0]
 test      eax,eax
-je        short 00007FFDEAD8C0BA
+je        short 00007FFC0FDE34DA
 lea       ecx,[rsi-1]
 mov       edx,288DF0CB
 mov       eax,edx
@@ -1037,11 +1037,11 @@ sar       edx,4
 add       eax,edx
 imul      eax,65
 sub       ecx,eax
-jne       short 00007FFDEAD8C0C7
+jne       short 00007FFC0FDE34E7
 add       esi,2
 cmp       esi,7FFFFFFF
-jl        short 00007FFDEAD8C091
-jmp       short 00007FFDEAD8C0D0
+jl        short 00007FFC0FDE34B1
+jmp       short 00007FFC0FDE34F0
 mov       eax,esi
 add       rsp,28
 pop       rbx
@@ -1057,21 +1057,44 @@ System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
 mov       rax,rcx
 sub       rax,rdx
 cmp       rax,r8
-jb        near ptr 00007FFDEAD68C61
+jb        near ptr 00007FFC0FDA9D90
 mov       rax,rdx
 sub       rax,rcx
 cmp       rax,r8
-jb        near ptr 00007FFDEAD68C61
+jb        near ptr 00007FFC0FDA9D90
 lea       rax,[rdx+r8]
 lea       r10,[rcx+r8]
 cmp       r8,10
-jbe       near ptr 00007FFDEAD68C1C
+ja        short 00007FFC0FDA9CE4
+test      r8b,18
+je        short 00007FFC0FDA9CA5
+mov       r8,[rdx]
+mov       [rcx],r8
+mov       rdx,[rax-8]
+mov       [r10-8],rdx
+jmp       near ptr 00007FFC0FDA9D8C
+test      r8b,4
+jne       short 00007FFC0FDA9CD2
+test      r8,r8
+je        near ptr 00007FFC0FDA9D8C
+movzx     edx,byte ptr [rdx]
+mov       [rcx],dl
+test      r8b,2
+je        near ptr 00007FFC0FDA9D8C
+movsx     rcx,word ptr [rax-2]
+mov       [r10-2],cx
+jmp       near ptr 00007FFC0FDA9D8C
+mov       r8d,[rdx]
+mov       [rcx],r8d
+mov       ecx,[rax-4]
+mov       [r10-4],ecx
+jmp       near ptr 00007FFC0FDA9D8C
 cmp       r8,40
-jbe       short 00007FFDEAD68BE5
+jbe       short 00007FFC0FDA9D59
 cmp       r8,800
-ja        near ptr 00007FFDEAD68C6A
+ja        near ptr 00007FFC0FDA9D99
 cmp       r8,100
-jb        short 00007FFDEAD68BB5
+jb        short 00007FFC0FDA9D29
 mov       r9,rcx
 and       r9,3F
 neg       r9
@@ -1092,55 +1115,32 @@ vmovdqu   ymmword ptr [rcx+20],ymm0
 add       rcx,40
 add       rdx,40
 dec       r9
-jne       short 00007FFDEAD68BBC
+jne       short 00007FFC0FDA9D30
 and       r8,3F
 cmp       r8,10
-jbe       short 00007FFDEAD68C0D
+jbe       short 00007FFC0FDA9D81
 vmovups   xmm0,[rdx]
 vmovups   [rcx],xmm0
 cmp       r8,20
-jbe       short 00007FFDEAD68C0D
+jbe       short 00007FFC0FDA9D81
 vmovups   xmm0,[rdx+10]
 vmovups   [rcx+10],xmm0
 cmp       r8,30
-jbe       short 00007FFDEAD68C0D
+jbe       short 00007FFC0FDA9D81
 vmovups   xmm0,[rdx+20]
 vmovups   [rcx+20],xmm0
 vmovups   xmm0,[rax-10]
 vmovups   [r10-10],xmm0
 vzeroupper
 ret
-test      r8b,18
-jne       short 00007FFDEAD68C51
-test      r8b,4
-jne       short 00007FFDEAD68C44
-test      r8,r8
-je        short 00007FFDEAD68C18
-movzx     edx,byte ptr [rdx]
-mov       [rcx],dl
-test      r8b,2
-je        short 00007FFDEAD68C18
-movsx     rcx,word ptr [rax-2]
-mov       [r10-2],cx
-jmp       short 00007FFDEAD68C18
-mov       edx,[rdx]
-mov       [rcx],edx
-mov       ecx,[rax-4]
-mov       [r10-4],ecx
-jmp       short 00007FFDEAD68C18
-mov       rdx,[rdx]
-mov       [rcx],rdx
-mov       rcx,[rax-8]
-mov       [r10-8],rcx
-jmp       short 00007FFDEAD68C18
 cmp       rcx,rdx
-jne       short 00007FFDEAD68C6A
+jne       short 00007FFC0FDA9D99
 cmp       [rdx],dl
-jmp       short 00007FFDEAD68C18
+jmp       short 00007FFC0FDA9D8C
 cmp       [rcx],cl
 cmp       [rdx],dl
 vzeroupper
-jmp       qword ptr [7FFDEA6366E8]
+jmp       qword ptr [7FFC0F6566E8]
 
 System.Array.GetLowerBound(Int32)
 push      rbx
@@ -1151,9 +1151,9 @@ add       eax,0FFFFFFE8
 shr       eax,3
 mov       r8d,eax
 or        r8d,edx
-je        short 00007FFE3B6C608B
+je        short 00007FFC6E4A608B
 cmp       edx,eax
-jae       short 00007FFE3B6C6093
+jae       short 00007FFC6E4A6093
 add       eax,edx
 cdqe
 mov       eax,[rcx+rax*4+10]
@@ -1164,14 +1164,14 @@ xor       eax,eax
 add       rsp,20
 pop       rbx
 ret
-call      qword ptr [7FFE3C2D3668]
+call      qword ptr [7FFC6F0B3668]
 mov       rbx,rax
-call      qword ptr [7FFE3C2DE8F8]
+call      qword ptr [7FFC6F0BE8F8]
 mov       rdx,rax
 mov       rcx,rbx
-call      qword ptr [7FFE3C2DD088]
+call      qword ptr [7FFC6F0BD088]
 mov       rcx,rbx
-call      qword ptr [7FFE3C2C8FC0]
+call      qword ptr [7FFC6F0A8FC0]
 int       3
 
 System.Array.CopyImpl(System.Array, Int32, System.Array, Int32, Int32, Boolean)
@@ -1186,12 +1186,12 @@ mov       edi,edx
 mov       rsi,r8
 mov       ebp,r9d
 test      rbx,rbx
-je        near ptr 00007FFE3B6C555B
+je        near ptr 00007FFC6E4A555B
 test      rsi,rsi
-je        near ptr 00007FFE3B6C554A
+je        near ptr 00007FFC6E4A554A
 mov       rcx,[rbx]
 cmp       rcx,[rsi]
-je        short 00007FFE3B6C53C3
+je        short 00007FFC6E4A53C3
 mov       rcx,[rbx]
 mov       ecx,[rcx+4]
 add       ecx,0FFFFFFE8
@@ -1207,40 +1207,40 @@ mov       eax,1
 test      edx,edx
 cmove     edx,eax
 cmp       ecx,edx
-jne       near ptr 00007FFE3B6C556C
+jne       near ptr 00007FFC6E4A556C
 mov       r14d,[rsp+70]
 test      r14d,r14d
-jl        near ptr 00007FFE3B6C5591
+jl        near ptr 00007FFC6E4A5591
 mov       rcx,rbx
 xor       edx,edx
-call      qword ptr [7FFE3C2DA390]
+call      qword ptr [7FFC6F0BA390]
 cmp       edi,eax
-jl        near ptr 00007FFE3B6C5535
+jl        near ptr 00007FFC6E4A5535
 sub       edi,eax
-js        near ptr 00007FFE3B6C55A5
+js        near ptr 00007FFC6E4A55A5
 lea       ecx,[rdi+r14]
 cmp       ecx,[rbx+8]
-ja        near ptr 00007FFE3B6C55A5
+ja        near ptr 00007FFC6E4A55A5
 mov       rcx,rsi
 xor       edx,edx
-call      qword ptr [7FFE3C2DA390]
+call      qword ptr [7FFC6F0BA390]
 cmp       ebp,eax
-jl        near ptr 00007FFE3B6C5520
+jl        near ptr 00007FFC6E4A5520
 sub       ebp,eax
-js        near ptr 00007FFE3B6C55D4
+js        near ptr 00007FFC6E4A55D4
 lea       ecx,[r14+rbp]
 cmp       ecx,[rsi+8]
-ja        near ptr 00007FFE3B6C55D4
+ja        near ptr 00007FFC6E4A55D4
 mov       rcx,[rbx]
 cmp       rcx,[rsi]
-je        short 00007FFE3B6C546C
+je        short 00007FFC6E4A546C
 mov       rcx,rbx
 mov       rdx,rsi
-call      qword ptr [7FFE3C2DA2B0]
+call      qword ptr [7FFC6F0BA2B0]
 test      eax,eax
-je        short 00007FFE3B6C546C
+je        short 00007FFC6E4A546C
 cmp       byte ptr [rsp+78],0
-jne       near ptr 00007FFE3B6C5619
+jne       near ptr 00007FFC6E4A5619
 mov       [rsp+70],r14d
 mov       [rsp+78],eax
 mov       rcx,rbx
@@ -1276,13 +1276,13 @@ mov       r9d,ebp
 imul      rdx,r9
 add       rdx,rax
 test      dword ptr [rcx],1000000
-jne       short 00007FFE3B6C54E0
+jne       short 00007FFC6E4A54E0
 mov       rcx,rdx
 mov       rdx,r10
-call      qword ptr [7FFE3C2DD930]
+call      qword ptr [7FFC6F0BD930]
 mov       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
 cmp       dword ptr [rax],0
-jne       near ptr 00007FFE3B6C560E
+jne       near ptr 00007FFC6E4A560E
 add       rsp,20
 pop       rbx
 pop       rbp
@@ -1291,7 +1291,7 @@ pop       rdi
 pop       r14
 ret
 cmp       r8,4000
-jbe       short 00007FFE3B6C5503
+jbe       short 00007FFC6E4A5503
 mov       rcx,rdx
 mov       rdx,r10
 lea       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
@@ -1304,114 +1304,114 @@ pop       r14
 jmp       qword ptr [rax]
 mov       rcx,rdx
 mov       rdx,r10
-call      qword ptr [7FFE3C2DA630]
+call      qword ptr [7FFC6F0BA630]
 mov       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
 cmp       dword ptr [rax],0
-je        short 00007FFE3B6C54C5
-jmp       near ptr 00007FFE3B6C5603
+je        short 00007FFC6E4A54C5
+jmp       near ptr 00007FFC6E4A5603
 mov       r8,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
 mov       r8,[r8]
 mov       ecx,ebp
 mov       edx,eax
-call      qword ptr [7FFE3C2F1928]
+call      qword ptr [7FFC6F0D1928]
 int       3
 mov       r8,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
 mov       r8,[r8]
 mov       ecx,edi
 mov       edx,eax
-call      qword ptr [7FFE3C2F1928]
+call      qword ptr [7FFC6F0D1928]
 int       3
 mov       rcx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
 mov       rcx,[rcx]
-call      qword ptr [7FFE3C2DC210]
+call      qword ptr [7FFC6F0BC210]
 int       3
 mov       rcx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
 mov       rcx,[rcx]
-call      qword ptr [7FFE3C2DC210]
+call      qword ptr [7FFC6F0BC210]
 int       3
-call      qword ptr [7FFE3C2D3788]
+call      qword ptr [7FFC6F0B3788]
 mov       rbx,rax
-call      qword ptr [7FFE3C2DED60]
+call      qword ptr [7FFC6F0BED60]
 mov       rdx,rax
 mov       rcx,rbx
-call      qword ptr [7FFE3C2DD7C0]
+call      qword ptr [7FFC6F0BD7C0]
 mov       rcx,rbx
-call      qword ptr [7FFE3C2C8FC0]
+call      qword ptr [7FFC6F0A8FC0]
 int       3
 mov       rdx,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
 mov       rdx,[rdx]
 mov       ecx,r14d
-call      qword ptr [7FFE3C2F1910]
+call      qword ptr [7FFC6F0D1910]
 int       3
-call      qword ptr [7FFE3C2D3550]
+call      qword ptr [7FFC6F0B3550]
 mov       rdi,rax
-call      qword ptr [7FFE3C2DDC18]
+call      qword ptr [7FFC6F0BDC18]
 mov       rdx,rax
 mov       r8,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
 mov       r8,[r8]
 mov       rcx,rdi
-call      qword ptr [7FFE3C2DC1C0]
+call      qword ptr [7FFC6F0BC1C0]
 mov       rcx,rdi
-call      qword ptr [7FFE3C2C8FC0]
+call      qword ptr [7FFC6F0A8FC0]
 int       3
-call      qword ptr [7FFE3C2D3550]
+call      qword ptr [7FFC6F0B3550]
 mov       rbp,rax
-call      qword ptr [7FFE3C2DDC10]
+call      qword ptr [7FFC6F0BDC10]
 mov       rdx,rax
 mov       r8,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
 mov       r8,[r8]
 mov       rcx,rbp
-call      qword ptr [7FFE3C2DC1C0]
+call      qword ptr [7FFC6F0BC1C0]
 mov       rcx,rbp
-call      qword ptr [7FFE3C2C8FC0]
+call      qword ptr [7FFC6F0A8FC0]
 int       3
-call      qword ptr [7FFE3C2C9040]
-jmp       near ptr 00007FFE3B6C54C5
-call      qword ptr [7FFE3C2C9040]
-jmp       near ptr 00007FFE3B6C54D5
-call      qword ptr [7FFE3C2D3578]
+call      qword ptr [7FFC6F0A9040]
+jmp       near ptr 00007FFC6E4A54C5
+call      qword ptr [7FFC6F0A9040]
+jmp       near ptr 00007FFC6E4A54D5
+call      qword ptr [7FFC6F0B3578]
 mov       rbx,rax
-call      qword ptr [7FFE3C2DE6E0]
+call      qword ptr [7FFC6F0BE6E0]
 mov       rdx,rax
 mov       rcx,rbx
-call      qword ptr [7FFE3C2DC240]
+call      qword ptr [7FFC6F0BC240]
 mov       rcx,rbx
-call      qword ptr [7FFE3C2C8FC0]
+call      qword ptr [7FFC6F0A8FC0]
 int       3
 
 System.Runtime.CompilerServices.CastHelpers.IsInstanceOfClass(Void*, System.Object)
 test      rdx,rdx
-je        short 00007FFDEAD68D47
+je        short 00007FFC0FDAD1A7
 mov       rax,[rdx]
 cmp       rax,rcx
-je        short 00007FFDEAD68D47
+je        short 00007FFC0FDAD1A7
 mov       rax,[rax+10]
 cmp       rax,rcx
-je        short 00007FFDEAD68D47
+je        short 00007FFC0FDAD1A7
 test      rax,rax
-je        short 00007FFDEAD68D45
+je        short 00007FFC0FDAD1A5
 mov       rax,[rax+10]
 cmp       rax,rcx
-je        short 00007FFDEAD68D47
+je        short 00007FFC0FDAD1A7
 test      rax,rax
-je        short 00007FFDEAD68D45
+je        short 00007FFC0FDAD1A5
 mov       rax,[rax+10]
 cmp       rax,rcx
-je        short 00007FFDEAD68D47
+je        short 00007FFC0FDAD1A7
 test      rax,rax
-je        short 00007FFDEAD68D45
+je        short 00007FFC0FDAD1A5
 mov       rax,[rax+10]
 cmp       rax,rcx
-je        short 00007FFDEAD68D47
+je        short 00007FFC0FDAD1A7
 test      rax,rax
-jne       short 00007FFDEAD68D4B
+jne       short 00007FFC0FDAD1AB
 xor       edx,edx
 mov       rax,rdx
 ret
 mov       rax,[rax+10]
 cmp       rax,rcx
-je        short 00007FFDEAD68D47
-jmp       short 00007FFDEAD68D16
+je        short 00007FFC0FDAD1A7
+jmp       short 00007FFC0FDAD176
 
 System.Collections.Generic.HashSet`1[[System.__Canon, System.Private.CoreLib]].Resize(Int32, Boolean)
 push      r15
@@ -1422,50 +1422,29 @@ push      rdi
 push      rsi
 push      rbp
 push      rbx
-sub       rsp,38
-mov       [rsp+30],rcx
+sub       rsp,28
+mov       [rsp+20],rcx
 mov       rbx,rcx
 mov       esi,edx
 mov       edi,r8d
 mov       rcx,[rbx]
 mov       rdx,[rcx+30]
 mov       rdx,[rdx]
-mov       rax,[rdx+90]
+mov       rax,[rdx+0A0]
 test      rax,rax
-je        near ptr 00007FFDEAD8E650
+je        near ptr 00007FFC0FDE3678
 mov       rcx,rax
 movsxd    rdx,esi
 call      CORINFO_HELP_NEWARR_1_VC
 mov       rbp,rax
 mov       r14d,[rbx+28]
-mov       r15,[rbx+10]
-test      r15,r15
-je        near ptr 00007FFDEAD8E6F9
-mov       rcx,[r15]
-cmp       rcx,[rbp]
-jne       near ptr 00007FFDEAD8E6FE
-cmp       dword ptr [rcx+4],18
-jne       near ptr 00007FFDEAD8E6FE
-cmp       r14d,[r15+8]
-ja        near ptr 00007FFDEAD8E6FE
-cmp       r14d,[rbp+8]
-ja        near ptr 00007FFDEAD8E6FE
+mov       rcx,[rbx+10]
+mov       rdx,rbp
 mov       r8d,r14d
-movzx     edx,word ptr [rcx]
-imul      r8,rdx
-lea       rdx,[r15+10]
-lea       rax,[rbp+10]
-test      dword ptr [rcx],1000000
-je        near ptr 00007FFDEAD8E676
-cmp       r8,4000
-ja        near ptr 00007FFDEAD8E668
-mov       rcx,rax
-call      00007FFE4A2506F0
-cmp       dword ptr [7FFE4A593B10],0
-jne       near ptr 00007FFDEAD8E6EF
+call      qword ptr [7FFC0F657048]
 movzx     ecx,dil
 test      cl,1
-jne       near ptr 00007FFDEAD8E739
+jne       near ptr 00007FFC0FDE371C
 movsxd    rdx,esi
 mov       rcx,offset MT_System.Int32[]
 call      CORINFO_HELP_NEWARR_1_VC
@@ -1478,43 +1457,49 @@ xor       edx,edx
 div       rcx
 inc       rax
 mov       [rbx+20],rax
-xor       ecx,ecx
+xor       esi,esi
 test      r14d,r14d
-jle       short 00007FFDEAD8E632
+jle       near ptr 00007FFC0FDE364B
 cmp       [rbp+8],r14d
-jl        near ptr 00007FFDEAD8E818
+jl        near ptr 00007FFC0FDE3690
+mov       ecx,esi
+shl       rcx,4
+lea       rdi,[rbp+rcx+10]
+cmp       dword ptr [rdi+0C],0FFFFFFFF
+jl        short 00007FFC0FDE3635
+mov       rcx,7FFC0FEE5234
+call      CORINFO_HELP_COUNTPROFILE32
+mov       r15d,[rdi+8]
+mov       r13,[rbx+8]
+mov       eax,r15d
+imul      rax,[rbx+20]
+shr       rax,20
+inc       rax
+mov       ecx,[r13+8]
 mov       edx,ecx
-shl       rdx,4
-lea       rdx,[rbp+rdx+10]
-cmp       dword ptr [rdx+0C],0FFFFFFFF
-jl        short 00007FFDEAD8E62B
-mov       eax,[rdx+8]
-mov       r8,[rbx+8]
-mov       r10d,eax
-imul      r10,[rbx+20]
-shr       r10,20
-inc       r10
-mov       eax,[r8+8]
-mov       r9d,eax
-imul      r10,r9
-shr       r10,20
-cmp       r10d,eax
-jae       near ptr 00007FFDEAD8E820
-mov       r10d,r10d
-lea       rax,[r8+r10*4+10]
-mov       r8d,[rax]
-dec       r8d
-mov       [rdx+0C],r8d
-lea       edx,[rcx+1]
-mov       [rax],edx
-inc       ecx
-cmp       ecx,r14d
-jl        short 00007FFDEAD8E5D5
+imul      rax,rdx
+shr       rax,20
+cmp       eax,ecx
+jae       near ptr 00007FFC0FDE386E
+mov       ecx,eax
+lea       r12,[r13+rcx*4+10]
+mov       ecx,[r12]
+dec       ecx
+mov       [rdi+0C],ecx
+lea       ecx,[rsi+1]
+mov       [r12],ecx
+mov       rcx,7FFC0FEE5238
+call      CORINFO_HELP_COUNTPROFILE32
+inc       esi
+cmp       esi,r14d
+jl        short 00007FFC0FDE35D1
+mov       rcx,7FFC0FEE523C
+call      CORINFO_HELP_COUNTPROFILE32
 lea       rcx,[rbx+10]
 mov       rdx,rbp
 call      CORINFO_HELP_ASSIGN_REF
 nop
-add       rsp,38
+add       rsp,28
 pop       rbx
 pop       rbp
 pop       rsi
@@ -1524,81 +1509,62 @@ pop       r13
 pop       r14
 pop       r15
 ret
-mov       rdx,7FFDEAE719F0
-call      qword ptr [7FFDEA63C5A0]
+mov       rdx,7FFC0FED7850
+call      qword ptr [7FFC0F65C5B8]
 mov       rcx,rax
-jmp       near ptr 00007FFDEAD8E4FA
-mov       rcx,rax
-call      qword ptr [7FFDEACF4870]
-jmp       near ptr 00007FFDEAD8E581
-mov       rcx,rax
-call      qword ptr [7FFDEA635818]
-jmp       near ptr 00007FFDEAD8E581
-cmp       ecx,[rbp+8]
-jae       near ptr 00007FFDEAD8E820
-mov       edx,ecx
-shl       rdx,4
-lea       rdx,[rbp+rdx+10]
-cmp       dword ptr [rdx+0C],0FFFFFFFF
-jl        short 00007FFDEAD8E6E3
-mov       eax,[rdx+8]
-mov       r8,[rbx+8]
-mov       r10d,eax
-imul      r10,[rbx+20]
-shr       r10,20
-inc       r10
-mov       eax,[r8+8]
-mov       r9d,eax
-imul      r10,r9
-shr       r10,20
-cmp       r10d,eax
-jae       near ptr 00007FFDEAD8E820
-mov       eax,r10d
-lea       rax,[r8+rax*4+10]
-mov       r8d,[rax]
-dec       r8d
-mov       [rdx+0C],r8d
-lea       edx,[rcx+1]
-mov       [rax],edx
-inc       ecx
-cmp       ecx,r14d
-jl        short 00007FFDEAD8E684
-jmp       near ptr 00007FFDEAD8E632
-call      CORINFO_HELP_POLL_GC
-jmp       near ptr 00007FFDEAD8E581
-xor       r13d,r13d
-jmp       short 00007FFDEAD8E70C
-mov       rcx,r15
-xor       edx,edx
-call      qword ptr [7FFDEAC76940]
-mov       r13d,eax
-mov       rcx,rbp
-xor       edx,edx
-call      qword ptr [7FFDEAC76940]
-mov       r9d,eax
-mov       [rsp+20],r14d
-xor       ecx,ecx
-mov       [rsp+28],ecx
-mov       rcx,r15
-mov       edx,r13d
-mov       r8,rbp
-call      qword ptr [7FFDEAC76958]
-jmp       near ptr 00007FFDEAD8E581
+jmp       near ptr 00007FFC0FDE355A
+cmp       esi,[rbp+8]
+jae       near ptr 00007FFC0FDE386E
+mov       ecx,esi
+shl       rcx,4
+lea       rdi,[rbp+rcx+10]
+cmp       dword ptr [rdi+0C],0FFFFFFFF
+jl        short 00007FFC0FDE36FD
+mov       rcx,7FFC0FEE5234
+call      CORINFO_HELP_COUNTPROFILE32
+mov       r15d,[rdi+8]
+mov       r13,[rbx+8]
+mov       eax,r15d
+imul      rax,[rbx+20]
+shr       rax,20
+inc       rax
+mov       ecx,[r13+8]
+imul      rax,rcx
+shr       rax,20
+cmp       eax,[r13+8]
+jae       near ptr 00007FFC0FDE386E
+mov       ecx,eax
+lea       r12,[r13+rcx*4+10]
+mov       ecx,[r12]
+dec       ecx
+mov       [rdi+0C],ecx
+lea       ecx,[rsi+1]
+mov       [r12],ecx
+mov       rcx,7FFC0FEE5238
+call      CORINFO_HELP_COUNTPROFILE32
+inc       esi
+cmp       esi,r14d
+jl        near ptr 00007FFC0FDE3690
+jmp       near ptr 00007FFC0FDE364B
 mov       rcx,[rbx]
 mov       rdx,[rcx+30]
 mov       rdx,[rdx]
-mov       rdi,[rdx+98]
+mov       rdi,[rdx+90]
 test      rdi,rdi
-je        short 00007FFDEAD8E751
-jmp       short 00007FFDEAD8E764
-mov       rdx,7FFDEAE71A08
-call      qword ptr [7FFDEA63C5A0]
+je        short 00007FFC0FDE3734
+jmp       short 00007FFC0FDE3747
+mov       rdx,7FFC0FED77B0
+call      qword ptr [7FFC0F65C5B8]
 mov       rdi,rax
 mov       rdx,[rbx+18]
 mov       rcx,offset MT_System.Collections.Generic.NonRandomizedStringEqualityComparer
 call      System.Runtime.CompilerServices.CastHelpers.ChkCastClass(Void*, System.Object)
-mov       rcx,rax
-mov       rax,[rax]
+mov       r15,rax
+mov       rcx,r15
+mov       rdx,7FFC0FEE5010
+call      CORINFO_HELP_CLASSPROFILE32
+mov       rcx,r15
+mov       rax,[rcx]
 mov       rax,[rax+40]
 call      qword ptr [rax+30]
 mov       rdx,rax
@@ -1610,39 +1576,49 @@ mov       rdx,rdi
 call      CORINFO_HELP_ASSIGN_REF
 xor       r15d,r15d
 cmp       r15d,r14d
-jge       near ptr 00007FFDEAD8E58E
+jge       near ptr 00007FFC0FDE385A
 cmp       r15d,[rbp+8]
-jae       short 00007FFDEAD8E820
+jae       near ptr 00007FFC0FDE386E
 mov       rcx,r15
 shl       rcx,4
 lea       r13,[rbp+rcx+10]
 cmp       dword ptr [r13+0C],0FFFFFFFF
-jl        short 00007FFDEAD8E80B
+jl        near ptr 00007FFC0FDE383F
 cmp       qword ptr [r13],0
-jne       short 00007FFDEAD8E7CF
+jne       short 00007FFC0FDE37CF
 xor       r12d,r12d
-jmp       short 00007FFDEAD8E807
+jmp       short 00007FFC0FDE382C
+mov       rcx,7FFC0FEE5118
+call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,[rbx]
 mov       rdx,[rcx+30]
 mov       rdx,[rdx]
-mov       r11,[rdx+80]
-test      r11,r11
-je        short 00007FFDEAD8E7E7
-jmp       short 00007FFDEAD8E7FA
-mov       rdx,7FFDEAD35A00
-call      qword ptr [7FFDEA63C5A0]
-mov       r11,rax
-mov       rdx,[r13]
+mov       r12,[rdx+80]
+test      r12,r12
+je        short 00007FFC0FDE37F6
+jmp       short 00007FFC0FDE3809
+mov       rdx,7FFC0FD551F8
+call      qword ptr [7FFC0F65C5B8]
+mov       r12,rax
 mov       rcx,rdi
-call      qword ptr [r11]
+mov       rdx,7FFC0FEE5120
+call      CORINFO_HELP_CLASSPROFILE32
+mov       rcx,rdi
+mov       rdx,[r13]
+mov       r11,r12
+call      qword ptr [r12]
 mov       r12d,eax
+mov       rcx,7FFC0FEE5228
+call      CORINFO_HELP_COUNTPROFILE32
 mov       [r13+8],r12d
+mov       rcx,7FFC0FEE522C
+call      CORINFO_HELP_COUNTPROFILE32
 inc       r15d
 cmp       r15d,r14d
-jl        short 00007FFDEAD8E7AA
-jmp       near ptr 00007FFDEAD8E58E
-mov       eax,[rbp+8]
-jmp       near ptr 00007FFDEAD8E684
+jl        near ptr 00007FFC0FDE37A2
+mov       rcx,7FFC0FEE5230
+call      CORINFO_HELP_COUNTPROFILE32
+jmp       near ptr 00007FFC0FDE3586
 call      CORINFO_HELP_RNGCHKFAIL
 int       3
 
@@ -1663,40 +1639,40 @@ mov       [rsp+40],rcx
 mov       rbx,rcx
 mov       rsi,rdx
 cmp       qword ptr [rbx+8],0
-je        near ptr 00007FFDEAD9AD2F
+je        near ptr 00007FFC0FDD302F
 mov       rdi,[rbx+10]
 xor       ebp,ebp
 mov       r14,[rbx+18]
 test      rsi,rsi
-je        near ptr 00007FFDEAD9AD6B
+je        near ptr 00007FFC0FDD306B
 mov       rcx,[rbx]
 mov       rdx,[rcx+30]
 mov       rdx,[rdx]
 mov       r11,[rdx+80]
 test      r11,r11
-je        near ptr 00007FFDEAD9AD45
+je        near ptr 00007FFC0FDD3045
 mov       rcx,offset MT_System.Collections.Generic.ObjectEqualityComparer<System.RuntimeType>
 cmp       [r14],rcx
-jne       near ptr 00007FFDEAD9AD90
+jne       near ptr 00007FFC0FDD3090
 mov       [rsp+38],rsi
 xor       ecx,ecx
 mov       [rsp+30],rcx
 lea       rcx,[rsp+38]
 cmp       qword ptr [rsp+30],0
-jne       short 00007FFDEAD9AC86
+jne       short 00007FFC0FDD2F86
 mov       rcx,[rsp+38]
 mov       [rsp+30],rcx
 lea       rcx,[rsp+30]
 cmp       qword ptr [rsp+30],0
-je        near ptr 00007FFDEAD9AD73
+je        near ptr 00007FFC0FDD3073
 mov       r15,[rcx]
 mov       rcx,offset MT_System.IO.FileInfo
 cmp       [r15],rcx
-jne       near ptr 00007FFDEAD9AD7B
+jne       near ptr 00007FFC0FDD307B
 mov       rcx,r15
-call      00007FFE4A250F30
+call      00007FFC6F250F30
 test      eax,eax
-je        near ptr 00007FFDEAD9AD5D
+je        near ptr 00007FFC0FDD305D
 mov       r15d,eax
 xor       ecx,ecx
 mov       [rsp+30],rcx
@@ -1710,28 +1686,28 @@ mov       r8d,eax
 imul      rdx,r8
 shr       rdx,20
 cmp       edx,eax
-jae       near ptr 00007FFDEAD9AE00
+jae       near ptr 00007FFC0FDD3100
 mov       edx,edx
 lea       rcx,[rcx+rdx*4+10]
 mov       r13d,[rcx]
 dec       r13d
-js        short 00007FFDEAD9AD2F
+js        short 00007FFC0FDD302F
 mov       r12d,[rdi+8]
 cmp       r13d,r12d
-jae       near ptr 00007FFDEAD9AE00
+jae       near ptr 00007FFC0FDD3100
 mov       ecx,r13d
 shl       rcx,4
 lea       rax,[rdi+rcx+10]
 mov       [rsp+28],rax
 cmp       [rax+8],r15d
-je        near ptr 00007FFDEAD9ADA1
+je        near ptr 00007FFC0FDD30A1
 mov       rax,[rsp+28]
 mov       r13d,[rax+0C]
 inc       ebp
 cmp       r12d,ebp
-jb        near ptr 00007FFDEAD9ADF9
+jb        near ptr 00007FFC0FDD30F9
 test      r13d,r13d
-jge       short 00007FFDEAD9ACEE
+jge       short 00007FFC0FDD2FEE
 mov       eax,0FFFFFFFF
 add       rsp,48
 pop       rbx
@@ -1743,37 +1719,37 @@ pop       r13
 pop       r14
 pop       r15
 ret
-mov       rdx,7FFDEAD35A00
-call      qword ptr [7FFDEA63C5A0]
+mov       rdx,7FFC0FD551F8
+call      qword ptr [7FFC0F65C5B8]
 mov       r11,rax
-jmp       near ptr 00007FFDEAD9AC3F
+jmp       near ptr 00007FFC0FDD2F3F
 mov       rcx,r15
-call      qword ptr [7FFDEA63E970]
-jmp       near ptr 00007FFDEAD9ACAC
+call      qword ptr [7FFC0F65E988]
+jmp       near ptr 00007FFC0FDD2FAC
 xor       r15d,r15d
-jmp       near ptr 00007FFDEAD9ACB6
+jmp       near ptr 00007FFC0FDD2FB6
 xor       r15d,r15d
-jmp       near ptr 00007FFDEAD9ACAF
+jmp       near ptr 00007FFC0FDD2FAF
 mov       rcx,r15
 mov       rax,[r15]
 mov       rax,[rax+40]
 call      qword ptr [rax+18]
 mov       r15d,eax
-jmp       near ptr 00007FFDEAD9ACAF
+jmp       near ptr 00007FFC0FDD2FAF
 mov       rcx,r14
 mov       rdx,rsi
 call      qword ptr [r11]
 mov       r15d,eax
-jmp       near ptr 00007FFDEAD9ACB6
+jmp       near ptr 00007FFC0FDD2FB6
 mov       rcx,[rbx]
 mov       rdx,[rcx+30]
 mov       rdx,[rdx]
 mov       r11,[rdx+88]
 test      r11,r11
-je        short 00007FFDEAD9ADB9
-jmp       short 00007FFDEAD9ADCC
-mov       rdx,7FFDEAD35A18
-call      qword ptr [7FFDEA63C5A0]
+je        short 00007FFC0FDD30B9
+jmp       short 00007FFC0FDD30CC
+mov       rdx,7FFC0FD55210
+call      qword ptr [7FFC0F65C5B8]
 mov       r11,rax
 mov       rax,[rsp+28]
 mov       rdx,[rax]
@@ -1781,7 +1757,7 @@ mov       rcx,r14
 mov       r8,rsi
 call      qword ptr [r11]
 test      eax,eax
-je        near ptr 00007FFDEAD9AD16
+je        near ptr 00007FFC0FDD3016
 mov       eax,r13d
 add       rsp,48
 pop       rbx
@@ -1793,7 +1769,7 @@ pop       r13
 pop       r14
 pop       r15
 ret
-call      qword ptr [7FFDEA857A08]
+call      qword ptr [7FFC0F877A08]
 int       3
 call      CORINFO_HELP_RNGCHKFAIL
 int       3
@@ -1825,66 +1801,66 @@ mov       rsi,rdx
 mov       rdi,r8
 mov       rbp,r9
 test      rbx,rbx
-je        short 00007FFDEADA690A
+je        short 00007FFC0FE05EBA
 mov       rcx,[rbx+8]
-call      qword ptr [7FFDEAC7F420]
+call      qword ptr [7FFC0FD34600]
 test      eax,eax
 sete      cl
 movzx     ecx,cl
 movzx     edx,byte ptr [rdi]
 test      edx,ecx
-jne       near ptr 00007FFDEADA69A0
+jne       near ptr 00007FFC0FE05F50
 movzx     edx,byte ptr [rsi]
 test      edx,ecx
-jne       near ptr 00007FFDEADA69F2
+jne       near ptr 00007FFC0FE05FA2
 add       rsp,28
 pop       rbx
 pop       rbp
 pop       rsi
 pop       rdi
 ret
-call      qword ptr [7FFDEABEEC70]
+call      qword ptr [7FFC0FC2F690]
 mov       ecx,2200
-mov       rdx,7FFDEA914F20
-call      qword ptr [7FFDEA857798]
+mov       rdx,7FFC0F951A60
+call      qword ptr [7FFC0F877798]
 mov       rbx,rax
 mov       ecx,1AD3
-mov       rdx,7FFDEA914F20
-call      qword ptr [7FFDEA857798]
+mov       rdx,7FFC0F951A60
+call      qword ptr [7FFC0F877798]
 mov       rdx,rax
 mov       rcx,rbx
-call      qword ptr [7FFDEA637840]
+call      qword ptr [7FFC0F657858]
 mov       rbx,rax
 mov       ecx,10EB
-mov       rdx,7FFDEA914F20
-call      qword ptr [7FFDEA857798]
+mov       rdx,7FFC0F951A60
+call      qword ptr [7FFC0F877798]
 mov       rdx,rax
 mov       rcx,rbx
-call      qword ptr [7FFDEA637840]
+call      qword ptr [7FFC0F657858]
 mov       rbx,rax
 mov       rcx,offset MT_System.ArgumentNullException
 call      CORINFO_HELP_NEWSFAST
 mov       rsi,rax
-call      qword ptr [7FFDEACFFBB8]
+call      qword ptr [7FFC0FE94D98]
 mov       r8,rax
 mov       rdx,rbx
 mov       rcx,rsi
-call      qword ptr [7FFDEACFDBF0]
+call      qword ptr [7FFC0FC2F498]
 mov       rcx,rsi
 call      CORINFO_HELP_THROW
 int       3
 mov       rax,[rbx+8]
 test      rbp,rbp
-je        short 00007FFDEADA69B7
+je        short 00007FFC0FE05F67
 cmp       dword ptr [rbp+8],0
 sete      cl
 movzx     ecx,cl
 test      ecx,ecx
-je        short 00007FFDEADA69BA
+je        short 00007FFC0FE05F6A
 mov       rbp,rax
 test      rbp,rbp
-jne       short 00007FFDEADA69C8
-call      qword ptr [7FFDEAE94BB8]
+jne       short 00007FFC0FE05F78
+call      qword ptr [7FFC0FE979D8]
 mov       rbp,rax
 mov       rcx,offset MT_DotNetTips.Spargine.Core.DirectoryNotFoundException
 call      CORINFO_HELP_NEWSFAST
@@ -1892,15 +1868,15 @@ mov       rsi,rax
 mov       rcx,rsi
 mov       rdx,rbp
 mov       r8,rbx
-call      qword ptr [7FFDEAE94BD0]
+call      qword ptr [7FFC0FE979F0]
 mov       rcx,rsi
 call      CORINFO_HELP_THROW
 int       3
 mov       rcx,rbx
-call      qword ptr [7FFDEAC7F450]
+call      qword ptr [7FFC0FD34630]
 mov       rcx,[rbx+8]
-call      qword ptr [7FFDEAC7F420]
-jmp       near ptr 00007FFDEADA6901
+call      qword ptr [7FFC0FD34600]
+jmp       near ptr 00007FFC0FE05EB1
 
 DotNetTips.Spargine.IO.PathHelper.EnsureTrailingSlash(System.String)
 		path = path.ArgumentNotNullOrEmpty();
@@ -1922,55 +1898,55 @@ xor       eax,eax
 mov       [rsp+24],eax
 mov       rbx,rcx
 test      rbx,rbx
-je        near ptr 00007FFDEADA7251
+je        near ptr 00007FFC0FE067F1
 mov       esi,[rbx+8]
 test      esi,esi
-je        near ptr 00007FFDEADA7251
+je        near ptr 00007FFC0FE067F1
 movzx     ecx,word ptr [rbx+0C]
 cmp       ecx,100
-jge       near ptr 00007FFDEADA7299
-mov       rax,7FFE3B656C20
+jge       near ptr 00007FFC0FE06839
+mov       rax,7FFC6E436C20
 test      byte ptr [rax+rcx],80
-jne       near ptr 00007FFDEADA72B6
+jne       near ptr 00007FFC0FE06856
 dec       esi
 mov       ecx,esi
 movzx     ecx,word ptr [rbx+rcx*2+0C]
 cmp       ecx,100
-jge       near ptr 00007FFDEADA72A8
-mov       rax,7FFE3B656C20
+jge       near ptr 00007FFC0FE06848
+mov       rax,7FFC6E436C20
 test      byte ptr [rax+rcx],80
-jne       near ptr 00007FFDEADA72B6
+jne       near ptr 00007FFC0FE06856
 mov       rsi,rbx
 mov       edi,[rsi+8]
 lea       edx,[rdi-1]
 cmp       edx,edi
-jae       near ptr 00007FFDEADA72E2
+jae       near ptr 00007FFC0FE06882
 cmp       word ptr [rsi+rdx*2+0C],5C
-je        short 00007FFDEADA7241
+je        short 00007FFC0FE067E1
 add       rbx,0C
 mov       dword ptr [rsp+24],5C
 mov       edx,edi
 add       edx,1
-jo        near ptr 00007FFDEADA72E8
+jo        near ptr 00007FFC0FE06888
 test      edx,edx
-je        near ptr 00007FFDEADA72CC
+je        near ptr 00007FFC0FE0686C
 movsxd    rdx,edx
 mov       rcx,offset MT_System.String
-call      00007FFE4A2D4D30
+call      00007FFC6F2D4D30
 mov       rsi,rax
 lea       rbp,[rsi+0C]
 mov       r14d,[rsi+8]
 cmp       edi,r14d
-ja        near ptr 00007FFDEADA72DB
+ja        near ptr 00007FFC0FE0687B
 mov       r15d,edi
 add       r15,r15
 mov       r8,r15
 mov       rcx,rbp
 mov       rdx,rbx
-call      qword ptr [7FFDEA635818]
+call      qword ptr [7FFC0F655818]
 add       rbp,r15
 sub       r14d,edi
-je        near ptr 00007FFDEADA72DB
+je        near ptr 00007FFC0FE0687B
 lea       rax,[rsp+24]
 movzx     ecx,word ptr [rax]
 mov       [rbp],cx
@@ -1983,37 +1959,37 @@ pop       rdi
 pop       r14
 pop       r15
 ret
-call      qword ptr [7FFDEAA74C90]
+call      qword ptr [7FFC0FA95938]
 mov       rbx,rax
 test      rbx,rbx
-jne       short 00007FFDEADA7268
-call      qword ptr [7FFDEACFFBB8]
+jne       short 00007FFC0FE06808
+call      qword ptr [7FFC0FE94D98]
 mov       rbx,rax
 mov       rcx,offset MT_System.ArgumentNullException
 call      CORINFO_HELP_NEWSFAST
 mov       rsi,rax
 mov       rcx,rsi
 mov       r8,rbx
-mov       rdx,1D7F23D7DF8
-call      qword ptr [7FFDEACFDBF0]
+mov       rdx,23486637DF8
+call      qword ptr [7FFC0FC2F498]
 mov       rcx,rsi
 call      CORINFO_HELP_THROW
 int       3
-call      qword ptr [7FFDEACF69A0]
+call      qword ptr [7FFC0FD37738]
 test      eax,eax
-jne       short 00007FFDEADA72B6
-jmp       near ptr 00007FFDEADA718D
-call      qword ptr [7FFDEACF69A0]
+jne       short 00007FFC0FE06856
+jmp       near ptr 00007FFC0FE0672D
+call      qword ptr [7FFC0FD37738]
 test      eax,eax
-je        near ptr 00007FFDEADA71B6
+je        near ptr 00007FFC0FE06756
 mov       rcx,rbx
 mov       edx,3
-call      qword ptr [7FFDEACF69B8]
+call      qword ptr [7FFC0FD3E280]
 mov       rbx,rax
-jmp       near ptr 00007FFDEADA71B6
-mov       rsi,1D7F23D0008
-jmp       near ptr 00007FFDEADA7241
-call      qword ptr [7FFDEAA7D428]
+jmp       near ptr 00007FFC0FE06756
+mov       rsi,23486630008
+jmp       near ptr 00007FFC0FE067E1
+call      qword ptr [7FFC0FA9E118]
 int       3
 call      CORINFO_HELP_RNGCHKFAIL
 int       3
@@ -2027,13 +2003,13 @@ sub       rsp,28
 mov       [rsp+20],rcx
 mov       rbx,rcx
 test      rdx,rdx
-jne       short 00007FFDEAD94428
+jne       short 00007FFC0FDEC408
 mov       rcx,[rbx]
 mov       rdx,[rcx+30]
 mov       rdx,[rdx]
-mov       rdx,[rdx+0A0]
+mov       rdx,[rdx+98]
 test      rdx,rdx
-je        near ptr 00007FFDEAD94499
+je        near ptr 00007FFC0FDEC479
 mov       rcx,rdx
 call      System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rdx,[rax]
@@ -2044,22 +2020,22 @@ mov       rcx,[rcx+30]
 mov       rcx,[rcx]
 mov       rax,offset MT_System.String
 cmp       [rcx],rax
-jne       short 00007FFDEAD94491
+jne       short 00007FFC0FDEC471
 mov       rcx,[rbx+18]
-call      qword ptr [7FFDEA636358]
+call      qword ptr [7FFC0F656358]
 mov       rsi,rax
 test      rsi,rsi
-je        short 00007FFDEAD94491
+je        short 00007FFC0FDEC471
 mov       rcx,[rbx]
 mov       rdx,[rcx+30]
 mov       rdx,[rdx]
-mov       rax,[rdx+98]
+mov       rax,[rdx+90]
 test      rax,rax
-je        short 00007FFDEAD944B1
+je        short 00007FFC0FDEC491
 mov       rcx,rax
 mov       rdx,rsi
 cmp       [rdx],rcx
-je        short 00007FFDEAD94488
+je        short 00007FFC0FDEC468
 mov       rdx,rsi
 call      System.Runtime.CompilerServices.CastHelpers.ChkCastAny(Void*, System.Object)
 mov       rdx,rax
@@ -2070,27 +2046,27 @@ add       rsp,28
 pop       rbx
 pop       rsi
 ret
-mov       rdx,7FFDEAE73940
-call      qword ptr [7FFDEA63C5A0]
+mov       rdx,7FFC0FED77C0
+call      qword ptr [7FFC0F65C5B8]
 mov       rdx,rax
-jmp       near ptr 00007FFDEAD9441D
-mov       rdx,7FFDEAE71A08
-call      qword ptr [7FFDEA63C5A0]
+jmp       near ptr 00007FFC0FDEC3FD
+mov       rdx,7FFC0FED77B0
+call      qword ptr [7FFC0F65C5B8]
 mov       rcx,rax
-jmp       short 00007FFDEAD94475
+jmp       short 00007FFC0FDEC455
 
 System.Collections.Generic.List`1[[System.__Canon, System.Private.CoreLib]].get_Item(Int32)
 sub       rsp,28
 cmp       edx,[rcx+10]
-jae       short 00007FFDEAD6A27E
+jae       short 00007FFC0FDC537E
 mov       rax,[rcx+8]
 cmp       edx,[rax+8]
-jae       short 00007FFDEAD6A285
+jae       short 00007FFC0FDC5385
 mov       ecx,edx
 mov       rax,[rax+rcx*8+10]
 add       rsp,28
 ret
-call      qword ptr [7FFDEACF5CB0]
+call      qword ptr [7FFC0FC2F3A8]
 int       3
 call      CORINFO_HELP_RNGCHKFAIL
 int       3
@@ -2157,43 +2133,43 @@ mov       rsi,[rbp+30]
 mov       r15,[rbx+8]
 mov       [rbp-0A8],r15
 mov       rcx,rbx
-call      qword ptr [7FFDEACD3198]
+call      qword ptr [7FFC0FD21F20]
 test      eax,eax
-je        near ptr 00007FFDEAD84B45
+je        near ptr 00007FFC0FDCB5D4
 xor       ecx,ecx
 mov       [rbp-40],rcx
 cmp       dword ptr [rbx+28],0FFFFFFFF
-je        near ptr 00007FFDEAD84608
+je        near ptr 00007FFC0FDCB05B
 cmp       dword ptr [rbx+28],0
-jne       near ptr 00007FFDEAD84662
+jne       near ptr 00007FFC0FDCB0B5
 test      byte ptr [rbx+30],10
-jne       near ptr 00007FFDEAD84624
+jne       near ptr 00007FFC0FDCB077
 cmp       dword ptr [rbx+28],0
-jne       near ptr 00007FFDEAD84662
+jne       near ptr 00007FFC0FDCB0B5
 mov       ecx,[rbx+4C]
 shl       rcx,20
 mov       eax,[rbx+50]
 or        rcx,rax
 mov       [rbp-40],rcx
 cmp       qword ptr [rbp-0A8],0
-jne       near ptr 00007FFDEAD84417
+jne       near ptr 00007FFC0FDCAE9A
 xor       ecx,ecx
 xor       eax,eax
 test      eax,eax
-je        near ptr 00007FFDEAD84685
+je        near ptr 00007FFC0FDCB0D8
 xor       edx,edx
 cmp       word ptr [rcx+rdx*2],20
-je        near ptr 00007FFDEAD8467B
+je        near ptr 00007FFC0FDCB0CE
 mov       r15,[rbp-0A8]
 test      r15,r15
-jne       near ptr 00007FFDEAD8442B
+jne       near ptr 00007FFC0FDCAEAE
 xor       r13d,r13d
 xor       r12d,r12d
 test      r12d,r12d
-je        near ptr 00007FFDEAD8479F
+je        near ptr 00007FFC0FDCB1F2
 xor       ecx,ecx
 cmp       word ptr [r13+rcx*2],20
-je        near ptr 00007FFDEAD84694
+je        near ptr 00007FFC0FDCB0E7
 mov       rax,r13
 mov       [rbp-0F0],rax
 mov       edx,r12d
@@ -2201,20 +2177,20 @@ mov       [rbp-6C],edx
 xor       r8d,r8d
 mov       [rbp-48],r8d
 cmp       edx,4
-jl        short 00007FFDEAD83EB8
+jl        short 00007FFC0FDCA918
 cmp       word ptr [rax],5C
-je        near ptr 00007FFDEAD846A4
+je        near ptr 00007FFC0FDCB0F7
 cmp       edx,4
-jl        short 00007FFDEAD83ED5
+jl        short 00007FFC0FDCA935
 movzx     r10d,word ptr [rax]
 cmp       r10d,5C
-je        near ptr 00007FFDEAD84438
+je        near ptr 00007FFC0FDCAEBB
 cmp       r10d,2F
-je        near ptr 00007FFDEAD84438
+je        near ptr 00007FFC0FDCAEBB
 xor       r10d,r10d
 mov       [rbp-4C],r10d
 test      r10d,r10d
-jne       near ptr 00007FFDEAD846E3
+jne       near ptr 00007FFC0FDCB136
 xor       r9d,r9d
 movzx     ecx,r9b
 mov       r10d,[rbp-4C]
@@ -2222,65 +2198,65 @@ test      r10d,r10d
 sete      r9b
 movzx     r9d,r9b
 or        r9d,ecx
-je        short 00007FFDEAD83F18
+je        short 00007FFC0FDCA978
 movzx     r9d,word ptr [rax]
 cmp       r9d,5C
-je        near ptr 00007FFDEAD84481
+je        near ptr 00007FFC0FDCAF04
 cmp       r9d,2F
-je        near ptr 00007FFDEAD84481
+je        near ptr 00007FFC0FDCAF04
 test      r10d,r10d
-jne       near ptr 00007FFDEAD84706
+jne       near ptr 00007FFC0FDCB159
 cmp       r12d,2
-jl        short 00007FFDEAD83F7D
+jl        short 00007FFC0FDCA9DD
 cmp       r12d,1
-jbe       near ptr 00007FFDEAD84B12
+jbe       near ptr 00007FFC0FDCB5A1
 cmp       word ptr [r13+2],3A
-jne       short 00007FFDEAD83F7D
+jne       short 00007FFC0FDCA9DD
 movzx     edx,word ptr [r13]
 or        edx,20
 add       edx,0FFFFFF9F
 cmp       edx,19
-ja        short 00007FFDEAD83F7D
+ja        short 00007FFC0FDCA9DD
 mov       r8d,2
 cmp       r12d,2
-jle       near ptr 00007FFDEAD8478F
+jle       near ptr 00007FFC0FDCB1E2
 cmp       r12d,2
-jbe       near ptr 00007FFDEAD84B12
+jbe       near ptr 00007FFC0FDCB5A1
 movzx     eax,word ptr [r13+4]
 cmp       eax,5C
-je        short 00007FFDEAD83F76
+je        short 00007FFC0FDCA9D6
 cmp       eax,2F
-jne       near ptr 00007FFDEAD84786
+jne       near ptr 00007FFC0FDCB1D9
 inc       r8d
 mov       [rbp-48],r8d
 mov       r8d,[rbp-48]
 test      r8d,r8d
-jle       near ptr 00007FFDEAD8479F
+jle       near ptr 00007FFC0FDCB1F2
 cmp       r8d,r12d
-ja        near ptr 00007FFDEAD84798
+ja        near ptr 00007FFC0FDCB1EB
 mov       r12d,r8d
 cmp       [r15+8],r12d
-je        near ptr 00007FFDEAD847AA
+je        near ptr 00007FFC0FDCB1FD
 mov       [rbp-80],r13
 mov       [rbp-78],r12d
 lea       rcx,[rbp-80]
 call      System.String.Ctor(System.ReadOnlySpan`1<Char>)
 mov       rcx,rax
-call      qword ptr [7FFDEAC7F6A8]
+call      qword ptr [7FFC0FD34888]
 mov       r13,rax
 test      r13,r13
-je        near ptr 00007FFDEAD847BB
+je        near ptr 00007FFC0FDCB20E
 cmp       [r15],r15b
-mov       rcx,197734002C0
+mov       rcx,1F4078002F8
 mov       r9,[rcx]
 cmp       dword ptr [r13+8],0
-je        near ptr 00007FFDEAD847F9
+je        near ptr 00007FFC0FDCB24C
 lea       rcx,[r15+0C]
 mov       edx,[r15+8]
 lea       r8,[r13+0C]
 mov       eax,[r13+8]
 test      rdi,rdi
-jne       near ptr 00007FFDEAD84505
+jne       near ptr 00007FFC0FDCAF88
 xor       r10d,r10d
 xor       r11d,r11d
 mov       [rbp-80],rcx
@@ -2293,67 +2269,77 @@ mov       dword ptr [rsp+20],10000000
 lea       rcx,[rbp-80]
 lea       rdx,[rbp-90]
 lea       r8,[rbp-0A0]
-call      qword ptr [7FFDEAC7F708]
+call      qword ptr [7FFC0FD348E8]
 test      rax,rax
 cmove     rax,r15
 mov       r13,rax
 test      r13,r13
-je        near ptr 00007FFDEAD84827
+je        near ptr 00007FFC0FDCB27A
 lea       rcx,[r13+0C]
-mov       edi,[r13+8]
-mov       eax,edi
+mov       eax,[r13+8]
 test      eax,eax
-je        near ptr 00007FFDEAD84827
+je        near ptr 00007FFC0FDCB27A
 test      eax,eax
-jle       near ptr 00007FFDEAD84827
+jle       near ptr 00007FFC0FDCB27A
 xor       edx,edx
 cmp       word ptr [rcx+rdx],20
-je        near ptr 00007FFDEAD8481B
-lea       r12,[r13+0C]
-mov       eax,edi
-mov       [rbp-70],eax
-mov       [rbp-80],r12
-mov       [rbp-78],eax
+je        near ptr 00007FFC0FDCB26E
+lea       rdi,[r13+0C]
+mov       r12d,[r13+8]
+mov       [rbp-80],rdi
+mov       [rbp-78],r12d
 lea       rcx,[rbp-80]
-call      qword ptr [7FFDEAC76E50]
-mov       edx,[rbp-70]
+call      qword ptr [7FFC0FCA7888]
+mov       edx,r12d
+cmp       r12d,eax
+jle       near ptr 00007FFC0FDCB281
+dec       edx
+cmp       edx,r12d
+jae       near ptr 00007FFC0FDCB5A1
 mov       ecx,edx
+movzx     ecx,word ptr [rdi+rcx*2]
+cmp       ecx,5C
+je        short 00007FFC0FDCAB1F
+cmp       ecx,2F
+je        short 00007FFC0FDCAB1F
 cmp       edx,eax
-jg        near ptr 00007FFDEAD84512
-mov       r8d,0FFFFFFFF
+jg        short 00007FFC0FDCAB00
+cmp       edx,eax
+jg        near ptr 00007FFC0FDCB28C
+mov       r8d,edx
 test      r8d,r8d
-jl        near ptr 00007FFDEAD84827
-cmp       edi,r8d
-jb        near ptr 00007FFDEAD8482E
+jl        near ptr 00007FFC0FDCB27A
+cmp       [r13+8],r8d
+jb        near ptr 00007FFC0FDCB2BC
 test      r8d,r8d
-je        near ptr 00007FFDEAD8483A
-cmp       edi,r8d
-je        near ptr 00007FFDEAD84849
+je        near ptr 00007FFC0FDCB2C8
+cmp       [r13+8],r8d
+je        near ptr 00007FFC0FDCAF95
 mov       edi,r8d
 movsxd    rdx,r8d
 mov       rcx,offset MT_System.String
-call      00007FFE4A2D4D30
+call      00007FFC6F2D4D30
 mov       r12,rax
 cmp       [r12],r12b
 lea       rcx,[r12+0C]
 lea       rdx,[r13+0C]
 lea       r8,[rdi+rdi]
-call      qword ptr [7FFDEA635818]
+call      qword ptr [7FFC0F655818]
 mov       rcx,r12
-call      qword ptr [7FFDEAC7F6A8]
+call      qword ptr [7FFC0FD34888]
 mov       rdi,rax
 cmp       qword ptr [rsi+8],0
-je        near ptr 00007FFDEAD84851
+je        near ptr 00007FFC0FDCB2D7
 mov       r12,[rsi+10]
 mov       rax,[rsi+18]
 mov       [rbp-0C0],rax
 xor       r8d,r8d
 mov       [rbp-50],r8d
 test      rdi,rdi
-je        near ptr 00007FFDEAD84861
+je        near ptr 00007FFC0FDCB2E7
 mov       rcx,rax
 mov       rdx,rdi
-mov       r11,7FFDEA580BD8
+mov       r11,7FFC0F5A0A90
 call      qword ptr [r11]
 mov       [rbp-54],eax
 mov       rcx,[rsi+8]
@@ -2365,36 +2351,36 @@ mov       r10d,[rcx+8]
 imul      rdx,r10
 shr       rdx,20
 cmp       edx,[rcx+8]
-jae       near ptr 00007FFDEAD84B12
+jae       near ptr 00007FFC0FDCB5A1
 mov       edx,edx
 lea       r10,[rcx+rdx*4+10]
 mov       [rbp-0C8],r10
 mov       r9d,[r10]
 dec       r9d
-js        short 00007FFDEAD841CF
+js        short 00007FFC0FDCAC52
 cmp       r9d,[r12+8]
-jae       near ptr 00007FFDEAD84B12
+jae       near ptr 00007FFC0FDCB5A1
 mov       ecx,r9d
 shl       rcx,4
 lea       r9,[r12+rcx+10]
 mov       [rbp-0D0],r9
 cmp       [r9+8],eax
-je        near ptr 00007FFDEAD84568
+je        near ptr 00007FFC0FDCAF9D
 mov       r9d,[r9+0C]
 mov       r8d,[rbp-50]
 inc       r8d
 mov       [rbp-50],r8d
 cmp       [r12+8],r8d
-jb        near ptr 00007FFDEAD8488D
+jb        near ptr 00007FFC0FDCB31C
 test      r9d,r9d
 mov       eax,[rbp-54]
-jge       short 00007FFDEAD84185
+jge       short 00007FFC0FDCAC08
 cmp       dword ptr [rsi+30],0
-jg        near ptr 00007FFDEAD84894
+jg        near ptr 00007FFC0FDCB323
 mov       edx,[rsi+28]
 mov       [rbp-58],edx
 cmp       [r12+8],edx
-je        near ptr 00007FFDEAD845AB
+je        near ptr 00007FFC0FDCB00C
 mov       edx,[rbp-58]
 mov       r12d,edx
 lea       ecx,[r12+1]
@@ -2402,7 +2388,7 @@ mov       [rsi+28],ecx
 mov       rcx,[rsi+10]
 mov       r9,rcx
 cmp       r12d,[r9+8]
-jae       near ptr 00007FFDEAD84B12
+jae       near ptr 00007FFC0FDCB5A1
 mov       ecx,r12d
 shl       rcx,4
 mov       [rbp-0B8],r9
@@ -2419,74 +2405,74 @@ mov       rdx,[rbp-0C8]
 mov       [rdx],r12d
 inc       dword ptr [rsi+34]
 cmp       dword ptr [rbp-50],64
-ja        near ptr 00007FFDEAD848CA
+ja        near ptr 00007FFC0FDCB359
 mov       rcx,rdi
-call      qword ptr [7FFDEA9CE838]
+call      qword ptr [7FFC0F9EF4E0]
 movzx     r8d,r14b
 mov       rcx,rbx
 mov       rdx,r13
 mov       r9,[rbp+38]
-call      qword ptr [7FFDEAC7F570]
+call      qword ptr [7FFC0FD34750]
 mov       [rbp-68],rax
 mov       rcx,offset MT_DotNetTips.Spargine.IO.ProgressEventArgs
 call      CORINFO_HELP_NEWSFAST
 mov       [rbp-0B0],rax
-mov       rax,1D7F23D0008
+mov       rax,23486630008
 mov       rbx,[rbp-0B0]
 mov       [rbx+8],rax
 mov       [rbx+10],rax
-call      qword ptr [7FFDEAC7F960]
+call      qword ptr [7FFC0FD34B40]
 mov       rsi,rax
 mov       rcx,offset MT_System.Resources.ResourceManager
 cmp       [rsi],rcx
-jne       near ptr 00007FFDEAD84ACC
-mov       rcx,197734002F8
+jne       near ptr 00007FFC0FDCB55B
+mov       rcx,1F407800330
 mov       rdi,[rcx]
 test      rdi,rdi
-jne       short 00007FFDEAD84332
+jne       short 00007FFC0FDCADB5
 mov       rcx,gs:[58]
-mov       rcx,[rcx+30]
+mov       rcx,[rcx+38]
 cmp       dword ptr [rcx+238],2
-jle       near ptr 00007FFDEAD84915
+jle       near ptr 00007FFC0FDCB3A4
 mov       rcx,[rcx+240]
 mov       rax,[rcx+10]
 test      rax,rax
-je        near ptr 00007FFDEAD84915
+je        near ptr 00007FFC0FDCB3A4
 mov       rdi,[rax+18]
 test      rdi,rdi
-jne       short 00007FFDEAD84332
-mov       rax,1975D400108
+jne       short 00007FFC0FDCADB5
+mov       rax,1F3F1800108
 mov       rdi,[rax]
 test      rdi,rdi
-jne       short 00007FFDEAD84332
-mov       rax,1975D4000F8
+jne       short 00007FFC0FDCADB5
+mov       rax,1F3F18000F8
 mov       rdi,[rax]
 test      rdi,rdi
-jne       short 00007FFDEAD84332
-call      qword ptr [7FFDEA854150]
+jne       short 00007FFC0FDCADB5
+call      qword ptr [7FFC0F874150]
 mov       rdi,rax
 mov       rcx,rsi
 mov       rdx,rdi
-call      qword ptr [7FFDEAA77210]
+call      qword ptr [7FFC0FA97F00]
 mov       r14,rax
 test      r14,r14
-je        near ptr 00007FFDEAD8494D
+je        near ptr 00007FFC0FDCB3DC
 movzx     r8d,byte ptr [rsi+54]
 mov       rcx,offset MT_System.Resources.RuntimeResourceSet
 cmp       [r14],rcx
-jne       near ptr 00007FFDEAD8492E
+jne       near ptr 00007FFC0FDCB3BD
 mov       rcx,r14
-mov       rdx,1D7F23E1C68
+mov       rdx,23486641CC0
 mov       r9d,1
-call      qword ptr [7FFDEAA77C00]
+call      qword ptr [7FFC0FA9C900]
 mov       rdx,rax
 test      rdx,rdx
-je        short 00007FFDEAD84396
+je        short 00007FFC0FDCAE19
 mov       rcx,offset MT_System.String
 cmp       [rdx],rcx
-jne       near ptr 00007FFDEAD84925
+jne       near ptr 00007FFC0FDCB3B4
 test      rdx,rdx
-je        near ptr 00007FFDEAD8494D
+je        near ptr 00007FFC0FDCB3DC
 lea       rcx,[rbx+8]
 call      CORINFO_HELP_ASSIGN_REF
 lea       rcx,[rbx+10]
@@ -2497,133 +2483,119 @@ mov       rdx,[rbp-40]
 mov       [rbx+18],rdx
 vxorps    xmm0,xmm0,xmm0
 vcvtsi2sd xmm0,xmm0,qword ptr [rbp-68]
-vdivsd    xmm0,xmm0,[7FFDEAD84C68]
-vucomisd  xmm0,qword ptr [7FFDEAD84C70]
-ja        near ptr 00007FFDEAD84AF8
-vmovsd    xmm1,qword ptr [7FFDEAD84C78]
+vdivsd    xmm0,xmm0,[7FFC0FDCB6F8]
+vucomisd  xmm0,qword ptr [7FFC0FDCB700]
+ja        near ptr 00007FFC0FDCB587
+vmovsd    xmm1,qword ptr [7FFC0FDCB708]
 vucomisd  xmm1,xmm0
-ja        near ptr 00007FFDEAD84B05
+ja        near ptr 00007FFC0FDCB594
 vmovsd    qword ptr [rbx+20],xmm0
 mov       rcx,[rbp+10]
 mov       rax,[rcx+8]
 test      rax,rax
-jne       near ptr 00007FFDEAD84B18
+jne       near ptr 00007FFC0FDCB5A7
 mov       dword ptr [rbp-44],1
-jmp       near ptr 00007FFDEAD84B2E
+jmp       near ptr 00007FFC0FDCB5BD
 mov       r15,[rbp-0A8]
 lea       rcx,[r15+0C]
 mov       eax,[r15+8]
-jmp       near ptr 00007FFDEAD83E4F
+jmp       near ptr 00007FFC0FDCA8AF
 lea       r13,[r15+0C]
 mov       r12d,[r15+8]
-jmp       near ptr 00007FFDEAD83E7A
+jmp       near ptr 00007FFC0FDCA8DA
 movzx     ecx,word ptr [rax+2]
 cmp       ecx,5C
-je        short 00007FFDEAD84452
+je        short 00007FFC0FDCAED5
 cmp       ecx,2F
 sete      cl
 movzx     ecx,cl
 test      ecx,ecx
-je        near ptr 00007FFDEAD83ED5
+je        near ptr 00007FFC0FDCA935
 cmp       word ptr [rax+4],2E
-je        short 00007FFDEAD84464
+je        short 00007FFC0FDCAEE7
 cmp       word ptr [rax+4],3F
-jne       near ptr 00007FFDEAD83ED5
+jne       near ptr 00007FFC0FDCA935
 movzx     ecx,word ptr [rax+6]
 cmp       ecx,5C
-je        near ptr 00007FFDEAD846CD
+je        near ptr 00007FFC0FDCB120
 cmp       ecx,2F
 sete      r10b
 movzx     r10d,r10b
-jmp       near ptr 00007FFDEAD83ED8
+jmp       near ptr 00007FFC0FDCA938
 test      ecx,ecx
-jne       short 00007FFDEAD844BD
+jne       short 00007FFC0FDCAF40
 cmp       edx,1
-jle       short 00007FFDEAD844AE
+jle       short 00007FFC0FDCAF31
 movzx     r8d,word ptr [rax+2]
 cmp       r8d,5C
-je        short 00007FFDEAD844A6
+je        short 00007FFC0FDCAF29
 cmp       r8d,2F
 sete      r10b
 movzx     r10d,r10b
 test      r10d,r10d
-je        short 00007FFDEAD844AE
+je        short 00007FFC0FDCAF31
 mov       r8d,2
-jmp       short 00007FFDEAD844C3
+jmp       short 00007FFC0FDCAF46
 mov       r8d,1
 mov       [rbp-48],r8d
-jmp       near ptr 00007FFDEAD83F7D
+jmp       near ptr 00007FFC0FDCA9DD
 mov       r8d,8
 mov       eax,2
-jmp       short 00007FFDEAD844CD
+jmp       short 00007FFC0FDCAF50
 inc       r8d
 cmp       r8d,edx
-jge       short 00007FFDEAD844FC
+jge       short 00007FFC0FDCAF7F
 mov       ecx,r8d
 movzx     ecx,word ptr [r13+rcx*2]
 cmp       ecx,5C
-je        short 00007FFDEAD844ED
+je        short 00007FFC0FDCAF70
 cmp       ecx,2F
 sete      cl
 movzx     ecx,cl
 test      ecx,ecx
-je        short 00007FFDEAD844CA
+je        short 00007FFC0FDCAF4D
 dec       eax
 test      eax,eax
-jg        short 00007FFDEAD844CA
+jg        short 00007FFC0FDCAF4D
 mov       [rbp-48],r8d
-jmp       near ptr 00007FFDEAD83F7D
+jmp       near ptr 00007FFC0FDCA9DD
 mov       [rbp-48],r8d
-jmp       near ptr 00007FFDEAD83F7D
+jmp       near ptr 00007FFC0FDCA9DD
 lea       r10,[rdi+0C]
 mov       r11d,[rdi+8]
-jmp       near ptr 00007FFDEAD84000
-dec       ecx
-cmp       ecx,edx
-jae       near ptr 00007FFDEAD84B12
-mov       r8d,ecx
-movzx     r8d,word ptr [r12+r8*2]
-cmp       r8d,5C
-je        short 00007FFDEAD84534
-cmp       r8d,2F
-je        short 00007FFDEAD84534
-cmp       ecx,eax
-jg        short 00007FFDEAD84512
-cmp       ecx,eax
-jle       short 00007FFDEAD84560
-lea       r8d,[rcx-1]
-cmp       r8d,edx
-jae       near ptr 00007FFDEAD84B12
-lea       r8d,[rcx-1]
-movzx     r8d,word ptr [r12+r8*2]
-cmp       r8d,5C
-je        short 00007FFDEAD8455A
-cmp       r8d,2F
-jne       short 00007FFDEAD84560
-dec       ecx
-cmp       ecx,eax
-jg        short 00007FFDEAD84538
-mov       r8d,ecx
-jmp       near ptr 00007FFDEAD840A9
+jmp       near ptr 00007FFC0FDCAA60
+mov       rcx,r13
+jmp       near ptr 00007FFC0FDCAB82
 mov       rdx,[r9]
 mov       rcx,offset MT_System.Collections.Generic.NonRandomizedStringEqualityComparer+OrdinalIgnoreCaseComparer
 mov       r11,[rbp-0C0]
 cmp       [r11],rcx
-jne       near ptr 00007FFDEAD8486E
+jne       near ptr 00007FFC0FDCB2F4
+mov       r11,[rbp-0C0]
+cmp       rdx,rdi
+je        short 00007FFC0FDCAFF3
+test      rdx,rdx
+je        short 00007FFC0FDCAFEF
+test      rdi,rdi
+je        short 00007FFC0FDCAFEF
+mov       ecx,[rdx+8]
+cmp       ecx,[rdi+8]
+jne       short 00007FFC0FDCAFEF
 mov       rcx,rdx
 mov       rdx,rdi
-mov       r8d,5
-call      qword ptr [7FFDEA7A4B28]
-test      eax,eax
+call      qword ptr [7FFC0FD34BA0]
+mov       ecx,eax
+mov       r11,[rbp-0C0]
+jmp       short 00007FFC0FDCAFF8
+xor       ecx,ecx
+jmp       short 00007FFC0FDCAFF8
+mov       ecx,1
+test      ecx,ecx
 mov       r9,[rbp-0D0]
-je        near ptr 00007FFDEAD841AD
-jmp       near ptr 00007FFDEAD84259
-mov       ecx,[rsi+28]
-call      qword ptr [7FFDEA7A5020]
-mov       edx,eax
+je        near ptr 00007FFC0FDCAC30
+jmp       near ptr 00007FFC0FDCACDC
 mov       rcx,rsi
-xor       r8d,r8d
-call      qword ptr [7FFDEA9C7F48]
+call      qword ptr [7FFC0FD3E628]
 mov       rcx,[rsi+8]
 mov       r12d,[rbp-54]
 mov       edx,r12d
@@ -2635,177 +2607,193 @@ mov       r8d,eax
 imul      rdx,r8
 shr       rdx,20
 cmp       edx,eax
-jae       near ptr 00007FFDEAD84B12
+jae       near ptr 00007FFC0FDCB5A1
 mov       edx,edx
 lea       r10,[rcx+rdx*4+10]
 mov       rax,r10
 mov       [rbp-0C8],rax
 mov       eax,r12d
-jmp       near ptr 00007FFDEAD841EA
+jmp       near ptr 00007FFC0FDCAC6D
 vxorps    ymm0,ymm0,ymm0
 vmovdqu   ymmword ptr [rbx+30],ymm0
 vmovdqu   xmmword ptr [rbx+44],xmm0
 mov       rcx,rbx
-call      qword ptr [7FFDEACFC3F0]
-jmp       near ptr 00007FFDEAD83E0E
+call      qword ptr [7FFC0FD3E670]
+jmp       near ptr 00007FFC0FDCA86E
 mov       rcx,offset MT_System.IO.FileNotFoundException
 call      CORINFO_HELP_NEWSFAST
 mov       rsi,rax
-call      qword ptr [7FFDEACFCB10]
+call      qword ptr [7FFC0FD3EF58]
 mov       rcx,rax
 mov       rdx,[rbx+8]
-call      qword ptr [7FFDEACF6958]
+call      qword ptr [7FFC0FC2EEB0]
 mov       rdx,rax
 mov       r8,[rbx+8]
 mov       rcx,rsi
-call      qword ptr [7FFDEACFCB28]
+call      qword ptr [7FFC0FD3EF70]
 mov       rcx,rsi
 call      CORINFO_HELP_THROW
 int       3
 mov       ecx,[rbx+28]
 mov       rdx,[rbx+8]
 xor       r8d,r8d
-call      qword ptr [7FFDEACF6280]
+call      qword ptr [7FFC0FD3DE48]
 mov       rcx,rax
 call      CORINFO_HELP_THROW
 int       3
 inc       edx
 cmp       edx,eax
-jl        near ptr 00007FFDEAD83E59
+jl        near ptr 00007FFC0FDCA8B9
 xor       r13d,r13d
 mov       r15,[rbp-0A8]
-jmp       near ptr 00007FFDEAD83FBD
+jmp       near ptr 00007FFC0FDCAA1D
 inc       ecx
 cmp       ecx,r12d
-jl        near ptr 00007FFDEAD83E85
-jmp       near ptr 00007FFDEAD8479F
+jl        near ptr 00007FFC0FDCA8E5
+jmp       near ptr 00007FFC0FDCB1F2
 cmp       word ptr [rax+2],5C
-je        short 00007FFDEAD846B6
+je        short 00007FFC0FDCB109
 cmp       word ptr [rax+2],3F
-jne       near ptr 00007FFDEAD83EB8
+jne       near ptr 00007FFC0FDCA918
 cmp       word ptr [rax+4],3F
-jne       near ptr 00007FFDEAD83EB8
+jne       near ptr 00007FFC0FDCA918
 cmp       word ptr [rax+6],5C
-je        short 00007FFDEAD846D8
-jmp       near ptr 00007FFDEAD83EBD
+je        short 00007FFC0FDCB12B
+jmp       near ptr 00007FFC0FDCA91D
 mov       r10d,1
-jmp       near ptr 00007FFDEAD8447C
+jmp       near ptr 00007FFC0FDCAEFF
 mov       r10d,1
-jmp       near ptr 00007FFDEAD83ED8
+jmp       near ptr 00007FFC0FDCA938
 mov       [rbp-80],rax
 mov       [rbp-78],edx
 lea       rcx,[rbp-80]
-call      qword ptr [7FFDEACF7828]
+call      qword ptr [7FFC0FD3E460]
 mov       r9d,eax
 mov       rax,[rbp-0F0]
 mov       edx,[rbp-6C]
-jmp       near ptr 00007FFDEAD83EE8
+jmp       near ptr 00007FFC0FDCA948
 mov       r8d,4
-jmp       short 00007FFDEAD84711
+jmp       short 00007FFC0FDCB164
 inc       r8d
 cmp       r8d,edx
-jge       short 00007FFDEAD84733
+jge       short 00007FFC0FDCB186
 mov       eax,r8d
 movzx     eax,word ptr [r13+rax*2]
 cmp       eax,5C
-je        short 00007FFDEAD8473C
+je        short 00007FFC0FDCB18F
 cmp       eax,2F
 sete      al
 movzx     eax,al
 test      eax,eax
-je        short 00007FFDEAD8470E
-jmp       short 00007FFDEAD8474B
+je        short 00007FFC0FDCB161
+jmp       short 00007FFC0FDCB19E
 mov       [rbp-48],r8d
-jmp       near ptr 00007FFDEAD83F7D
+jmp       near ptr 00007FFC0FDCA9DD
 cmp       r8d,4
-jg        short 00007FFDEAD84751
+jg        short 00007FFC0FDCB1A4
 mov       [rbp-48],r8d
-jmp       near ptr 00007FFDEAD83F7D
+jmp       near ptr 00007FFC0FDCA9DD
 cmp       r8d,4
-jle       short 00007FFDEAD8477D
+jle       short 00007FFC0FDCB1D0
 mov       eax,r8d
 movzx     eax,word ptr [r13+rax*2]
 cmp       eax,5C
-je        near ptr 00007FFDEAD83F76
+je        near ptr 00007FFC0FDCA9D6
 cmp       eax,2F
 sete      al
 movzx     eax,al
 test      eax,eax
-jne       near ptr 00007FFDEAD83F76
+jne       near ptr 00007FFC0FDCA9D6
 mov       [rbp-48],r8d
-jmp       near ptr 00007FFDEAD83F7D
+jmp       near ptr 00007FFC0FDCA9DD
 mov       [rbp-48],r8d
-jmp       near ptr 00007FFDEAD83F7D
+jmp       near ptr 00007FFC0FDCA9DD
 mov       [rbp-48],r8d
-jmp       near ptr 00007FFDEAD83F7D
+jmp       near ptr 00007FFC0FDCA9DD
 mov       [rbp-48],r8d
-jmp       near ptr 00007FFDEAD83F7D
-call      qword ptr [7FFDEA7A7198]
+jmp       near ptr 00007FFC0FDCA9DD
+call      qword ptr [7FFC0F7C7198]
 int       3
 xor       r13d,r13d
 xor       r12d,r12d
-jmp       near ptr 00007FFDEAD83F96
+jmp       near ptr 00007FFC0FDCA9F6
 mov       rcx,r15
-call      qword ptr [7FFDEAC7F6A8]
+call      qword ptr [7FFC0FD34888]
 mov       r13,rax
-jmp       near ptr 00007FFDEAD83FBD
-call      qword ptr [7FFDEAC7F660]
+jmp       near ptr 00007FFC0FDCAA1D
+call      qword ptr [7FFC0FD34840]
 mov       rbx,rax
 test      rbx,rbx
-jne       short 00007FFDEAD847D2
-call      qword ptr [7FFDEACFFBE8]
+jne       short 00007FFC0FDCB225
+call      qword ptr [7FFC0FE94DC8]
 mov       rbx,rax
 mov       rcx,offset MT_System.InvalidOperationException
 call      CORINFO_HELP_NEWSFAST
 mov       rsi,rax
 mov       rcx,rsi
 mov       rdx,rbx
-call      qword ptr [7FFDEA9C6298]
+call      qword ptr [7FFC0F9E6F40]
 mov       rcx,rsi
 call      CORINFO_HELP_THROW
 int       3
 mov       ecx,0BF7
-mov       rdx,7FFDEA574000
-call      qword ptr [7FFDEA857798]
+mov       rdx,7FFC0F594000
+call      qword ptr [7FFC0F877798]
 mov       rdx,rax
 mov       rcx,r13
-call      qword ptr [7FFDEACFCAC8]
+call      qword ptr [7FFC0FD3EF88]
 int       3
 add       rdx,2
 dec       eax
-jne       near ptr 00007FFDEAD84071
+jne       near ptr 00007FFC0FDCAACF
 xor       edi,edi
-jmp       near ptr 00007FFDEAD84108
+jmp       near ptr 00007FFC0FDCAB8B
+mov       r8d,0FFFFFFFF
+jmp       near ptr 00007FFC0FDCAB2A
+lea       ecx,[rdx-1]
+cmp       ecx,r12d
+jae       near ptr 00007FFC0FDCB5A1
+lea       ecx,[rdx-1]
+movzx     ecx,word ptr [rdi+rcx*2]
+cmp       ecx,5C
+je        short 00007FFC0FDCB2B5
+cmp       ecx,2F
+sete      cl
+movzx     ecx,cl
+test      ecx,ecx
+je        near ptr 00007FFC0FDCAB27
+dec       edx
+jmp       near ptr 00007FFC0FDCAB1F
 mov       rcx,r13
 xor       edx,edx
-call      qword ptr [7FFDEACF6DD8]
+call      qword ptr [7FFC0FD37888]
 int       3
-mov       rcx,1D7F23D0008
-jmp       near ptr 00007FFDEAD840FF
-mov       rcx,r13
-jmp       near ptr 00007FFDEAD840FF
+mov       rcx,23486630008
+jmp       near ptr 00007FFC0FDCAB82
 mov       rcx,rsi
 xor       edx,edx
-call      qword ptr [7FFDEA63E8C8]
-jmp       near ptr 00007FFDEAD84113
+call      qword ptr [7FFC0F65E8E0]
+jmp       near ptr 00007FFC0FDCAB96
 xor       ecx,ecx
 xor       r10d,r10d
 mov       eax,r10d
-jmp       near ptr 00007FFDEAD84145
+jmp       near ptr 00007FFC0FDCABC8
 mov       r11,[rbp-0C0]
 mov       rcx,r11
 mov       r8,rdi
-mov       r11,7FFDEA580BE0
+mov       r11,7FFC0F5A0A98
 call      qword ptr [r11]
-jmp       near ptr 00007FFDEAD84597
-call      qword ptr [7FFDEA857A08]
+mov       ecx,eax
+mov       r11,[rbp-0C0]
+jmp       near ptr 00007FFC0FDCAFF8
+call      qword ptr [7FFC0F877A08]
 int       3
 mov       ecx,[rsi+2C]
 mov       r9d,ecx
 dec       dword ptr [rsi+30]
 mov       ecx,[rsi+2C]
 cmp       ecx,[r12+8]
-jae       near ptr 00007FFDEAD84B12
+jae       near ptr 00007FFC0FDCB5A1
 shl       rcx,4
 mov       ecx,[r12+rcx+1C]
 neg       ecx
@@ -2814,34 +2802,34 @@ mov       [rsi+2C],ecx
 mov       ecx,r9d
 mov       r9,r12
 mov       r12d,ecx
-jmp       near ptr 00007FFDEAD841FF
+jmp       near ptr 00007FFC0FDCAC82
 mov       rdx,[rbp-0C0]
 mov       rcx,offset MT_System.Collections.Generic.NonRandomizedStringEqualityComparer
 call      System.Runtime.CompilerServices.CastHelpers.IsInstanceOfClass(Void*, System.Object)
 test      rax,rax
-je        near ptr 00007FFDEAD84250
+je        near ptr 00007FFC0FDCACD3
 mov       r12,[rbp-0B8]
 mov       edx,[r12+8]
 mov       rcx,rsi
 mov       r8d,1
-call      qword ptr [7FFDEA9C7F48]
+call      qword ptr [7FFC0F9ECC00]
 mov       rcx,rsi
 mov       rdx,rdi
-call      qword ptr [7FFDEA63E988]
-jmp       near ptr 00007FFDEAD84250
+call      qword ptr [7FFC0F65E9A0]
+jmp       near ptr 00007FFC0FDCACD3
 mov       ecx,2
-call      qword ptr [7FFDEACF5E78]
-jmp       near ptr 00007FFDEAD842FC
+call      qword ptr [7FFC0FD3DA10]
+jmp       near ptr 00007FFC0FDCAD7F
 mov       rdx,rax
 call      System.Runtime.CompilerServices.CastHelpers.ChkCastClass(Void*, System.Object)
 int       3
 mov       rcx,r14
-mov       rdx,1D7F23E1C68
+mov       rdx,23486641CC0
 mov       rax,[r14]
 mov       rax,[rax+48]
 call      qword ptr [rax+20]
 mov       rdx,rax
-jmp       near ptr 00007FFDEAD84396
+jmp       near ptr 00007FFC0FDCAE19
 mov       rcx,offset MT_System.Resources.ResourceFallbackManager
 call      CORINFO_HELP_NEWSFAST
 mov       r13,rax
@@ -2849,7 +2837,7 @@ mov       r8,[rsi+30]
 mov       rcx,r13
 mov       rdx,rdi
 mov       r9d,1
-call      qword ptr [7FFDEACFCAB0]
+call      qword ptr [7FFC0FD3E640]
 mov       rcx,offset MT_System.Resources.ResourceFallbackManager+<GetEnumerator>d__5
 call      CORINFO_HELP_NEWSFAST
 mov       rdi,rax
@@ -2860,9 +2848,9 @@ mov       rdx,r13
 call      CORINFO_HELP_ASSIGN_REF
 mov       [rbp-0D8],rdi
 mov       rcx,[rbp-0D8]
-call      qword ptr [7FFDEAADCE50]
+call      qword ptr [7FFC0FB0A6F8]
 test      eax,eax
-je        near ptr 00007FFDEAD84A93
+je        near ptr 00007FFC0FDCB522
 mov       rcx,[rbp-0D8]
 mov       rdi,[rcx+8]
 mov       rcx,rsi
@@ -2870,31 +2858,31 @@ mov       rdx,rdi
 mov       r8d,1
 mov       r9d,1
 cmp       [rcx],ecx
-call      qword ptr [7FFDEA778720]
+call      qword ptr [7FFC0F798720]
 mov       r13,rax
 test      r13,r13
-je        near ptr 00007FFDEAD84A93
+je        near ptr 00007FFC0FDCB522
 cmp       r13,r14
-je        short 00007FFDEAD8499F
+je        short 00007FFC0FDCB42E
 movzx     r8d,byte ptr [rsi+54]
 mov       rcx,r13
-mov       rdx,1D7F23E1C68
+mov       rdx,23486641CC0
 mov       rax,[r13]
 mov       rax,[rax+48]
 call      qword ptr [rax+20]
 mov       r12,rax
 test      r12,r12
-jne       short 00007FFDEAD84A14
+jne       short 00007FFC0FDCB4A3
 mov       r14,r13
-jmp       short 00007FFDEAD8499F
+jmp       short 00007FFC0FDCB42E
 cmp       qword ptr [rsi+38],0
-je        short 00007FFDEAD84A8A
+je        short 00007FFC0FDCB519
 mov       rdx,[rsi+38]
 mov       [rbp-0E8],rdx
 mov       byte ptr [rbp-60],0
 lea       rdx,[rbp-60]
 mov       rcx,[rbp-0E8]
-call      qword ptr [7FFDEA635998]
+call      qword ptr [7FFC0F655998]
 mov       rcx,[rsi+38]
 lea       rcx,[rcx+8]
 mov       [rbp-0F8],rcx
@@ -2911,35 +2899,35 @@ mov       rdx,r13
 call      CORINFO_HELP_ASSIGN_REF
 nop
 cmp       byte ptr [rbp-60],0
-je        short 00007FFDEAD84A8A
+je        short 00007FFC0FDCB519
 mov       rcx,[rbp-0E8]
-call      qword ptr [7FFDEA636820]
+call      qword ptr [7FFC0F656820]
 mov       [rbp-0E0],r12
-jmp       short 00007FFDEAD84AAC
+jmp       short 00007FFC0FDCB53B
 xor       edx,edx
 mov       rcx,[rbp-0D8]
 mov       [rcx+18],rdx
 mov       dword ptr [rcx+20],0FFFFFFFE
-jmp       near ptr 00007FFDEAD8439F
-call      00007FFDEAD84BC7
+jmp       near ptr 00007FFC0FDCAE22
+call      00007FFC0FDCB656
 nop
 mov       rdx,[rbp-0E0]
 mov       rbx,[rbp-0B0]
 mov       r15,[rbp-0A8]
-jmp       near ptr 00007FFDEAD8439F
-mov       r8,197734002F8
+jmp       near ptr 00007FFC0FDCAE22
+mov       r8,1F407800330
 mov       r8,[r8]
 mov       rcx,rsi
-mov       rdx,1D7F23E1C68
+mov       rdx,23486641CC0
 mov       rax,[rsi]
 mov       rax,[rax+48]
 call      qword ptr [rax+28]
 mov       rdx,rax
-jmp       near ptr 00007FFDEAD8439F
-vmovsd    xmm0,qword ptr [7FFDEAD84C70]
-jmp       near ptr 00007FFDEAD843F5
-vmovsd    xmm0,qword ptr [7FFDEAD84C78]
-jmp       near ptr 00007FFDEAD843F5
+jmp       near ptr 00007FFC0FDCAE22
+vmovsd    xmm0,qword ptr [7FFC0FDCB700]
+jmp       near ptr 00007FFC0FDCAE78
+vmovsd    xmm0,qword ptr [7FFC0FDCB708]
+jmp       near ptr 00007FFC0FDCAE78
 call      CORINFO_HELP_RNGCHKFAIL
 int       3
 mov       rdx,rcx
@@ -2947,7 +2935,7 @@ mov       r8,rbx
 mov       rcx,[rax+8]
 call      qword ptr [rax+18]
 mov       rcx,[rbp+10]
-jmp       near ptr 00007FFDEAD8440B
+jmp       near ptr 00007FFC0FDCAE8E
 mov       eax,[rbp-44]
 add       rsp,0E8
 pop       rbx
@@ -2963,8 +2951,8 @@ mov       rcx,offset MT_DotNetTips.Spargine.IO.ProgressEventArgs
 call      CORINFO_HELP_NEWSFAST
 mov       rbx,rax
 mov       rcx,rbx
-call      qword ptr [7FFDEAC7F498]
-call      qword ptr [7FFDEAC7F4B0]
+call      qword ptr [7FFC0FD34678]
+call      qword ptr [7FFC0FD34690]
 lea       rcx,[rbx+8]
 mov       rdx,rax
 call      CORINFO_HELP_ASSIGN_REF
@@ -2975,7 +2963,7 @@ xor       ecx,ecx
 mov       [rbx+28],ecx
 mov       rcx,[rbp+10]
 mov       rdx,rbx
-call      qword ptr [7FFDEAC7F510]
+call      qword ptr [7FFC0FD346F0]
 xor       eax,eax
 add       rsp,0E8
 pop       rbx
@@ -2989,9 +2977,9 @@ pop       rbp
 ret
 sub       rsp,28
 cmp       byte ptr [rbp-60],0
-je        short 00007FFDEAD84BC1
+je        short 00007FFC0FDCB650
 mov       rcx,[rbp-0E8]
-call      qword ptr [7FFDEA636820]
+call      qword ptr [7FFC0F656820]
 nop
 add       rsp,28
 ret
@@ -3008,28 +2996,28 @@ mov       rcx,offset MT_DotNetTips.Spargine.IO.ProgressEventArgs
 call      CORINFO_HELP_NEWSFAST
 mov       rsi,rax
 mov       rcx,rsi
-call      qword ptr [7FFDEAC7F498]
+call      qword ptr [7FFC0FD34678]
 mov       rcx,rbx
 mov       edx,2C
-call      qword ptr [7FFDEAC7F5E8]
+call      qword ptr [7FFC0FD347C8]
 mov       rdx,rax
 mov       rcx,rsi
-call      qword ptr [7FFDEAC7F4C8]
+call      qword ptr [7FFC0FD346A8]
 mov       rcx,rsi
 mov       rdx,[rbp-0A8]
-call      qword ptr [7FFDEAC7F4E0]
+call      qword ptr [7FFC0FD346C0]
 mov       rcx,rsi
 xor       edx,edx
-call      qword ptr [7FFDEAC7F4F8]
+call      qword ptr [7FFC0FD346D8]
 mov       rcx,rsi
 mov       rdx,[rbp-40]
-call      qword ptr [7FFDEAC7F5A0]
+call      qword ptr [7FFC0FD34780]
 mov       rcx,[rbp+10]
 mov       rdx,rsi
-call      qword ptr [7FFDEAC7F510]
+call      qword ptr [7FFC0FD346F0]
 xor       eax,eax
 mov       [rbp-44],eax
-lea       rax,[7FFDEAD84B2E]
+lea       rax,[7FFC0FDCB5BD]
 add       rsp,28
 ret
 
@@ -3053,12 +3041,12 @@ DotNetTips.Spargine.Extensions.EnumerableExtensions+<RemoveNulls>d__33`1[[System
 mov       dword ptr [rcx+28],0FFFFFFFF
 mov       rcx,[rcx+20]
 test      rcx,rcx
-je        short 00007FFDEADA689F
+je        short 00007FFC0FE05E4F
 mov       r11,offset MT_System.Collections.Generic.List<System.IO.FileInfo>+Enumerator
 cmp       [rcx],r11
-jne       short 00007FFDEADA68A0
+jne       short 00007FFC0FE05E50
 ret
-mov       r11,7FFDEA580F70
+mov       r11,7FFC0F5A1028
 jmp       qword ptr [r11]
 
 </code></pre></td>

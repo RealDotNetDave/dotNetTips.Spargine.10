@@ -15,13 +15,13 @@
        mov       rax,[rbp+10]
        mov       rcx,[rax+1A8]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE18FAF8A0]; System.Threading.Tasks.TaskCompletionSource.get_Task()
+       call      qword ptr [7FFCF5F675D0]; System.Threading.Tasks.TaskCompletionSource.get_Task()
        mov       [rbp-10],rax
        mov       rdx,[rbp-10]
        mov       rcx,[rbp-8]
        xor       r8d,r8d
        cmp       [rcx],ecx
-       call      qword ptr [7FFE18D21DE0]; Precode of DotNetTips.Spargine.Core.Threading.TaskTracker.Register(System.Threading.Tasks.Task, System.Action`1<System.Exception>)
+       call      qword ptr [7FFCF5C21DE0]; Precode of DotNetTips.Spargine.Core.Threading.TaskTracker.Register(System.Threading.Tasks.Task, System.Action`1<System.Exception>)
        nop
        add       rsp,30
        pop       rbp
@@ -54,9 +54,9 @@
        mov       rax,[rbp+10]
        mov       rcx,[rax+1A8]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE19077588]; System.Threading.Tasks.TaskCompletionSource.get_Task()
+       call      qword ptr [7FFCF5F47618]; System.Threading.Tasks.TaskCompletionSource.get_Task()
        mov       [rbp-18],rax
-       mov       rax,1F6FD402288
+       mov       rax,14613800288
        mov       rax,[rax]
        mov       [rbp-10],rax
        mov       rax,[rbp-8]
@@ -67,29 +67,29 @@
        mov       [rbp-30],rax
        cmp       qword ptr [rbp-10],0
        jne       short M00_L00
-       mov       rcx,7FFE192A1DB0
+       mov       rcx,7FFCF6162BA8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,offset MT_System.Action<System.Exception>
        call      CORINFO_HELP_NEWSFAST
        mov       [rbp-38],rax
-       mov       rax,1F6FD402280
+       mov       rax,14613800280
        mov       rdx,[rax]
        mov       rcx,[rbp-38]
-       mov       r8,7FFE1907B8E8
-       call      qword ptr [7FFE18A36BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       r8,7FFCF5F4BA50
+       call      qword ptr [7FFCF58E6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
        mov       rdx,[rbp-38]
-       mov       rcx,1F6FD402288
+       mov       rcx,14613800288
        call      CORINFO_HELP_ASSIGN_REF
        mov       rax,[rbp-38]
        mov       [rbp-30],rax
 M00_L00:
-       mov       rcx,7FFE192A1DB4
+       mov       rcx,7FFCF6162BAC
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,[rbp-20]
        mov       rdx,[rbp-28]
        mov       r8,[rbp-30]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE18D51DE0]; Precode of DotNetTips.Spargine.Core.Threading.TaskTracker.Register(System.Threading.Tasks.Task, System.Action`1<System.Exception>)
+       call      qword ptr [7FFCF5C01DE0]; Precode of DotNetTips.Spargine.Core.Threading.TaskTracker.Register(System.Threading.Tasks.Task, System.Action`1<System.Exception>)
        nop
        add       rsp,60
        pop       rbp
@@ -113,7 +113,7 @@ M00_L00:
        mov       rdi,r8
        test      rsi,rsi
        je        short M02_L00
-       mov       rcx,7FFE19232BA4
+       mov       rcx,7FFCF6103DE4
        call      CORINFO_HELP_COUNTPROFILE32
        lea       rcx,[rbx+8]
        mov       rdx,rsi
@@ -125,9 +125,9 @@ M00_L00:
        pop       rdi
        ret
 M02_L00:
-       mov       rcx,7FFE19232BA0
+       mov       rcx,7FFCF6103DE0
        call      CORINFO_HELP_COUNTPROFILE32
-       call      qword ptr [7FFE19224DE0]
+       call      qword ptr [7FFCF60F4C90]
        int       3
 ; Total bytes of code 82
 ```
@@ -149,13 +149,13 @@ M02_L00:
        mov       rax,[rbp+10]
        mov       rcx,[rax+1A8]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE190875A0]; System.Threading.Tasks.TaskCompletionSource.get_Task()
+       call      qword ptr [7FFCF5EAF8B8]; System.Threading.Tasks.TaskCompletionSource.get_Task()
        mov       [rbp-10],rax
        mov       rdx,[rbp-10]
        mov       rcx,[rbp-8]
        xor       r8d,r8d
        cmp       [rcx],ecx
-       call      qword ptr [7FFE18D61DE0]; Precode of DotNetTips.Spargine.Core.Threading.TaskTracker.Register(System.Threading.Tasks.Task, System.Action`1<System.Exception>)
+       call      qword ptr [7FFCF5C01DE0]; Precode of DotNetTips.Spargine.Core.Threading.TaskTracker.Register(System.Threading.Tasks.Task, System.Action`1<System.Exception>)
        nop
        add       rsp,30
        pop       rbp
@@ -186,12 +186,12 @@ M02_L00:
        mov       rax,[rbp+10]
        mov       rcx,[rax+1A8]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE19057588]; System.Threading.Tasks.TaskCompletionSource.get_Task()
+       call      qword ptr [7FFCF5F47630]; System.Threading.Tasks.TaskCompletionSource.get_Task()
        mov       [rbp-10],rax
        mov       rdx,[rbp-10]
        mov       rcx,[rbp-8]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE18D31D08]; Precode of DotNetTips.Spargine.Core.Threading.TaskTracker.Unregister(System.Threading.Tasks.Task)
+       call      qword ptr [7FFCF5C01D08]; Precode of DotNetTips.Spargine.Core.Threading.TaskTracker.Unregister(System.Threading.Tasks.Task)
        nop
        add       rsp,30
        pop       rbp
@@ -218,7 +218,7 @@ M02_L00:
        mov       rax,[rbp+10]
        mov       rcx,[rax+1B8]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE18D422F0]; Precode of DotNetTips.Spargine.Core.Threading.TaskTracker.Unregister(DotNetTips.Spargine.Core.Ulid)
+       call      qword ptr [7FFCF5C322F0]; Precode of DotNetTips.Spargine.Core.Threading.TaskTracker.Unregister(DotNetTips.Spargine.Core.Ulid)
        nop
        add       rsp,20
        pop       rbp
@@ -238,16 +238,16 @@ M02_L00:
        vxorps    xmm4,xmm4,xmm4
        vmovdqu   ymmword ptr [rbp-20],ymm4
        mov       [rbp+10],rcx
-       call      qword ptr [7FFE1908F8E8]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Create()
+       call      qword ptr [7FFCF5F5F9A8]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Create()
        mov       [rbp-18],rax
        mov       rax,[rbp+10]
        mov       [rbp-28],rax
        mov       dword ptr [rbp-20],0FFFFFFFF
        lea       rdx,[rbp-28]
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFE1908F8D0]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitEmptyAsync>d__14, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitEmptyAsync>d__14 ByRef)
+       call      qword ptr [7FFCF5F5F990]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitEmptyAsync>d__14, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitEmptyAsync>d__14 ByRef)
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFE1908F900]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].get_Task()
+       call      qword ptr [7FFCF5F5F9C0]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].get_Task()
        nop
        add       rsp,50
        pop       rbp
@@ -264,10 +264,10 @@ M02_L00:
        mov       [rbp+10],rcx
        mov       rcx,[rbp+10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE1908FD98]; System.Threading.Tasks.Task`1[[System.Boolean, System.Private.CoreLib]].GetAwaiter()
+       call      qword ptr [7FFCF5F5FE58]; System.Threading.Tasks.Task`1[[System.Boolean, System.Private.CoreLib]].GetAwaiter()
        mov       [rbp-8],rax
        lea       rcx,[rbp-8]
-       call      qword ptr [7FFE1908FDB0]; System.Runtime.CompilerServices.TaskAwaiter`1[[System.Boolean, System.Private.CoreLib]].GetResult()
+       call      qword ptr [7FFCF5F5FE70]; System.Runtime.CompilerServices.TaskAwaiter`1[[System.Boolean, System.Private.CoreLib]].GetResult()
        nop
        add       rsp,30
        pop       rbp
@@ -288,7 +288,7 @@ M02_L00:
        mov       [rbp+10],rcx
        mov       [rbp+18],rdx
        mov       rcx,[rbp+18]
-       call      qword ptr [7FFE1908F918]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitEmptyAsync>d__14, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitEmptyAsync>d__14 ByRef)
+       call      qword ptr [7FFCF5F5F9D8]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitEmptyAsync>d__14, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitEmptyAsync>d__14 ByRef)
        nop
        add       rsp,20
        pop       rbp
@@ -304,7 +304,7 @@ M02_L00:
        mov       rsi,[rbx]
        test      rsi,rsi
        je        short M04_L00
-       mov       rcx,7FFE19297B48
+       mov       rcx,7FFCF6169F70
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,rsi
        add       rsp,28
@@ -312,15 +312,15 @@ M02_L00:
        pop       rsi
        ret
 M04_L00:
-       mov       rcx,7FFE19297B4C
+       mov       rcx,7FFCF6169F74
        call      CORINFO_HELP_COUNTPROFILE32
-       mov       rcx,7FFE19297B48
+       mov       rcx,7FFCF6169F70
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,rbx
        add       rsp,28
        pop       rbx
        pop       rsi
-       jmp       qword ptr [7FFE19237BA0]
+       jmp       qword ptr [7FFCF6107CD8]
 ; Total bytes of code 87
 ```
 ```assembly
@@ -347,7 +347,7 @@ M06_L00:
        ret
 M06_L01:
        xor       edx,edx
-       call      qword ptr [7FFE1923C318]
+       call      qword ptr [7FFCF610C450]
        jmp       short M06_L00
 ; Total bytes of code 51
 ```
@@ -364,16 +364,16 @@ M06_L01:
        vxorps    xmm4,xmm4,xmm4
        vmovdqu   ymmword ptr [rbp-20],ymm4
        mov       [rbp+10],rcx
-       call      qword ptr [7FFE1908F9F0]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Create()
+       call      qword ptr [7FFCF5F7FA98]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Create()
        mov       [rbp-18],rax
        mov       rax,[rbp+10]
        mov       [rbp-28],rax
        mov       dword ptr [rbp-20],0FFFFFFFF
        lea       rdx,[rbp-28]
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFE1908F9D8]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitForPendingCompletionAsync>d__15, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitForPendingCompletionAsync>d__15 ByRef)
+       call      qword ptr [7FFCF5F7FA80]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitForPendingCompletionAsync>d__15, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitForPendingCompletionAsync>d__15 ByRef)
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFE1908FA08]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].get_Task()
+       call      qword ptr [7FFCF5F7FAB0]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].get_Task()
        nop
        add       rsp,50
        pop       rbp
@@ -390,10 +390,10 @@ M06_L01:
        mov       [rbp+10],rcx
        mov       rcx,[rbp+10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE191145E8]; System.Threading.Tasks.Task`1[[System.Boolean, System.Private.CoreLib]].GetAwaiter()
+       call      qword ptr [7FFCF6004690]; System.Threading.Tasks.Task`1[[System.Boolean, System.Private.CoreLib]].GetAwaiter()
        mov       [rbp-8],rax
        lea       rcx,[rbp-8]
-       call      qword ptr [7FFE19114600]; System.Runtime.CompilerServices.TaskAwaiter`1[[System.Boolean, System.Private.CoreLib]].GetResult()
+       call      qword ptr [7FFCF60046A8]; System.Runtime.CompilerServices.TaskAwaiter`1[[System.Boolean, System.Private.CoreLib]].GetResult()
        nop
        add       rsp,30
        pop       rbp
@@ -414,7 +414,7 @@ M06_L01:
        mov       [rbp+10],rcx
        mov       [rbp+18],rdx
        mov       rcx,[rbp+18]
-       call      qword ptr [7FFE1908FA20]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitForPendingCompletionAsync>d__15, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitForPendingCompletionAsync>d__15 ByRef)
+       call      qword ptr [7FFCF5F7FAC8]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitForPendingCompletionAsync>d__15, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitForPendingCompletionAsync>d__15 ByRef)
        nop
        add       rsp,20
        pop       rbp
@@ -430,7 +430,7 @@ M06_L01:
        mov       rsi,[rbx]
        test      rsi,rsi
        je        short M04_L00
-       mov       rcx,7FFE192B2950
+       mov       rcx,7FFCF61A30F8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,rsi
        add       rsp,28
@@ -438,15 +438,15 @@ M06_L01:
        pop       rsi
        ret
 M04_L00:
-       mov       rcx,7FFE192B2954
+       mov       rcx,7FFCF61A30FC
        call      CORINFO_HELP_COUNTPROFILE32
-       mov       rcx,7FFE192B2950
+       mov       rcx,7FFCF61A30F8
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,rbx
        add       rsp,28
        pop       rbx
        pop       rsi
-       jmp       qword ptr [7FFE1923C4E0]
+       jmp       qword ptr [7FFCF611C5E8]
 ; Total bytes of code 87
 ```
 ```assembly
@@ -473,7 +473,7 @@ M06_L00:
        ret
 M06_L01:
        xor       edx,edx
-       call      qword ptr [7FFE1923D6E0]
+       call      qword ptr [7FFCF611D7D0]
        jmp       short M06_L00
 ; Total bytes of code 51
 ```
@@ -490,16 +490,16 @@ M06_L01:
        vxorps    xmm4,xmm4,xmm4
        vmovdqu   ymmword ptr [rbp-20],ymm4
        mov       [rbp+10],rcx
-       call      qword ptr [7FFE1904FA20]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Create()
+       call      qword ptr [7FFCF5F7FAB0]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Create()
        mov       [rbp-18],rax
        mov       rax,[rbp+10]
        mov       [rbp-28],rax
        mov       dword ptr [rbp-20],0FFFFFFFF
        lea       rdx,[rbp-28]
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFE1904FA08]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitPendingZeroTimeoutAsync>d__16, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitPendingZeroTimeoutAsync>d__16 ByRef)
+       call      qword ptr [7FFCF5F7FA98]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitPendingZeroTimeoutAsync>d__16, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitPendingZeroTimeoutAsync>d__16 ByRef)
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFE1904FA38]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].get_Task()
+       call      qword ptr [7FFCF5F7FAC8]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Boolean, System.Private.CoreLib]].get_Task()
        nop
        add       rsp,50
        pop       rbp
@@ -516,10 +516,10 @@ M06_L01:
        mov       [rbp+10],rcx
        mov       rcx,[rbp+10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE190D4018]; System.Threading.Tasks.Task`1[[System.Boolean, System.Private.CoreLib]].GetAwaiter()
+       call      qword ptr [7FFCF60040A8]; System.Threading.Tasks.Task`1[[System.Boolean, System.Private.CoreLib]].GetAwaiter()
        mov       [rbp-8],rax
        lea       rcx,[rbp-8]
-       call      qword ptr [7FFE190D4030]; System.Runtime.CompilerServices.TaskAwaiter`1[[System.Boolean, System.Private.CoreLib]].GetResult()
+       call      qword ptr [7FFCF60040C0]; System.Runtime.CompilerServices.TaskAwaiter`1[[System.Boolean, System.Private.CoreLib]].GetResult()
        nop
        add       rsp,30
        pop       rbp
@@ -540,7 +540,7 @@ M06_L01:
        mov       [rbp+10],rcx
        mov       [rbp+18],rdx
        mov       rcx,[rbp+18]
-       call      qword ptr [7FFE1904FA50]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitPendingZeroTimeoutAsync>d__16, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitPendingZeroTimeoutAsync>d__16 ByRef)
+       call      qword ptr [7FFCF5F7FAE0]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark+<WaitPendingZeroTimeoutAsync>d__16, DotNetTips.Spargine.Core.BenchmarkTests]](<WaitPendingZeroTimeoutAsync>d__16 ByRef)
        nop
        add       rsp,20
        pop       rbp
@@ -556,7 +556,7 @@ M06_L01:
        mov       rsi,[rbx]
        test      rsi,rsi
        je        short M04_L00
-       mov       rcx,7FFE19257B48
+       mov       rcx,7FFCF61891D0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rax,rsi
        add       rsp,28
@@ -564,15 +564,15 @@ M06_L01:
        pop       rsi
        ret
 M04_L00:
-       mov       rcx,7FFE19257B4C
+       mov       rcx,7FFCF61891D4
        call      CORINFO_HELP_COUNTPROFILE32
-       mov       rcx,7FFE19257B48
+       mov       rcx,7FFCF61891D0
        call      CORINFO_HELP_COUNTPROFILE32
        mov       rcx,rbx
        add       rsp,28
        pop       rbx
        pop       rsi
-       jmp       qword ptr [7FFE191E7D38]
+       jmp       qword ptr [7FFCF6117E58]
 ; Total bytes of code 87
 ```
 ```assembly
@@ -599,7 +599,7 @@ M06_L00:
        ret
 M06_L01:
        xor       edx,edx
-       call      qword ptr [7FFE191EC798]
+       call      qword ptr [7FFCF611C8A0]
        jmp       short M06_L00
 ; Total bytes of code 51
 ```

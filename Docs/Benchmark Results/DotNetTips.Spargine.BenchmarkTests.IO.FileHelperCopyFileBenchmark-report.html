@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DotNetTips.Spargine.BenchmarkTests.IO.FileHelperCopyFileBenchmark-20261209-181318</title>
+<title>DotNetTips.Spargine.BenchmarkTests.IO.FileHelperCopyFileBenchmark-20261223-144251</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,7 +13,7 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7940/22H2/2022Update)
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
 Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
 .NET SDK 11.0.101
   [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
@@ -24,10 +24,10 @@ InvocationCount=1  UnrollFactor=1  Categories=IO
 </code></pre>
 
 <table>
-<thead><tr><th>Method </th><th>Mean    </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min     </th><th>Q1      </th><th>Median  </th><th>Q3      </th><th>Max     </th><th>Op/s</th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Completed Work Items</th><th>Lock Contentions</th><th>Exceptions</th><th>Code Size</th><th>Allocated</th>
+<thead><tr><th>Method </th><th>Mean    </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min     </th><th>Q1      </th><th>Median  </th><th>Q3      </th><th>Max     </th><th>Op/s</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Completed Work Items</th><th>Lock Contentions</th><th>Code Size</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>CopyFile</td><td>1,153,836.0 ns</td><td>42,043.1 ns</td><td>114,381.2 ns</td><td>12,334.0 ns</td><td>996,400.0 ns</td><td>1,071,800.0 ns</td><td>1,125,900.0 ns</td><td>1,198,975.0 ns</td><td>1,509,200.0 ns</td><td>866.7</td><td>-6,124.0 ns</td><td>86.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>NA</td><td>81.35 KB</td>
-</tr><tr><td>CopyFileAsync</td><td>1,278,669.5 ns</td><td>38,750.8 ns</td><td>106,079.8 ns</td><td>11,372.9 ns</td><td>1,086,850.0 ns</td><td>1,210,650.0 ns</td><td>1,262,350.0 ns</td><td>1,320,800.0 ns</td><td>1,603,650.0 ns</td><td>782.1</td><td>-5,643.0 ns</td><td>87.00</td><td>No</td><td>3.0000</td><td>-</td><td>-</td><td>296 B</td><td>83.02 KB</td>
+</thead><tbody><tr><td>CopyFile</td><td>1,120,080.2 ns</td><td>22,438.2 ns</td><td>51,555.4 ns</td><td>6,495.4 ns</td><td>1,004,950.0 ns</td><td>1,090,100.0 ns</td><td>1,124,250.0 ns</td><td>1,150,350.0 ns</td><td>1,254,050.0 ns</td><td>892.8</td><td>63.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>NA</td><td>81.35 KB</td>
+</tr><tr><td>CopyFileAsync</td><td>1,259,115.2 ns</td><td>26,753.0 ns</td><td>75,457.3 ns</td><td>7,867.0 ns</td><td>1,098,650.0 ns</td><td>1,201,100.0 ns</td><td>1,256,350.0 ns</td><td>1,309,275.0 ns</td><td>1,464,050.0 ns</td><td>794.2</td><td>92.00</td><td>No</td><td>-</td><td>3.0000</td><td>-</td><td>296 B</td><td>83.02 KB</td>
 </tr></tbody></table>
 </body>
 </html>

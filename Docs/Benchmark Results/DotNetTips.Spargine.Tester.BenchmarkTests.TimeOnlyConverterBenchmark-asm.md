@@ -43,28 +43,28 @@ M00_L01:
        lea       rcx,[rsp+78]
        lea       r9,[rsp+40]
        mov       r8d,1
-       call      qword ptr [7FF88E4E5F38]; System.Text.Json.Utf8JsonReader..ctor(System.ReadOnlySpan`1<Byte>, Boolean, System.Text.Json.JsonReaderState)
+       call      qword ptr [7FFC89C56C28]; System.Text.Json.Utf8JsonReader..ctor(System.ReadOnlySpan`1<Byte>, Boolean, System.Text.Json.JsonReaderState)
        cmp       byte ptr [rsp+0A3],0
        jne       short M00_L05
        lea       rcx,[rsp+78]
-       call      qword ptr [7FF88E4E5FF8]; System.Text.Json.Utf8JsonReader.ReadSingleSegment()
+       call      qword ptr [7FFC89C56CE8]; System.Text.Json.Utf8JsonReader.ReadSingleSegment()
 M00_L02:
        test      eax,eax
        je        short M00_L06
 M00_L03:
        mov       rsi,[rbx+1A8]
-       call      qword ptr [7FF88E57F690]; System.Text.Json.JsonSerializerOptions.get_Default()
+       call      qword ptr [7FFC89D644C8]; System.Text.Json.JsonSerializerOptions.get_Default()
        mov       r9,rax
        mov       rcx,rsi
        lea       rdx,[rsp+78]
-       mov       r8,1FB8C1ABC08
+       mov       r8,25E38C4BC08
        cmp       [rcx],ecx
-       call      qword ptr [7FF88E342CC8]; DotNetTips.Spargine.Tester.Data.Converters.TimeOnlyConverter.Read(System.Text.Json.Utf8JsonReader ByRef, System.Type, System.Text.Json.JsonSerializerOptions)
+       call      qword ptr [7FFC89A9F148]; DotNetTips.Spargine.Tester.Data.Converters.TimeOnlyConverter.Read(System.Text.Json.Utf8JsonReader ByRef, System.Type, System.Text.Json.JsonSerializerOptions)
        mov       [rsp+38],rax
        mov       rcx,[rbx+90]
        cmp       [rcx],cl
        lea       rcx,[rsp+38]
-       call      qword ptr [7FF88E5F4438]; BenchmarkDotNet.Engines.DeadCodeEliminationHelper.KeepAliveWithoutBoxingReadonly[[System.TimeOnly, System.Private.CoreLib]](System.TimeOnly ByRef)
+       call      qword ptr [7FFC89D65260]; BenchmarkDotNet.Engines.DeadCodeEliminationHelper.KeepAliveWithoutBoxingReadonly[[System.TimeOnly, System.Private.CoreLib]](System.TimeOnly ByRef)
        nop
        add       rsp,138
        pop       rbx
@@ -76,7 +76,7 @@ M00_L04:
        jmp       near ptr M00_L01
 M00_L05:
        lea       rcx,[rsp+78]
-       call      qword ptr [7FF88E4EE6B8]
+       call      qword ptr [7FFC89D6D158]
        jmp       short M00_L02
 M00_L06:
        cmp       byte ptr [rsp+9C],0
@@ -92,7 +92,7 @@ M00_L06:
        lea       rcx,[rsp+78]
        mov       edx,20
        xor       r8d,r8d
-       call      qword ptr [7FF88E4EE6D0]
+       call      qword ptr [7FFC89D6D170]
        int       3
 ; Total bytes of code 400
 ```
@@ -146,7 +146,7 @@ M01_L00:
        mov       [rcx+88],rax
        mov       [rcx+90],rax
        mov       byte ptr [rcx+2D],0
-       mov       rax,1BAF7001CF0
+       mov       rax,21DA3C01D10
        mov       rax,[rax]
        vmovdqu   xmm0,xmmword ptr [rax+8]
        vmovdqu   xmmword ptr [rcx+0A8],xmm0
@@ -157,13 +157,12 @@ M01_L00:
 ```
 ```assembly
 ; System.Text.Json.Utf8JsonReader.ReadSingleSegment()
-       push      r15
        push      r14
        push      rdi
        push      rsi
        push      rbp
        push      rbx
-       sub       rsp,38
+       sub       rsp,40
        xor       eax,eax
        mov       [rsp+28],rax
        mov       rbx,rcx
@@ -173,210 +172,181 @@ M01_L00:
        mov       [rbx+0A0],rcx
        mov       byte ptr [rbx+2E],0
        mov       ecx,[rbx+20]
-       movsxd    rdx,ecx
-       mov       eax,[rbx+38]
-       mov       r8d,eax
-       cmp       rdx,r8
-       jge       near ptr M02_L11
-       lea       rdx,[rbx+30]
-       cmp       ecx,[rdx+8]
-       jae       near ptr M02_L23
-       mov       rdx,[rdx]
+       movsxd    rax,ecx
+       mov       edx,[rbx+38]
+       cmp       rax,rdx
+       jge       near ptr M02_L07
+       lea       rax,[rbx+30]
+       cmp       ecx,[rax+8]
+       jae       near ptr M02_L29
+       mov       rax,[rax]
        mov       ecx,ecx
-       movzx     edx,byte ptr [rdx+rcx]
+       movzx     edx,byte ptr [rax+rcx]
        cmp       edx,20
-       jg        short M02_L01
-       mov       rdx,[rbx+30]
-       cmp       [rbx+20],eax
-       jl        near ptr M02_L04
+       jle       near ptr M02_L10
 M02_L00:
-       mov       ecx,[rbx+20]
-       movsxd    rdx,ecx
-       mov       eax,[rbx+38]
-       cmp       rdx,rax
-       jge       near ptr M02_L14
-       lea       rdx,[rbx+30]
-       cmp       ecx,[rdx+8]
-       jae       near ptr M02_L23
-       mov       rdx,[rdx]
-       mov       ecx,ecx
-       movzx     edx,byte ptr [rdx+rcx]
-M02_L01:
        movsxd    rcx,dword ptr [rbx+20]
        mov       [rbx+18],rcx
-       movzx     esi,byte ptr [rbx+28]
-       test      esi,esi
-       je        near ptr M02_L10
-       cmp       edx,2F
-       je        near ptr M02_L17
-       cmp       esi,1
-       je        near ptr M02_L09
-       cmp       esi,3
-       je        near ptr M02_L21
-       cmp       esi,5
-       je        near ptr M02_L08
-       mov       edi,[rbx+20]
-       mov       rbp,[rbx+8]
-       mov       r14,[rbx]
-       movzx     r15d,byte ptr [rbx+2C]
+       cmp       byte ptr [rbx+28],0
+       jne       near ptr M02_L14
+       cmp       edx,7B
+       je        short M02_L05
+       cmp       edx,5B
+       je        near ptr M02_L22
+       mov       rsi,[rbx+30]
+       mov       edi,[rbx+38]
+       lea       ecx,[rdx-30]
+       cmp       ecx,9
+       jbe       near ptr M02_L23
+       cmp       edx,2D
+       je        near ptr M02_L23
        mov       rcx,rbx
-       call      qword ptr [7FF88E4E6868]; System.Text.Json.Utf8JsonReader.ConsumeNextToken(Byte)
+       call      qword ptr [7FFC89C56D90]; System.Text.Json.Utf8JsonReader.ConsumeValue(Byte)
        test      eax,eax
-       jne       short M02_L05
-       mov       esi,1
-       jmp       short M02_L07
-M02_L02:
-       inc       qword ptr [rbx]
-       xor       ecx,ecx
-       mov       [rbx+8],rcx
-M02_L03:
-       inc       dword ptr [rbx+20]
-       cmp       [rbx+20],eax
-       jge       near ptr M02_L00
-M02_L04:
-       mov       ecx,[rbx+20]
-       cmp       ecx,eax
-       jae       near ptr M02_L23
-       movzx     ecx,byte ptr [rdx+rcx]
-       cmp       ecx,20
-       ja        near ptr M02_L00
-       mov       r8d,0FFFFD9FF
-       bt        r8,rcx
-       jb        near ptr M02_L00
-       cmp       ecx,0A
-       je        short M02_L02
-       inc       qword ptr [rbx+8]
-       jmp       short M02_L03
-M02_L05:
+       je        near ptr M02_L26
+M02_L01:
+       movzx     eax,byte ptr [rbx+28]
        cmp       eax,1
-       jne       short M02_L06
-       mov       [rbx+20],edi
-       mov       [rbx+28],sil
-       mov       [rbx+8],rbp
-       mov       [rbx],r14
-       mov       [rbx+2C],r15b
-M02_L06:
-       xor       esi,esi
-M02_L07:
+       je        near ptr M02_L28
+       cmp       eax,3
+       je        near ptr M02_L28
+       xor       eax,eax
+M02_L02:
+       mov       [rbx+27],al
+M02_L03:
+       mov       esi,1
+M02_L04:
        mov       eax,esi
-       add       rsp,38
+       add       rsp,40
        pop       rbx
        pop       rbp
        pop       rsi
        pop       rdi
        pop       r14
-       pop       r15
        ret
+M02_L05:
+       lea       rax,[rbx+48]
+       inc       dword ptr [rax+10]
+       mov       qword ptr [rax+8],1
+       mov       byte ptr [rbx+28],1
+       lea       rax,[rbx+30]
+       mov       ecx,[rbx+20]
+       lea       rdx,[rcx+1]
+       mov       r8d,[rax+8]
+       cmp       rdx,r8
+       ja        near ptr M02_L24
+       add       rcx,[rax]
+       mov       [rbx+98],rcx
+       mov       dword ptr [rbx+0A0],1
+       inc       dword ptr [rbx+20]
+       inc       qword ptr [rbx+8]
+       mov       byte ptr [rbx+26],1
+M02_L06:
+       mov       byte ptr [rbx+27],1
+       jmp       short M02_L03
+M02_L07:
+       cmp       byte ptr [rbx+27],0
+       je        short M02_L04
+       mov       rcx,rbx
+       call      qword ptr [7FFC89D6D188]
+       test      eax,eax
+       je        short M02_L04
+       cmp       dword ptr [rbx+58],0
+       je        short M02_L08
+       xor       r9d,r9d
+       mov       [rsp+28],r9
+       mov       [rsp+30],r9d
+       lea       r9,[rsp+28]
+       mov       rcx,rbx
+       mov       edx,19
+       xor       r8d,r8d
+       call      qword ptr [7FFC89D6D170]
+       int       3
 M02_L08:
-       mov       rcx,rbx
-       call      qword ptr [7FF88E4E60A0]; System.Text.Json.Utf8JsonReader.ConsumeValue(Byte)
-       mov       esi,eax
-       jmp       short M02_L07
+       cmp       byte ptr [rbx+44],2
+       jne       short M02_L09
+       cmp       byte ptr [rbx+28],6
+       je        near ptr M02_L04
 M02_L09:
-       cmp       edx,7D
-       je        near ptr M02_L18
-       cmp       edx,22
-       jne       near ptr M02_L19
-       mov       edi,[rbx+20]
-       mov       rbp,[rbx+8]
-       mov       r14,[rbx]
+       movzx     r9d,byte ptr [rbx+28]
+       cmp       r9d,4
+       je        near ptr M02_L04
+       cmp       r9d,2
+       je        near ptr M02_L04
+       xor       r9d,r9d
+       mov       [rsp+28],r9
+       mov       [rsp+30],r9d
+       lea       r9,[rsp+28]
        mov       rcx,rbx
-       call      qword ptr [7FF88E4E6148]; System.Text.Json.Utf8JsonReader.ConsumePropertyName()
-       mov       esi,eax
-       test      esi,esi
-       jne       short M02_L07
-       jmp       near ptr M02_L20
+       mov       edx,16
+       xor       r8d,r8d
+       call      qword ptr [7FFC89D6D170]
+       int       3
 M02_L10:
        mov       rcx,rbx
-       call      qword ptr [7FF88E4E6010]; System.Text.Json.Utf8JsonReader.ReadFirstToken(Byte)
-       mov       esi,eax
-       jmp       short M02_L07
+       call      qword ptr [7FFC89C56D78]; System.Text.Json.Utf8JsonReader.SkipWhiteSpace()
+       movsxd    rcx,dword ptr [rbx+20]
+       mov       edx,[rbx+38]
+       cmp       rcx,rdx
+       jl        near ptr M02_L13
+       cmp       byte ptr [rbx+27],0
+       je        near ptr M02_L04
+       mov       rcx,rbx
+       call      qword ptr [7FFC89D6D188]
+       test      eax,eax
+       je        near ptr M02_L04
+       cmp       dword ptr [rbx+58],0
+       je        short M02_L11
+       xor       r9d,r9d
+       mov       [rsp+28],r9
+       mov       [rsp+30],r9d
+       lea       r9,[rsp+28]
+       mov       rcx,rbx
+       mov       edx,19
+       xor       r8d,r8d
+       call      qword ptr [7FFC89D6D170]
+       int       3
 M02_L11:
-       cmp       byte ptr [rbx+27],0
-       je        short M02_L07
-       mov       rcx,rbx
-       call      qword ptr [7FF88E4EE6E8]; System.Text.Json.Utf8JsonReader.get_IsLastSpan()
-       test      eax,eax
-       je        short M02_L07
-       cmp       dword ptr [rbx+58],0
-       je        short M02_L12
-       xor       r9d,r9d
-       mov       [rsp+28],r9
-       mov       [rsp+30],r9d
-       lea       r9,[rsp+28]
-       mov       rcx,rbx
-       mov       edx,19
-       xor       r8d,r8d
-       call      qword ptr [7FF88E4EE6D0]
-       int       3
+       cmp       byte ptr [rbx+44],2
+       jne       short M02_L12
+       cmp       byte ptr [rbx+28],6
+       je        near ptr M02_L04
 M02_L12:
-       cmp       byte ptr [rbx+44],2
-       jne       short M02_L13
-       cmp       byte ptr [rbx+28],6
-       je        near ptr M02_L07
+       movzx     r9d,byte ptr [rbx+28]
+       cmp       r9d,4
+       je        near ptr M02_L04
+       cmp       r9d,2
+       je        near ptr M02_L04
+       xor       r9d,r9d
+       mov       [rsp+28],r9
+       mov       [rsp+30],r9d
+       lea       r9,[rsp+28]
+       mov       rcx,rbx
+       mov       edx,16
+       xor       r8d,r8d
+       call      qword ptr [7FFC89D6D170]
+       int       3
 M02_L13:
-       movzx     r9d,byte ptr [rbx+28]
-       cmp       r9d,4
-       je        near ptr M02_L07
-       cmp       r9d,2
-       je        near ptr M02_L07
-       xor       r9d,r9d
-       mov       [rsp+28],r9
-       mov       [rsp+30],r9d
-       lea       r9,[rsp+28]
-       mov       rcx,rbx
-       mov       edx,16
-       xor       r8d,r8d
-       call      qword ptr [7FF88E4EE6D0]
-       int       3
+       mov       ecx,[rbx+20]
+       lea       rdx,[rbx+30]
+       cmp       ecx,[rdx+8]
+       jae       near ptr M02_L29
+       mov       rdx,[rdx]
+       movzx     edx,byte ptr [rdx+rcx]
+       jmp       near ptr M02_L00
 M02_L14:
-       cmp       byte ptr [rbx+27],0
-       je        near ptr M02_L07
+       cmp       edx,2F
+       je        near ptr M02_L20
+       cmp       byte ptr [rbx+28],1
+       jne       short M02_L17
+       cmp       edx,7D
+       jne       short M02_L15
        mov       rcx,rbx
-       call      qword ptr [7FF88E4EE6E8]; System.Text.Json.Utf8JsonReader.get_IsLastSpan()
-       test      eax,eax
-       je        near ptr M02_L07
-       cmp       dword ptr [rbx+58],0
-       je        short M02_L15
-       xor       r9d,r9d
-       mov       [rsp+28],r9
-       mov       [rsp+30],r9d
-       lea       r9,[rsp+28]
-       mov       rcx,rbx
-       mov       edx,19
-       xor       r8d,r8d
-       call      qword ptr [7FF88E4EE6D0]
-       int       3
+       call      qword ptr [7FFC89C57B70]; System.Text.Json.Utf8JsonReader.EndObject()
+       jmp       near ptr M02_L21
 M02_L15:
-       cmp       byte ptr [rbx+44],2
-       jne       short M02_L16
-       cmp       byte ptr [rbx+28],6
-       je        near ptr M02_L07
-M02_L16:
-       movzx     r9d,byte ptr [rbx+28]
-       cmp       r9d,4
-       je        near ptr M02_L07
-       cmp       r9d,2
-       je        near ptr M02_L07
-       xor       r9d,r9d
-       mov       [rsp+28],r9
-       mov       [rsp+30],r9d
-       lea       r9,[rsp+28]
-       mov       rcx,rbx
-       mov       edx,16
-       xor       r8d,r8d
-       call      qword ptr [7FF88E4EE6D0]
-       int       3
-M02_L17:
-       mov       rcx,rbx
-       call      qword ptr [7FF88E4E6850]; System.Text.Json.Utf8JsonReader.ConsumeNextTokenOrRollback(Byte)
-       mov       esi,eax
-       jmp       near ptr M02_L07
-M02_L18:
-       mov       rcx,rbx
-       call      qword ptr [7FF88E4E6E80]; System.Text.Json.Utf8JsonReader.EndObject()
-       jmp       short M02_L22
-M02_L19:
+       cmp       edx,22
+       je        short M02_L16
        xor       r9d,r9d
        mov       [rsp+28],r9
        mov       [rsp+30],r9d
@@ -384,38 +354,113 @@ M02_L19:
        mov       rcx,rbx
        mov       r8d,edx
        mov       edx,0C
-       call      qword ptr [7FF88E4EE6D0]
+       call      qword ptr [7FFC89D6D170]
        int       3
-M02_L20:
+M02_L16:
+       mov       edi,[rbx+20]
+       mov       rbp,[rbx+8]
+       mov       r14,[rbx]
+       mov       rcx,rbx
+       call      qword ptr [7FFC89C56E38]; System.Text.Json.Utf8JsonReader.ConsumePropertyName()
+       mov       esi,eax
+       test      esi,esi
+       jne       near ptr M02_L04
        mov       [rbx+20],edi
        mov       byte ptr [rbx+28],1
        mov       [rbx+8],rbp
        mov       [rbx],r14
-       jmp       near ptr M02_L07
-M02_L21:
+       jmp       near ptr M02_L04
+M02_L17:
+       cmp       byte ptr [rbx+28],3
+       jne       short M02_L18
        cmp       edx,5D
-       jne       near ptr M02_L08
+       jne       short M02_L19
        mov       rcx,rbx
-       call      qword ptr [7FF88E4E7180]; System.Text.Json.Utf8JsonReader.EndArray()
-M02_L22:
+       call      qword ptr [7FFC89C57E70]; System.Text.Json.Utf8JsonReader.EndArray()
+       jmp       short M02_L21
+M02_L18:
+       cmp       byte ptr [rbx+28],5
+       jne       short M02_L20
+M02_L19:
+       mov       rcx,rbx
+       call      qword ptr [7FFC89C56D90]; System.Text.Json.Utf8JsonReader.ConsumeValue(Byte)
+       mov       esi,eax
+       jmp       near ptr M02_L04
+M02_L20:
+       mov       rcx,rbx
+       call      qword ptr [7FFC89C57540]; System.Text.Json.Utf8JsonReader.ConsumeNextTokenOrRollback(Byte)
+       mov       esi,eax
+       jmp       near ptr M02_L04
+M02_L21:
        mov       esi,1
-       jmp       near ptr M02_L07
+       jmp       near ptr M02_L04
+M02_L22:
+       lea       rax,[rbx+48]
+       inc       dword ptr [rax+10]
+       xor       ecx,ecx
+       mov       [rax+8],rcx
+       mov       byte ptr [rbx+28],3
+       lea       rax,[rbx+30]
+       mov       ecx,[rbx+20]
+       mov       edx,ecx
+       inc       rdx
+       mov       r8d,[rax+8]
+       cmp       rdx,r8
+       ja        short M02_L24
+       add       rcx,[rax]
+       mov       [rbx+98],rcx
+       mov       dword ptr [rbx+0A0],1
+       inc       dword ptr [rbx+20]
+       inc       qword ptr [rbx+8]
+       jmp       near ptr M02_L06
 M02_L23:
+       mov       edx,[rbx+20]
+       cmp       edx,edi
+       jbe       short M02_L25
+M02_L24:
+       call      qword ptr [7FFC89807198]
+       int       3
+M02_L25:
+       mov       r8d,edx
+       add       r8,rsi
+       sub       edi,edx
+       mov       [rsp+28],r8
+       mov       [rsp+30],edi
+       lea       rdx,[rsp+28]
+       lea       r8,[rsp+38]
+       mov       rcx,rbx
+       call      qword ptr [7FFC89C57408]; System.Text.Json.Utf8JsonReader.TryGetNumber(System.ReadOnlySpan`1<Byte>, Int32 ByRef)
+       test      eax,eax
+       jne       short M02_L27
+M02_L26:
+       xor       esi,esi
+       jmp       near ptr M02_L04
+M02_L27:
+       mov       byte ptr [rbx+28],8
+       mov       eax,[rsp+38]
+       add       [rbx+20],eax
+       movsxd    rax,dword ptr [rsp+38]
+       add       [rbx+8],rax
+       jmp       near ptr M02_L01
+M02_L28:
+       mov       eax,1
+       jmp       near ptr M02_L02
+M02_L29:
        call      CORINFO_HELP_RNGCHKFAIL
        int       3
-; Total bytes of code 823
+; Total bytes of code 995
 ```
 ```assembly
 ; System.Text.Json.JsonSerializerOptions.get_Default()
-       mov       rax,1BAF7001D38
+       mov       rax,21DB9C00290
        mov       rax,[rax]
        test      rax,rax
        je        short M03_L00
        ret
 M03_L00:
-       mov       rcx,1BAF7001D38
+       mov       rcx,21DB9C00290
        xor       edx,edx
-       jmp       qword ptr [7FF88E57F6A8]; System.Text.Json.JsonSerializerOptions.GetOrCreateSingleton(System.Text.Json.JsonSerializerOptions ByRef, System.Text.Json.JsonSerializerDefaults)
+       jmp       qword ptr [7FFC89D644E0]; System.Text.Json.JsonSerializerOptions.GetOrCreateSingleton(System.Text.Json.JsonSerializerOptions ByRef, System.Text.Json.JsonSerializerDefaults)
 ; Total bytes of code 37
 ```
 ```assembly
@@ -463,13 +508,13 @@ M04_L01:
        mov       [rbp-98],rsi
        mov       [rbp-90],edi
        lea       rcx,[rbp-98]
-       call      qword ptr [7FF88E4E68C8]; System.Text.Json.JsonReaderHelper.TranscodeHelper(System.ReadOnlySpan`1<Byte>)
+       call      qword ptr [7FFC89C575B8]; System.Text.Json.JsonReaderHelper.TranscodeHelper(System.ReadOnlySpan`1<Byte>)
        mov       rbx,rax
 M04_L02:
        test      rbx,rbx
        je        near ptr M04_L24
        mov       [rbp-0B0],rbx
-       mov       rcx,1BAF70013B8
+       mov       rcx,21DA3C013D8
        mov       rcx,[rcx]
        mov       rcx,[rcx+38]
        test      rcx,rcx
@@ -486,11 +531,11 @@ M04_L03:
        mov       rcx,[rax+10]
        test      rcx,rcx
        jne       short M04_L04
-       mov       rcx,1BAF7000110
+       mov       rcx,21DA3C00110
        mov       rcx,[rcx]
        test      rcx,rcx
        jne       short M04_L04
-       mov       rcx,1BAF70000F0
+       mov       rcx,21DA3C000F0
        mov       rcx,[rcx]
        test      rcx,rcx
        je        near ptr M04_L15
@@ -511,7 +556,7 @@ M04_L04:
        mov       dword ptr [rbp-60],0FFFFFFFF
        test      rcx,rcx
        jne       short M04_L05
-       call      qword ptr [7FF88E576E38]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
+       call      qword ptr [7FFC89CE7BE8]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
        jmp       short M04_L09
 M04_L05:
        mov       r11,offset MT_System.Globalization.CultureInfo
@@ -528,8 +573,8 @@ M04_L06:
        cmove     rax,rcx
        test      rax,rax
        jne       short M04_L09
-       mov       r11,7FF88DEA0A00
-       mov       rdx,1FB8C1B0D38
+       mov       r11,7FFC895E0A98
+       mov       rdx,25E38C50D90
        call      qword ptr [r11]
        test      rax,rax
        je        short M04_L07
@@ -542,7 +587,7 @@ M04_L07:
 M04_L08:
        test      rax,rax
        jne       short M04_L09
-       call      qword ptr [7FF88E576E38]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
+       call      qword ptr [7FFC89CE7BE8]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
 M04_L09:
        mov       [rbp-0A8],rsi
        mov       [rbp-0A0],ebx
@@ -550,7 +595,7 @@ M04_L09:
        lea       r9,[rbp-88]
        mov       rdx,rax
        xor       r8d,r8d
-       call      qword ptr [7FF88E57F798]; System.DateTimeParse.TryParse(System.ReadOnlySpan`1<Char>, System.Globalization.DateTimeFormatInfo, System.Globalization.DateTimeStyles, System.DateTimeResult ByRef)
+       call      qword ptr [7FFC89D645D0]; System.DateTimeParse.TryParse(System.ReadOnlySpan`1<Char>, System.Globalization.DateTimeFormatInfo, System.Globalization.DateTimeStyles, System.DateTimeResult ByRef)
        test      eax,eax
        jne       short M04_L12
        xor       eax,eax
@@ -565,7 +610,7 @@ M04_L12:
        test      dword ptr [rbp-5C],4F87
        jne       short M04_L13
        mov       rcx,[rbp-48]
-       call      qword ptr [7FF88E5F43D8]; System.TimeOnly.FromDateTime(System.DateTime)
+       call      qword ptr [7FFC89D65200]; System.TimeOnly.FromDateTime(System.DateTime)
        xor       ecx,ecx
        jmp       short M04_L10
 M04_L13:
@@ -574,17 +619,17 @@ M04_L13:
        jmp       short M04_L10
 M04_L14:
        mov       ecx,2
-       call      qword ptr [7FF88E5F73F0]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
+       call      qword ptr [7FFC89D6E8B0]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
        jmp       near ptr M04_L03
 M04_L15:
-       call      qword ptr [7FF88E175E00]; System.Globalization.CultureInfo.InitializeUserDefaultCulture()
+       call      qword ptr [7FFC898B5E00]; System.Globalization.CultureInfo.InitializeUserDefaultCulture()
        mov       rcx,rax
        jmp       near ptr M04_L04
 M04_L16:
        mov       [rbp-0A8],rsi
        mov       [rbp-0A0],ebx
        lea       rdx,[rbp-0A8]
-       call      qword ptr [7FF88E5FC108]
+       call      qword ptr [7FFC89D6F228]
        int       3
 M04_L17:
        add       rsp,0B8
@@ -599,7 +644,7 @@ M04_L18:
 M04_L19:
        cmp       ecx,5
        je        near ptr M04_L00
-       call      qword ptr [7FF88E5F5A40]
+       call      qword ptr [7FFC89D6D410]
        int       3
 M04_L20:
        vmovdqu   xmm0,xmmword ptr [rbx+0A8]
@@ -607,7 +652,7 @@ M04_L20:
        mov       rcx,[rbx+0B8]
        mov       [rbp-20],rcx
        lea       rcx,[rbp-30]
-       call      qword ptr [7FF88E5F5A10]
+       call      qword ptr [7FFC89D6D3E0]
        test      rax,rax
        jne       short M04_L21
        xor       esi,esi
@@ -622,30 +667,30 @@ M04_L23:
        mov       [rbp-98],rsi
        mov       [rbp-90],edi
        lea       rcx,[rbp-98]
-       call      qword ptr [7FF88E4E69A0]; System.Text.Json.JsonReaderHelper.GetUnescapedString(System.ReadOnlySpan`1<Byte>)
+       call      qword ptr [7FFC89C57690]; System.Text.Json.JsonReaderHelper.GetUnescapedString(System.ReadOnlySpan`1<Byte>)
        mov       rbx,rax
        jmp       near ptr M04_L02
 M04_L24:
        mov       rcx,offset MT_System.Text.Json.JsonException
        call      CORINFO_HELP_NEWSFAST
        mov       rbx,rax
-       call      qword ptr [7FF88E57F6F0]
+       call      qword ptr [7FFC89D64528]
        mov       rdx,rax
        mov       rcx,rbx
-       call      qword ptr [7FF88E57F708]
+       call      qword ptr [7FFC89D64540]
        mov       rcx,rbx
        call      CORINFO_HELP_THROW
        int       3
        sub       rsp,28
        mov       rbx,rcx
        mov       rdx,[rbp-0B0]
-       mov       rcx,1FB8C1B20E0
-       mov       r8,1FB8C1B2118
-       call      qword ptr [7FF88DF57828]; System.String.Concat(System.String, System.String, System.String)
+       mov       rcx,25E38C52138
+       mov       r8,25E38C52170
+       call      qword ptr [7FFC89697828]; System.String.Concat(System.String, System.String, System.String)
        mov       rsi,rax
        test      rsi,rsi
        jne       short M04_L25
-       call      qword ptr [7FF88E5FD458]
+       call      qword ptr [7FFC89EA43A8]
        mov       rsi,rax
 M04_L25:
        mov       rcx,offset MT_System.Text.Json.JsonException
@@ -654,7 +699,7 @@ M04_L25:
        mov       rcx,rdi
        mov       rdx,rsi
        mov       r8,rbx
-       call      qword ptr [7FF88E5FD470]
+       call      qword ptr [7FFC89EA43C0]
        mov       rcx,rdi
        call      CORINFO_HELP_THROW
        int       3
@@ -703,19 +748,19 @@ M04_L25:
        mov       [rbp-40],rdi
        mov       rsi,[rbx+1A8]
        mov       rbx,[rbx+1C0]
-       mov       rcx,2559EC02250
+       mov       rcx,19027400250
        cmp       qword ptr [rcx],0
        je        near ptr M00_L20
 M00_L00:
        mov       r14,rbx
        mov       rsi,[rsi+30]
-       mov       rcx,2559EC013B8
+       mov       rcx,190114013D0
        mov       rcx,[rcx]
        mov       r8,[rcx+38]
        test      r8,r8
        jne       short M00_L02
        mov       rcx,gs:[58]
-       mov       rcx,[rcx+40]
+       mov       rcx,[rcx+30]
        cmp       dword ptr [rcx+238],2
        jle       near ptr M00_L21
        mov       rcx,[rcx+240]
@@ -726,11 +771,11 @@ M00_L01:
        mov       r8,[rax+10]
        test      r8,r8
        jne       short M00_L02
-       mov       r8,2559EC00110
+       mov       r8,19011400110
        mov       r8,[r8]
        test      r8,r8
        jne       short M00_L02
-       mov       r8,2559EC000F0
+       mov       r8,190114000F0
        mov       r8,[r8]
        test      r8,r8
        je        near ptr M00_L22
@@ -754,7 +799,7 @@ M00_L04:
        mov       rcx,r14
        mov       r8,rax
        mov       r9,8000000000000000
-       call      qword ptr [7FF88E56C0D8]; System.DateTimeFormat.Format(System.DateTime, System.String, System.IFormatProvider, System.TimeSpan)
+       call      qword ptr [7FFC89CCC048]; System.DateTimeFormat.Format(System.DateTime, System.String, System.IFormatProvider, System.TimeSpan)
 M00_L05:
        test      rax,rax
        je        near ptr M00_L38
@@ -769,7 +814,7 @@ M00_L05:
        mov       eax,0FFFFFFFF
        jmp       short M00_L10
 M00_L06:
-       mov       rdx,29633D60CA0
+       mov       rdx,1D0A64B0CF8
        jmp       short M00_L03
 M00_L07:
        cmp       r11d,27
@@ -788,7 +833,7 @@ M00_L08:
 M00_L09:
        mov       [rbp-28],rbx
        mov       rdx,rbx
-       mov       r8,2559EC01458
+       mov       r8,19011401470
        test      rcx,rcx
        cmove     rcx,[r8]
        mov       r8d,esi
@@ -813,7 +858,7 @@ M00_L10:
        or        ecx,eax
        jne       short M00_L11
        mov       rcx,rdi
-       call      qword ptr [7FF88E5F6040]
+       call      qword ptr [7FFC89D460B8]
 M00_L11:
        test      byte ptr [rdi+7C],1
        jne       short M00_L12
@@ -821,14 +866,14 @@ M00_L11:
        mov       [rbp-30],esi
        lea       rdx,[rbp-38]
        mov       rcx,rdi
-       call      qword ptr [7FF88E56C348]; System.Text.Json.Utf8JsonWriter.WriteStringMinimized(System.ReadOnlySpan`1<Char>)
+       call      qword ptr [7FFC89CCC2B8]; System.Text.Json.Utf8JsonWriter.WriteStringMinimized(System.ReadOnlySpan`1<Char>)
        jmp       short M00_L14
 M00_L12:
        mov       [rbp-38],rbx
        mov       [rbp-30],esi
        lea       rdx,[rbp-38]
        mov       rcx,rdi
-       call      qword ptr [7FF88E5F6058]
+       call      qword ptr [7FFC89D460D0]
        jmp       short M00_L14
 M00_L13:
        mov       [rbp-38],rbx
@@ -836,13 +881,13 @@ M00_L13:
        lea       rdx,[rbp-38]
        mov       rcx,rdi
        mov       r8d,eax
-       call      qword ptr [7FF88E5F6028]
+       call      qword ptr [7FFC89D460A0]
 M00_L14:
        or        dword ptr [rdi+28],80000000
        mov       byte ptr [rdi+3A],7
 M00_L15:
        mov       rcx,[rbp-40]
-       call      qword ptr [7FF88E567FD8]; System.Text.Json.Utf8JsonWriter.Flush()
+       call      qword ptr [7FFC89CC7F48]; System.Text.Json.Utf8JsonWriter.Flush()
        jmp       near ptr M00_L41
 M00_L16:
        mov       ebx,0C001
@@ -865,16 +910,16 @@ M00_L19:
        ja        short M00_L17
        jmp       short M00_L16
 M00_L20:
-       mov       rcx,2559EC02250
+       mov       rcx,19027400250
        xor       edx,edx
-       call      qword ptr [7FF88E56C030]; System.Text.Json.JsonSerializerOptions.GetOrCreateSingleton(System.Text.Json.JsonSerializerOptions ByRef, System.Text.Json.JsonSerializerDefaults)
+       call      qword ptr [7FFC89CC7F90]; System.Text.Json.JsonSerializerOptions.GetOrCreateSingleton(System.Text.Json.JsonSerializerOptions ByRef, System.Text.Json.JsonSerializerDefaults)
        jmp       near ptr M00_L00
 M00_L21:
        mov       ecx,2
-       call      qword ptr [7FF88E5F4D38]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
+       call      qword ptr [7FFC89D44D98]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
        jmp       near ptr M00_L01
 M00_L22:
-       call      qword ptr [7FF88E175E00]; System.Globalization.CultureInfo.InitializeUserDefaultCulture()
+       call      qword ptr [7FFC898B5E00]; System.Globalization.CultureInfo.InitializeUserDefaultCulture()
        mov       r8,rax
        jmp       near ptr M00_L02
 M00_L23:
@@ -889,17 +934,17 @@ M00_L23:
        mov       rcx,offset MT_System.FormatException
        call      CORINFO_HELP_NEWSFAST
        mov       rbx,rax
-       call      qword ptr [7FF88E5F4D98]
+       call      qword ptr [7FFC89D44DF8]
        mov       rdx,rax
        mov       rcx,rbx
-       call      qword ptr [7FF88E5F4DB0]
+       call      qword ptr [7FFC89D44E10]
        mov       rcx,rbx
        call      CORINFO_HELP_THROW
        int       3
 M00_L24:
        mov       rcx,offset MT_System.TimeOnly+<>c
-       call      qword ptr [7FF88DF55728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rcx,2559EC022A8
+       call      qword ptr [7FFC89695728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rcx,190274002A8
        mov       r8,[rcx]
        test      r8,r8
        jne       short M00_L25
@@ -907,27 +952,27 @@ M00_L24:
        call      CORINFO_HELP_NEWSFAST
        mov       rsi,rax
        mov       rcx,offset MT_System.TimeOnly+<>c
-       call      qword ptr [7FF88DF55728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rdx,2559EC022A0
+       call      qword ptr [7FFC89695728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rdx,190274002A0
        mov       rdx,[rdx]
        mov       rcx,rsi
-       mov       r8,7FF88E5F0D68
-       call      qword ptr [7FF88DF56BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       r8,7FFC89D40DC8
+       call      qword ptr [7FFC89696BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
        mov       rcx,offset MT_System.TimeOnly+<>c
-       call      qword ptr [7FF88DF55728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rcx,2559EC022A8
+       call      qword ptr [7FFC89695728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rcx,190274002A8
        mov       rdx,rsi
        call      CORINFO_HELP_ASSIGN_REF
        mov       r8,rsi
 M00_L25:
        mov       rdx,rbx
        mov       ecx,10
-       call      qword ptr [7FF88E5F4D50]
+       call      qword ptr [7FFC89D44DB0]
        jmp       near ptr M00_L29
 M00_L26:
        mov       rcx,offset MT_System.TimeOnly+<>c
-       call      qword ptr [7FF88DF55728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rcx,2559EC022B0
+       call      qword ptr [7FFC89695728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rcx,190274002B0
        mov       r8,[rcx]
        test      r8,r8
        jne       short M00_L27
@@ -935,26 +980,26 @@ M00_L26:
        call      CORINFO_HELP_NEWSFAST
        mov       rsi,rax
        mov       rcx,offset MT_System.TimeOnly+<>c
-       call      qword ptr [7FF88DF55728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rdx,2559EC022A0
+       call      qword ptr [7FFC89695728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rdx,190274002A0
        mov       rdx,[rdx]
        mov       rcx,rsi
-       mov       r8,7FF88E5F0D80
-       call      qword ptr [7FF88DF56BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       r8,7FFC89D40DE0
+       call      qword ptr [7FFC89696BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
        mov       rcx,offset MT_System.TimeOnly+<>c
-       call      qword ptr [7FF88DF55728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rcx,2559EC022B0
+       call      qword ptr [7FFC89695728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rcx,190274002B0
        mov       rdx,rsi
        call      CORINFO_HELP_ASSIGN_REF
        mov       r8,rsi
 M00_L27:
        mov       rdx,rbx
        mov       ecx,8
-       call      qword ptr [7FF88E5F4D50]
+       call      qword ptr [7FFC89D44DB0]
        jmp       short M00_L29
 M00_L28:
        mov       rcx,rbx
-       call      qword ptr [7FF88E5F6970]
+       call      qword ptr [7FFC89D46A60]
 M00_L29:
        jmp       near ptr M00_L05
 M00_L30:
@@ -990,10 +1035,10 @@ M00_L35:
        mov       rcx,offset MT_System.FormatException
        call      CORINFO_HELP_NEWSFAST
        mov       rbx,rax
-       call      qword ptr [7FF88E5F4D98]
+       call      qword ptr [7FFC89D44DF8]
        mov       rdx,rax
        mov       rcx,rbx
-       call      qword ptr [7FF88E5F4DB0]
+       call      qword ptr [7FFC89D44E10]
        mov       rcx,rbx
        call      CORINFO_HELP_THROW
        int       3
@@ -1001,7 +1046,7 @@ M00_L36:
        mov       rcx,offset MT_System.Char
        call      CORINFO_HELP_NEWSFAST
        mov       rdi,rax
-       call      qword ptr [7FF88E5F4DE0]
+       call      qword ptr [7FFC89D44E40]
        mov       rsi,rax
        mov       [rdi+8],bx
        mov       rcx,offset MT_System.FormatException
@@ -1009,10 +1054,10 @@ M00_L36:
        mov       rbx,rax
        mov       rdx,rdi
        mov       rcx,rsi
-       call      qword ptr [7FF88E5F4DF8]
+       call      qword ptr [7FFC89D44E58]
        mov       rdx,rax
        mov       rcx,rbx
-       call      qword ptr [7FF88E5F4DB0]
+       call      qword ptr [7FFC89D44E10]
        mov       rcx,rbx
        call      CORINFO_HELP_THROW
        int       3
@@ -1020,20 +1065,20 @@ M00_L37:
        mov       rcx,offset MT_System.FormatException
        call      CORINFO_HELP_NEWSFAST
        mov       r14,rax
-       call      qword ptr [7FF88E5F4D98]
+       call      qword ptr [7FFC89D44DF8]
        mov       rdx,rax
        mov       rcx,r14
-       call      qword ptr [7FF88E5F4DB0]
+       call      qword ptr [7FFC89D44E10]
        mov       rcx,r14
        call      CORINFO_HELP_THROW
        int       3
 M00_L38:
        mov       rcx,rdi
-       call      qword ptr [7FF88E5F5FF8]
+       call      qword ptr [7FFC89D46070]
        jmp       near ptr M00_L15
 M00_L39:
        mov       ecx,esi
-       call      qword ptr [7FF88E5F6010]
+       call      qword ptr [7FFC89D46088]
        int       3
 M00_L40:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -1050,10 +1095,10 @@ M00_L41:
        ret
 M00_L42:
        mov       ecx,3BFA
-       mov       rdx,7FF88E340D90
-       call      qword ptr [7FF88E177798]
+       mov       rdx,7FFC89A80D90
+       call      qword ptr [7FFC898B7798]
        mov       rcx,rax
-       call      qword ptr [7FF88E5F4CF0]
+       call      qword ptr [7FFC89D44D50]
        int       3
 M00_L43:
        sub       rsp,28
@@ -1063,7 +1108,7 @@ M00_L43:
        cmp       qword ptr [rcx+8],0
        je        short M00_L45
 M00_L44:
-       call      qword ptr [7FF88E567FD8]; System.Text.Json.Utf8JsonWriter.Flush()
+       call      qword ptr [7FFC89CC7F48]; System.Text.Json.Utf8JsonWriter.Flush()
        xor       ecx,ecx
        mov       rbx,[rbp-40]
        mov       [rbx+34],ecx
@@ -1103,7 +1148,7 @@ M00_L45:
        vmovdqu   ymmword ptr [rbp+30],ymm4
        vmovdqu   ymmword ptr [rbp+50],ymm4
        vmovdqa   xmmword ptr [rbp+70],xmm4
-       mov       rax,0D8E64CF52AF9
+       mov       rax,0BD42CBF653F8
        mov       [rbp],rax
        mov       [rbp+0B0],rcx
        mov       rbx,rdx
@@ -1118,7 +1163,7 @@ M01_L00:
        je        near ptr M01_L16
        test      rsi,rsi
        jne       short M01_L01
-       call      qword ptr [7FF88E4EF678]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
+       call      qword ptr [7FFC89C4F6D8]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
        jmp       short M01_L02
 M01_L01:
        mov       rdx,offset MT_System.Globalization.CultureInfo
@@ -1155,7 +1200,7 @@ M01_L04:
        lea       rdx,[rbp+8]
        mov       r8,[rbp+78]
        mov       r9,rdi
-       call      qword ptr [7FF88E564198]; System.DateTimeFormat.FormatCustomized[[System.Char, System.Private.CoreLib]](System.DateTime, System.ReadOnlySpan`1<Char>, System.Globalization.DateTimeFormatInfo, System.TimeSpan, System.Collections.Generic.ValueListBuilder`1<Char> ByRef)
+       call      qword ptr [7FFC89CC41F8]; System.DateTimeFormat.FormatCustomized[[System.Char, System.Private.CoreLib]](System.DateTime, System.ReadOnlySpan`1<Char>, System.Globalization.DateTimeFormatInfo, System.TimeSpan, System.Collections.Generic.ValueListBuilder`1<Char> ByRef)
        mov       ecx,[rbp+60]
        cmp       ecx,[rbp+70]
        ja        near ptr M01_L30
@@ -1170,13 +1215,13 @@ M01_L04:
        je        short M01_L05
        xor       ecx,ecx
        mov       [rbp+58],rcx
-       mov       rcx,2559EC00C88
+       mov       rcx,19011400C88
        mov       rcx,[rcx]
        xor       r8d,r8d
-       call      qword ptr [7FF88E20FB50]; Precode of System.Buffers.SharedArrayPool`1[[System.Char, System.Private.CoreLib]].Return(Char[], Boolean)
+       call      qword ptr [7FFC8994FB50]; Precode of System.Buffers.SharedArrayPool`1[[System.Char, System.Private.CoreLib]].Return(Char[], Boolean)
 M01_L05:
        mov       rax,r14
-       mov       r8,0D8E64CF52AF9
+       mov       r8,0BD42CBF653F8
        cmp       [rbp],r8
        je        short M01_L06
        call      CORINFO_HELP_FAIL_FAST
@@ -1192,11 +1237,11 @@ M01_L06:
 M01_L07:
        test      rsi,rsi
        jne       short M01_L08
-       call      qword ptr [7FF88E4EF678]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
+       call      qword ptr [7FFC89C4F6D8]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
        jmp       short M01_L09
 M01_L08:
        mov       rcx,rsi
-       call      qword ptr [7FF88E56C0F0]; System.Globalization.DateTimeFormatInfo.<GetInstance>g__GetProviderNonNull|71_0(System.IFormatProvider)
+       call      qword ptr [7FFC89CCC060]; System.Globalization.DateTimeFormatInfo.<GetInstance>g__GetProviderNonNull|71_0(System.IFormatProvider)
 M01_L09:
        mov       [rbp+78],rax
        mov       rcx,8000000000000000
@@ -1204,16 +1249,16 @@ M01_L09:
        jne       near ptr M01_L13
        mov       rcx,[rbp+0B0]
        mov       rdx,[rbp+78]
-       call      qword ptr [7FF88E5F4ED0]
+       call      qword ptr [7FFC89D44F48]
        test      eax,eax
        jne       short M01_L11
        mov       rcx,[rbp+78]
-       mov       rax,2559EC01F40
+       mov       rax,19011401F38
        cmp       rcx,[rax]
        je        short M01_L12
        mov       rcx,[rbp+78]
        cmp       [rcx],ecx
-       call      qword ptr [7FF88E5F4EE8]
+       call      qword ptr [7FFC89D44F60]
        mov       rbx,rax
        jmp       near ptr M01_L03
 M01_L10:
@@ -1222,7 +1267,7 @@ M01_L10:
        jmp       near ptr M01_L04
 M01_L11:
        mov       ecx,13
-       call      qword ptr [7FF88DF56670]; System.String.FastAllocateString(IntPtr)
+       call      qword ptr [7FFC89696670]; System.String.FastAllocateString(IntPtr)
        mov       r14,rax
        mov       rcx,[rbp+0B0]
        lea       rdx,[r14+0C]
@@ -1231,11 +1276,11 @@ M01_L11:
        mov       [rbp+20],r8d
        lea       rdx,[rbp+18]
        lea       r8,[rbp+50]
-       call      qword ptr [7FF88E5F4E28]
+       call      qword ptr [7FFC89D44E88]
        jmp       near ptr M01_L05
 M01_L12:
        mov       ecx,13
-       call      qword ptr [7FF88DF56670]; System.String.FastAllocateString(IntPtr)
+       call      qword ptr [7FFC89696670]; System.String.FastAllocateString(IntPtr)
        mov       r14,rax
        mov       rcx,[rbp+0B0]
        lea       r8,[r14+0C]
@@ -1245,26 +1290,26 @@ M01_L12:
        lea       r8,[rbp+18]
        lea       r9,[rbp+48]
        mov       rdx,8000000000000000
-       call      qword ptr [7FF88E5F4E70]
+       call      qword ptr [7FFC89D44ED0]
        jmp       near ptr M01_L05
 M01_L13:
        mov       rcx,[rbp+0B0]
        mov       rdx,[rbp+78]
-       call      qword ptr [7FF88E5F4ED0]
+       call      qword ptr [7FFC89D44F48]
        test      eax,eax
        je        short M01_L14
-       mov       rbx,29633D60CE0
-       mov       rcx,2559EC01F40
+       mov       rbx,1D0A64B0D38
+       mov       rcx,19011401F38
        mov       rcx,[rcx]
        mov       [rbp+78],rcx
        jmp       near ptr M01_L03
 M01_L14:
        mov       rcx,[rbp+78]
-       mov       rax,2559EC01F40
+       mov       rax,19011401F38
        cmp       rcx,[rax]
        jne       short M01_L15
        mov       ecx,1A
-       call      qword ptr [7FF88DF56670]; System.String.FastAllocateString(IntPtr)
+       call      qword ptr [7FFC89696670]; System.String.FastAllocateString(IntPtr)
        mov       r14,rax
        mov       rcx,[rbp+0B0]
        lea       r8,[r14+0C]
@@ -1274,12 +1319,12 @@ M01_L14:
        lea       r8,[rbp+18]
        lea       r9,[rbp+40]
        mov       rdx,rdi
-       call      qword ptr [7FF88E5F4E70]
+       call      qword ptr [7FFC89D44ED0]
        jmp       near ptr M01_L05
 M01_L15:
        mov       rcx,[rbp+78]
        cmp       [rcx],ecx
-       call      qword ptr [7FF88E5F4F00]
+       call      qword ptr [7FFC89D44F78]
        mov       rbx,rax
        jmp       near ptr M01_L03
 M01_L16:
@@ -1297,7 +1342,7 @@ M01_L17:
        add       ecx,0FFFFFF91
        cmp       ecx,6
        ja        short M01_L18
-       lea       rax,[7FF88DFFCB20]
+       lea       rax,[7FFC8973C720]
        mov       eax,[rax+rcx*4]
        lea       rdx,[M01_L00]
        add       rax,rdx
@@ -1316,19 +1361,19 @@ M01_L19:
        lea       r8,[rbp+18]
        lea       r9,[rbp+38]
        mov       rdx,rdi
-       call      qword ptr [7FF88E5F4E58]
+       call      qword ptr [7FFC89D44EB8]
        mov       ecx,[rbp+38]
        cmp       ecx,21
        ja        near ptr M01_L30
        mov       [rbp+28],r14
        mov       [rbp+30],ecx
        lea       rcx,[rbp+28]
-       call      qword ptr [7FF88E174180]; System.Span`1[[System.Char, System.Private.CoreLib]].ToString()
+       call      qword ptr [7FFC898B4180]; System.Span`1[[System.Char, System.Private.CoreLib]].ToString()
        mov       r14,rax
        jmp       near ptr M01_L05
 M01_L20:
        mov       ecx,1D
-       call      qword ptr [7FF88DF56670]; System.String.FastAllocateString(IntPtr)
+       call      qword ptr [7FFC89696670]; System.String.FastAllocateString(IntPtr)
        mov       r14,rax
        mov       rcx,[rbp+0B0]
        lea       r8,[r14+0C]
@@ -1338,11 +1383,11 @@ M01_L20:
        lea       r8,[rbp+18]
        lea       r9,[rbp+38]
        mov       rdx,rdi
-       call      qword ptr [7FF88E5F4E40]
+       call      qword ptr [7FFC89D44EA0]
 M01_L21:
        jmp       near ptr M01_L05
        mov       ecx,13
-       call      qword ptr [7FF88DF56670]; System.String.FastAllocateString(IntPtr)
+       call      qword ptr [7FFC89696670]; System.String.FastAllocateString(IntPtr)
        mov       r14,rax
        mov       rcx,[rbp+0B0]
        lea       rdx,[r14+0C]
@@ -1351,10 +1396,10 @@ M01_L21:
        mov       [rbp+20],r8d
        lea       rdx,[rbp+18]
        lea       r8,[rbp+38]
-       call      qword ptr [7FF88E5F4E28]
+       call      qword ptr [7FFC89D44E88]
        jmp       short M01_L21
        mov       ecx,14
-       call      qword ptr [7FF88DF56670]; System.String.FastAllocateString(IntPtr)
+       call      qword ptr [7FFC89696670]; System.String.FastAllocateString(IntPtr)
        mov       r14,rax
        mov       rcx,[rbp+0B0]
        lea       r8,[r14+0C]
@@ -1364,60 +1409,60 @@ M01_L21:
        lea       r8,[rbp+18]
        lea       r9,[rbp+38]
        mov       rdx,rdi
-       call      qword ptr [7FF88E5F4E10]
+       call      qword ptr [7FFC89D44E70]
        jmp       short M01_L21
 M01_L22:
        test      rsi,rsi
        je        short M01_L23
        mov       rcx,rsi
-       call      qword ptr [7FF88E56C0F0]; System.Globalization.DateTimeFormatInfo.<GetInstance>g__GetProviderNonNull|71_0(System.IFormatProvider)
+       call      qword ptr [7FFC89CCC060]; System.Globalization.DateTimeFormatInfo.<GetInstance>g__GetProviderNonNull|71_0(System.IFormatProvider)
        jmp       short M01_L24
 M01_L23:
-       call      qword ptr [7FF88E4EF678]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
+       call      qword ptr [7FFC89C4F6D8]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
 M01_L24:
        mov       [rbp+78],rax
        lea       rcx,[rbp+0B0]
        lea       rdx,[rbp+78]
        mov       r8,rdi
-       call      qword ptr [7FF88E5F4F18]
+       call      qword ptr [7FFC89D44F90]
        mov       rcx,[rbp+78]
        cmp       [rcx],ecx
-       call      qword ptr [7FF88E5F4F30]
+       call      qword ptr [7FFC89D44FA8]
        mov       rbx,rax
        jmp       near ptr M01_L03
 M01_L25:
        mov       rcx,rsi
-       call      qword ptr [7FF88E56C0F0]; System.Globalization.DateTimeFormatInfo.<GetInstance>g__GetProviderNonNull|71_0(System.IFormatProvider)
+       call      qword ptr [7FFC89CCC060]; System.Globalization.DateTimeFormatInfo.<GetInstance>g__GetProviderNonNull|71_0(System.IFormatProvider)
        jmp       short M01_L27
 M01_L26:
-       call      qword ptr [7FF88E4EF678]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
+       call      qword ptr [7FFC89C4F6D8]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
 M01_L27:
        mov       [rbp+78],rax
        movzx     ecx,word ptr [rbx+0C]
        mov       rdx,[rbp+78]
-       call      qword ptr [7FF88E5F4F48]
+       call      qword ptr [7FFC89D44FC0]
        mov       rbx,rax
        jmp       near ptr M01_L03
 M01_L28:
        mov       rdx,rsi
        mov       rcx,offset MT_System.Globalization.DateTimeFormatInfo
-       call      qword ptr [7FF88DF56850]; System.Runtime.CompilerServices.CastHelpers.IsInstanceOfClass(Void*, System.Object)
+       call      qword ptr [7FFC89696850]; System.Runtime.CompilerServices.CastHelpers.IsInstanceOfClass(Void*, System.Object)
        test      rax,rax
        jne       short M01_L29
        mov       rcx,rsi
-       mov       r11,7FF88DEA08F8
-       mov       rdx,29633D60D38
+       mov       r11,7FFC895E08D8
+       mov       rdx,1D0A64B0D90
        call      qword ptr [r11]
        mov       rdx,rax
        mov       rcx,offset MT_System.Globalization.DateTimeFormatInfo
-       call      qword ptr [7FF88DF56850]; System.Runtime.CompilerServices.CastHelpers.IsInstanceOfClass(Void*, System.Object)
+       call      qword ptr [7FFC89696850]; System.Runtime.CompilerServices.CastHelpers.IsInstanceOfClass(Void*, System.Object)
        test      rax,rax
        jne       short M01_L29
-       call      qword ptr [7FF88E4EF678]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
+       call      qword ptr [7FFC89C4F6D8]; System.Globalization.DateTimeFormatInfo.get_CurrentInfo()
 M01_L29:
        jmp       near ptr M01_L02
 M01_L30:
-       call      qword ptr [7FF88E0C7198]
+       call      qword ptr [7FFC89807198]
        int       3
 ; Total bytes of code 1295
 ```
@@ -1454,7 +1499,7 @@ M01_L30:
        mov       rcx,[rbx+8]
        lea       rdx,[rsp+60]
        mov       r8d,r14d
-       mov       r11,7FF88DEA0920
+       mov       r11,7FFC895E0900
        call      qword ptr [r11]
        lea       rsi,[rsp+60]
        call      CORINFO_HELP_ASSIGN_BYREF
@@ -1462,7 +1507,7 @@ M01_L30:
        cmp       [rbx+4C],r14d
        jge       near ptr M02_L06
 M02_L00:
-       call      qword ptr [7FF88E5F6250]
+       call      qword ptr [7FFC89D46310]
        int       3
 M02_L01:
        mov       rsi,[rbx+18]
@@ -1501,7 +1546,7 @@ M02_L02:
 M02_L03:
        lea       rcx,[rsi+8]
        mov       edx,r8d
-       call      qword ptr [7FF88E565CE0]; System.Array.Resize[[System.Byte, System.Private.CoreLib]](Byte[] ByRef, Int32)
+       call      qword ptr [7FFC89CC5D40]; System.Array.Resize[[System.Byte, System.Private.CoreLib]](Byte[] ByRef, Int32)
 M02_L04:
        mov       rdx,[rsi+8]
        mov       esi,[rsi+10]
@@ -1531,7 +1576,7 @@ M02_L06:
        mov       r14d,[rcx+8]
        jmp       short M02_L09
 M02_L07:
-       call      qword ptr [7FF88E5F6328]
+       call      qword ptr [7FFC89D463E8]
        int       3
 M02_L08:
        lea       rdx,[rsp+50]
@@ -1582,7 +1627,7 @@ M02_L11:
        lea       r8,[rsp+30]
        mov       [rsp+28],r8
        mov       r8,rsi
-       call      qword ptr [7FF88DF5FB28]; System.Text.Unicode.Utf8Utility.TranscodeToUtf8(Char*, Int32, Byte*, Int32, Char* ByRef, Byte* ByRef)
+       call      qword ptr [7FFC8969FB28]; System.Text.Unicode.Utf8Utility.TranscodeToUtf8(Char*, Int32, Byte*, Int32, Char* ByRef, Byte* ByRef)
 M02_L12:
        mov       eax,[rsp+30]
        sub       eax,esi
@@ -1606,18 +1651,18 @@ M02_L12:
        pop       r14
        ret
 M02_L13:
-       call      qword ptr [7FF88E0C7198]
+       call      qword ptr [7FFC89807198]
        int       3
 M02_L14:
        mov       rcx,offset MT_System.ArgumentException
        call      CORINFO_HELP_NEWSFAST
        mov       rbx,rax
        mov       ecx,1C3
-       mov       rdx,7FF88E320FF8
-       call      qword ptr [7FF88E177798]
+       mov       rdx,7FFC89A60FF8
+       call      qword ptr [7FFC898B7798]
        mov       rdx,rax
        mov       rcx,rbx
-       call      qword ptr [7FF88E2D4420]
+       call      qword ptr [7FFC89A14420]
        mov       rcx,rbx
        call      CORINFO_HELP_THROW
        int       3
@@ -1639,14 +1684,14 @@ M02_L16:
        cmp       r8d,7FEFFFFF
        jbe       short M02_L17
        mov       ecx,r8d
-       call      qword ptr [7FF88E5F6268]
+       call      qword ptr [7FFC89D46328]
        int       3
 M02_L17:
        lea       rdi,[rbx+40]
        mov       rcx,[rbx+18]
        lea       rdx,[rsp+70]
        cmp       [rcx],ecx
-       call      qword ptr [7FF88E3434F0]; System.Buffers.ArrayBufferWriter`1[[System.Byte, System.Private.CoreLib]].GetMemory(Int32)
+       call      qword ptr [7FFC89A834F0]; System.Buffers.ArrayBufferWriter`1[[System.Byte, System.Private.CoreLib]].GetMemory(Int32)
        lea       rsi,[rsp+70]
        call      CORINFO_HELP_ASSIGN_BYREF
        movsq
@@ -1654,7 +1699,7 @@ M02_L17:
 M02_L18:
        mov       rcx,[rbx+8]
        mov       edx,[rbx+34]
-       mov       r11,7FF88DEA0910
+       mov       r11,7FFC895E08F0
        call      qword ptr [r11]
        movsxd    rcx,dword ptr [rbx+34]
        add       [rbx+20],rcx
@@ -1664,7 +1709,7 @@ M02_L18:
        mov       rcx,[rbx+8]
        lea       rdx,[rsp+80]
        mov       r8d,r14d
-       mov       r11,7FF88DEA0918
+       mov       r11,7FFC895E08F8
        call      qword ptr [r11]
        lea       rsi,[rsp+80]
        call      CORINFO_HELP_ASSIGN_BYREF
@@ -1733,7 +1778,7 @@ M03_L02:
        pop       rsi
        ret
 M03_L03:
-       call      qword ptr [7FF88E5F4BA0]
+       call      qword ptr [7FFC89D44C00]
        int       3
 M03_L04:
        mov       edx,[rbx+34]
@@ -1741,14 +1786,14 @@ M03_L04:
        je        short M03_L05
        mov       rcx,[rbx+18]
        cmp       [rcx],ecx
-       call      qword ptr [7FF88E3434E8]; System.Buffers.ArrayBufferWriter`1[[System.Byte, System.Private.CoreLib]].Advance(Int32)
+       call      qword ptr [7FFC89A834E8]; System.Buffers.ArrayBufferWriter`1[[System.Byte, System.Private.CoreLib]].Advance(Int32)
        xor       ecx,ecx
        mov       [rbx+34],ecx
        mov       rsi,[rbx+10]
        mov       rcx,[rbx+18]
        lea       rdx,[rsp+28]
        cmp       [rcx],ecx
-       call      qword ptr [7FF88E5F4BB8]
+       call      qword ptr [7FFC89D44C18]
        lea       rdx,[rsp+28]
        mov       rcx,rsi
        mov       rax,[rsi]
@@ -1759,7 +1804,7 @@ M03_L04:
        add       [rbx+20],rcx
        mov       rcx,[rbx+18]
        cmp       [rcx],ecx
-       call      qword ptr [7FF88E5F4BD0]
+       call      qword ptr [7FFC89D44C30]
 M03_L05:
        mov       rcx,[rbx+10]
        mov       rax,[rcx]
@@ -1771,22 +1816,22 @@ M03_L06:
        call      CORINFO_HELP_NEWSFAST
        mov       rbx,rax
        mov       ecx,1B7
-       mov       rdx,7FF88E320FF8
-       call      qword ptr [7FF88E177798]
+       mov       rdx,7FFC89A60FF8
+       call      qword ptr [7FFC898B7798]
        mov       r8,rax
        mov       rcx,rbx
        xor       edx,edx
-       call      qword ptr [7FF88E2D6310]
+       call      qword ptr [7FFC89A16310]
        mov       rcx,rbx
        call      CORINFO_HELP_THROW
        int       3
 M03_L07:
        mov       rcx,[rcx+8]
        mov       ecx,[rcx+8]
-       call      qword ptr [7FF88E5F6658]
+       call      qword ptr [7FFC89D46718]
        int       3
 M03_L08:
-       mov       r11,7FF88DEA08E8
+       mov       r11,7FFC895E08C8
        call      qword ptr [r11]
        jmp       near ptr M03_L01
 ; Total bytes of code 337
@@ -1799,25 +1844,25 @@ M03_L08:
        sub       rsp,20
        mov       rbx,rcx
        mov       esi,edx
-       call      qword ptr [7FF8F3FE9CC8]
+       call      qword ptr [7FFCE8829CC8]
        mov       rdi,rax
        mov       rcx,rdi
        mov       edx,esi
-       call      qword ptr [7FF8F3FEE4B0]; Precode of System.Text.Json.JsonSerializerOptions..ctor(System.Text.Json.JsonSerializerDefaults)
-       call      qword ptr [7FF8F3FE84F0]
+       call      qword ptr [7FFCE882E4B0]; Precode of System.Text.Json.JsonSerializerOptions..ctor(System.Text.Json.JsonSerializerDefaults)
+       call      qword ptr [7FFCE88284F0]
        cmp       byte ptr [rax],0
        je        short M04_L01
-       call      qword ptr [7FF8F3FEEBE8]; Precode of System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver.get_DefaultInstance()
+       call      qword ptr [7FFCE882EBE8]; Precode of System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver.get_DefaultInstance()
        mov       rdx,rax
 M04_L00:
        mov       rcx,rdi
-       call      qword ptr [7FF8F3FEE4B8]
+       call      qword ptr [7FFCE882E4B8]
        mov       byte ptr [rdi+9E],1
        mov       rcx,[System.Text.Json.Serialization.Metadata.ReflectionEmitMemberAccessor.CreateDelegate[[System.__Canon, System.Private.CoreLib]](System.Reflection.Emit.DynamicMethod)]
        mov       rdx,rbx
        mov       r8,rdi
        xor       r9d,r9d
-       call      qword ptr [7FF8F3FEC548]; Precode of System.Threading.Interlocked.CompareExchange[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef, System.__Canon, System.__Canon)
+       call      qword ptr [7FFCE882C548]; Precode of System.Threading.Interlocked.CompareExchange[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef, System.__Canon, System.__Canon)
        test      rax,rax
        cmove     rax,rdi
        add       rsp,20
@@ -1826,7 +1871,7 @@ M04_L00:
        pop       rdi
        ret
 M04_L01:
-       call      qword ptr [7FF8F3FE85B0]
+       call      qword ptr [7FFCE88285B0]
        mov       rdx,[rax]
        jmp       short M04_L00
 ; Total bytes of code 116
@@ -1836,7 +1881,7 @@ M04_L01:
        push      rbx
        sub       rsp,20
        mov       ebx,ecx
-       call      qword ptr [7FF8EAA21D20]; Precode of System.Threading.Thread.GetThreadStaticsBase()
+       call      qword ptr [7FFC82DA1D20]; Precode of System.Threading.Thread.GetThreadStaticsBase()
        mov       ecx,ebx
        and       ecx,0FFFFFF
        mov       edx,ecx
@@ -1889,23 +1934,23 @@ M05_L03:
        push      rsi
        push      rbx
        sub       rsp,28
-       call      qword ptr [7FF8EAA097E8]
+       call      qword ptr [7FFC82D897E8]
        mov       rbx,rax
        mov       rsi,rbx
-       call      qword ptr [7FF8EAA20A30]
+       call      qword ptr [7FFC82DA0A30]
        mov       rdx,rax
        test      rsi,rsi
        je        short M06_L00
        mov       rcx,rsi
        xor       r8d,r8d
-       call      qword ptr [7FF8EAA21BD0]
+       call      qword ptr [7FFC82DA1BD0]
        mov       rax,[rbx]
        add       rsp,28
        pop       rbx
        pop       rsi
        ret
 M06_L00:
-       call      qword ptr [7FF8EAA1F418]
+       call      qword ptr [7FFC82D9F418]
        int       3
 ; Total bytes of code 61
 ```
@@ -1918,7 +1963,7 @@ M06_L00:
        jne       short M07_L00
        ret
 M07_L00:
-       jmp       qword ptr [7FF88DF55C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
+       jmp       qword ptr [7FFC89695C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
 ; Total bytes of code 23
 ```
 ```assembly
@@ -1938,7 +1983,7 @@ M07_L00:
        pop       rsi
        ret
 M08_L00:
-       call      qword ptr [7FF88E5F4DC8]
+       call      qword ptr [7FFC89D44E28]
        int       3
 ; Total bytes of code 44
 ```

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Tester.BenchmarkTests.UnitTesterFileBenchmark-20261223-130741</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PGDFHO : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+InvocationCount=384  UnrollFactor=1  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                                      </th><th>Categories   </th><th>Mean  </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median</th><th>Min   </th><th>Q1    </th><th>Q3    </th><th>Max   </th><th>Op/s</th><th>Iterations</th><th>Baseline</th><th>Code Size</th><th>Exceptions</th>
+</tr>
+</thead><tbody><tr><td>&#39;SaveAsJsonToFile: empty method name (random key)&#39;</td><td>SaveAsJsonToFile,IO</td><td>378,111.9 ns</td><td>11,853.9 ns</td><td>33,043.8 ns</td><td>3,483.1 ns</td><td>366,538.8 ns</td><td>342,543.1 ns</td><td>354,857.1 ns</td><td>392,186.3 ns</td><td>485,427.7 ns</td><td>2,644.7</td><td>90.00</td><td>No</td><td>10,043 B</td><td>-</td>
+</tr><tr><td>&#39;SaveAsJsonToFile: with method name&#39;</td><td>SaveAsJsonToFile,IO</td><td>385,154.5 ns</td><td>24,132.5 ns</td><td>68,066.1 ns</td><td>7,096.4 ns</td><td>376,225.1 ns</td><td>300,503.1 ns</td><td>329,436.0 ns</td><td>419,978.5 ns</td><td>565,566.4 ns</td><td>2,596.4</td><td>92.00</td><td>No</td><td>18,019 B</td><td>-</td>
+</tr><tr><td>&#39;SaveToFile&lt;T&gt;(IEnumerable&lt;T&gt;): 100 items&#39;</td><td>SaveToFile,IO</td><td>287,136.7 ns</td><td>5,139.3 ns</td><td>12,012.8 ns</td><td>1,490.0 ns</td><td>282,899.1 ns</td><td>270,121.7 ns</td><td>278,708.7 ns</td><td>291,270.4 ns</td><td>322,011.1 ns</td><td>3,482.7</td><td>65.00</td><td>No</td><td>11,461 B</td><td>-</td>
+</tr></tbody></table>
+</body>
+</html>

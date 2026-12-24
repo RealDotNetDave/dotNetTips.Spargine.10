@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Tester.BenchmarkTests.RandomDataTempFileBenchmark-20261223-130149</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PGDFHO : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+InvocationCount=384  UnrollFactor=1  Categories=Collections,IO  
+</code></pre>
+
+<table>
+<thead><tr><th>Method    </th><th>Count</th><th>Mean  </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median</th><th>Min   </th><th>Q1    </th><th>Q3    </th><th>Max   </th><th>Op/s</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th>
+</tr>
+</thead><tbody><tr><td>GenerateTempFile</td><td>64</td><td>322,159.6 ns</td><td>6,253.4 ns</td><td>9,549.7 ns</td><td>1,715.2 ns</td><td>322,494.1 ns</td><td>306,577.0 ns</td><td>314,187.9 ns</td><td>327,865.1 ns</td><td>349,927.5 ns</td><td>3,104.1</td><td>31.00</td><td>No</td><td>-</td>
+</tr><tr><td>GenerateTempFile</td><td>128</td><td>313,672.0 ns</td><td>6,255.6 ns</td><td>7,204.0 ns</td><td>1,610.9 ns</td><td>313,334.4 ns</td><td>302,904.4 ns</td><td>308,627.9 ns</td><td>318,281.4 ns</td><td>329,160.7 ns</td><td>3,188.0</td><td>20.00</td><td>No</td><td>-</td>
+</tr><tr><td>GenerateTempFile</td><td>256</td><td>363,183.0 ns</td><td>18,360.2 ns</td><td>52,678.9 ns</td><td>5,404.7 ns</td><td>345,187.5 ns</td><td>302,807.8 ns</td><td>321,539.5 ns</td><td>387,032.0 ns</td><td>506,560.2 ns</td><td>2,753.4</td><td>95.00</td><td>No</td><td>-</td>
+</tr><tr><td>GenerateTempFile</td><td>512</td><td>335,011.2 ns</td><td>8,273.1 ns</td><td>23,198.8 ns</td><td>2,431.9 ns</td><td>331,580.1 ns</td><td>301,696.0 ns</td><td>318,111.5 ns</td><td>346,729.2 ns</td><td>409,142.6 ns</td><td>2,985.0</td><td>91.00</td><td>No</td><td>-</td>
+</tr><tr><td>GenerateTempFile</td><td>1024</td><td>397,959.7 ns</td><td>20,134.5 ns</td><td>56,789.8 ns</td><td>5,920.7 ns</td><td>374,999.5 ns</td><td>327,365.4 ns</td><td>357,548.1 ns</td><td>434,262.2 ns</td><td>558,121.1 ns</td><td>2,512.8</td><td>92.00</td><td>No</td><td>-</td>
+</tr><tr><td>GenerateTempFile</td><td>2048</td><td>457,552.5 ns</td><td>37,939.5 ns</td><td>111,865.6 ns</td><td>11,186.6 ns</td><td>411,858.6 ns</td><td>339,733.1 ns</td><td>364,493.1 ns</td><td>539,552.9 ns</td><td>767,376.6 ns</td><td>2,185.5</td><td>100.00</td><td>No</td><td>-</td>
+</tr><tr><td>GenerateTempFile</td><td>4096</td><td>370,325.3 ns</td><td>10,831.3 ns</td><td>30,372.0 ns</td><td>3,183.9 ns</td><td>359,298.7 ns</td><td>332,837.0 ns</td><td>348,895.4 ns</td><td>383,616.8 ns</td><td>464,343.2 ns</td><td>2,700.3</td><td>91.00</td><td>No</td><td>-</td>
+</tr><tr><td>GenerateTempFile</td><td>8192</td><td>383,475.3 ns</td><td>14,924.7 ns</td><td>42,580.9 ns</td><td>4,391.9 ns</td><td>366,958.6 ns</td><td>336,694.4 ns</td><td>350,743.8 ns</td><td>408,827.3 ns</td><td>509,767.1 ns</td><td>2,607.7</td><td>94.00</td><td>No</td><td>-</td>
+</tr></tbody></table>
+</body>
+</html>

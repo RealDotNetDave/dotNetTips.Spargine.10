@@ -16,9 +16,11 @@
 // ***********************************************************************
 
 using System.Runtime.Versioning;
+
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Diagnostics.Windows.Configs;
 using BenchmarkDotNet.Loggers;
+
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.IO;
 using DotNetTips.Spargine.Tester;
@@ -39,6 +41,7 @@ namespace DotNetTips.Spargine.BenchmarkTests.IO;
 [SupportedOSPlatform("windows")]
 public class FileProcessorMoveFilesWithOriginalPathBenchmark : Benchmark
 {
+	//TODO: RERUN THIS BENCHMARK. TAKING TOO LONG BECAUSE OF RECOPYING FILES BACK TO SOURCE.
 	private const int FileCount = 256;
 	private const int FileLength = 4096;
 
@@ -65,11 +68,11 @@ public class FileProcessorMoveFilesWithOriginalPathBenchmark : Benchmark
 	[IterationCleanup]
 	public void IterationCleanup()
 	{
-		var destFiles = this._destinationPath.GetFiles("*.*", SearchOption.AllDirectories).ToList();
+		var destFiles = this._destinationPath.GetFiles("*.dotnettips.temp", SearchOption.AllDirectories).ToList();
 
 		if (destFiles.Count > 0)
 		{
-			_ = this._fileProcessor.MoveFilesWithOriginalPath(destFiles, this._sourcePath, overwrite: true);
+			_ = this._fileProcessor.MoveFiles(destFiles, this._sourcePath, overwrite: true);
 		}
 	}
 
@@ -80,7 +83,7 @@ public class FileProcessorMoveFilesWithOriginalPathBenchmark : Benchmark
 	[IterationSetup]
 	public void IterationSetup()
 	{
-		this._sourceFiles = [.. this._sourcePath.GetFiles("*.*", SearchOption.AllDirectories)];
+		this._sourceFiles = [.. this._sourcePath.GetFiles("*.dotnettips.temp", SearchOption.AllDirectories)];
 	}
 
 	/// <summary>

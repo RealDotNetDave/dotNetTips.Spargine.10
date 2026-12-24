@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DotNetTips.Spargine.BenchmarkTests.IO.FileHelperBenchmark-20261209-181157</title>
+<title>DotNetTips.Spargine.BenchmarkTests.IO.FileHelperBenchmark-20261223-144057</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,7 +13,7 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7940/22H2/2022Update)
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
 Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
 .NET SDK 11.0.101
   [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
@@ -24,11 +24,11 @@ Categories=IO
 </code></pre>
 
 <table>
-<thead><tr><th>Method          </th><th>Mean   </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min    </th><th>Q1     </th><th>Median </th><th>Q3     </th><th>Max    </th><th>Op/s   </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Code Size</th><th>Exceptions</th><th>Allocated</th>
+<thead><tr><th>Method          </th><th>Mean   </th><th>Error  </th><th>StdDev </th><th>StdErr</th><th>Min    </th><th>Q1     </th><th>Median </th><th>Q3     </th><th>Max    </th><th>Op/s   </th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>CalculateTotalFileSize</td><td>1,110.204 ns</td><td>5.9332 ns</td><td>5.5499 ns</td><td>1.4330 ns</td><td>1,103.177 ns</td><td>1,107.315 ns</td><td>1,108.460 ns</td><td>1,113.114 ns</td><td>1,120.971 ns</td><td>900,735.5</td><td>6.784 ns</td><td>15.00</td><td>No</td><td>1,226 B</td><td>-</td><td>-</td>
-</tr><tr><td>CheckPermission</td><td>74,535.691 ns</td><td>639.4492 ns</td><td>598.1412 ns</td><td>154.4394 ns</td><td>73,575.037 ns</td><td>74,037.775 ns</td><td>74,721.533 ns</td><td>74,941.577 ns</td><td>75,483.765 ns</td><td>13,416.4</td><td>-69.720 ns</td><td>15.00</td><td>No</td><td>NA</td><td>-</td><td>2536 B</td>
-</tr><tr><td>FileHasInvalidChars</td><td>3.410 ns</td><td>0.0177 ns</td><td>0.0157 ns</td><td>0.0042 ns</td><td>3.390 ns</td><td>3.400 ns</td><td>3.406 ns</td><td>3.421 ns</td><td>3.445 ns</td><td>293,249,792.6</td><td>6.998 ns</td><td>14.00</td><td>No</td><td>1,122 B</td><td>-</td><td>-</td>
+</thead><tbody><tr><td>CalculateTotalFileSize</td><td>1,182.252 ns</td><td>13.0188 ns</td><td>12.1778 ns</td><td>3.1443 ns</td><td>1,164.194 ns</td><td>1,173.244 ns</td><td>1,183.674 ns</td><td>1,188.477 ns</td><td>1,211.022 ns</td><td>845,843.1</td><td>15.00</td><td>No</td><td>-</td><td>1,226 B</td><td>-</td>
+</tr><tr><td>CheckPermission</td><td>77,057.192 ns</td><td>1,243.6395 ns</td><td>1,163.3011 ns</td><td>300.3631 ns</td><td>75,525.525 ns</td><td>76,140.552 ns</td><td>76,600.598 ns</td><td>77,795.972 ns</td><td>79,499.622 ns</td><td>12,977.4</td><td>15.00</td><td>No</td><td>-</td><td>NA</td><td>2536 B</td>
+</tr><tr><td>FileHasInvalidChars</td><td>5.586 ns</td><td>0.0362 ns</td><td>0.0339 ns</td><td>0.0087 ns</td><td>5.512 ns</td><td>5.579 ns</td><td>5.586 ns</td><td>5.609 ns</td><td>5.637 ns</td><td>179,005,762.1</td><td>15.00</td><td>No</td><td>-</td><td>1,122 B</td><td>-</td>
 </tr></tbody></table>
 </body>
 </html>

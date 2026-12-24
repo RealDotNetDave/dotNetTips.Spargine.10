@@ -24,13 +24,13 @@
        cmp       byte ptr [rsi+18],0
        jne       short M00_L00
        lea       rcx,[rbp-20]
-       mov       rax,7FFEA0AD5D00
+       mov       rax,7FFD85715D00
        call      rax
        mov       rax,[rbp-20]
        mov       rsi,[rbp-48]
        mov       [rsi+10],rax
        mov       byte ptr [rsi+18],1
-       cmp       dword ptr [7FFE78973B10],0
+       cmp       dword ptr [7FFD55843B10],0
        jne       near ptr M00_L04
 M00_L00:
        mov       rsi,[rbp-48]
@@ -39,13 +39,13 @@ M00_L00:
        cmp       byte ptr [rsi+18],0
        je        short M00_L01
        lea       rcx,[rbp-28]
-       mov       rax,7FFEA0AD5D00
+       mov       rax,7FFD85715D00
        call      rax
        mov       rax,[rbp-28]
        mov       rsi,[rbp-48]
        sub       rax,[rsi+10]
        add       rdi,rax
-       cmp       dword ptr [7FFE78973B10],0
+       cmp       dword ptr [7FFD55843B10],0
        jne       short M00_L02
 M00_L01:
        vxorps    xmm0,xmm0,xmm0
@@ -54,14 +54,14 @@ M00_L01:
        vandpd    xmm1,xmm1,xmm0
        mov       rcx,7FFFFFFFFFFFFFFF
        vcvttsd2si rax,xmm1
-       vucomisd  xmm0,qword ptr [7FFE19137AE0]
+       vucomisd  xmm0,qword ptr [7FFCF6047EF0]
        cmovb     rcx,rax
        mov       [rbp-30],rcx
        mov       rbx,[rbp+10]
        mov       rcx,[rbx+90]
        cmp       [rcx],cl
        lea       rcx,[rbp-30]
-       call      qword ptr [7FFE1904EDA8]; BenchmarkDotNet.Engines.DeadCodeEliminationHelper.KeepAliveWithoutBoxingReadonly[[System.TimeSpan, System.Private.CoreLib]](System.TimeSpan ByRef)
+       call      qword ptr [7FFCF5F5EF10]; BenchmarkDotNet.Engines.DeadCodeEliminationHelper.KeepAliveWithoutBoxingReadonly[[System.TimeSpan, System.Private.CoreLib]](System.TimeSpan ByRef)
        jmp       short M00_L03
 M00_L02:
        call      CORINFO_HELP_POLL_GC
@@ -86,7 +86,7 @@ M00_L05:
        je        short M00_L06
        mov       rbx,[rax+8]
        lea       rcx,[rbp-38]
-       call      00007FFE18A08CA8
+       call      00007FFCF58F8CA8
        mov       rcx,[rbp-38]
        mov       rax,[rbp-58]
        sub       rcx,[rax+10]
@@ -100,7 +100,7 @@ M00_L06:
        cmp       byte ptr [rax+18],0
        je        short M00_L07
        lea       rcx,[rbp-40]
-       call      00007FFE18A08CA8
+       call      00007FFCF58F8CA8
        mov       rdx,[rbp-40]
        mov       rax,[rbp-58]
        sub       rdx,[rax+10]
@@ -112,7 +112,7 @@ M00_L07:
        vandpd    xmm1,xmm1,xmm0
        mov       rdx,7FFFFFFFFFFFFFFF
        vcvttsd2si rcx,xmm1
-       vucomisd  xmm0,qword ptr [7FFE19137AE0]
+       vucomisd  xmm0,qword ptr [7FFCF6047EF0]
        cmovb     rdx,rcx
        mov       rcx,offset DotNetTips.Spargine.Core.BenchmarkTests.Diagnostics.StopwatchScopeBenchmark+<>c.<Setup>b__2_0(System.TimeSpan)
        mov       rax,[rbp-50]

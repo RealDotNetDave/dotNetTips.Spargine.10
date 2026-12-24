@@ -4,7 +4,7 @@
 // Created          : 08-02-2022
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-21-2026
+// Last Modified On : 12-22-2026
 // ***********************************************************************
 // <copyright file="RandomDataCollectionsBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -12,7 +12,11 @@
 // <summary>Measures count-dependent data generation.</summary>
 // ***********************************************************************
 
+using System.Collections.ObjectModel;
+using System.Runtime.CompilerServices;
+
 using BenchmarkDotNet.Attributes;
+
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.Tester.Data;
 using DotNetTips.Spargine.Tester.Data.Models;
@@ -29,133 +33,75 @@ namespace DotNetTips.Spargine.Tester.BenchmarkTests;
 [MemoryDiagnoser]
 public class RandomDataCollectionsBenchmark : LargeCountBenchmark
 {
-	private readonly Country DefaultCountry = CountryRepository.GetCountry(CountryName.UnitedStates)
-		?? throw new System.InvalidOperationException("The United States benchmark country could not be loaded.");
+	private readonly Country _defaultCountry = CountryRepository.GetCountry(CountryName.UnitedStates)
+		?? throw new InvalidOperationException("The United States benchmark country could not be loaded.");
 
 	[Benchmark(Description = nameof(RandomData.GenerateAddressCollection) + ": Ref")]
-	public void GenerateAddressCollectionRef()
-	{
-		var result = RandomData.GenerateAddressCollection<Address>(this.DefaultCountry, this.Count);
-
-		this.Consume(result);
-	}
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public Collection<Address> GenerateAddressCollectionRef() =>
+		RandomData.GenerateAddressCollection<Address>(this._defaultCountry, this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GenerateAddressCollection) + ": Record")]
-	public void GenerateAddressRecordCollection()
-	{
-		var result = RandomData.GenerateAddressCollection<AddressRecord>(this.DefaultCountry, this.Count);
-
-		this.Consume(result);
-	}
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public Collection<AddressRecord> GenerateAddressRecordCollection() =>
+		RandomData.GenerateAddressCollection<AddressRecord>(this._defaultCountry, this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GenerateByteArray))]
-	public void GenerateByteArray()
-	{
-		var result = RandomData.GenerateByteArray(this.Count);
-
-		this.Consume(result);
-	}
+	public byte[] GenerateByteArray() =>
+		RandomData.GenerateByteArray(this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GenerateCoordinateCollection))]
-	public void GenerateCoordinateCollection()
-	{
-		var result = RandomData.GenerateCoordinateCollection<Coordinate>(this.Count);
-
-		this.Consume(result);
-	}
+	public ReadOnlyCollection<Coordinate> GenerateCoordinateCollection() =>
+		RandomData.GenerateCoordinateCollection<Coordinate>(this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GenerateCreditCards))]
-	public void GenerateCreditCards()
-	{
-		var result = RandomData.GenerateCreditCards(this.Count);
-
-		this.Consume(result);
-	}
+	public ReadOnlyCollection<string> GenerateCreditCards() =>
+		RandomData.GenerateCreditCards(this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GenerateNonZeroByteArray))]
-	public void GenerateNonZeroByteArray()
-	{
-		var result = RandomData.GenerateNonZeroByteArray(this.Count);
-
-		this.Consume(result);
-	}
+	public byte[] GenerateNonZeroByteArray() =>
+		RandomData.GenerateNonZeroByteArray(this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GenerateNumber))]
-	public void GenerateNumber()
-	{
-		var result = RandomData.GenerateNumber(this.Count);
-
-		this.Consume(result);
-	}
+	public string GenerateNumber() =>
+		RandomData.GenerateNumber(this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GeneratePersonNames))]
-	public void GeneratePersonNames()
-	{
-		var result = RandomData.GeneratePersonNames(this.Count);
-
-		this.Consume(result);
-	}
+	public ReadOnlyCollection<PersonName> GeneratePersonNames() =>
+		RandomData.GeneratePersonNames(this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GeneratePersonRecordCollection))]
-	public void GeneratePersonRecordCollection()
-	{
-		var result = RandomData.GeneratePersonRecordCollection(this.Count);
-
-		this.Consume(result);
-	}
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public ReadOnlyCollection<PersonRecord> GeneratePersonRecordCollection() =>
+		RandomData.GeneratePersonRecordCollection(this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GeneratePersonRefCollection) + ": Person")]
-	public void GeneratePersonRefCollection()
-	{
-		var result = RandomData.GeneratePersonRefCollection(this.Count);
-
-		this.Consume(result);
-	}
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public ReadOnlyCollection<Person> GeneratePersonRefCollection() =>
+		RandomData.GeneratePersonRefCollection(this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GeneratePersonValCollection))]
-	public void GeneratePersonValCollection()
-	{
-		var result = RandomData.GeneratePersonValCollection(this.Count);
-
-		this.Consume(result);
-	}
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public ReadOnlyCollection<Models.ValueTypes.Person> GeneratePersonValCollection() =>
+		RandomData.GeneratePersonValCollection(this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GenerateWord))]
-	public void GenerateWord()
-	{
-		var result = RandomData.GenerateWord(this.Count);
-		this.Consume(result);
-	}
+	public string GenerateWord() =>
+		RandomData.GenerateWord(this.Count);
 
 	[Benchmark(Description = nameof(RandomData.GenerateWord) + ": MIN AND MAX CHAR")]
-	public void GenerateWordMinMaxChar()
-	{
-		var result = RandomData.GenerateWord(this.Count, char.MinValue, char.MaxValue);
-
-		this.Consume(result);
-	}
+	public string GenerateWordMinMaxChar() =>
+		RandomData.GenerateWord(this.Count, char.MinValue, char.MaxValue);
 
 	[Benchmark(Description = nameof(RandomData.GenerateWord) + ": MIN AND MAX LENGTH")]
-	public void GenerateWordMinMaxLength()
-	{
-		var result = RandomData.GenerateWord(this.Count, this.Count + 100);
-
-		this.Consume(result);
-	}
+	public string GenerateWordMinMaxLength() =>
+		RandomData.GenerateWord(this.Count, this.Count + 100);
 
 	[Benchmark(Description = nameof(RandomData.GenerateWord) + ": MIN AND MAX LENGTH + CHAR")]
-	public void GenerateWordMinMaxLengthChar()
-	{
-		var result = RandomData.GenerateWord(this.Count, this.Count + 100, char.MinValue, char.MaxValue);
-
-		this.Consume(result);
-	}
+	public string GenerateWordMinMaxLengthChar() =>
+		RandomData.GenerateWord(this.Count, this.Count + 100, char.MinValue, char.MaxValue);
 
 	[Benchmark(Description = nameof(RandomData.GenerateWords))]
-	public void GenerateWords()
-	{
-		var result = RandomData.GenerateWords(this.Count, 5, 10);
-
-		this.Consume(result);
-	}
+	public ReadOnlyCollection<string> GenerateWords() =>
+		RandomData.GenerateWords(this.Count, 5, 10);
 }

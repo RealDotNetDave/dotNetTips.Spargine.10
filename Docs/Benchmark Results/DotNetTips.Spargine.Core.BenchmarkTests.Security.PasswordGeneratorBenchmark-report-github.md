@@ -10,6 +10,6 @@ EvaluateOverhead=True  Runtime=.NET 10.0  Server=True
 Categories=Encryption  
 
 ```
-| Method           | Mean       | Error   | StdDev  | StdErr  | Min        | Q1         | Median     | Q3         | Max        | Op/s      | CI99.9% Margin | Iterations | Baseline | Gen0   | Exceptions | Allocated |
-|----------------- |-----------:|--------:|--------:|--------:|-----------:|-----------:|-----------:|-----------:|-----------:|----------:|---------------:|-----------:|--------- |-------:|-----------:|----------:|
-| GeneratePassword | 1,122.2 ns | 3.23 ns | 2.86 ns | 0.77 ns | 1,118.7 ns | 1,119.7 ns | 1,121.3 ns | 1,124.6 ns | 1,127.0 ns | 891,113.9 |       6.617 ns |      14.00 | No       | 0.0057 |          - |     176 B |
+| Method           | Mean       | Error   | StdDev  | StdErr  | Min        | Q1         | Median     | Q3         | Max        | Op/s      | Iterations | Baseline | Gen0   | Exceptions | Allocated |
+|----------------- |-----------:|--------:|--------:|--------:|-----------:|-----------:|-----------:|-----------:|-----------:|----------:|-----------:|--------- |-------:|-----------:|----------:|
+| GeneratePassword | 1,121.7 ns | 3.33 ns | 2.95 ns | 0.79 ns | 1,116.8 ns | 1,120.3 ns | 1,120.8 ns | 1,123.7 ns | 1,127.2 ns | 891,528.7 |      14.00 | No       | 0.0057 |          - |     176 B |

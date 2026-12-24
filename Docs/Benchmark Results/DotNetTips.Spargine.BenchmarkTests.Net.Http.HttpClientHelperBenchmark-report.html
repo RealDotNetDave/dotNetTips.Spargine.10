@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DotNetTips.Spargine.BenchmarkTests.Net.Http.HttpClientHelperBenchmark-20261209-180707</title>
+<title>DotNetTips.Spargine.BenchmarkTests.Net.Http.HttpClientHelperBenchmark-20261223-143224</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,7 +13,7 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7940/22H2/2022Update)
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
 Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
 .NET SDK 11.0.101
   [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
@@ -24,10 +24,10 @@ Categories=IO
 </code></pre>
 
 <table>
-<thead><tr><th>Method                                 </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min</th><th>Q1</th><th>Median</th><th>Q3</th><th>Max</th><th>Op/s </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Code Size</th><th>Exceptions</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+<thead><tr><th>Method                                 </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min</th><th>Q1</th><th>Median</th><th>Q3</th><th>Max</th><th>Op/s </th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>CreateOptimizedHttpClient()</td><td>217.0 ns</td><td>4.18 ns</td><td>5.28 ns</td><td>1.10 ns</td><td>203.8 ns</td><td>216.2 ns</td><td>218.5 ns</td><td>219.8 ns</td><td>223.4 ns</td><td>4,609,173.3</td><td>10.95 ns</td><td>23.00</td><td>No</td><td>4,692 B</td><td>-</td><td>0.0148</td><td>0.0005</td><td>0.0005</td><td>800 B</td>
-</tr><tr><td>CreateOptimizedHttpClient(HttpClientOptions?)</td><td>210.1 ns</td><td>4.21 ns</td><td>7.04 ns</td><td>1.17 ns</td><td>198.5 ns</td><td>200.8 ns</td><td>213.2 ns</td><td>214.6 ns</td><td>218.9 ns</td><td>4,760,068.3</td><td>17.41 ns</td><td>36.00</td><td>No</td><td>4,697 B</td><td>-</td><td>0.0203</td><td>0.0002</td><td>0.0002</td><td>-</td>
+</thead><tbody><tr><td>CreateOptimizedHttpClient()</td><td>228.6 ns</td><td>4.47 ns</td><td>6.42 ns</td><td>1.21 ns</td><td>219.4 ns</td><td>221.2 ns</td><td>230.5 ns</td><td>232.2 ns</td><td>243.7 ns</td><td>4,373,707.9</td><td>28.00</td><td>No</td><td>-</td><td>4,689 B</td><td>0.0262</td><td>-</td><td>-</td><td>800 B</td>
+</tr><tr><td>CreateOptimizedHttpClient(HttpClientOptions?)</td><td>220.9 ns</td><td>4.41 ns</td><td>4.33 ns</td><td>1.08 ns</td><td>214.2 ns</td><td>218.2 ns</td><td>219.8 ns</td><td>223.6 ns</td><td>230.6 ns</td><td>4,526,650.5</td><td>16.00</td><td>No</td><td>-</td><td>4,697 B</td><td>0.0172</td><td>0.0005</td><td>0.0005</td><td>800 B</td>
 </tr></tbody></table>
 </body>
 </html>

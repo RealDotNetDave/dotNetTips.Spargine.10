@@ -28,11 +28,11 @@
        mov       rdx,[rbp-28]
        mov       r8,[rbp-30]
        cmp       [rcx],ecx
-       call      qword ptr [7FFDEAC9F1C8]; DotNetTips.Spargine.IO.FileProcessor.CopyFiles(System.Collections.Generic.IEnumerable`1<System.IO.FileInfo>, System.IO.DirectoryInfo, Boolean ByRef, System.Threading.CancellationToken)
+       call      qword ptr [7FFC0FCAF948]; DotNetTips.Spargine.IO.FileProcessor.CopyFiles(System.Collections.Generic.IEnumerable`1<System.IO.FileInfo>, System.IO.DirectoryInfo, Boolean ByRef, System.Threading.CancellationToken)
        mov       [rbp-4],eax
        mov       rcx,[rbp+10]
        mov       edx,[rbp-4]
-       call      qword ptr [7FFDEAC9F1B0]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FFC0FCAF930]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Int32, System.Private.CoreLib]](Int32)
        nop
        add       rsp,60
        pop       rbp
@@ -57,25 +57,25 @@
        mov       dword ptr [rbp-88],3E8
 ; 		destination = destination.ArgumentNotNull();
 ; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       mov       rax,26036DD1A00
+       mov       rax,2DC8F981A58
        mov       [rsp+20],rax
        mov       rdx,[rbp+20]
-       mov       rcx,7FFDEACFAD38
+       mov       rcx,7FFC0FD1E2E8
        xor       r8d,r8d
-       mov       r9,26036DC0008
-       call      qword ptr [7FFDEA9EE6A0]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
+       mov       r9,2DC8F970008
+       call      qword ptr [7FFC0F9CE6A0]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
        mov       [rbp+20],rax
 ; 		var list = PrepareList(files);
 ; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        mov       rdx,[rbp+18]
-       mov       rcx,7FFDEACFAE50
-       call      qword ptr [7FFDEAC9F228]; DotNetTips.Spargine.IO.FileProcessor.PrepareList[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<System.__Canon>)
+       mov       rcx,7FFC0FD1E400
+       call      qword ptr [7FFC0FCAF9A8]; DotNetTips.Spargine.IO.FileProcessor.PrepareList[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<System.__Canon>)
        mov       [rbp-40],rax
 ; 		if (list is null)
 ; 		^^^^^^^^^^^^^^^^^
        cmp       qword ptr [rbp-40],0
        jne       short M01_L00
-       mov       rcx,7FFDEACFB170
+       mov       rcx,7FFC0FD1E720
        call      CORINFO_HELP_COUNTPROFILE32
 ; 			return 0;
 ; 			^^^^^^^^^
@@ -92,14 +92,14 @@ M01_L00:
        lea       rdx,[rbp-68]
        lea       r8,[rbp-70]
        mov       rcx,[rbp+20]
-       mov       r9,26036DC0008
-       call      qword ptr [7FFDEAC9F258]; DotNetTips.Spargine.Core.Validator.CheckExists(System.IO.DirectoryInfo, Boolean ByRef, Boolean ByRef, System.String)
+       mov       r9,2DC8F970008
+       call      qword ptr [7FFC0FCAF9D8]; DotNetTips.Spargine.Core.Validator.CheckExists(System.IO.DirectoryInfo, Boolean ByRef, Boolean ByRef, System.String)
 ; 		var destinationPath = PathHelper.EnsureTrailingSlash(destination.FullName);
 ; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        mov       rax,[rbp+20]
        mov       [rbp-80],rax
        mov       rcx,[rbp-80]
-       mov       rdx,7FFDEACFB178
+       mov       rdx,7FFC0FD1E728
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rcx,[rbp-80]
        mov       rax,[rbp-80]
@@ -107,7 +107,7 @@ M01_L00:
        mov       rax,[rax+40]
        call      qword ptr [rax+30]
        mov       rcx,rax
-       call      qword ptr [7FFDEAC9F270]; DotNetTips.Spargine.IO.PathHelper.EnsureTrailingSlash(System.String)
+       call      qword ptr [7FFC0FCAF9F0]; DotNetTips.Spargine.IO.PathHelper.EnsureTrailingSlash(System.String)
        mov       [rbp-48],rax
 ; 		var successCount = 0;
 ; 		^^^^^^^^^^^^^^^^^^^^^
@@ -117,18 +117,18 @@ M01_L00:
 ; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^
        mov       rcx,[rbp-40]
        cmp       [rcx],ecx
-       call      qword ptr [7FFDEA743548]; System.Collections.Generic.List`1[[System.__Canon, System.Private.CoreLib]].get_Count()
+       call      qword ptr [7FFC0F733548]; System.Collections.Generic.List`1[[System.__Canon, System.Private.CoreLib]].get_Count()
        mov       [rbp-50],eax
 ; 		var canBeCanceled = cancellationToken.CanBeCanceled;
 ; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        lea       rcx,[rbp+30]
-       call      qword ptr [7FFDEAC9F288]; System.Threading.CancellationToken.get_CanBeCanceled()
+       call      qword ptr [7FFC0FCAFA08]; System.Threading.CancellationToken.get_CanBeCanceled()
        mov       [rbp-54],eax
 ; 		var psw = this.CreateStopwatch(nameof(this.CopyFiles));
 ; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        mov       rcx,[rbp+10]
-       mov       rdx,26036DD1A30
-       call      qword ptr [7FFDEAC9F2A0]; DotNetTips.Spargine.IO.FileProcessor.CreateStopwatch(System.String)
+       mov       rdx,2DC8F981A88
+       call      qword ptr [7FFC0FCAFA20]; DotNetTips.Spargine.IO.FileProcessor.CreateStopwatch(System.String)
        mov       [rbp-60],rax
 ; 		for (var fileIndex = 0; fileIndex < listCount; fileIndex++)
 ; 		     ^^^^^^^^^^^^^^^^^
@@ -140,21 +140,21 @@ M01_L00:
 M01_L01:
        cmp       dword ptr [rbp-54],0
        je        short M01_L02
-       mov       rcx,7FFDEACFB280
+       mov       rcx,7FFC0FD1E830
        call      CORINFO_HELP_COUNTPROFILE32
 ; 				cancellationToken.ThrowIfCancellationRequested();
 ; 				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        lea       rcx,[rbp+30]
-       call      qword ptr [7FFDEAC9F2B8]; System.Threading.CancellationToken.ThrowIfCancellationRequested()
+       call      qword ptr [7FFC0FCAFA38]; System.Threading.CancellationToken.ThrowIfCancellationRequested()
 M01_L02:
-       mov       rcx,7FFDEACFB284
+       mov       rcx,7FFC0FD1E834
        call      CORINFO_HELP_COUNTPROFILE32
 ; 			successCount += this.CopyFileItem(list[fileIndex], destinationPath, overwrite, psw);
 ; 			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        mov       rcx,[rbp-40]
        mov       edx,[rbp-74]
        cmp       [rcx],ecx
-       call      qword ptr [7FFDEA743578]; System.Collections.Generic.List`1[[System.__Canon, System.Private.CoreLib]].get_Item(Int32)
+       call      qword ptr [7FFC0F733578]; System.Collections.Generic.List`1[[System.__Canon, System.Private.CoreLib]].get_Item(Int32)
        mov       [rbp-90],rax
        mov       rax,[rbp-60]
        mov       [rsp+20],rax
@@ -163,7 +163,7 @@ M01_L02:
        movzx     r9d,byte ptr [rax]
        mov       rcx,[rbp+10]
        mov       r8,[rbp-48]
-       call      qword ptr [7FFDEAC9F2D0]; DotNetTips.Spargine.IO.FileProcessor.CopyFileItem(System.IO.FileInfo, System.String, Boolean, DotNetTips.Spargine.Core.Diagnostics.PerformanceStopwatch)
+       call      qword ptr [7FFC0FCAFA50]; DotNetTips.Spargine.IO.FileProcessor.CopyFileItem(System.IO.FileInfo, System.String, Boolean, DotNetTips.Spargine.Core.Diagnostics.PerformanceStopwatch)
        add       eax,[rbp-4C]
        jo        short M01_L05
        mov       [rbp-4C],eax
@@ -184,7 +184,7 @@ M01_L04:
        mov       eax,[rbp-74]
        cmp       eax,[rbp-50]
        jl        near ptr M01_L01
-       mov       rcx,7FFDEACFB288
+       mov       rcx,7FFC0FD1E838
        call      CORINFO_HELP_COUNTPROFILE32
 ; 		return successCount;
 ; 		^^^^^^^^^^^^^^^^^^^^
@@ -207,12 +207,12 @@ M01_L05:
        mov       [rbp+10],rcx
        mov       [rbp+18],edx
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFDEAC9F9C0]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
+       call      qword ptr [7FFC0FD34150]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
        mov       [rbp-8],rax
        mov       rcx,[rbp-8]
        lea       rdx,[rbp+18]
        cmp       [rcx],ecx
-       call      qword ptr [7FFDEAC9F990]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Int32, System.Private.CoreLib]](Int32 ByRef)
+       call      qword ptr [7FFC0FD34120]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Int32, System.Private.CoreLib]](Int32 ByRef)
        nop
        add       rsp,30
        pop       rbp
@@ -248,11 +248,11 @@ M01_L05:
        mov       r8,[rbp-28]
        mov       r9,[rbp-18]
        cmp       [rcx],ecx
-       call      qword ptr [7FFDEAC8F0D8]; DotNetTips.Spargine.IO.FileProcessor.CopyFilesWithOriginalPath(System.Collections.Generic.IEnumerable`1<System.IO.FileInfo> ByRef, System.IO.DirectoryInfo, System.Threading.CancellationToken)
+       call      qword ptr [7FFC0FC8F570]; DotNetTips.Spargine.IO.FileProcessor.CopyFilesWithOriginalPath(System.Collections.Generic.IEnumerable`1<System.IO.FileInfo> ByRef, System.IO.DirectoryInfo, System.Threading.CancellationToken)
        mov       [rbp-4],eax
        mov       rcx,[rbp+10]
        mov       edx,[rbp-4]
-       call      qword ptr [7FFDEAC8F0C0]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Int32, System.Private.CoreLib]](Int32)
+       call      qword ptr [7FFC0FC8F558]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.Int32, System.Private.CoreLib]](Int32)
        nop
        add       rsp,50
        pop       rbp
@@ -261,6 +261,38 @@ M01_L05:
 ```
 ```assembly
 ; DotNetTips.Spargine.IO.FileProcessor.CopyFilesWithOriginalPath(System.Collections.Generic.IEnumerable`1<System.IO.FileInfo> ByRef, System.IO.DirectoryInfo, System.Threading.CancellationToken)
+; 		destination = destination.ArgumentNotNull();
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+; 		var list = PrepareList(files);
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+; 		if (list is null)
+; 		^^^^^^^^^^^^^^^^^
+; 			return 0;
+; 			^^^^^^^^^
+; 		_ = destination.CheckExists(createDirectory: true);
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+; 		var destinationPath = PathHelper.EnsureTrailingSlash(destination.FullName);
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+; 		var successCount = 0;
+; 		^^^^^^^^^^^^^^^^^^^^^
+; 		var psw = this.CreateStopwatch(nameof(this.CopyFilesWithOriginalPath));
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+; 		var listCount = list.Count;
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^
+; 		var canBeCanceled = cancellationToken.CanBeCanceled;
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+; 		var createdDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+; 		for (var fileIndex = 0; fileIndex < listCount; fileIndex++)
+; 		     ^^^^^^^^^^^^^^^^^
+; 			if (canBeCanceled)
+; 			^^^^^^^^^^^^^^^^^^
+; 				cancellationToken.ThrowIfCancellationRequested();
+; 				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+; 			successCount += this.CopyFileItemWithOriginalPath(list[fileIndex], destinationPath, createdDirs, psw);
+; 			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+; 		return successCount;
+; 		^^^^^^^^^^^^^^^^^^^^
        push      rbp
        sub       rsp,0D0
        lea       rbp,[rsp+0D0]
@@ -276,37 +308,27 @@ M01_L05:
        mov       [rbp+20],r8
        mov       [rbp+28],r9
        mov       dword ptr [rbp-98],3E8
-; 		destination = destination.ArgumentNotNull();
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       mov       rax,223338A1A00
+       mov       rax,24F07F51A58
        mov       [rsp+20],rax
        mov       rdx,[rbp+20]
-       mov       rcx,7FFDEACEAE50
+       mov       rcx,7FFC0FCED930
        xor       r8d,r8d
-       mov       r9,22333890008
-       call      qword ptr [7FFDEA9DE6A0]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
+       mov       r9,24F07F40008
+       call      qword ptr [7FFC0F9BE6A0]; DotNetTips.Spargine.Core.Validator.ArgumentNotNull[[System.__Canon, System.Private.CoreLib]](System.__Canon, System.__Canon, System.String, System.String)
        mov       [rbp+20],rax
-; 		var list = PrepareList(files);
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        mov       rax,[rbp+18]
        mov       rdx,[rax]
-       mov       rcx,7FFDEACEAF68
-       call      qword ptr [7FFDEAC8F138]; DotNetTips.Spargine.IO.FileProcessor.PrepareList[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<System.__Canon>)
+       mov       rcx,7FFC0FCEDA48
+       call      qword ptr [7FFC0FC8F5D0]; DotNetTips.Spargine.IO.FileProcessor.PrepareList[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<System.__Canon>)
        mov       [rbp-40],rax
-; 		if (list is null)
-; 		^^^^^^^^^^^^^^^^^
        cmp       qword ptr [rbp-40],0
        jne       short M01_L00
-       mov       rcx,7FFDEACEB288
+       mov       rcx,7FFC0FCEDD68
        call      CORINFO_HELP_COUNTPROFILE32
-; 			return 0;
-; 			^^^^^^^^^
        xor       eax,eax
        add       rsp,0D0
        pop       rbp
        ret
-; 		_ = destination.CheckExists(createDirectory: true);
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 M01_L00:
        mov       dword ptr [rbp-70],1
        xor       eax,eax
@@ -314,14 +336,12 @@ M01_L00:
        lea       rdx,[rbp-70]
        lea       r8,[rbp-78]
        mov       rcx,[rbp+20]
-       mov       r9,22333890008
-       call      qword ptr [7FFDEAC8F168]; DotNetTips.Spargine.Core.Validator.CheckExists(System.IO.DirectoryInfo, Boolean ByRef, Boolean ByRef, System.String)
-; 		var destinationPath = PathHelper.EnsureTrailingSlash(destination.FullName);
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       mov       r9,24F07F40008
+       call      qword ptr [7FFC0FC8F600]; DotNetTips.Spargine.Core.Validator.CheckExists(System.IO.DirectoryInfo, Boolean ByRef, Boolean ByRef, System.String)
        mov       rax,[rbp+20]
        mov       [rbp-90],rax
        mov       rcx,[rbp-90]
-       mov       rdx,7FFDEACEB290
+       mov       rdx,7FFC0FCEDD70
        call      CORINFO_HELP_CLASSPROFILE32
        mov       rcx,[rbp-90]
        mov       rax,[rbp-90]
@@ -329,66 +349,48 @@ M01_L00:
        mov       rax,[rax+40]
        call      qword ptr [rax+30]
        mov       rcx,rax
-       call      qword ptr [7FFDEAC8F180]; DotNetTips.Spargine.IO.PathHelper.EnsureTrailingSlash(System.String)
+       call      qword ptr [7FFC0FC8F618]; DotNetTips.Spargine.IO.PathHelper.EnsureTrailingSlash(System.String)
        mov       [rbp-48],rax
-; 		var successCount = 0;
-; 		^^^^^^^^^^^^^^^^^^^^^
        xor       eax,eax
        mov       [rbp-4C],eax
-; 		var psw = this.CreateStopwatch(nameof(this.CopyFilesWithOriginalPath));
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        mov       rcx,[rbp+10]
-       mov       rdx,223338A1A30
-       call      qword ptr [7FFDEAC8F198]; DotNetTips.Spargine.IO.FileProcessor.CreateStopwatch(System.String)
+       mov       rdx,24F07F51A88
+       call      qword ptr [7FFC0FC8F630]; DotNetTips.Spargine.IO.FileProcessor.CreateStopwatch(System.String)
        mov       [rbp-58],rax
-; 		var listCount = list.Count;
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^
        mov       rcx,[rbp-40]
        cmp       [rcx],ecx
-       call      qword ptr [7FFDEA733548]; System.Collections.Generic.List`1[[System.__Canon, System.Private.CoreLib]].get_Count()
+       call      qword ptr [7FFC0F723548]; System.Collections.Generic.List`1[[System.__Canon, System.Private.CoreLib]].get_Count()
        mov       [rbp-5C],eax
-; 		var canBeCanceled = cancellationToken.CanBeCanceled;
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        lea       rcx,[rbp+28]
-       call      qword ptr [7FFDEAC8F1B0]; System.Threading.CancellationToken.get_CanBeCanceled()
+       call      qword ptr [7FFC0FC8F648]; System.Threading.CancellationToken.get_CanBeCanceled()
        mov       [rbp-60],eax
-; 		var createdDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-; 		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        mov       rcx,offset MT_System.Collections.Generic.HashSet<System.String>
        call      CORINFO_HELP_NEWSFAST
        mov       [rbp-88],rax
-       call      qword ptr [7FFDEAC8F1C8]; System.StringComparer.get_OrdinalIgnoreCase()
+       call      qword ptr [7FFC0FC8F660]; System.StringComparer.get_OrdinalIgnoreCase()
        mov       [rbp-0A0],rax
        mov       rdx,[rbp-0A0]
        mov       rcx,[rbp-88]
-       call      qword ptr [7FFDEA64DBC0]; System.Collections.Generic.HashSet`1[[System.__Canon, System.Private.CoreLib]]..ctor(System.Collections.Generic.IEqualityComparer`1<System.__Canon>)
+       call      qword ptr [7FFC0F63DBD8]; System.Collections.Generic.HashSet`1[[System.__Canon, System.Private.CoreLib]]..ctor(System.Collections.Generic.IEqualityComparer`1<System.__Canon>)
        mov       rax,[rbp-88]
        mov       [rbp-68],rax
-; 		for (var fileIndex = 0; fileIndex < listCount; fileIndex++)
-; 		     ^^^^^^^^^^^^^^^^^
        xor       eax,eax
        mov       [rbp-7C],eax
        jmp       short M01_L03
-; 			if (canBeCanceled)
-; 			^^^^^^^^^^^^^^^^^^
 M01_L01:
        cmp       dword ptr [rbp-60],0
        je        short M01_L02
-       mov       rcx,7FFDEACEB398
+       mov       rcx,7FFC0FCEDE78
        call      CORINFO_HELP_COUNTPROFILE32
-; 				cancellationToken.ThrowIfCancellationRequested();
-; 				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        lea       rcx,[rbp+28]
-       call      qword ptr [7FFDEAC8F1E0]; System.Threading.CancellationToken.ThrowIfCancellationRequested()
+       call      qword ptr [7FFC0FC8F678]; System.Threading.CancellationToken.ThrowIfCancellationRequested()
 M01_L02:
-       mov       rcx,7FFDEACEB39C
+       mov       rcx,7FFC0FCEDE7C
        call      CORINFO_HELP_COUNTPROFILE32
-; 			successCount += this.CopyFileItemWithOriginalPath(list[fileIndex], destinationPath, createdDirs, psw);
-; 			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
        mov       rcx,[rbp-40]
        mov       edx,[rbp-7C]
        cmp       [rcx],ecx
-       call      qword ptr [7FFDEA733578]; System.Collections.Generic.List`1[[System.__Canon, System.Private.CoreLib]].get_Item(Int32)
+       call      qword ptr [7FFC0F723578]; System.Collections.Generic.List`1[[System.__Canon, System.Private.CoreLib]].get_Item(Int32)
        mov       [rbp-0A8],rax
        mov       rax,[rbp-58]
        mov       [rsp+20],rax
@@ -396,7 +398,7 @@ M01_L02:
        mov       rcx,[rbp+10]
        mov       r8,[rbp-48]
        mov       r9,[rbp-68]
-       call      qword ptr [7FFDEAC8F1F8]; DotNetTips.Spargine.IO.FileProcessor.CopyFileItemWithOriginalPath(System.IO.FileInfo, System.String, System.Collections.Generic.HashSet`1<System.String>, DotNetTips.Spargine.Core.Diagnostics.PerformanceStopwatch)
+       call      qword ptr [7FFC0FC8F690]; DotNetTips.Spargine.IO.FileProcessor.CopyFileItemWithOriginalPath(System.IO.FileInfo, System.String, System.Collections.Generic.HashSet`1<System.String>, DotNetTips.Spargine.Core.Diagnostics.PerformanceStopwatch)
        add       eax,[rbp-4C]
        jo        short M01_L05
        mov       [rbp-4C],eax
@@ -417,10 +419,8 @@ M01_L04:
        mov       eax,[rbp-7C]
        cmp       eax,[rbp-5C]
        jl        near ptr M01_L01
-       mov       rcx,7FFDEACEB3A0
+       mov       rcx,7FFC0FCEDE80
        call      CORINFO_HELP_COUNTPROFILE32
-; 		return successCount;
-; 		^^^^^^^^^^^^^^^^^^^^
        mov       eax,[rbp-4C]
        add       rsp,0D0
        pop       rbp
@@ -440,12 +440,12 @@ M01_L05:
        mov       [rbp+10],rcx
        mov       [rbp+18],edx
        mov       rcx,[rbp+10]
-       call      qword ptr [7FFDEAC8FA80]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
+       call      qword ptr [7FFC0FC8FF18]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()
        mov       [rbp-8],rax
        mov       rcx,[rbp-8]
        lea       rdx,[rbp+18]
        cmp       [rcx],ecx
-       call      qword ptr [7FFDEAC8FA50]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Int32, System.Private.CoreLib]](Int32 ByRef)
+       call      qword ptr [7FFC0FC8FEE8]; BenchmarkDotNet.Engines.Consumer.Consume[[System.Int32, System.Private.CoreLib]](Int32 ByRef)
        nop
        add       rsp,30
        pop       rbp

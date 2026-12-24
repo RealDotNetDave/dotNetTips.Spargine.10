@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DotNetTips.Spargine.BenchmarkTests.IO.DirectoryHelperBenchmark-20261209-180841</title>
+<title>DotNetTips.Spargine.BenchmarkTests.IO.DirectoryHelperBenchmark-20261223-143423</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,7 +13,7 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7940/22H2/2022Update)
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
 Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
 .NET SDK 11.0.101
   [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
@@ -24,14 +24,14 @@ Categories=IO
 </code></pre>
 
 <table>
-<thead><tr><th>Method                              </th><th>Mean   </th><th>Error </th><th>StdDev</th><th>StdErr</th><th>Min    </th><th>Q1     </th><th>Median </th><th>Q3     </th><th>Max    </th><th>Op/s  </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Gen0</th><th>Code Size</th><th>Exceptions</th><th>Completed Work Items</th><th>Lock Contentions</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+<thead><tr><th>Method                              </th><th>Mean   </th><th>Error  </th><th>StdDev </th><th>StdErr</th><th>Median </th><th>Min    </th><th>Q1     </th><th>Q3     </th><th>Max    </th><th>Op/s  </th><th>Iterations</th><th>Baseline</th><th>Completed Work Items</th><th>Lock Contentions</th><th>Code Size</th><th>Gen0</th><th>Exceptions</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>LoadFilesAsync</td><td>652,108.75 ns</td><td>6,388.160 ns</td><td>5,975.489 ns</td><td>1,542.865 ns</td><td>641,362.30 ns</td><td>649,190.28 ns</td><td>653,064.94 ns</td><td>655,576.61 ns</td><td>661,900.39 ns</td><td>1,533.5</td><td>-763.932 ns</td><td>15.00</td><td>No</td><td>3.9063</td><td>3,118 B</td><td>-</td><td>1.0000</td><td>-</td><td>-</td><td>-</td><td>130626 B</td>
-</tr><tr><td>LoadOneDriveFolders</td><td>58,165.32 ns</td><td>245.368 ns</td><td>217.512 ns</td><td>58.133 ns</td><td>57,878.48 ns</td><td>57,989.94 ns</td><td>58,075.17 ns</td><td>58,315.27 ns</td><td>58,595.53 ns</td><td>17,192.4</td><td>-22.066 ns</td><td>14.00</td><td>No</td><td>0.0610</td><td>NA</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>2400 B</td>
-</tr><tr><td>SafeDirectorySearch</td><td>17.18 ns</td><td>0.367 ns</td><td>0.423 ns</td><td>0.095 ns</td><td>15.64 ns</td><td>17.09 ns</td><td>17.19 ns</td><td>17.38 ns</td><td>17.74 ns</td><td>58,216,982.6</td><td>9.953 ns</td><td>20.00</td><td>No</td><td>0.0019</td><td>132 B</td><td>-</td><td>-</td><td>-</td><td>0.0001</td><td>0.0001</td><td>96 B</td>
-</tr><tr><td>SafeFileSearch(DirectoryInfo)</td><td>510,752.91 ns</td><td>2,759.420 ns</td><td>2,581.163 ns</td><td>666.453 ns</td><td>507,143.85 ns</td><td>508,646.58 ns</td><td>511,235.45 ns</td><td>512,574.46 ns</td><td>514,754.30 ns</td><td>1,957.9</td><td>-325.727 ns</td><td>15.00</td><td>No</td><td>3.9063</td><td>15,007 B</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>129586 B</td>
-</tr><tr><td>SafeFileSearch(IEnumerable&lt;DirectoryInfo&gt;)</td><td>510,363.77 ns</td><td>1,947.463 ns</td><td>1,626.220 ns</td><td>451.032 ns</td><td>507,596.24 ns</td><td>509,477.98 ns</td><td>510,117.92 ns</td><td>510,893.60 ns</td><td>514,045.85 ns</td><td>1,959.4</td><td>-219.016 ns</td><td>13.00</td><td>No</td><td>3.9063</td><td>NA</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>129842 B</td>
-</tr><tr><td>SetFileAttributesToNormal</td><td>301,229.11 ns</td><td>1,152.044 ns</td><td>962.009 ns</td><td>266.813 ns</td><td>299,060.99 ns</td><td>300,882.71 ns</td><td>301,276.22 ns</td><td>301,955.27 ns</td><td>302,452.15 ns</td><td>3,319.7</td><td>-126.907 ns</td><td>13.00</td><td>No</td><td>3.9063</td><td>11,742 B</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>123200 B</td>
+</thead><tbody><tr><td>LoadFilesAsync</td><td>635,059.23 ns</td><td>12,488.304 ns</td><td>19,807.775 ns</td><td>3,448.091 ns</td><td>641,450.54 ns</td><td>596,511.77 ns</td><td>618,246.83 ns</td><td>651,325.54 ns</td><td>668,627.20 ns</td><td>1,574.7</td><td>33.00</td><td>No</td><td>1.0000</td><td>-</td><td>3,118 B</td><td>3.9063</td><td>-</td><td>130626 B</td>
+</tr><tr><td>LoadOneDriveFolders</td><td>61,072.13 ns</td><td>818.262 ns</td><td>725.368 ns</td><td>193.863 ns</td><td>60,998.63 ns</td><td>59,968.43 ns</td><td>60,585.97 ns</td><td>61,242.61 ns</td><td>62,533.53 ns</td><td>16,374.1</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>NA</td><td>-</td><td>-</td><td>2400 B</td>
+</tr><tr><td>SafeDirectorySearch</td><td>18.68 ns</td><td>0.757 ns</td><td>2.161 ns</td><td>0.223 ns</td><td>18.73 ns</td><td>14.45 ns</td><td>17.34 ns</td><td>19.73 ns</td><td>23.36 ns</td><td>53,547,386.1</td><td>94.00</td><td>No</td><td>-</td><td>-</td><td>132 B</td><td>0.0054</td><td>-</td><td>96 B</td>
+</tr><tr><td>SafeFileSearch(DirectoryInfo)</td><td>545,643.39 ns</td><td>10,651.040 ns</td><td>19,742.388 ns</td><td>3,010.686 ns</td><td>536,527.15 ns</td><td>522,135.16 ns</td><td>532,884.18 ns</td><td>559,990.92 ns</td><td>589,765.23 ns</td><td>1,832.7</td><td>43.00</td><td>No</td><td>-</td><td>-</td><td>15,098 B</td><td>3.9063</td><td>-</td><td>129586 B</td>
+</tr><tr><td>SafeFileSearch(IEnumerable&lt;DirectoryInfo&gt;)</td><td>552,455.46 ns</td><td>9,463.770 ns</td><td>14,733.951 ns</td><td>2,604.619 ns</td><td>548,599.71 ns</td><td>528,822.17 ns</td><td>544,261.62 ns</td><td>556,366.53 ns</td><td>591,028.91 ns</td><td>1,810.1</td><td>32.00</td><td>No</td><td>-</td><td>-</td><td>NA</td><td>3.9063</td><td>-</td><td>129842 B</td>
+</tr><tr><td>SetFileAttributesToNormal</td><td>310,759.24 ns</td><td>3,410.016 ns</td><td>3,022.891 ns</td><td>807.902 ns</td><td>310,000.07 ns</td><td>307,398.88 ns</td><td>308,023.36 ns</td><td>313,152.42 ns</td><td>316,709.52 ns</td><td>3,217.9</td><td>14.00</td><td>No</td><td>-</td><td>-</td><td>11,939 B</td><td>3.9063</td><td>-</td><td>123200 B</td>
 </tr></tbody></table>
 </body>
 </html>

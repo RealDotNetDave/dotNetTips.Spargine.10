@@ -44,9 +44,9 @@ internal sealed class Program
 		//BenchmarkHelper.RunAllBenchmarks(config);
 
 		// Temp tests
-		//		BenchmarkHelper.RunBenchmarks(config, true,
-		//typeof(ArrayExtensionsFastCountBenchmark)
-		//		);
+		BenchmarkHelper.RunBenchmarks(config, true,
+typeof(ObjectExtensionsBenchmark)
+		);
 
 		//REDO:
 		//ArrayExtensionsCollectionBenchmark
@@ -101,29 +101,29 @@ internal sealed class Program
 		//	typeof(HashSetExtensionsMutatingCollectionBenchmark)
 		//);
 
-		// Group 4: L–T - 11 hours, 977 benchmarks
-		BenchmarkHelper.RunBenchmarks(config, saveResults: true, filePrefix: "Group4_L–T_",
-		  typeof(ImmutableArrayExtensionsBenchmark),
-			typeof(LinqExtensionsBenchmark),
-			typeof(ListExtensionsAddRemoveCollectionBenchmark),
-			typeof(ListExtensionsCollectionBenchmark),
-			typeof(MemoryExtensionsBenchmark),
-			typeof(MessagePackExtensionsBenchmark),
-			typeof(NumericExtensionsBenchmark),
-			typeof(ObjectExtensionsBenchmark),
-			typeof(OpenTelemetryExtensionsBenchmark),
-			typeof(ObservableCollectionExtensionsCollectionBenchmark),
-			typeof(ReadOnlyCollectionExtensionsBenchmark),
-			typeof(ReadOnlyMemoryExtensionsBenchmark),
-			typeof(ReadOnlySpanExtensionsBenchmark),
-			typeof(SortedDictionaryExtensionsBenchmark),
-			typeof(SortedSetExtensionsBenchmark),
-			typeof(StreamExtensionsBenchmark),
-			typeof(StringBuilderExtensionsCounterBenchmark),
-			typeof(StringExtensionsBenchmark),
-			typeof(StringExtensionsCounterBenchmark),
-			typeof(TaskExtensionsBenchmark),
-			typeof(TypeExtensionsBenchmark)
-		);
+		// Group 4: L–T - 11:30 hours, 1,027 benchmarks
+		//BenchmarkHelper.RunBenchmarks(config, saveResults: true, filePrefix: "Group4_L–T_",
+		//  typeof(ImmutableArrayExtensionsBenchmark),
+		//	typeof(LinqExtensionsBenchmark),
+		//	typeof(ListExtensionsAddRemoveCollectionBenchmark),
+		//	typeof(ListExtensionsCollectionBenchmark),
+		//	typeof(MemoryExtensionsBenchmark),
+		//	typeof(MessagePackExtensionsBenchmark),
+		//	typeof(NumericExtensionsBenchmark),
+		//	typeof(ObjectExtensionsBenchmark),
+		//	typeof(OpenTelemetryExtensionsBenchmark),
+		//	typeof(ObservableCollectionExtensionsCollectionBenchmark),
+		//	typeof(ReadOnlyCollectionExtensionsBenchmark),
+		//	typeof(ReadOnlyMemoryExtensionsBenchmark),
+		//	typeof(ReadOnlySpanExtensionsBenchmark),
+		//	typeof(SortedDictionaryExtensionsBenchmark),
+		//	typeof(SortedSetExtensionsBenchmark),
+		//	typeof(StreamExtensionsBenchmark),
+		//	typeof(StringBuilderExtensionsCounterBenchmark),
+		//	typeof(StringExtensionsBenchmark),
+		//	typeof(StringExtensionsCounterBenchmark),
+		//	typeof(TaskExtensionsBenchmark),
+		//	typeof(TypeExtensionsBenchmark)
+		//);
 	}
 }

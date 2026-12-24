@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerCreateFilesBenchmark-20261209-194627</title>
+<title>DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerCreateFilesBenchmark-20261223-162539</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,7 +13,7 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7940/22H2/2022Update)
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
 Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
 .NET SDK 11.0.101
   [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
@@ -24,12 +24,12 @@ InvocationCount=1  UnrollFactor=1  Categories=IO
 </code></pre>
 
 <table>
-<thead><tr><th>Method          </th><th>Mean     </th><th>Error   </th><th>StdDev  </th><th>StdErr</th><th>Median   </th><th>Min      </th><th>Q1       </th><th>Q3       </th><th>Max      </th><th>Op/s</th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Code Size</th><th>Exceptions</th><th>Allocated</th>
+<thead><tr><th>Method          </th><th>Mean     </th><th>Error   </th><th>StdDev  </th><th>StdErr</th><th>Median   </th><th>Min      </th><th>Q1       </th><th>Q3       </th><th>Max      </th><th>Op/s</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>CreateFile</td><td>719,393.3 ns</td><td>34,117.0 ns</td><td>95,104.5 ns</td><td>10,024.9 ns</td><td>683,350.0 ns</td><td>602,900.0 ns</td><td>645,300.0 ns</td><td>783,250.0 ns</td><td>974,300.0 ns</td><td>1,390.06</td><td>-4,967.4 ns</td><td>90.00</td><td>No</td><td>267 B</td><td>-</td><td>920 B</td>
-</tr><tr><td>CreateFiles-Count10</td><td>4,160,143.5 ns</td><td>97,169.4 ns</td><td>275,653.3 ns</td><td>28,583.9 ns</td><td>4,057,750.0 ns</td><td>3,816,450.0 ns</td><td>3,951,150.0 ns</td><td>4,307,450.0 ns</td><td>4,956,250.0 ns</td><td>240.38</td><td>-14,245.5 ns</td><td>93.00</td><td>No</td><td>NA</td><td>-</td><td>7312 B</td>
-</tr><tr><td>CreateFiles-Parallel</td><td>64,318,470.0 ns</td><td>1,233,183.2 ns</td><td>1,646,264.3 ns</td><td>329,252.9 ns</td><td>63,831,950.0 ns</td><td>62,094,850.0 ns</td><td>63,151,350.0 ns</td><td>65,285,250.0 ns</td><td>67,791,350.0 ns</td><td>15.55</td><td>-164,613.9 ns</td><td>25.00</td><td>No</td><td>412 B</td><td>-</td><td>235792 B</td>
-</tr><tr><td>CreateFiles-Sequential</td><td>1,096,089.8 ns</td><td>44,227.0 ns</td><td>121,814.1 ns</td><td>12,985.4 ns</td><td>1,057,300.0 ns</td><td>940,700.0 ns</td><td>1,014,350.0 ns</td><td>1,110,550.0 ns</td><td>1,511,200.0 ns</td><td>912.33</td><td>-6,448.7 ns</td><td>88.00</td><td>No</td><td>382 B</td><td>-</td><td>1680 B</td>
+</thead><tbody><tr><td>CreateFile</td><td>793,139.6 ns</td><td>36,895.4 ns</td><td>106,451.7 ns</td><td>10,864.7 ns</td><td>770,150.0 ns</td><td>596,200.0 ns</td><td>711,800.0 ns</td><td>868,850.0 ns</td><td>1,104,100.0 ns</td><td>1,260.81</td><td>96.00</td><td>No</td><td>-</td><td>267 B</td><td>920 B</td>
+</tr><tr><td>CreateFiles-Count10</td><td>4,503,507.4 ns</td><td>135,122.9 ns</td><td>385,513.2 ns</td><td>39,762.7 ns</td><td>4,431,900.0 ns</td><td>3,928,250.0 ns</td><td>4,222,200.0 ns</td><td>4,679,775.0 ns</td><td>5,558,550.0 ns</td><td>222.05</td><td>94.00</td><td>No</td><td>-</td><td>NA</td><td>7312 B</td>
+</tr><tr><td>CreateFiles-Parallel</td><td>68,761,823.8 ns</td><td>1,339,250.3 ns</td><td>3,022,911.3 ns</td><td>387,044.1 ns</td><td>67,780,850.0 ns</td><td>64,804,850.0 ns</td><td>66,743,150.0 ns</td><td>69,802,650.0 ns</td><td>77,603,450.0 ns</td><td>14.54</td><td>61.00</td><td>No</td><td>-</td><td>NA</td><td>271992 B</td>
+</tr><tr><td>CreateFiles-Sequential</td><td>1,219,102.1 ns</td><td>59,404.9 ns</td><td>171,396.7 ns</td><td>17,493.1 ns</td><td>1,144,700.0 ns</td><td>993,200.0 ns</td><td>1,086,075.0 ns</td><td>1,353,850.0 ns</td><td>1,769,800.0 ns</td><td>820.28</td><td>96.00</td><td>No</td><td>-</td><td>412 B</td><td>1680 B</td>
 </tr></tbody></table>
 </body>
 </html>

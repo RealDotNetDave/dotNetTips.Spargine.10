@@ -4,104 +4,41 @@
 // Created          : 06-10-2025
 //
 // Last Modified By : David McCarter
-// Last Modified On : 06-21-2026
+// Last Modified On : 12-22-2026
 // ***********************************************************************
 // <copyright file="UnitTesterBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
 // </copyright>
-// <summary>
-// Benchmarks for UnitTester high-priority methods:
-// MeasureAction (debug separator), SaveAsJsonToFile (filename generation),
-// and SaveToFile collection overloads (LINQ vs pre-allocated loop).
-// </summary>
+// <summary>Measures the UnitTester timing helper without file I/O.</summary>
 // ***********************************************************************
-using System.Reflection;
-using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Diagnostics.Windows.Configs;
-using DotNetTips.Spargine.Benchmarking;
-using DotNetTips.Spargine.Tester.Models.RefTypes;
-using Microsoft.VSDiagnostics;
 
-//'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
+using BenchmarkDotNet.Attributes;
+
+using DotNetTips.Spargine.Benchmarking;
 
 namespace DotNetTips.Spargine.Tester.BenchmarkTests;
 
-/// <summary>
-/// Benchmarks for the three high-priority UnitTester areas.
-/// </summary>
-[BenchmarkCategory(Categories.IO)]
-[CPUUsageDiagnoser]
 [MemoryDiagnoser]
-[TailCallDiagnoser]
+[BenchmarkCategory("MeasureAction")]
 public class UnitTesterBenchmark : Benchmark
 {
-	private static readonly Func<PropertyInfo, bool> _allProps = _ => true;
-	private string _outputDir;
-	private Person[] _people;
-	private BenchmarkUnitTester _tester;
+	private BenchmarkUnitTester _tester = null!;
 
-	public override void Cleanup()
-	{
-		base.Cleanup();
+	[Benchmark(Description = "MeasureAction: printResult=false")]
+	public TimeSpan MeasureActionPrintFalse() =>
+		this._tester.MeasureAction(static () => { }, printResult: false, "Bench");
 
-		if (Directory.Exists(this._outputDir))
-		{
-			Directory.Delete(this._outputDir, true);
-		}
-	}
+	[Benchmark(Description = "MeasureAction: printResult=true")]
+	public TimeSpan MeasureActionPrintTrue() =>
+		this._tester.MeasureAction(static () => { }, printResult: true, "Bench");
 
-	[Benchmark(Description = "MeasureAction: printResult=false (no debug output)")]
-	[BenchmarkCategory("MeasureAction")]
-	public TimeSpan MeasureActionPrintFalse()
-	{
-		return this._tester.MeasureAction(() =>
-		{
-		}, printResult: false, "Bench");
-	}
-
-	// ── High Priority #1: MeasureAction – debug separator allocation ──────
-	[Benchmark(Description = "MeasureAction: printResult=true (separator allocation)")]
-	[BenchmarkCategory("MeasureAction")]
-	public TimeSpan MeasureActionPrintTrue()
-	{
-		return this._tester.MeasureAction(() =>
-		{
-		}, printResult: true, "Bench");
-	}
-
-	// ── High Priority #2: SaveAsJsonToFile – filename generation ─────────
-	[Benchmark(Description = "SaveAsJsonToFile: with method name")]
-	[BenchmarkCategory("SaveAsJsonToFile")]
-	public string SaveAsJsonToFile()
-	{
-		return this._tester.SaveAsJsonToFile(this._people[0], "BenchmarkMethod");
-	}
-
-	[Benchmark(Description = "SaveAsJsonToFile: empty method name (random key)")]
-	[BenchmarkCategory("SaveAsJsonToFile")]
-	public string SaveAsJsonToFileNoMethod()
-	{
-		return this._tester.SaveAsJsonToFile(this._people[0], string.Empty);
-	}
-
-	// ── High Priority #3: SaveToFile collection – LINQ vs loop ───────────
-	[Benchmark(Description = "SaveToFile<T>(IEnumerable<T>): 100 items")]
-	[BenchmarkCategory("SaveToFile")]
-	public string SaveToFileCollection()
-	{
-		return this._tester.SaveToFile(this._people, _allProps, "BenchmarkMethod");
-	}
+	/// <inheritdoc/>
 	public override void Setup()
 	{
 		base.Setup();
-
-		this._outputDir = Path.Combine(Path.GetTempPath(), "UnitTesterBenchmark_" + Guid.NewGuid().ToString("N"));
-		_ = Directory.CreateDirectory(this._outputDir);
-		this._tester = new BenchmarkUnitTester(this._outputDir);
-		this._people = [.. RandomData.GeneratePersonRefCollection(100)];
+		this._tester = new BenchmarkUnitTester(this.CreateTemporaryDirectory().FullName);
 	}
 }
-/// <summary>
-/// A concrete UnitTester subclass used only for benchmarking.
-/// </summary>
+
+/// <summary>Provides a concrete tester for the timing and file benchmarks.</summary>
 internal sealed class BenchmarkUnitTester(string outputDirectory) : UnitTester(outputDirectory);

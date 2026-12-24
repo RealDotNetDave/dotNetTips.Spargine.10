@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileHelperMoveFileBenchmark-20261209-181410</title>
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileHelperMoveFileBenchmark-20261223-144559</title>
 
 <style type="text/css">
     table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -14,7 +14,7 @@
 <body>
 <table>
 <thead>
-<tr><th colspan="1">DotNetTips.Spargine.BenchmarkTests.IO.FileHelperMoveFileBenchmark-20261209-181410</th></tr>
+<tr><th colspan="1">DotNetTips.Spargine.BenchmarkTests.IO.FileHelperMoveFileBenchmark-20261223-144559</th></tr>
 <tr>
 <th>MoveFile .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
 </tr>
@@ -33,13 +33,37 @@ mov       rax,[rbp+10]
 mov       rcx,[rax+1B8]
 mov       r8d,1
 mov       r9d,1
-call      qword ptr [7FFDEAC8F2B8]
+call      qword ptr [7FFC0FCBF318]
 nop
 add       rsp,20
 pop       rbp
 ret
 
 DotNetTips.Spargine.IO.FileHelper.MoveFile(System.IO.FileInfo, System.IO.FileInfo, Boolean, Int32)
+		file = file.ArgumentNotNull();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		destinationFile = destinationFile.ArgumentNotNull();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		retryCount = retryCount.EnsureMinimum(1);
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		ValidateFileCreateDestinationDirectory(file, destinationFile.Directory!);
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		var sourcePath = file.FullName;
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		var destinationPath = destinationFile.FullName;
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		for (var retryIndex = 0; retryIndex < retryCount; retryIndex++)
+		     ^^^^^^^^^^^^^^^^^^
+			if (TryMoveFileOnce(sourcePath, destinationPath, replaceExisting))
+			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+				return true;
+				^^^^^^^^^^^^
+			if (retryIndex < retryCount - 1)
+			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+				Thread.Sleep((retryIndex + 1) * 10);
+				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		return false;
+		^^^^^^^^^^^^^
 push      rbp
 sub       rsp,0A0
 lea       rbp,[rsp+0A0]
@@ -53,47 +77,37 @@ mov       [rbp+18],rdx
 mov       [rbp+20],r8d
 mov       [rbp+28],r9d
 mov       dword ptr [rbp-68],3E8
-		file = file.ArgumentNotNull();
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mov       rax,285A2B51838
+mov       rax,251EBA81890
 mov       [rsp+20],rax
 mov       rdx,[rbp+10]
-mov       rcx,7FFDEACF68F8
+mov       rcx,7FFC0FD27CD8
 xor       r8d,r8d
-mov       r9,285A2B40008
-call      qword ptr [7FFDEA9CE6A0]
+mov       r9,251EBA70008
+call      qword ptr [7FFC0F9DE6D0]
 mov       [rbp+10],rax
-		destinationFile = destinationFile.ArgumentNotNull();
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mov       rax,285A2B51858
+mov       rax,251EBA818B0
 mov       [rsp+20],rax
 mov       rdx,[rbp+18]
-mov       rcx,7FFDEACF68F8
+mov       rcx,7FFC0FD27CD8
 xor       r8d,r8d
-mov       r9,285A2B40008
-call      qword ptr [7FFDEA9CE6A0]
+mov       r9,251EBA70008
+call      qword ptr [7FFC0F9DE6D0]
 mov       [rbp+18],rax
-		retryCount = retryCount.EnsureMinimum(1);
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 mov       ecx,[rbp+28]
 mov       edx,1
-call      qword ptr [7FFDEAC84990]
+call      qword ptr [7FFC0FCB4990]
 mov       [rbp+28],eax
-		ValidateFileCreateDestinationDirectory(file, destinationFile.Directory!);
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 mov       rcx,[rbp+18]
 cmp       [rcx],ecx
-call      qword ptr [7FFDEAC8F2E8]
+call      qword ptr [7FFC0FCBF348]
 mov       [rbp-70],rax
 mov       rdx,[rbp-70]
 mov       rcx,[rbp+10]
-call      qword ptr [7FFDEAC8F300]
-		var sourcePath = file.FullName;
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+call      qword ptr [7FFC0FCBF360]
 mov       rax,[rbp+10]
 mov       [rbp-58],rax
 mov       rcx,[rbp-58]
-mov       rdx,7FFDEACF6A28
+mov       rdx,7FFC0FD27E08
 call      CORINFO_HELP_CLASSPROFILE32
 mov       rcx,[rbp-58]
 mov       rax,[rbp-58]
@@ -101,12 +115,10 @@ mov       rax,[rax]
 mov       rax,[rax+40]
 call      qword ptr [rax+30]
 mov       [rbp-40],rax
-		var destinationPath = destinationFile.FullName;
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 mov       rax,[rbp+18]
 mov       [rbp-60],rax
 mov       rcx,[rbp-60]
-mov       rdx,7FFDEACF6B30
+mov       rdx,7FFC0FD27F10
 call      CORINFO_HELP_CLASSPROFILE32
 mov       rcx,[rbp-60]
 mov       rax,[rbp-60]
@@ -114,65 +126,53 @@ mov       rax,[rax]
 mov       rax,[rax+40]
 call      qword ptr [rax+30]
 mov       [rbp-48],rax
-		for (var retryIndex = 0; retryIndex < retryCount; retryIndex++)
-		     ^^^^^^^^^^^^^^^^^^
 xor       eax,eax
 mov       [rbp-4C],eax
-jmp       near ptr 00007FFDEA6CFB2F
-			if (TryMoveFileOnce(sourcePath, destinationPath, replaceExisting))
-			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jmp       near ptr 00007FFC0FDB574F
 movzx     r8d,byte ptr [rbp+20]
 mov       rcx,[rbp-40]
 mov       rdx,[rbp-48]
-call      qword ptr [7FFDEAC8F318]
+call      qword ptr [7FFC0FCBF378]
 test      eax,eax
-je        short 00007FFDEA6CFAE2
-mov       rcx,7FFDEACF6C38
+je        short 00007FFC0FDB5702
+mov       rcx,7FFC0FD28018
 call      CORINFO_HELP_COUNTPROFILE32
-				return true;
-				^^^^^^^^^^^^
 mov       eax,1
 add       rsp,0A0
 pop       rbp
 ret
-			if (retryIndex < retryCount - 1)
-			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 mov       eax,[rbp+28]
 sub       eax,1
-jo        near ptr 00007FFDEA6CFB71
+jo        near ptr 00007FFC0FDB5791
 cmp       [rbp-4C],eax
-jge       short 00007FFDEA6CFB15
-mov       rcx,7FFDEACF6C3C
+jge       short 00007FFC0FDB5735
+mov       rcx,7FFC0FD2801C
 call      CORINFO_HELP_COUNTPROFILE32
-				Thread.Sleep((retryIndex + 1) * 10);
-				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 mov       eax,[rbp-4C]
 add       eax,1
-jo        short 00007FFDEA6CFB71
+jo        short 00007FFC0FDB5791
 imul      ecx,eax,0A
-jo        short 00007FFDEA6CFB71
-call      qword ptr [7FFDEA857720]
-mov       rcx,7FFDEACF6C40
+jo        short 00007FFC0FDB5791
+call      qword ptr [7FFC0F877720]
+mov       rcx,7FFC0FD28020
 call      CORINFO_HELP_COUNTPROFILE32
 mov       eax,[rbp-4C]
 add       eax,1
-jo        short 00007FFDEA6CFB71
+jo        short 00007FFC0FDB5791
 mov       [rbp-4C],eax
 mov       eax,[rbp-68]
 dec       eax
 mov       [rbp-68],eax
 cmp       dword ptr [rbp-68],0
-jg        short 00007FFDEA6CFB4B
+jg        short 00007FFC0FDB576B
 lea       rcx,[rbp-68]
 mov       edx,6E
 call      CORINFO_HELP_PATCHPOINT
 mov       eax,[rbp-4C]
 cmp       eax,[rbp+28]
-jl        near ptr 00007FFDEA6CFAAE
-mov       rcx,7FFDEACF6C44
+jl        near ptr 00007FFC0FDB56CE
+mov       rcx,7FFC0FD28024
 call      CORINFO_HELP_COUNTPROFILE32
-		return false;
-		^^^^^^^^^^^^^
 xor       eax,eax
 add       rsp,0A0
 pop       rbp

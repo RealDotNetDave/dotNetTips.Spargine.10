@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DisassemblyDiagnoser Output DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark-20261212-164748</title>
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark-20261223-205351</title>
 
 <style type="text/css">
     table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -14,7 +14,7 @@
 <body>
 <table>
 <thead>
-<tr><th colspan="22">DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark-20261212-164748</th></tr>
+<tr><th colspan="22">DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark-20261223-205351</th></tr>
 <tr>
 <th>LogErrorFastLoggerBenchmark .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
 <th>LogCriticalILoggerBenchmark .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
@@ -57,29 +57,29 @@ vmovdqu   ymmword ptr [rsp+40],ymm4
 mov       rbx,[rcx+1B0]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE1916629E
+jne       near ptr 00007FFCF603647E
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19166288
+jne       near ptr 00007FFCF6036468
 mov       rsi,[rcx+18]
 test      rsi,rsi
-je        short 00007FFE19166231
+je        short 00007FFCF6036411
 xor       ecx,ecx
 mov       [rsp+58],rcx
 xor       edi,edi
 mov       ebp,[rsi+8]
 cmp       ebp,edi
-jg        short 00007FFE19166235
+jg        short 00007FFCF6036415
 cmp       qword ptr [rsp+58],0
-jne       short 00007FFE19166271
+jne       short 00007FFCF6036451
 cmp       ebp,edi
 setg      sil
 movzx     esi,sil
 xor       ecx,ecx
 mov       [rsp+58],rcx
 test      esi,esi
-jne       near ptr 00007FFE191662BA
+jne       near ptr 00007FFCF603649A
 add       rsp,60
 pop       rbx
 pop       rbp
@@ -88,57 +88,57 @@ pop       rdi
 pop       r14
 ret
 xor       esi,esi
-jmp       short 00007FFE19166217
+jmp       short 00007FFCF60363F7
 mov       ecx,edi
 lea       rcx,[rcx+rcx*4]
 lea       r14,[rsi+rcx*8+10]
 mov       rcx,r14
 mov       edx,4
-call      qword ptr [7FFE1910DB00]
+call      qword ptr [7FFCF5FDDB60]
 test      eax,eax
-je        short 00007FFE19166269
+je        short 00007FFCF6036449
 mov       rdx,[r14]
 lea       r8,[rsp+58]
 mov       ecx,4
-call      qword ptr [7FFE1910DB18]
+call      qword ptr [7FFCF5FDDB78]
 test      eax,eax
-jne       short 00007FFE19166205
+jne       short 00007FFCF60363E5
 inc       edi
 cmp       ebp,edi
-jg        short 00007FFE19166235
-jmp       short 00007FFE19166205
+jg        short 00007FFCF6036415
+jmp       short 00007FFCF60363E5
 mov       rcx,[rsp+58]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE1916620D
+jle       short 00007FFCF60363ED
 mov       rcx,[rsp+58]
-call      qword ptr [7FFE1910DB30]
+call      qword ptr [7FFCF5FDDB90]
 int       3
-mov       r11,7FFE18970B08
+mov       r11,7FFCF5830AE8
 mov       edx,4
 call      qword ptr [r11]
 mov       esi,eax
-jmp       short 00007FFE1916621E
+jmp       short 00007FFCF60363FE
 mov       rcx,rbx
-mov       r11,7FFE18970B00
+mov       r11,7FFCF5830AE0
 mov       edx,4
 call      qword ptr [r11]
 mov       esi,eax
-jmp       near ptr 00007FFE1916621E
+jmp       near ptr 00007FFCF60363FE
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE1911A150
+mov       r8,7FFCF5FEC590
 call      System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 mov       rsi,rax
-mov       rcx,28EAA0717B8
+mov       rcx,1EA17E41810
 mov       [rsp+48],rcx
 mov       dword ptr [rsp+50],12C
-mov       rcx,28EAA071738
+mov       rcx,1EA17E41790
 mov       [rsp+38],rcx
-mov       rcx,28EAA071768
+mov       rcx,1EA17E417C0
 mov       [rsp+40],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogErrorMessageStruct
 call      System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-mov       r8,24E2B0002C0
+mov       r8,1A9990002B8
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+48]
@@ -148,7 +148,7 @@ mov       edx,4
 xor       eax,eax
 mov       [rsp+20],rax
 call      rsi
-jmp       near ptr 00007FFE19166226
+jmp       near ptr 00007FFCF6036406
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -165,7 +165,7 @@ add       r10d,eax
 mov       r9d,r8d
 ror       r9d,5
 add       r10d,r9d
-mov       r9,24E15000A10
+mov       r9,1A983000A10
 mov       r9,[r9]
 mov       r9,[r9+8]
 movsxd    r11,r10d
@@ -184,7 +184,7 @@ mov       r14,[rsi+10]
 mov       r15,[rsi+18]
 mov       r13,[rsi+20]
 cmp       r10d,ebp
-jne       short 00007FFE1915BEA5
+jne       short 00007FFCF602C0C5
 mov       rbp,rax
 sub       rbp,r14
 mov       r14,rdx
@@ -193,11 +193,11 @@ or        rbp,r14
 mov       r14,r8
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE1915BEA5
+jne       short 00007FFCF602C0C5
 mov       rax,[rsi+28]
 and       edi,0FFFFFFFE
 cmp       edi,[rsi]
-jne       short 00007FFE1915BEBD
+jne       short 00007FFCF602C0DD
 pop       rbx
 pop       rbp
 pop       rsi
@@ -207,14 +207,14 @@ pop       r14
 pop       r15
 ret
 test      edi,edi
-je        short 00007FFE1915BEBD
+je        short 00007FFCF602C0DD
 inc       ebx
 add       r11d,ebx
 mov       esi,[r9+8]
 add       esi,0FFFFFFFE
 and       r11d,esi
 cmp       ebx,8
-jl        short 00007FFE1915BE4F
+jl        short 00007FFCF602C06F
 pop       rbx
 pop       rbp
 pop       rsi
@@ -222,16 +222,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B9FFA8]
+jmp       qword ptr [7FFCF5A5FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE18AB2B01
+jne       short 00007FFCF5972BA1
 ret
-jmp       qword ptr [7FFE18A25C38]
+jmp       qword ptr [7FFCF58E5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -248,27 +248,27 @@ mov       [rsp+80],rax
 mov       rbx,[rcx+1B0]
 mov       rsi,[rcx+1A8]
 test      rbx,rbx
-je        near ptr 00007FFE19152923
-mov       rcx,19502401AF0
+je        near ptr 00007FFCF60229A3
+mov       rcx,1986A001B08
 mov       rcx,[rcx]
 xor       edx,edx
 mov       [rsp+68],rdx
-mov       rdx,1D597461738
+mov       rdx,1D8FF161790
 mov       [rsp+78],rdx
 mov       [rsp+70],rcx
 xor       ecx,ecx
 mov       [rsp+80],rcx
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190DFB70
-call      qword ptr [7FFE18A25920]
+mov       r8,7FFCF5FB1800
+call      qword ptr [7FFCF58D5920]
 xor       r8d,r8d
 mov       [rsp+58],r8
 mov       dword ptr [rsp+60],64
 vmovdqu   ymm0,ymmword ptr [rsp+68]
 vmovdqu   ymmword ptr [rsp+38],ymm0
 mov       [rsp+20],rsi
-mov       r8,19518400298
+mov       r8,19880000290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+58]
@@ -283,10 +283,10 @@ pop       rbx
 pop       rsi
 ret
 mov       ecx,191
-mov       rdx,7FFE18E11E20
-call      qword ptr [7FFE18C47798]
+mov       rdx,7FFCF5CC1E40
+call      qword ptr [7FFCF5AF7798]
 mov       rcx,rax
-call      qword ptr [7FFE19105C50]
+call      qword ptr [7FFCF5FD5D40]
 int       3
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
@@ -304,7 +304,7 @@ add       r10d,eax
 mov       r9d,r8d
 ror       r9d,5
 add       r10d,r9d
-mov       r9,19502400A10
+mov       r9,1986A000A10
 mov       r9,[r9]
 mov       r9,[r9+8]
 movsxd    r11,r10d
@@ -323,7 +323,7 @@ mov       r14,[rsi+10]
 mov       r15,[rsi+18]
 mov       r13,[rsi+20]
 cmp       r10d,ebp
-jne       short 00007FFE19152C85
+jne       short 00007FFCF6022D05
 mov       rbp,rax
 sub       rbp,r14
 mov       r14,rdx
@@ -332,11 +332,11 @@ or        rbp,r14
 mov       r14,r8
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE19152C85
+jne       short 00007FFCF6022D05
 mov       rax,[rsi+28]
 and       edi,0FFFFFFFE
 cmp       edi,[rsi]
-jne       short 00007FFE19152C9D
+jne       short 00007FFCF6022D1D
 pop       rbx
 pop       rbp
 pop       rsi
@@ -346,14 +346,14 @@ pop       r14
 pop       r15
 ret
 test      edi,edi
-je        short 00007FFE19152C9D
+je        short 00007FFCF6022D1D
 inc       ebx
 add       r11d,ebx
 mov       esi,[r9+8]
 add       esi,0FFFFFFFE
 and       r11d,esi
 cmp       ebx,8
-jl        short 00007FFE19152C2F
+jl        short 00007FFCF6022CAF
 pop       rbx
 pop       rbp
 pop       rsi
@@ -361,7 +361,7 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B9FFA8]
+jmp       qword ptr [7FFCF5A4FFA8]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -374,27 +374,27 @@ vmovdqu   ymmword ptr [rsp+50],ymm4
 vmovdqa   xmmword ptr [rsp+70],xmm4
 mov       rbx,[rcx+1B0]
 test      rbx,rbx
-je        near ptr 00007FFE191528EE
-mov       rcx,22F21C01AF0
+je        near ptr 00007FFCF60223AE
+mov       rcx,1ADE3C01B08
 mov       rcx,[rcx]
 xor       edx,edx
 mov       [rsp+60],rdx
-mov       rdx,26FB6F21738
+mov       rdx,1EE78CB1790
 mov       [rsp+70],rdx
 mov       [rsp+68],rcx
 xor       ecx,ecx
 mov       [rsp+78],rcx
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190DFB70
-call      qword ptr [7FFE18A25920]
+mov       r8,7FFCF5FB1800
+call      qword ptr [7FFCF58D5920]
 xor       r8d,r8d
 mov       [rsp+50],r8
 mov       dword ptr [rsp+58],64
 vmovdqu   ymm0,ymmword ptr [rsp+60]
 vmovdqu   ymmword ptr [rsp+30],ymm0
 mov       [rsp+20],r8
-mov       r8,22F21C02290
+mov       r8,1ADF9C00290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+50]
@@ -408,10 +408,10 @@ add       rsp,80
 pop       rbx
 ret
 mov       ecx,191
-mov       rdx,7FFE18E11E20
-call      qword ptr [7FFE18C47798]
+mov       rdx,7FFCF5CC1E40
+call      qword ptr [7FFCF5AF7798]
 mov       rcx,rax
-call      qword ptr [7FFE19105C98]
+call      qword ptr [7FFCF5FD5D40]
 int       3
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
@@ -429,7 +429,7 @@ add       r10d,eax
 mov       r9d,r8d
 ror       r9d,5
 add       r10d,r9d
-mov       r9,22F21C00A10
+mov       r9,1ADE3C00A10
 mov       r9,[r9]
 mov       r9,[r9+8]
 movsxd    r11,r10d
@@ -448,7 +448,7 @@ mov       r14,[rsi+10]
 mov       r15,[rsi+18]
 mov       r13,[rsi+20]
 cmp       r10d,ebp
-jne       short 00007FFE19152C45
+jne       short 00007FFCF6022705
 mov       rbp,rax
 sub       rbp,r14
 mov       r14,rdx
@@ -457,11 +457,11 @@ or        rbp,r14
 mov       r14,r8
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE19152C45
+jne       short 00007FFCF6022705
 mov       rax,[rsi+28]
 and       edi,0FFFFFFFE
 cmp       edi,[rsi]
-jne       short 00007FFE19152C5D
+jne       short 00007FFCF602271D
 pop       rbx
 pop       rbp
 pop       rsi
@@ -471,14 +471,14 @@ pop       r14
 pop       r15
 ret
 test      edi,edi
-je        short 00007FFE19152C5D
+je        short 00007FFCF602271D
 inc       ebx
 add       r11d,ebx
 mov       esi,[r9+8]
 add       esi,0FFFFFFFE
 and       r11d,esi
 cmp       ebx,8
-jl        short 00007FFE19152BEF
+jl        short 00007FFCF60226AF
 pop       rbx
 pop       rbp
 pop       rsi
@@ -486,7 +486,7 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B9FFA8]
+jmp       qword ptr [7FFCF5A4FFA8]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -503,27 +503,27 @@ mov       [rsp+80],rax
 mov       rbx,[rcx+1B0]
 mov       rsi,[rcx+1A8]
 test      rbx,rbx
-je        near ptr 00007FFE19142800
-mov       rcx,242B7001AF0
+je        near ptr 00007FFCF6052980
+mov       rcx,1EB99001B08
 mov       rcx,[rcx]
 xor       edx,edx
 mov       [rsp+68],rdx
-mov       rdx,2834BF41738
+mov       rdx,22C2DE217C0
 mov       [rsp+78],rdx
 mov       [rsp+70],rcx
 xor       ecx,ecx
 mov       [rsp+80],rcx
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190CFB60
-call      qword ptr [7FFE18A15920]
+mov       r8,7FFCF5FE17F0
+call      qword ptr [7FFCF5905920]
 xor       r8d,r8d
 mov       [rsp+58],r8
 mov       [rsp+60],r8d
 vmovdqu   ymm0,ymmword ptr [rsp+68]
 vmovdqu   ymmword ptr [rsp+38],ymm0
 mov       [rsp+20],rsi
-mov       r8,242CD000298
+mov       r8,1EBAF000290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+58]
@@ -538,10 +538,10 @@ pop       rbx
 pop       rsi
 ret
 mov       ecx,191
-mov       rdx,7FFE18E01E20
-call      qword ptr [7FFE18C37798]
+mov       rdx,7FFCF5CF1E40
+call      qword ptr [7FFCF5B27798]
 mov       rcx,rax
-call      qword ptr [7FFE190F5C50]
+call      qword ptr [7FFCF6005D10]
 int       3
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
@@ -559,7 +559,7 @@ add       r10d,eax
 mov       r9d,r8d
 ror       r9d,5
 add       r10d,r9d
-mov       r9,242B7000A10
+mov       r9,1EB99000A10
 mov       r9,[r9]
 mov       r9,[r9+8]
 movsxd    r11,r10d
@@ -578,7 +578,7 @@ mov       r14,[rsi+10]
 mov       r15,[rsi+18]
 mov       r13,[rsi+20]
 cmp       r10d,ebp
-jne       short 00007FFE19142B45
+jne       short 00007FFCF6052CC5
 mov       rbp,rax
 sub       rbp,r14
 mov       r14,rdx
@@ -587,11 +587,11 @@ or        rbp,r14
 mov       r14,r8
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE19142B45
+jne       short 00007FFCF6052CC5
 mov       rax,[rsi+28]
 and       edi,0FFFFFFFE
 cmp       edi,[rsi]
-jne       short 00007FFE19142B5D
+jne       short 00007FFCF6052CDD
 pop       rbx
 pop       rbp
 pop       rsi
@@ -601,14 +601,14 @@ pop       r14
 pop       r15
 ret
 test      edi,edi
-je        short 00007FFE19142B5D
+je        short 00007FFCF6052CDD
 inc       ebx
 add       r11d,ebx
 mov       esi,[r9+8]
 add       esi,0FFFFFFFE
 and       r11d,esi
 cmp       ebx,8
-jl        short 00007FFE19142AEF
+jl        short 00007FFCF6052C6F
 pop       rbx
 pop       rbp
 pop       rsi
@@ -616,7 +616,7 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B8FFA8]
+jmp       qword ptr [7FFCF5A7FFA8]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -633,27 +633,27 @@ mov       [rsp+80],rax
 mov       rbx,[rcx+1B0]
 mov       rsi,[rcx+1A8]
 test      rbx,rbx
-je        near ptr 00007FFE19142883
-mov       rcx,2340CC01AF0
+je        near ptr 00007FFCF6053363
+mov       rcx,1C65F801B08
 mov       rcx,[rcx]
 xor       edx,edx
 mov       [rsp+68],rdx
-mov       rdx,274A1C21738
+mov       rdx,206F46717C0
 mov       [rsp+78],rdx
 mov       [rsp+70],rcx
 xor       ecx,ecx
 mov       [rsp+80],rcx
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190CFB60
-call      qword ptr [7FFE18A15920]
+mov       r8,7FFCF5FF1248
+call      qword ptr [7FFCF5915920]
 xor       r8d,r8d
 mov       [rsp+58],r8
 mov       dword ptr [rsp+60],64
 vmovdqu   ymm0,ymmword ptr [rsp+68]
 vmovdqu   ymmword ptr [rsp+38],ymm0
 mov       [rsp+20],rsi
-mov       r8,23422C00298
+mov       r8,1C65F802288
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+58]
@@ -668,10 +668,10 @@ pop       rbx
 pop       rsi
 ret
 mov       ecx,191
-mov       rdx,7FFE18E01E20
-call      qword ptr [7FFE18C37798]
+mov       rdx,7FFCF5D01E40
+call      qword ptr [7FFCF5B37798]
 mov       rcx,rax
-call      qword ptr [7FFE190F5C80]
+call      qword ptr [7FFCF6015D10]
 int       3
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
@@ -689,7 +689,7 @@ add       r10d,eax
 mov       r9d,r8d
 ror       r9d,5
 add       r10d,r9d
-mov       r9,2340CC00A10
+mov       r9,1C65F800A10
 mov       r9,[r9]
 mov       r9,[r9+8]
 movsxd    r11,r10d
@@ -708,7 +708,7 @@ mov       r14,[rsi+10]
 mov       r15,[rsi+18]
 mov       r13,[rsi+20]
 cmp       r10d,ebp
-jne       short 00007FFE19142BE5
+jne       short 00007FFCF60536C5
 mov       rbp,rax
 sub       rbp,r14
 mov       r14,rdx
@@ -717,11 +717,11 @@ or        rbp,r14
 mov       r14,r8
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE19142BE5
+jne       short 00007FFCF60536C5
 mov       rax,[rsi+28]
 and       edi,0FFFFFFFE
 cmp       edi,[rsi]
-jne       short 00007FFE19142BFD
+jne       short 00007FFCF60536DD
 pop       rbx
 pop       rbp
 pop       rsi
@@ -731,14 +731,14 @@ pop       r14
 pop       r15
 ret
 test      edi,edi
-je        short 00007FFE19142BFD
+je        short 00007FFCF60536DD
 inc       ebx
 add       r11d,ebx
 mov       esi,[r9+8]
 add       esi,0FFFFFFFE
 and       r11d,esi
 cmp       ebx,8
-jl        short 00007FFE19142B8F
+jl        short 00007FFCF605366F
 pop       rbx
 pop       rbp
 pop       rsi
@@ -746,7 +746,7 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B8FFA8]
+jmp       qword ptr [7FFCF5A8FFA8]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -763,27 +763,27 @@ mov       [rsp+80],rax
 mov       rbx,[rcx+1B0]
 mov       rsi,[rcx+1A8]
 test      rbx,rbx
-je        near ptr 00007FFE191428A0
-mov       rcx,2387F401AF0
+je        near ptr 00007FFCF6062B60
+mov       rcx,16F18801B08
 mov       rcx,[rcx]
 xor       edx,edx
 mov       [rsp+68],rdx
-mov       rdx,279142C1738
+mov       rdx,1AFAD691790
 mov       [rsp+78],rdx
 mov       [rsp+70],rcx
 xor       ecx,ecx
 mov       [rsp+80],rcx
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190CFB60
-call      qword ptr [7FFE18A15920]
+mov       r8,7FFCF5FF17F0
+call      qword ptr [7FFCF5915920]
 xor       r8d,r8d
 mov       [rsp+58],r8
 mov       dword ptr [rsp+60],64
 vmovdqu   ymm0,ymmword ptr [rsp+68]
 vmovdqu   ymmword ptr [rsp+38],ymm0
 mov       [rsp+20],rsi
-mov       r8,23895400298
+mov       r8,16F2E800290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+58]
@@ -798,10 +798,10 @@ pop       rbx
 pop       rsi
 ret
 mov       ecx,191
-mov       rdx,7FFE18E01E20
-call      qword ptr [7FFE18C37798]
+mov       rdx,7FFCF5D01E40
+call      qword ptr [7FFCF5B37798]
 mov       rcx,rax
-call      qword ptr [7FFE190F5C68]
+call      qword ptr [7FFCF6015D40]
 int       3
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
@@ -819,7 +819,7 @@ add       r10d,eax
 mov       r9d,r8d
 ror       r9d,5
 add       r10d,r9d
-mov       r9,2387F400A10
+mov       r9,16F18800A10
 mov       r9,[r9]
 mov       r9,[r9+8]
 movsxd    r11,r10d
@@ -838,7 +838,7 @@ mov       r14,[rsi+10]
 mov       r15,[rsi+18]
 mov       r13,[rsi+20]
 cmp       r10d,ebp
-jne       short 00007FFE19142C05
+jne       short 00007FFCF6062EC5
 mov       rbp,rax
 sub       rbp,r14
 mov       r14,rdx
@@ -847,11 +847,11 @@ or        rbp,r14
 mov       r14,r8
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE19142C05
+jne       short 00007FFCF6062EC5
 mov       rax,[rsi+28]
 and       edi,0FFFFFFFE
 cmp       edi,[rsi]
-jne       short 00007FFE19142C1D
+jne       short 00007FFCF6062EDD
 pop       rbx
 pop       rbp
 pop       rsi
@@ -861,14 +861,14 @@ pop       r14
 pop       r15
 ret
 test      edi,edi
-je        short 00007FFE19142C1D
+je        short 00007FFCF6062EDD
 inc       ebx
 add       r11d,ebx
 mov       esi,[r9+8]
 add       esi,0FFFFFFFE
 and       r11d,esi
 cmp       ebx,8
-jl        short 00007FFE19142BAF
+jl        short 00007FFCF6062E6F
 pop       rbx
 pop       rbp
 pop       rsi
@@ -876,7 +876,7 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B8FFA8]
+jmp       qword ptr [7FFCF5A8FFA8]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -893,27 +893,27 @@ mov       [rsp+80],rax
 mov       rbx,[rcx+1B0]
 mov       rsi,[rcx+1A8]
 test      rbx,rbx
-je        near ptr 00007FFE191627C3
-mov       rcx,151F1801AF0
+je        near ptr 00007FFCF59A10F3
+mov       rcx,21B68C01B08
 mov       rcx,[rcx]
 xor       edx,edx
 mov       [rsp+68],rdx
-mov       rdx,19286811738
+mov       rdx,25BFD9E1790
 mov       [rsp+78],rdx
 mov       [rsp+70],rcx
 xor       ecx,ecx
 mov       [rsp+80],rcx
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190EF770
-call      qword ptr [7FFE18A35920]
+mov       r8,7FFCF5F8C130
+call      qword ptr [7FFCF5905920]
 xor       r8d,r8d
 mov       [rsp+58],r8
 mov       dword ptr [rsp+60],64
 vmovdqu   ymm0,ymmword ptr [rsp+68]
 vmovdqu   ymmword ptr [rsp+38],ymm0
 mov       [rsp+20],rsi
-mov       r8,15207800298
+mov       r8,21B7EC00268
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+58]
@@ -928,10 +928,10 @@ pop       rbx
 pop       rsi
 ret
 mov       ecx,191
-mov       rdx,7FFE18E21E20
-call      qword ptr [7FFE18C57798]
+mov       rdx,7FFCF5CF1E40
+call      qword ptr [7FFCF5B27798]
 mov       rcx,rax
-call      qword ptr [7FFE19115C50]
+call      qword ptr [7FFCF5F5FCA8]
 int       3
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
@@ -949,7 +949,7 @@ add       r10d,eax
 mov       r9d,r8d
 ror       r9d,5
 add       r10d,r9d
-mov       r9,151F1800A10
+mov       r9,21B68C00A10
 mov       r9,[r9]
 mov       r9,[r9+8]
 movsxd    r11,r10d
@@ -968,7 +968,7 @@ mov       r14,[rsi+10]
 mov       r15,[rsi+18]
 mov       r13,[rsi+20]
 cmp       r10d,ebp
-jne       short 00007FFE19162B25
+jne       short 00007FFCF59A3CC5
 mov       rbp,rax
 sub       rbp,r14
 mov       r14,rdx
@@ -977,11 +977,11 @@ or        rbp,r14
 mov       r14,r8
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE19162B25
+jne       short 00007FFCF59A3CC5
 mov       rax,[rsi+28]
 and       edi,0FFFFFFFE
 cmp       edi,[rsi]
-jne       short 00007FFE19162B3D
+jne       short 00007FFCF59A3CDD
 pop       rbx
 pop       rbp
 pop       rsi
@@ -991,14 +991,14 @@ pop       r14
 pop       r15
 ret
 test      edi,edi
-je        short 00007FFE19162B3D
+je        short 00007FFCF59A3CDD
 inc       ebx
 add       r11d,ebx
 mov       esi,[r9+8]
 add       esi,0FFFFFFFE
 and       r11d,esi
 cmp       ebx,8
-jl        short 00007FFE19162ACF
+jl        short 00007FFCF59A3C6F
 pop       rbx
 pop       rbp
 pop       rsi
@@ -1006,7 +1006,7 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18BAFFA8]
+jmp       qword ptr [7FFCF5A7FFA8]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -1026,29 +1026,29 @@ mov       rbx,[rcx+1B0]
 mov       rsi,[rcx+1A8]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE19164730
+jne       near ptr 00007FFCF6035B30
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19164717
+jne       near ptr 00007FFCF6035B17
 mov       rdi,[rcx+18]
 test      rdi,rdi
-je        short 00007FFE191646BF
+je        short 00007FFCF6035ABF
 xor       ecx,ecx
 mov       [rsp+50],rcx
 xor       ebp,ebp
 mov       r14d,[rdi+8]
 cmp       r14d,ebp
-jg        short 00007FFE191646C3
+jg        short 00007FFCF6035AC3
 cmp       qword ptr [rsp+50],0
-jne       short 00007FFE19164700
+jne       short 00007FFCF6035B00
 cmp       r14d,ebp
 setg      dil
 movzx     edi,dil
 xor       ecx,ecx
 mov       [rsp+50],rcx
 test      edi,edi
-jne       near ptr 00007FFE1916474C
+jne       near ptr 00007FFCF6035B4C
 add       rsp,58
 pop       rbx
 pop       rbp
@@ -1058,57 +1058,57 @@ pop       r14
 pop       r15
 ret
 xor       edi,edi
-jmp       short 00007FFE191646A3
+jmp       short 00007FFCF6035AA3
 mov       ecx,ebp
 lea       rcx,[rcx+rcx*4]
 lea       r15,[rdi+rcx*8+10]
 mov       rcx,r15
 mov       edx,5
-call      qword ptr [7FFE190F65E0]
+call      qword ptr [7FFCF5FE68C8]
 test      eax,eax
-je        short 00007FFE191646F7
+je        short 00007FFCF6035AF7
 mov       rdx,[r15]
 lea       r8,[rsp+50]
 mov       ecx,5
-call      qword ptr [7FFE190F65F8]
+call      qword ptr [7FFCF5FE68E0]
 test      eax,eax
-jne       short 00007FFE19164690
+jne       short 00007FFCF6035A90
 inc       ebp
 cmp       r14d,ebp
-jg        short 00007FFE191646C3
-jmp       short 00007FFE19164690
+jg        short 00007FFCF6035AC3
+jmp       short 00007FFCF6035A90
 mov       rcx,[rsp+50]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE19164698
+jle       short 00007FFCF6035A98
 mov       rcx,[rsp+50]
-call      qword ptr [7FFE190F6610]
+call      qword ptr [7FFCF5FE68F8]
 int       3
-mov       r11,7FFE18980A20
+mov       r11,7FFCF5830A00
 mov       edx,5
 call      qword ptr [r11]
 mov       edi,eax
-jmp       near ptr 00007FFE191646AA
+jmp       near ptr 00007FFCF6035AAA
 mov       rcx,rbx
-mov       r11,7FFE18980A18
+mov       r11,7FFCF58309F8
 mov       edx,5
 call      qword ptr [r11]
 mov       edi,eax
-jmp       near ptr 00007FFE191646AA
+jmp       near ptr 00007FFCF6035AAA
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190CD898
-call      qword ptr [7FFE18A35920]
+mov       r8,7FFCF5FC1ED0
+call      qword ptr [7FFCF58E5920]
 mov       rdi,rax
-mov       rcx,1F2420C17C8
+mov       rcx,1EE1AE51820
 mov       [rsp+40],rcx
 mov       dword ptr [rsp+48],38F
-mov       rcx,1F2420C1738
+mov       rcx,1EE1AE51790
 mov       [rsp+30],rcx
-mov       rcx,1F2420C1770
+mov       rcx,1EE1AE517C8
 mov       [rsp+38],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogCriticalMessageStruct
-call      qword ptr [7FFE18A35728]
-mov       r8,1B1C3000298
+call      qword ptr [7FFCF58E5728]
+mov       r8,1AD86002288
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+40]
@@ -1117,7 +1117,7 @@ mov       rcx,rbx
 mov       [rsp+20],rsi
 mov       edx,5
 call      rdi
-jmp       near ptr 00007FFE191646B2
+jmp       near ptr 00007FFCF6035AB2
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -1138,7 +1138,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,1B1AD000A10
+mov       rdx,1AD86000A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -1157,7 +1157,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AE52A6
+jne       short 00007FFCF5996CE6
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -1166,12 +1166,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AE52A6
+jne       short 00007FFCF5996CE6
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AE52C6
-mov       rcx,7FFE19135278
+jne       short 00007FFCF5996D06
+mov       rcx,7FFCF600B760
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -1184,15 +1184,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AE52C6
+je        short 00007FFCF5996D06
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AE5237
-mov       rcx,7FFE1913527C
+jl        near ptr 00007FFCF5996C77
+mov       rcx,7FFCF600B764
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -1205,16 +1205,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18BAFFA8]
+jmp       qword ptr [7FFCF5A5FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE191666F1
+jne       short 00007FFCF6037A71
 ret
-jmp       qword ptr [7FFE18A35C38]
+jmp       qword ptr [7FFCF58E5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -1234,29 +1234,29 @@ mov       rbx,[rcx+1B0]
 mov       rsi,[rcx+1A8]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE191659D0
+jne       near ptr 00007FFCF6035D70
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE191659B7
+jne       near ptr 00007FFCF6035D57
 mov       rdi,[rcx+18]
 test      rdi,rdi
-je        short 00007FFE1916595F
+je        short 00007FFCF6035CFF
 xor       ecx,ecx
 mov       [rsp+50],rcx
 xor       ebp,ebp
 mov       r14d,[rdi+8]
 cmp       r14d,ebp
-jg        short 00007FFE19165963
+jg        short 00007FFCF6035D03
 cmp       qword ptr [rsp+50],0
-jne       short 00007FFE191659A0
+jne       short 00007FFCF6035D40
 cmp       r14d,ebp
 setg      dil
 movzx     edi,dil
 xor       ecx,ecx
 mov       [rsp+50],rcx
 test      edi,edi
-jne       near ptr 00007FFE191659EC
+jne       near ptr 00007FFCF6035D8C
 add       rsp,58
 pop       rbx
 pop       rbp
@@ -1266,57 +1266,57 @@ pop       r14
 pop       r15
 ret
 xor       edi,edi
-jmp       short 00007FFE19165943
+jmp       short 00007FFCF6035CE3
 mov       ecx,ebp
 lea       rcx,[rcx+rcx*4]
 lea       r15,[rdi+rcx*8+10]
 mov       rcx,r15
 mov       edx,5
-call      qword ptr [7FFE191167C0]
+call      qword ptr [7FFCF5FE6778]
 test      eax,eax
-je        short 00007FFE19165997
+je        short 00007FFCF6035D37
 mov       rdx,[r15]
 lea       r8,[rsp+50]
 mov       ecx,5
-call      qword ptr [7FFE191167D8]
+call      qword ptr [7FFCF5FE6790]
 test      eax,eax
-jne       short 00007FFE19165930
+jne       short 00007FFCF6035CD0
 inc       ebp
 cmp       r14d,ebp
-jg        short 00007FFE19165963
-jmp       short 00007FFE19165930
+jg        short 00007FFCF6035D03
+jmp       short 00007FFCF6035CD0
 mov       rcx,[rsp+50]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE19165938
+jle       short 00007FFCF6035CD8
 mov       rcx,[rsp+50]
-call      qword ptr [7FFE191167F0]
+call      qword ptr [7FFCF5FE67A8]
 int       3
-mov       r11,7FFE18980A28
+mov       r11,7FFCF5830A00
 mov       edx,5
 call      qword ptr [r11]
 mov       edi,eax
-jmp       near ptr 00007FFE1916594A
+jmp       near ptr 00007FFCF6035CEA
 mov       rcx,rbx
-mov       r11,7FFE18980A20
+mov       r11,7FFCF58309F8
 mov       edx,5
 call      qword ptr [r11]
 mov       edi,eax
-jmp       near ptr 00007FFE1916594A
+jmp       near ptr 00007FFCF6035CEA
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190EF1A0
-call      qword ptr [7FFE18A35920]
+mov       r8,7FFCF5FC13C0
+call      qword ptr [7FFCF58E5920]
 mov       rdi,rax
-mov       rcx,2AE7B7E17D8
+mov       rcx,206E0841860
 mov       [rsp+40],rcx
 mov       dword ptr [rsp+48],38F
-mov       rcx,2AE7B7E1738
+mov       rcx,206E08417C0
 mov       [rsp+30],rcx
-mov       rcx,2AE7B7E1770
+mov       rcx,206E08417F8
 mov       [rsp+38],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogCriticalMessageStruct
-call      qword ptr [7FFE18A35728]
-mov       r8,26DFC800298
+call      qword ptr [7FFCF58E5728]
+mov       r8,1C661800290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+40]
@@ -1325,7 +1325,7 @@ mov       rcx,rbx
 mov       [rsp+20],rsi
 mov       edx,5
 call      rdi
-jmp       near ptr 00007FFE19165952
+jmp       near ptr 00007FFCF6035CF2
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -1346,7 +1346,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,26DE6800A10
+mov       rdx,1C64B800A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -1365,7 +1365,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AE6686
+jne       short 00007FFCF5996886
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -1374,12 +1374,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AE6686
+jne       short 00007FFCF5996886
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AE66A6
-mov       rcx,7FFE191458E8
+jne       short 00007FFCF59968A6
+mov       rcx,7FFCF6007888
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -1392,15 +1392,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AE66A6
+je        short 00007FFCF59968A6
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AE6617
-mov       rcx,7FFE191458EC
+jl        near ptr 00007FFCF5996817
+mov       rcx,7FFCF600788C
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -1413,16 +1413,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18BAFFA8]
+jmp       qword ptr [7FFCF5A5FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE19167B71
+jne       short 00007FFCF6037D91
 ret
-jmp       qword ptr [7FFE18A35C38]
+jmp       qword ptr [7FFCF58E5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -1440,29 +1440,29 @@ vmovdqu   ymmword ptr [rsp+40],ymm4
 mov       rbx,[rcx+1B0]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE191463BE
+jne       near ptr 00007FFCF6035A9E
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE191463A8
+jne       near ptr 00007FFCF6035A88
 mov       rsi,[rcx+18]
 test      rsi,rsi
-je        short 00007FFE19146351
+je        short 00007FFCF6035A31
 xor       ecx,ecx
 mov       [rsp+58],rcx
 xor       edi,edi
 mov       ebp,[rsi+8]
 cmp       ebp,edi
-jg        short 00007FFE19146355
+jg        short 00007FFCF6035A35
 cmp       qword ptr [rsp+58],0
-jne       short 00007FFE19146391
+jne       short 00007FFCF6035A71
 cmp       ebp,edi
 setg      sil
 movzx     esi,sil
 xor       ecx,ecx
 mov       [rsp+58],rcx
 test      esi,esi
-jne       near ptr 00007FFE191463DA
+jne       near ptr 00007FFCF6035ABA
 add       rsp,60
 pop       rbx
 pop       rbp
@@ -1471,57 +1471,57 @@ pop       rdi
 pop       r14
 ret
 xor       esi,esi
-jmp       short 00007FFE19146337
+jmp       short 00007FFCF6035A17
 mov       ecx,edi
 lea       rcx,[rcx+rcx*4]
 lea       r14,[rsi+rcx*8+10]
 mov       rcx,r14
 mov       edx,1
-call      qword ptr [7FFE190F6610]
+call      qword ptr [7FFCF5FE6760]
 test      eax,eax
-je        short 00007FFE19146389
+je        short 00007FFCF6035A69
 mov       rdx,[r14]
 lea       r8,[rsp+58]
 mov       ecx,1
-call      qword ptr [7FFE190F6628]
+call      qword ptr [7FFCF5FE6778]
 test      eax,eax
-jne       short 00007FFE19146325
+jne       short 00007FFCF6035A05
 inc       edi
 cmp       ebp,edi
-jg        short 00007FFE19146355
-jmp       short 00007FFE19146325
+jg        short 00007FFCF6035A35
+jmp       short 00007FFCF6035A05
 mov       rcx,[rsp+58]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE1914632D
+jle       short 00007FFCF6035A0D
 mov       rcx,[rsp+58]
-call      qword ptr [7FFE190F6640]
+call      qword ptr [7FFCF5FE6790]
 int       3
-mov       r11,7FFE18960A20
+mov       r11,7FFCF5830A08
 mov       edx,1
 call      qword ptr [r11]
 mov       esi,eax
-jmp       short 00007FFE1914633E
+jmp       short 00007FFCF6035A1E
 mov       rcx,rbx
-mov       r11,7FFE18960A18
+mov       r11,7FFCF5830A00
 mov       edx,1
 call      qword ptr [r11]
 mov       esi,eax
-jmp       near ptr 00007FFE1914633E
+jmp       near ptr 00007FFCF6035A1E
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190CF330
-call      qword ptr [7FFE18A15920]
+mov       r8,7FFCF5FC0E08
+call      qword ptr [7FFCF58E5920]
 mov       rsi,rax
-mov       rcx,2FBBDF58258
+mov       rcx,302389C8258
 mov       [rsp+48],rcx
 mov       dword ptr [rsp+50],0C8
-mov       rcx,2FBBDF61738
+mov       rcx,302389D1790
 mov       [rsp+38],rcx
-mov       rcx,2FBBDF61768
+mov       rcx,302389D17C0
 mov       [rsp+40],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogDebugMessageStruct
-call      qword ptr [7FFE18A15728]
-mov       r8,2BB3F000298
+call      qword ptr [7FFCF58E5728]
+mov       r8,2C1B9800290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+48]
@@ -1531,7 +1531,7 @@ mov       edx,1
 xor       eax,eax
 mov       [rsp+20],rax
 call      rsi
-jmp       near ptr 00007FFE19146346
+jmp       near ptr 00007FFCF6035A26
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -1552,7 +1552,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,2BB29000A10
+mov       rdx,2C1A3800A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -1571,7 +1571,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AC5C26
+jne       short 00007FFCF5996706
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -1580,12 +1580,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AC5C26
+jne       short 00007FFCF5996706
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AC5C46
-mov       rcx,7FFE19125CA0
+jne       short 00007FFCF5996726
+mov       rcx,7FFCF6007F08
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -1598,15 +1598,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AC5C46
+je        short 00007FFCF5996726
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AC5BB7
-mov       rcx,7FFE19125CA4
+jl        near ptr 00007FFCF5996697
+mov       rcx,7FFCF6007F0C
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -1619,16 +1619,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B8FFA8]
+jmp       qword ptr [7FFCF5A5FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE191475C1
+jne       short 00007FFCF6037A51
 ret
-jmp       qword ptr [7FFE18A15C38]
+jmp       qword ptr [7FFCF58E5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -1646,29 +1646,29 @@ vmovdqu   ymmword ptr [rsp+40],ymm4
 mov       rbx,[rcx+1B0]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE19155ABE
+jne       near ptr 00007FFCF6065D5E
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19155AA8
+jne       near ptr 00007FFCF6065D48
 mov       rsi,[rcx+18]
 test      rsi,rsi
-je        short 00007FFE19155A51
+je        short 00007FFCF6065CF1
 xor       ecx,ecx
 mov       [rsp+58],rcx
 xor       edi,edi
 mov       ebp,[rsi+8]
 cmp       ebp,edi
-jg        short 00007FFE19155A55
+jg        short 00007FFCF6065CF5
 cmp       qword ptr [rsp+58],0
-jne       short 00007FFE19155A91
+jne       short 00007FFCF6065D31
 cmp       ebp,edi
 setg      sil
 movzx     esi,sil
 xor       ecx,ecx
 mov       [rsp+58],rcx
 test      esi,esi
-jne       near ptr 00007FFE19155ADA
+jne       near ptr 00007FFCF6065D7A
 add       rsp,60
 pop       rbx
 pop       rbp
@@ -1677,57 +1677,57 @@ pop       rdi
 pop       r14
 ret
 xor       esi,esi
-jmp       short 00007FFE19155A37
+jmp       short 00007FFCF6065CD7
 mov       ecx,edi
 lea       rcx,[rcx+rcx*4]
 lea       r14,[rsi+rcx*8+10]
 mov       rcx,r14
 mov       edx,1
-call      qword ptr [7FFE19106640]
+call      qword ptr [7FFCF6016778]
 test      eax,eax
-je        short 00007FFE19155A89
+je        short 00007FFCF6065D29
 mov       rdx,[r14]
 lea       r8,[rsp+58]
 mov       ecx,1
-call      qword ptr [7FFE19106658]
+call      qword ptr [7FFCF6016790]
 test      eax,eax
-jne       short 00007FFE19155A25
+jne       short 00007FFCF6065CC5
 inc       edi
 cmp       ebp,edi
-jg        short 00007FFE19155A55
-jmp       short 00007FFE19155A25
+jg        short 00007FFCF6065CF5
+jmp       short 00007FFCF6065CC5
 mov       rcx,[rsp+58]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE19155A2D
+jle       short 00007FFCF6065CCD
 mov       rcx,[rsp+58]
-call      qword ptr [7FFE19106670]
+call      qword ptr [7FFCF60167A8]
 int       3
-mov       r11,7FFE18970A28
+mov       r11,7FFCF5860A00
 mov       edx,1
 call      qword ptr [r11]
 mov       esi,eax
-jmp       short 00007FFE19155A3E
+jmp       short 00007FFCF6065CDE
 mov       rcx,rbx
-mov       r11,7FFE18970A20
+mov       r11,7FFCF58609F8
 mov       edx,1
 call      qword ptr [r11]
 mov       esi,eax
-jmp       near ptr 00007FFE19155A3E
+jmp       near ptr 00007FFCF6065CDE
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190DF4B8
-call      qword ptr [7FFE18A25920]
+mov       r8,7FFCF5FF13B0
+call      qword ptr [7FFCF5915920]
 mov       rsi,rax
-mov       rcx,2421B0D8258
+mov       rcx,29023528258
 mov       [rsp+48],rcx
 mov       dword ptr [rsp+50],0C8
-mov       rcx,2421B0E1738
+mov       rcx,29023531790
 mov       [rsp+38],rcx
-mov       rcx,2421B0E1768
+mov       rcx,290235317C0
 mov       [rsp+40],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogDebugMessageStruct
-call      qword ptr [7FFE18A25728]
-mov       r8,2019C000298
+call      qword ptr [7FFCF5915728]
+mov       r8,24FA4400290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+48]
@@ -1737,7 +1737,7 @@ mov       edx,1
 xor       eax,eax
 mov       [rsp+20],rax
 call      rsi
-jmp       near ptr 00007FFE19155A46
+jmp       near ptr 00007FFCF6065CE6
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -1758,7 +1758,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,20186000A10
+mov       rdx,24F8E400A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -1777,7 +1777,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AD6646
+jne       short 00007FFCF59C6866
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -1786,12 +1786,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AD6646
+jne       short 00007FFCF59C6866
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AD6666
-mov       rcx,7FFE191356A0
+jne       short 00007FFCF59C6886
+mov       rcx,7FFCF6037FB8
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -1804,15 +1804,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AD6666
+je        short 00007FFCF59C6886
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AD65D7
-mov       rcx,7FFE191356A4
+jl        near ptr 00007FFCF59C67F7
+mov       rcx,7FFCF6037FBC
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -1825,16 +1825,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B9FFA8]
+jmp       qword ptr [7FFCF5A8FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE191579F1
+jne       short 00007FFCF6067E81
 ret
-jmp       qword ptr [7FFE18A25C38]
+jmp       qword ptr [7FFCF5915C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -1852,29 +1852,29 @@ vmovdqu   ymmword ptr [rsp+40],ymm4
 mov       rbx,[rcx+1B0]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE1914555E
+jne       near ptr 00007FFCF6055ABE
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19145548
+jne       near ptr 00007FFCF6055AA8
 mov       rsi,[rcx+18]
 test      rsi,rsi
-je        short 00007FFE191454F1
+je        short 00007FFCF6055A51
 xor       ecx,ecx
 mov       [rsp+58],rcx
 xor       edi,edi
 mov       ebp,[rsi+8]
 cmp       ebp,edi
-jg        short 00007FFE191454F5
+jg        short 00007FFCF6055A55
 cmp       qword ptr [rsp+58],0
-jne       short 00007FFE19145531
+jne       short 00007FFCF6055A91
 cmp       ebp,edi
 setg      sil
 movzx     esi,sil
 xor       ecx,ecx
 mov       [rsp+58],rcx
 test      esi,esi
-jne       near ptr 00007FFE1914557A
+jne       near ptr 00007FFCF6055ADA
 add       rsp,60
 pop       rbx
 pop       rbp
@@ -1883,57 +1883,57 @@ pop       rdi
 pop       r14
 ret
 xor       esi,esi
-jmp       short 00007FFE191454D7
+jmp       short 00007FFCF6055A37
 mov       ecx,edi
 lea       rcx,[rcx+rcx*4]
 lea       r14,[rsi+rcx*8+10]
 mov       rcx,r14
 mov       edx,4
-call      qword ptr [7FFE190F65F8]
+call      qword ptr [7FFCF60067A8]
 test      eax,eax
-je        short 00007FFE19145529
+je        short 00007FFCF6055A89
 mov       rdx,[r14]
 lea       r8,[rsp+58]
 mov       ecx,4
-call      qword ptr [7FFE190F6610]
+call      qword ptr [7FFCF60067C0]
 test      eax,eax
-jne       short 00007FFE191454C5
+jne       short 00007FFCF6055A25
 inc       edi
 cmp       ebp,edi
-jg        short 00007FFE191454F5
-jmp       short 00007FFE191454C5
+jg        short 00007FFCF6055A55
+jmp       short 00007FFCF6055A25
 mov       rcx,[rsp+58]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE191454CD
+jle       short 00007FFCF6055A2D
 mov       rcx,[rsp+58]
-call      qword ptr [7FFE190F6628]
+call      qword ptr [7FFCF60067D8]
 int       3
-mov       r11,7FFE18960A28
+mov       r11,7FFCF5850A00
 mov       edx,4
 call      qword ptr [r11]
 mov       esi,eax
-jmp       short 00007FFE191454DE
+jmp       short 00007FFCF6055A3E
 mov       rcx,rbx
-mov       r11,7FFE18960A20
+mov       r11,7FFCF58509F8
 mov       edx,4
 call      qword ptr [r11]
 mov       esi,eax
-jmp       near ptr 00007FFE191454DE
+jmp       near ptr 00007FFCF6055A3E
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190CF1A0
-call      qword ptr [7FFE18A15920]
+mov       r8,7FFCF5FE0E08
+call      qword ptr [7FFCF5905920]
 mov       rsi,rax
-mov       rcx,1B1998B17C8
+mov       rcx,23A62851820
 mov       [rsp+48],rcx
 mov       dword ptr [rsp+50],12C
-mov       rcx,1B1998B1738
+mov       rcx,23A62851790
 mov       [rsp+38],rcx
-mov       rcx,1B1998B1768
+mov       rcx,23A628517C0
 mov       [rsp+40],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogErrorMessageStruct
-call      qword ptr [7FFE18A15728]
-mov       r8,1711A800298
+call      qword ptr [7FFCF5905728]
+mov       r8,1F9E3800290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+48]
@@ -1943,7 +1943,7 @@ mov       edx,4
 xor       eax,eax
 mov       [rsp+20],rax
 call      rsi
-jmp       near ptr 00007FFE191454E6
+jmp       near ptr 00007FFCF6055A46
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -1964,7 +1964,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,17104800A10
+mov       rdx,1F9CD800A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -1983,7 +1983,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AC5FA6
+jne       short 00007FFCF59B6746
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -1992,12 +1992,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AC5FA6
+jne       short 00007FFCF59B6746
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AC5FC6
-mov       rcx,7FFE19125738
+jne       short 00007FFCF59B6766
+mov       rcx,7FFCF6027EF8
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -2010,15 +2010,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AC5FC6
+je        short 00007FFCF59B6766
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AC5F37
-mov       rcx,7FFE1912573C
+jl        near ptr 00007FFCF59B66D7
+mov       rcx,7FFCF6027EFC
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -2031,16 +2031,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B8FFA8]
+jmp       qword ptr [7FFCF5A7FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE19147491
+jne       short 00007FFCF6058211
 ret
-jmp       qword ptr [7FFE18A15C38]
+jmp       qword ptr [7FFCF5905C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -2060,29 +2060,29 @@ mov       rbx,[rcx+1B0]
 mov       rsi,[rcx+1A8]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE191655B0
+jne       near ptr 00007FFCF6046D70
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19165597
+jne       near ptr 00007FFCF6046D57
 mov       rdi,[rcx+18]
 test      rdi,rdi
-je        short 00007FFE1916553F
+je        short 00007FFCF6046CFF
 xor       ecx,ecx
 mov       [rsp+50],rcx
 xor       ebp,ebp
 mov       r14d,[rdi+8]
 cmp       r14d,ebp
-jg        short 00007FFE19165543
+jg        short 00007FFCF6046D03
 cmp       qword ptr [rsp+50],0
-jne       short 00007FFE19165580
+jne       short 00007FFCF6046D40
 cmp       r14d,ebp
 setg      dil
 movzx     edi,dil
 xor       ecx,ecx
 mov       [rsp+50],rcx
 test      edi,edi
-jne       near ptr 00007FFE191655CC
+jne       near ptr 00007FFCF6046D8C
 add       rsp,58
 pop       rbx
 pop       rbp
@@ -2092,57 +2092,57 @@ pop       r14
 pop       r15
 ret
 xor       edi,edi
-jmp       short 00007FFE19165523
+jmp       short 00007FFCF6046CE3
 mov       ecx,ebp
 lea       rcx,[rcx+rcx*4]
 lea       r15,[rdi+rcx*8+10]
 mov       rcx,r15
 mov       edx,4
-call      qword ptr [7FFE191165E0]
+call      qword ptr [7FFCF5FF6790]
 test      eax,eax
-je        short 00007FFE19165577
+je        short 00007FFCF6046D37
 mov       rdx,[r15]
 lea       r8,[rsp+50]
 mov       ecx,4
-call      qword ptr [7FFE191165F8]
+call      qword ptr [7FFCF5FF67A8]
 test      eax,eax
-jne       short 00007FFE19165510
+jne       short 00007FFCF6046CD0
 inc       ebp
 cmp       r14d,ebp
-jg        short 00007FFE19165543
-jmp       short 00007FFE19165510
+jg        short 00007FFCF6046D03
+jmp       short 00007FFCF6046CD0
 mov       rcx,[rsp+50]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE19165518
+jle       short 00007FFCF6046CD8
 mov       rcx,[rsp+50]
-call      qword ptr [7FFE19116610]
+call      qword ptr [7FFCF5FF67C0]
 int       3
-mov       r11,7FFE18980A28
+mov       r11,7FFCF5840A00
 mov       edx,4
 call      qword ptr [r11]
 mov       edi,eax
-jmp       near ptr 00007FFE1916552A
+jmp       near ptr 00007FFCF6046CEA
 mov       rcx,rbx
-mov       r11,7FFE18980A20
+mov       r11,7FFCF58409F8
 mov       edx,4
 call      qword ptr [r11]
 mov       edi,eax
-jmp       near ptr 00007FFE1916552A
+jmp       near ptr 00007FFCF6046CEA
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190EF320
-call      qword ptr [7FFE18A35920]
+mov       r8,7FFCF5FD1648
+call      qword ptr [7FFCF58F5920]
 mov       rdi,rax
-mov       rcx,2AC112717C0
+mov       rcx,25070981818
 mov       [rsp+40],rcx
 mov       dword ptr [rsp+48],1F4
-mov       rcx,2AC11271738
+mov       rcx,25070981790
 mov       [rsp+30],rcx
-mov       rcx,2AC11271768
+mov       rcx,250709817C0
 mov       [rsp+38],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogExceptionMessageStruct
-call      qword ptr [7FFE18A35728]
-mov       r8,26B7C402290
+call      qword ptr [7FFCF58F5728]
+mov       r8,20FF1800290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+40]
@@ -2151,7 +2151,7 @@ mov       rcx,rbx
 mov       [rsp+20],rsi
 mov       edx,4
 call      rdi
-jmp       near ptr 00007FFE19165532
+jmp       near ptr 00007FFCF6046CF2
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -2172,7 +2172,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,26B7C400A10
+mov       rdx,20FDB800A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -2191,7 +2191,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AE5C26
+jne       short 00007FFCF59A68E6
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -2200,12 +2200,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AE5C26
+jne       short 00007FFCF59A68E6
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AE5C46
-mov       rcx,7FFE19145C40
+jne       short 00007FFCF59A6906
+mov       rcx,7FFCF6018000
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -2218,15 +2218,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AE5C46
+je        short 00007FFCF59A6906
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AE5BB7
-mov       rcx,7FFE19145C44
+jl        near ptr 00007FFCF59A6877
+mov       rcx,7FFCF6018004
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -2239,16 +2239,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18BAFFA8]
+jmp       qword ptr [7FFCF5A6FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE191674F1
+jne       short 00007FFCF6047E21
 ret
-jmp       qword ptr [7FFE18A35C38]
+jmp       qword ptr [7FFCF58F5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -2268,29 +2268,29 @@ mov       rbx,[rcx+1B0]
 mov       rsi,[rcx+1A8]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE19165AD0
+jne       near ptr 00007FFCF6045EB0
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19165AB7
+jne       near ptr 00007FFCF6045E97
 mov       rdi,[rcx+18]
 test      rdi,rdi
-je        short 00007FFE19165A5F
+je        short 00007FFCF6045E3F
 xor       ecx,ecx
 mov       [rsp+50],rcx
 xor       ebp,ebp
 mov       r14d,[rdi+8]
 cmp       r14d,ebp
-jg        short 00007FFE19165A63
+jg        short 00007FFCF6045E43
 cmp       qword ptr [rsp+50],0
-jne       short 00007FFE19165AA0
+jne       short 00007FFCF6045E80
 cmp       r14d,ebp
 setg      dil
 movzx     edi,dil
 xor       ecx,ecx
 mov       [rsp+50],rcx
 test      edi,edi
-jne       near ptr 00007FFE19165AEC
+jne       near ptr 00007FFCF6045ECC
 add       rsp,58
 pop       rbx
 pop       rbp
@@ -2300,57 +2300,57 @@ pop       r14
 pop       r15
 ret
 xor       edi,edi
-jmp       short 00007FFE19165A43
+jmp       short 00007FFCF6045E23
 mov       ecx,ebp
 lea       rcx,[rcx+rcx*4]
 lea       r15,[rdi+rcx*8+10]
 mov       rcx,r15
 mov       edx,4
-call      qword ptr [7FFE19116658]
+call      qword ptr [7FFCF5FF6760]
 test      eax,eax
-je        short 00007FFE19165A97
+je        short 00007FFCF6045E77
 mov       rdx,[r15]
 lea       r8,[rsp+50]
 mov       ecx,4
-call      qword ptr [7FFE19116670]
+call      qword ptr [7FFCF5FF6778]
 test      eax,eax
-jne       short 00007FFE19165A30
+jne       short 00007FFCF6045E10
 inc       ebp
 cmp       r14d,ebp
-jg        short 00007FFE19165A63
-jmp       short 00007FFE19165A30
+jg        short 00007FFCF6045E43
+jmp       short 00007FFCF6045E10
 mov       rcx,[rsp+50]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE19165A38
+jle       short 00007FFCF6045E18
 mov       rcx,[rsp+50]
-call      qword ptr [7FFE19116688]
+call      qword ptr [7FFCF5FF6790]
 int       3
-mov       r11,7FFE18980A20
+mov       r11,7FFCF5840A08
 mov       edx,4
 call      qword ptr [r11]
 mov       edi,eax
-jmp       near ptr 00007FFE19165A4A
+jmp       near ptr 00007FFCF6045E2A
 mov       rcx,rbx
-mov       r11,7FFE18980A18
+mov       r11,7FFCF5840A00
 mov       edx,4
 call      qword ptr [r11]
 mov       edi,eax
-jmp       near ptr 00007FFE19165A4A
+jmp       near ptr 00007FFCF6045E2A
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190F0300
-call      qword ptr [7FFE18A35920]
+mov       r8,7FFCF5FD1ED0
+call      qword ptr [7FFCF58F5920]
 mov       rdi,rax
-mov       rcx,2CFD90F17D0
+mov       rcx,25838B81828
 mov       [rsp+40],rcx
 mov       dword ptr [rsp+48],1F4
-mov       rcx,2CFD90F1738
+mov       rcx,25838B81790
 mov       [rsp+30],rcx
-mov       rcx,2CFD90F1768
+mov       rcx,25838B817C0
 mov       [rsp+38],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogExceptionMessageStruct
-call      qword ptr [7FFE18A35728]
-mov       r8,28F44002290
+call      qword ptr [7FFCF58F5728]
+mov       r8,217A3C02288
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+40]
@@ -2359,7 +2359,7 @@ mov       rcx,rbx
 mov       [rsp+20],rsi
 mov       edx,4
 call      rdi
-jmp       near ptr 00007FFE19165A52
+jmp       near ptr 00007FFCF6045E32
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -2380,7 +2380,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,28F44000A10
+mov       rdx,217A3C00A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -2399,7 +2399,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AE66C6
+jne       short 00007FFCF59A67C6
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -2408,12 +2408,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AE66C6
+jne       short 00007FFCF59A67C6
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AE66E6
-mov       rcx,7FFE19136A08
+jne       short 00007FFCF59A67E6
+mov       rcx,7FFCF6018730
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -2426,15 +2426,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AE66E6
+je        short 00007FFCF59A67E6
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AE6657
-mov       rcx,7FFE19136A0C
+jl        near ptr 00007FFCF59A6757
+mov       rcx,7FFCF6018734
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -2447,16 +2447,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18BAFFA8]
+jmp       qword ptr [7FFCF5A6FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE19167C71
+jne       short 00007FFCF6047DF1
 ret
-jmp       qword ptr [7FFE18A35C38]
+jmp       qword ptr [7FFCF58F5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -2474,29 +2474,29 @@ vmovdqu   ymmword ptr [rsp+40],ymm4
 mov       rbx,[rcx+1B0]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE19175A5E
+jne       near ptr 00007FFCF603687E
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19175A48
+jne       near ptr 00007FFCF6036868
 mov       rsi,[rcx+18]
 test      rsi,rsi
-je        short 00007FFE191759F1
+je        short 00007FFCF6036811
 xor       ecx,ecx
 mov       [rsp+58],rcx
 xor       edi,edi
 mov       ebp,[rsi+8]
 cmp       ebp,edi
-jg        short 00007FFE191759F5
+jg        short 00007FFCF6036815
 cmp       qword ptr [rsp+58],0
-jne       short 00007FFE19175A31
+jne       short 00007FFCF6036851
 cmp       ebp,edi
 setg      sil
 movzx     esi,sil
 xor       ecx,ecx
 mov       [rsp+58],rcx
 test      esi,esi
-jne       near ptr 00007FFE19175A7A
+jne       near ptr 00007FFCF603689A
 add       rsp,60
 pop       rbx
 pop       rbp
@@ -2505,57 +2505,57 @@ pop       rdi
 pop       r14
 ret
 xor       esi,esi
-jmp       short 00007FFE191759D7
+jmp       short 00007FFCF60367F7
 mov       ecx,edi
 lea       rcx,[rcx+rcx*4]
 lea       r14,[rsi+rcx*8+10]
 mov       rcx,r14
 mov       edx,2
-call      qword ptr [7FFE191266A0]
+call      qword ptr [7FFCF5FE6778]
 test      eax,eax
-je        short 00007FFE19175A29
+je        short 00007FFCF6036849
 mov       rdx,[r14]
 lea       r8,[rsp+58]
 mov       ecx,2
-call      qword ptr [7FFE191266B8]
+call      qword ptr [7FFCF5FE6790]
 test      eax,eax
-jne       short 00007FFE191759C5
+jne       short 00007FFCF60367E5
 inc       edi
 cmp       ebp,edi
-jg        short 00007FFE191759F5
-jmp       short 00007FFE191759C5
+jg        short 00007FFCF6036815
+jmp       short 00007FFCF60367E5
 mov       rcx,[rsp+58]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE191759CD
+jle       short 00007FFCF60367ED
 mov       rcx,[rsp+58]
-call      qword ptr [7FFE191266D0]
+call      qword ptr [7FFCF5FE67A8]
 int       3
-mov       r11,7FFE18990A28
+mov       r11,7FFCF5830A00
 mov       edx,2
 call      qword ptr [r11]
 mov       esi,eax
-jmp       short 00007FFE191759DE
+jmp       short 00007FFCF60367FE
 mov       rcx,rbx
-mov       r11,7FFE18990A20
+mov       r11,7FFCF58309F8
 mov       edx,2
 call      qword ptr [r11]
 mov       esi,eax
-jmp       near ptr 00007FFE191759DE
+jmp       near ptr 00007FFCF60367FE
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190FF730
-call      qword ptr [7FFE18A45920]
+mov       r8,7FFCF5FC13C0
+call      qword ptr [7FFCF58E5920]
 mov       rsi,rax
-mov       rcx,26594EF17C0
+mov       rcx,1BACDB91818
 mov       [rsp+48],rcx
 mov       dword ptr [rsp+50],190
-mov       rcx,26594EF1738
+mov       rcx,1BACDB91790
 mov       [rsp+38],rcx
-mov       rcx,26594EF1768
+mov       rcx,1BACDB917C0
 mov       [rsp+40],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogInformationMessageStruct
-call      qword ptr [7FFE18A45728]
-mov       r8,22516000298
+call      qword ptr [7FFCF58E5728]
+mov       r8,17A4EC00290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+48]
@@ -2565,7 +2565,7 @@ mov       edx,2
 xor       eax,eax
 mov       [rsp+20],rax
 call      rsi
-jmp       near ptr 00007FFE191759E6
+jmp       near ptr 00007FFCF6036806
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -2586,7 +2586,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,22500000A10
+mov       rdx,17A38C00A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -2605,7 +2605,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AF6646
+jne       short 00007FFCF59967E6
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -2614,12 +2614,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AF6646
+jne       short 00007FFCF59967E6
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AF6666
-mov       rcx,7FFE191557D0
+jne       short 00007FFCF5996806
+mov       rcx,7FFCF60077F0
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -2632,15 +2632,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AF6666
+je        short 00007FFCF5996806
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AF65D7
-mov       rcx,7FFE191557D4
+jl        near ptr 00007FFCF5996777
+mov       rcx,7FFCF60077F4
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -2653,16 +2653,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18BBFFA8]
+jmp       qword ptr [7FFCF5A5FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE19177991
+jne       short 00007FFCF6037A81
 ret
-jmp       qword ptr [7FFE18A45C38]
+jmp       qword ptr [7FFCF58E5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -2680,29 +2680,29 @@ vmovdqu   ymmword ptr [rsp+40],ymm4
 mov       rbx,[rcx+1B0]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE1913507E
+jne       near ptr 00007FFCF6055A9E
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19135068
+jne       near ptr 00007FFCF6055A88
 mov       rsi,[rcx+18]
 test      rsi,rsi
-je        short 00007FFE19135011
+je        short 00007FFCF6055A31
 xor       ecx,ecx
 mov       [rsp+58],rcx
 xor       edi,edi
 mov       ebp,[rsi+8]
 cmp       ebp,edi
-jg        short 00007FFE19135015
+jg        short 00007FFCF6055A35
 cmp       qword ptr [rsp+58],0
-jne       short 00007FFE19135051
+jne       short 00007FFCF6055A71
 cmp       ebp,edi
 setg      sil
 movzx     esi,sil
 xor       ecx,ecx
 mov       [rsp+58],rcx
 test      esi,esi
-jne       near ptr 00007FFE1913509A
+jne       near ptr 00007FFCF6055ABA
 add       rsp,60
 pop       rbx
 pop       rbp
@@ -2711,57 +2711,57 @@ pop       rdi
 pop       r14
 ret
 xor       esi,esi
-jmp       short 00007FFE19134FF7
+jmp       short 00007FFCF6055A17
 mov       ecx,edi
 lea       rcx,[rcx+rcx*4]
 lea       r14,[rsi+rcx*8+10]
 mov       rcx,r14
 mov       edx,2
-call      qword ptr [7FFE190E6610]
+call      qword ptr [7FFCF6006760]
 test      eax,eax
-je        short 00007FFE19135049
+je        short 00007FFCF6055A69
 mov       rdx,[r14]
 lea       r8,[rsp+58]
 mov       ecx,2
-call      qword ptr [7FFE190E6628]
+call      qword ptr [7FFCF6006778]
 test      eax,eax
-jne       short 00007FFE19134FE5
+jne       short 00007FFCF6055A05
 inc       edi
 cmp       ebp,edi
-jg        short 00007FFE19135015
-jmp       short 00007FFE19134FE5
+jg        short 00007FFCF6055A35
+jmp       short 00007FFCF6055A05
 mov       rcx,[rsp+58]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE19134FED
+jle       short 00007FFCF6055A0D
 mov       rcx,[rsp+58]
-call      qword ptr [7FFE190E6640]
+call      qword ptr [7FFCF6006790]
 int       3
-mov       r11,7FFE18950A28
+mov       r11,7FFCF5850A08
 mov       edx,2
 call      qword ptr [r11]
 mov       esi,eax
-jmp       short 00007FFE19134FFE
+jmp       short 00007FFCF6055A1E
 mov       rcx,rbx
-mov       r11,7FFE18950A20
+mov       r11,7FFCF5850A00
 mov       edx,2
 call      qword ptr [r11]
 mov       esi,eax
-jmp       near ptr 00007FFE19134FFE
+jmp       near ptr 00007FFCF6055A1E
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190BF330
-call      qword ptr [7FFE18A05920]
+mov       r8,7FFCF5FE13C0
+call      qword ptr [7FFCF5905920]
 mov       rsi,rax
-mov       rcx,23ED91B17D8
+mov       rcx,211A0DD1830
 mov       [rsp+48],rcx
 mov       dword ptr [rsp+50],190
-mov       rcx,23ED91B1738
+mov       rcx,211A0DD1790
 mov       [rsp+38],rcx
-mov       rcx,23ED91B1768
+mov       rcx,211A0DD17C0
 mov       [rsp+40],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogInformationMessageStruct
-call      qword ptr [7FFE18A05728]
-mov       r8,1FE5A000298
+call      qword ptr [7FFCF5905728]
+mov       r8,1D122000290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+48]
@@ -2771,7 +2771,7 @@ mov       edx,2
 xor       eax,eax
 mov       [rsp+20],rax
 call      rsi
-jmp       near ptr 00007FFE19135006
+jmp       near ptr 00007FFCF6055A26
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -2792,7 +2792,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,1FE44000A10
+mov       rdx,1D10C000A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -2811,7 +2811,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AB5BE6
+jne       short 00007FFCF59B66E6
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -2820,12 +2820,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AB5BE6
+jne       short 00007FFCF59B66E6
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AB5C06
-mov       rcx,7FFE19115CA0
+jne       short 00007FFCF59B6706
+mov       rcx,7FFCF60277B8
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -2838,15 +2838,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AB5C06
+je        short 00007FFCF59B6706
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AB5B77
-mov       rcx,7FFE19115CA4
+jl        near ptr 00007FFCF59B6677
+mov       rcx,7FFCF60277BC
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -2859,16 +2859,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B7FFA8]
+jmp       qword ptr [7FFCF5A7FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE19136FB1
+jne       short 00007FFCF60579D1
 ret
-jmp       qword ptr [7FFE18A05C38]
+jmp       qword ptr [7FFCF5905C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -2888,29 +2888,29 @@ mov       rbx,[rcx+1B0]
 mov       rsi,[rcx+1A8]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE19155A70
+jne       near ptr 00007FFCF6035EB0
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19155A57
+jne       near ptr 00007FFCF6035E97
 mov       rdi,[rcx+18]
 test      rdi,rdi
-je        short 00007FFE191559FF
+je        short 00007FFCF6035E3F
 xor       ecx,ecx
 mov       [rsp+50],rcx
 xor       ebp,ebp
 mov       r14d,[rdi+8]
 cmp       r14d,ebp
-jg        short 00007FFE19155A03
+jg        short 00007FFCF6035E43
 cmp       qword ptr [rsp+50],0
-jne       short 00007FFE19155A40
+jne       short 00007FFCF6035E80
 cmp       r14d,ebp
 setg      dil
 movzx     edi,dil
 xor       ecx,ecx
 mov       [rsp+50],rcx
 test      edi,edi
-jne       near ptr 00007FFE19155A8C
+jne       near ptr 00007FFCF6035ECC
 add       rsp,58
 pop       rbx
 pop       rbp
@@ -2920,57 +2920,57 @@ pop       r14
 pop       r15
 ret
 xor       edi,edi
-jmp       short 00007FFE191559E3
+jmp       short 00007FFCF6035E23
 mov       ecx,ebp
 lea       rcx,[rcx+rcx*4]
 lea       r15,[rdi+rcx*8+10]
 mov       rcx,r15
 mov       edx,4
-call      qword ptr [7FFE19106670]
+call      qword ptr [7FFCF5FE6778]
 test      eax,eax
-je        short 00007FFE19155A37
+je        short 00007FFCF6035E77
 mov       rdx,[r15]
 lea       r8,[rsp+50]
 mov       ecx,4
-call      qword ptr [7FFE19106688]
+call      qword ptr [7FFCF5FE6790]
 test      eax,eax
-jne       short 00007FFE191559D0
+jne       short 00007FFCF6035E10
 inc       ebp
 cmp       r14d,ebp
-jg        short 00007FFE19155A03
-jmp       short 00007FFE191559D0
+jg        short 00007FFCF6035E43
+jmp       short 00007FFCF6035E10
 mov       rcx,[rsp+50]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE191559D8
+jle       short 00007FFCF6035E18
 mov       rcx,[rsp+50]
-call      qword ptr [7FFE191066A0]
+call      qword ptr [7FFCF5FE67A8]
 int       3
-mov       r11,7FFE18970A28
+mov       r11,7FFCF5830A00
 mov       edx,4
 call      qword ptr [r11]
 mov       edi,eax
-jmp       near ptr 00007FFE191559EA
+jmp       near ptr 00007FFCF6035E2A
 mov       rcx,rbx
-mov       r11,7FFE18970A20
+mov       r11,7FFCF58309F8
 mov       edx,4
 call      qword ptr [r11]
 mov       edi,eax
-jmp       near ptr 00007FFE191559EA
+jmp       near ptr 00007FFCF6035E2A
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190DF720
-call      qword ptr [7FFE18A25920]
+mov       r8,7FFCF5FC0E08
+call      qword ptr [7FFCF58E5920]
 mov       rdi,rax
-mov       rcx,210267117F0
+mov       rcx,2C753B21848
 mov       [rsp+40],rcx
 mov       dword ptr [rsp+48],2BC
-mov       rcx,21026711738
+mov       rcx,2C753B21790
 mov       [rsp+30],rcx
-mov       rcx,21026711770
+mov       rcx,2C753B217C8
 mov       [rsp+38],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogStoredProcedureErrorStruct
-call      qword ptr [7FFE18A25728]
-mov       r8,1CFA7800298
+call      qword ptr [7FFCF58E5728]
+mov       r8,286BEC02288
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+40]
@@ -2979,7 +2979,7 @@ mov       rcx,rbx
 mov       [rsp+20],rsi
 mov       edx,4
 call      rdi
-jmp       near ptr 00007FFE191559F2
+jmp       near ptr 00007FFCF6035E32
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -3000,7 +3000,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,1CF91800A10
+mov       rdx,286BEC00A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -3019,7 +3019,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AD65C6
+jne       short 00007FFCF5996786
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -3028,12 +3028,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AD65C6
+jne       short 00007FFCF5996786
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AD65E6
-mov       rcx,7FFE19135860
+jne       short 00007FFCF59967A6
+mov       rcx,7FFCF6007F08
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -3046,15 +3046,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AD65E6
+je        short 00007FFCF59967A6
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AD6557
-mov       rcx,7FFE19135864
+jl        near ptr 00007FFCF5996717
+mov       rcx,7FFCF6007F0C
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -3067,16 +3067,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B9FFA8]
+jmp       qword ptr [7FFCF5A5FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE191579B1
+jne       short 00007FFCF6037DF1
 ret
-jmp       qword ptr [7FFE18A25C38]
+jmp       qword ptr [7FFCF58E5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -3094,29 +3094,29 @@ vmovdqu   ymmword ptr [rsp+40],ymm4
 mov       rbx,[rcx+1B0]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE19165A5E
+jne       near ptr 00007FFCF6045E5E
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19165A48
+jne       near ptr 00007FFCF6045E48
 mov       rsi,[rcx+18]
 test      rsi,rsi
-je        short 00007FFE191659F1
+je        short 00007FFCF6045DF1
 xor       ecx,ecx
 mov       [rsp+58],rcx
 xor       edi,edi
 mov       ebp,[rsi+8]
 cmp       ebp,edi
-jg        short 00007FFE191659F5
+jg        short 00007FFCF6045DF5
 cmp       qword ptr [rsp+58],0
-jne       short 00007FFE19165A31
+jne       short 00007FFCF6045E31
 cmp       ebp,edi
 setg      sil
 movzx     esi,sil
 xor       ecx,ecx
 mov       [rsp+58],rcx
 test      esi,esi
-jne       near ptr 00007FFE19165A7A
+jne       near ptr 00007FFCF6045E7A
 add       rsp,60
 pop       rbx
 pop       rbp
@@ -3125,57 +3125,57 @@ pop       rdi
 pop       r14
 ret
 xor       esi,esi
-jmp       short 00007FFE191659D7
+jmp       short 00007FFCF6045DD7
 mov       ecx,edi
 lea       rcx,[rcx+rcx*4]
 lea       r14,[rsi+rcx*8+10]
 mov       rcx,r14
 mov       edx,4
-call      qword ptr [7FFE19116670]
+call      qword ptr [7FFCF5FF6778]
 test      eax,eax
-je        short 00007FFE19165A29
+je        short 00007FFCF6045E29
 mov       rdx,[r14]
 lea       r8,[rsp+58]
 mov       ecx,4
-call      qword ptr [7FFE19116688]
+call      qword ptr [7FFCF5FF6790]
 test      eax,eax
-jne       short 00007FFE191659C5
+jne       short 00007FFCF6045DC5
 inc       edi
 cmp       ebp,edi
-jg        short 00007FFE191659F5
-jmp       short 00007FFE191659C5
+jg        short 00007FFCF6045DF5
+jmp       short 00007FFCF6045DC5
 mov       rcx,[rsp+58]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE191659CD
+jle       short 00007FFCF6045DCD
 mov       rcx,[rsp+58]
-call      qword ptr [7FFE191166A0]
+call      qword ptr [7FFCF5FF67A8]
 int       3
-mov       r11,7FFE18980A28
+mov       r11,7FFCF5840A00
 mov       edx,4
 call      qword ptr [r11]
 mov       esi,eax
-jmp       short 00007FFE191659DE
+jmp       short 00007FFCF6045DDE
 mov       rcx,rbx
-mov       r11,7FFE18980A20
+mov       r11,7FFCF58409F8
 mov       edx,4
 call      qword ptr [r11]
 mov       esi,eax
-jmp       near ptr 00007FFE191659DE
+jmp       near ptr 00007FFCF6045DDE
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190EF730
-call      qword ptr [7FFE18A35920]
+mov       r8,7FFCF5FD13C0
+call      qword ptr [7FFCF58F5920]
 mov       rsi,rax
-mov       rcx,24E58CF1800
+mov       rcx,256AE9E1858
 mov       [rsp+48],rcx
 mov       dword ptr [rsp+50],2BD
-mov       rcx,24E58CF1738
+mov       rcx,256AE9E1790
 mov       [rsp+38],rcx
-mov       rcx,24E58CF1770
+mov       rcx,256AE9E17C8
 mov       [rsp+40],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogStoredProcedureNoRecordsFoundStruct
-call      qword ptr [7FFE18A35728]
-mov       r8,20DD9C00298
+call      qword ptr [7FFCF58F5728]
+mov       r8,2162FC00290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+48]
@@ -3185,7 +3185,7 @@ mov       edx,4
 xor       eax,eax
 mov       [rsp+20],rax
 call      rsi
-jmp       near ptr 00007FFE191659E6
+jmp       near ptr 00007FFCF6045DE6
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -3206,7 +3206,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,20DC3C00A10
+mov       rdx,21619C00A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -3225,7 +3225,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AE6666
+jne       short 00007FFCF59A6786
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -3234,12 +3234,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AE6666
+jne       short 00007FFCF59A6786
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AE6686
-mov       rcx,7FFE191457D0
+jne       short 00007FFCF59A67A6
+mov       rcx,7FFCF60177B8
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -3252,15 +3252,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AE6686
+je        short 00007FFCF59A67A6
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AE65F7
-mov       rcx,7FFE191457D4
+jl        near ptr 00007FFCF59A6717
+mov       rcx,7FFCF60177BC
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -3273,16 +3273,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18BAFFA8]
+jmp       qword ptr [7FFCF5A6FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE19167991
+jne       short 00007FFCF6047E71
 ret
-jmp       qword ptr [7FFE18A35C38]
+jmp       qword ptr [7FFCF58F5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -3300,29 +3300,29 @@ vmovdqu   ymmword ptr [rsp+40],ymm4
 mov       rbx,[rcx+1B0]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE18AE99D5
+jne       near ptr 00007FFCF6025B15
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE18AE99C2
+jne       near ptr 00007FFCF6025B02
 mov       rsi,[rcx+18]
 test      rsi,rsi
-je        short 00007FFE18AE9971
+je        short 00007FFCF6025AB1
 xor       ecx,ecx
 mov       [rsp+58],rcx
 xor       edi,edi
 mov       ebp,[rsi+8]
 cmp       ebp,edi
-jg        short 00007FFE18AE9975
+jg        short 00007FFCF6025AB5
 cmp       qword ptr [rsp+58],0
-jne       short 00007FFE18AE99AB
+jne       short 00007FFCF6025AEB
 cmp       ebp,edi
 setg      sil
 movzx     esi,sil
 xor       ecx,ecx
 mov       [rsp+58],rcx
 test      esi,esi
-jne       near ptr 00007FFE18AE99EE
+jne       near ptr 00007FFCF6025B2E
 add       rsp,60
 pop       rbx
 pop       rbp
@@ -3331,57 +3331,57 @@ pop       rdi
 pop       r14
 ret
 xor       esi,esi
-jmp       short 00007FFE18AE9957
+jmp       short 00007FFCF6025A97
 mov       ecx,edi
 lea       rcx,[rcx+rcx*4]
 lea       r14,[rsi+rcx*8+10]
 mov       rcx,r14
 xor       edx,edx
-call      qword ptr [7FFE190F6610]
+call      qword ptr [7FFCF5FD68C8]
 test      eax,eax
-je        short 00007FFE18AE99A3
+je        short 00007FFCF6025AE3
 mov       rdx,[r14]
 lea       r8,[rsp+58]
 xor       ecx,ecx
-call      qword ptr [7FFE190F6628]
+call      qword ptr [7FFCF5FD68E0]
 test      eax,eax
-jne       short 00007FFE18AE9945
+jne       short 00007FFCF6025A85
 inc       edi
 cmp       ebp,edi
-jg        short 00007FFE18AE9975
-jmp       short 00007FFE18AE9945
+jg        short 00007FFCF6025AB5
+jmp       short 00007FFCF6025A85
 mov       rcx,[rsp+58]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE18AE994D
+jle       short 00007FFCF6025A8D
 mov       rcx,[rsp+58]
-call      qword ptr [7FFE190F6640]
+call      qword ptr [7FFCF5FD68F8]
 int       3
-mov       r11,7FFE18980A20
+mov       r11,7FFCF5820A08
 xor       edx,edx
 call      qword ptr [r11]
 mov       esi,eax
-jmp       short 00007FFE18AE995E
+jmp       short 00007FFCF6025A9E
 mov       rcx,rbx
-mov       r11,7FFE18980A18
+mov       r11,7FFCF5820A00
 xor       edx,edx
 call      qword ptr [r11]
 mov       esi,eax
-jmp       near ptr 00007FFE18AE995E
+jmp       near ptr 00007FFCF6025A9E
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190CE288
-call      qword ptr [7FFE18A35920]
+mov       r8,7FFCF5FB13B0
+call      qword ptr [7FFCF58D5920]
 mov       rsi,rax
-mov       rcx,259D90417B8
+mov       rcx,1F638841810
 mov       [rsp+48],rcx
 mov       dword ptr [rsp+50],64
-mov       rcx,259D9041738
+mov       rcx,1F638841790
 mov       [rsp+38],rcx
-mov       rcx,259D9041768
+mov       rcx,1F6388417C0
 mov       [rsp+40],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogTraceMessageStruct
-call      qword ptr [7FFE18A35728]
-mov       r8,2195A000270
+call      qword ptr [7FFCF58D5728]
+mov       r8,1B5B9800290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+48]
@@ -3391,7 +3391,7 @@ xor       edx,edx
 xor       eax,eax
 mov       [rsp+20],rax
 call      rsi
-jmp       near ptr 00007FFE18AE9966
+jmp       near ptr 00007FFCF6025AA6
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -3412,7 +3412,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,21944000A10
+mov       rdx,1B5A3800A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -3431,7 +3431,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AE3166
+jne       short 00007FFCF5986806
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -3440,12 +3440,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AE3166
+jne       short 00007FFCF5986806
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AE3186
-mov       rcx,7FFE19135668
+jne       short 00007FFCF5986826
+mov       rcx,7FFCF5FF77F0
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -3458,15 +3458,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AE3186
+je        short 00007FFCF5986826
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AE30F7
-mov       rcx,7FFE1913566C
+jl        near ptr 00007FFCF5986797
+mov       rcx,7FFCF5FF77F4
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -3479,16 +3479,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18BAFFA8]
+jmp       qword ptr [7FFCF5A4FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE191745B1
+jne       short 00007FFCF6027A91
 ret
-jmp       qword ptr [7FFE18A35C38]
+jmp       qword ptr [7FFCF58D5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -3506,29 +3506,29 @@ vmovdqu   ymmword ptr [rsp+40],ymm4
 mov       rbx,[rcx+1B0]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE191567B5
+jne       near ptr 00007FFCF6045AB5
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE191567A2
+jne       near ptr 00007FFCF6045AA2
 mov       rsi,[rcx+18]
 test      rsi,rsi
-je        short 00007FFE19156751
+je        short 00007FFCF6045A51
 xor       ecx,ecx
 mov       [rsp+58],rcx
 xor       edi,edi
 mov       ebp,[rsi+8]
 cmp       ebp,edi
-jg        short 00007FFE19156755
+jg        short 00007FFCF6045A55
 cmp       qword ptr [rsp+58],0
-jne       short 00007FFE1915678B
+jne       short 00007FFCF6045A8B
 cmp       ebp,edi
 setg      sil
 movzx     esi,sil
 xor       ecx,ecx
 mov       [rsp+58],rcx
 test      esi,esi
-jne       near ptr 00007FFE191567CE
+jne       near ptr 00007FFCF6045ACE
 add       rsp,60
 pop       rbx
 pop       rbp
@@ -3537,57 +3537,57 @@ pop       rdi
 pop       r14
 ret
 xor       esi,esi
-jmp       short 00007FFE19156737
+jmp       short 00007FFCF6045A37
 mov       ecx,edi
 lea       rcx,[rcx+rcx*4]
 lea       r14,[rsi+rcx*8+10]
 mov       rcx,r14
 xor       edx,edx
-call      qword ptr [7FFE191067C0]
+call      qword ptr [7FFCF5FF6760]
 test      eax,eax
-je        short 00007FFE19156783
+je        short 00007FFCF6045A83
 mov       rdx,[r14]
 lea       r8,[rsp+58]
 xor       ecx,ecx
-call      qword ptr [7FFE191067D8]
+call      qword ptr [7FFCF5FF6778]
 test      eax,eax
-jne       short 00007FFE19156725
+jne       short 00007FFCF6045A25
 inc       edi
 cmp       ebp,edi
-jg        short 00007FFE19156755
-jmp       short 00007FFE19156725
+jg        short 00007FFCF6045A55
+jmp       short 00007FFCF6045A25
 mov       rcx,[rsp+58]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE1915672D
+jle       short 00007FFCF6045A2D
 mov       rcx,[rsp+58]
-call      qword ptr [7FFE191067F0]
+call      qword ptr [7FFCF5FF6790]
 int       3
-mov       r11,7FFE18970A20
+mov       r11,7FFCF5840A00
 xor       edx,edx
 call      qword ptr [r11]
 mov       esi,eax
-jmp       short 00007FFE1915673E
+jmp       short 00007FFCF6045A3E
 mov       rcx,rbx
-mov       r11,7FFE18970A18
+mov       r11,7FFCF58409F8
 xor       edx,edx
 call      qword ptr [r11]
 mov       esi,eax
-jmp       near ptr 00007FFE1915673E
+jmp       near ptr 00007FFCF6045A3E
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190DF730
-call      qword ptr [7FFE18A25920]
+mov       r8,7FFCF5FD0E08
+call      qword ptr [7FFCF58F5920]
 mov       rsi,rax
-mov       rcx,2D1ACF117C8
+mov       rcx,238F9961820
 mov       [rsp+48],rcx
 mov       dword ptr [rsp+50],64
-mov       rcx,2D1ACF11738
+mov       rcx,238F9961790
 mov       [rsp+38],rcx
-mov       rcx,2D1ACF11768
+mov       rcx,238F99617C0
 mov       [rsp+40],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogTraceMessageStruct
-call      qword ptr [7FFE18A25728]
-mov       r8,29118002290
+call      qword ptr [7FFCF58F5728]
+mov       r8,1F87A800290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+48]
@@ -3597,7 +3597,7 @@ xor       edx,edx
 xor       eax,eax
 mov       [rsp+20],rax
 call      rsi
-jmp       near ptr 00007FFE19156746
+jmp       near ptr 00007FFCF6045A46
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -3618,7 +3618,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,29118000A10
+mov       rdx,1F864800A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -3637,7 +3637,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AD66E6
+jne       short 00007FFCF59A66E6
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -3646,12 +3646,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AD66E6
+jne       short 00007FFCF59A66E6
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AD6706
-mov       rcx,7FFE19135858
+jne       short 00007FFCF59A6706
+mov       rcx,7FFCF6017F08
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -3664,15 +3664,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AD6706
+je        short 00007FFCF59A6706
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AD6677
-mov       rcx,7FFE1913585C
+jl        near ptr 00007FFCF59A6677
+mov       rcx,7FFCF6017F0C
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -3685,16 +3685,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B9FFA8]
+jmp       qword ptr [7FFCF5A6FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE19157981
+jne       short 00007FFCF60479B1
 ret
-jmp       qword ptr [7FFE18A25C38]
+jmp       qword ptr [7FFCF58F5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -3712,29 +3712,29 @@ vmovdqu   ymmword ptr [rsp+40],ymm4
 mov       rbx,[rcx+1B0]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE19155D5E
+jne       near ptr 00007FFCF6035E3E
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19155D48
+jne       near ptr 00007FFCF6035E28
 mov       rsi,[rcx+18]
 test      rsi,rsi
-je        short 00007FFE19155CF1
+je        short 00007FFCF6035DD1
 xor       ecx,ecx
 mov       [rsp+58],rcx
 xor       edi,edi
 mov       ebp,[rsi+8]
 cmp       ebp,edi
-jg        short 00007FFE19155CF5
+jg        short 00007FFCF6035DD5
 cmp       qword ptr [rsp+58],0
-jne       short 00007FFE19155D31
+jne       short 00007FFCF6035E11
 cmp       ebp,edi
 setg      sil
 movzx     esi,sil
 xor       ecx,ecx
 mov       [rsp+58],rcx
 test      esi,esi
-jne       near ptr 00007FFE19155D7A
+jne       near ptr 00007FFCF6035E5A
 add       rsp,60
 pop       rbx
 pop       rbp
@@ -3743,57 +3743,57 @@ pop       rdi
 pop       r14
 ret
 xor       esi,esi
-jmp       short 00007FFE19155CD7
+jmp       short 00007FFCF6035DB7
 mov       ecx,edi
 lea       rcx,[rcx+rcx*4]
 lea       r14,[rsi+rcx*8+10]
 mov       rcx,r14
 mov       edx,3
-call      qword ptr [7FFE19106670]
+call      qword ptr [7FFCF5FE6718]
 test      eax,eax
-je        short 00007FFE19155D29
+je        short 00007FFCF6035E09
 mov       rdx,[r14]
 lea       r8,[rsp+58]
 mov       ecx,3
-call      qword ptr [7FFE19106688]
+call      qword ptr [7FFCF5FE6730]
 test      eax,eax
-jne       short 00007FFE19155CC5
+jne       short 00007FFCF6035DA5
 inc       edi
 cmp       ebp,edi
-jg        short 00007FFE19155CF5
-jmp       short 00007FFE19155CC5
+jg        short 00007FFCF6035DD5
+jmp       short 00007FFCF6035DA5
 mov       rcx,[rsp+58]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE19155CCD
+jle       short 00007FFCF6035DAD
 mov       rcx,[rsp+58]
-call      qword ptr [7FFE191066A0]
+call      qword ptr [7FFCF5FE6748]
 int       3
-mov       r11,7FFE18970A28
+mov       r11,7FFCF5830A00
 mov       edx,3
 call      qword ptr [r11]
 mov       esi,eax
-jmp       short 00007FFE19155CDE
+jmp       short 00007FFCF6035DBE
 mov       rcx,rbx
-mov       r11,7FFE18970A20
+mov       r11,7FFCF58309F8
 mov       edx,3
 call      qword ptr [r11]
 mov       esi,eax
-jmp       near ptr 00007FFE19155CDE
+jmp       near ptr 00007FFCF6035DBE
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190DF730
-call      qword ptr [7FFE18A25920]
+mov       r8,7FFCF5FC0BC0
+call      qword ptr [7FFCF58E5920]
 mov       rsi,rax
-mov       rcx,1C00B0117D0
+mov       rcx,269EDF71828
 mov       [rsp+48],rcx
 mov       dword ptr [rsp+50],258
-mov       rcx,1C00B011738
+mov       rcx,269EDF71790
 mov       [rsp+38],rcx
-mov       rcx,1C00B011768
+mov       rcx,269EDF717C0
 mov       [rsp+40],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogWarningMessageStruct
-call      qword ptr [7FFE18A25728]
-mov       r8,17F8C000298
+call      qword ptr [7FFCF58E5728]
+mov       r8,2296F000290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+48]
@@ -3803,7 +3803,7 @@ mov       edx,3
 xor       eax,eax
 mov       [rsp+20],rax
 call      rsi
-jmp       near ptr 00007FFE19155CE6
+jmp       near ptr 00007FFCF6035DC6
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -3824,7 +3824,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,17F76000A10
+mov       rdx,22959000A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -3843,7 +3843,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AD6686
+jne       short 00007FFCF5995D06
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -3852,12 +3852,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AD6686
+jne       short 00007FFCF5995D06
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AD66A6
-mov       rcx,7FFE19135868
+jne       short 00007FFCF5995D26
+mov       rcx,7FFCF6007D00
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -3870,15 +3870,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AD66A6
+je        short 00007FFCF5995D26
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AD6617
-mov       rcx,7FFE1913586C
+jl        near ptr 00007FFCF5995C97
+mov       rcx,7FFCF6007D04
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -3891,16 +3891,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B9FFA8]
+jmp       qword ptr [7FFCF5A5FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE19157CF1
+jne       short 00007FFCF6036FC1
 ret
-jmp       qword ptr [7FFE18A25C38]
+jmp       qword ptr [7FFCF58E5C38]
 
 </code></pre></td>
 <td style="vertical-align:top;"><pre><code>
@@ -3918,29 +3918,29 @@ vmovdqu   ymmword ptr [rsp+40],ymm4
 mov       rbx,[rcx+1B0]
 mov       rcx,offset MT_Microsoft.Extensions.Logging.Logger<DotNetTips.Spargine.Core.BenchmarkTests.Logging.LoggingBenchmark>
 cmp       [rbx],rcx
-jne       near ptr 00007FFE19155D1E
+jne       near ptr 00007FFCF6045E9E
 mov       rcx,[rbx+8]
 mov       rdx,offset MT_Microsoft.Extensions.Logging.Logger
 cmp       [rcx],rdx
-jne       near ptr 00007FFE19155D08
+jne       near ptr 00007FFCF6045E88
 mov       rsi,[rcx+18]
 test      rsi,rsi
-je        short 00007FFE19155CB1
+je        short 00007FFCF6045E31
 xor       ecx,ecx
 mov       [rsp+58],rcx
 xor       edi,edi
 mov       ebp,[rsi+8]
 cmp       ebp,edi
-jg        short 00007FFE19155CB5
+jg        short 00007FFCF6045E35
 cmp       qword ptr [rsp+58],0
-jne       short 00007FFE19155CF1
+jne       short 00007FFCF6045E71
 cmp       ebp,edi
 setg      sil
 movzx     esi,sil
 xor       ecx,ecx
 mov       [rsp+58],rcx
 test      esi,esi
-jne       near ptr 00007FFE19155D3A
+jne       near ptr 00007FFCF6045EBA
 add       rsp,60
 pop       rbx
 pop       rbp
@@ -3949,57 +3949,57 @@ pop       rdi
 pop       r14
 ret
 xor       esi,esi
-jmp       short 00007FFE19155C97
+jmp       short 00007FFCF6045E17
 mov       ecx,edi
 lea       rcx,[rcx+rcx*4]
 lea       r14,[rsi+rcx*8+10]
 mov       rcx,r14
 mov       edx,3
-call      qword ptr [7FFE19106688]
+call      qword ptr [7FFCF5FF6760]
 test      eax,eax
-je        short 00007FFE19155CE9
+je        short 00007FFCF6045E69
 mov       rdx,[r14]
 lea       r8,[rsp+58]
 mov       ecx,3
-call      qword ptr [7FFE191066A0]
+call      qword ptr [7FFCF5FF6778]
 test      eax,eax
-jne       short 00007FFE19155C85
+jne       short 00007FFCF6045E05
 inc       edi
 cmp       ebp,edi
-jg        short 00007FFE19155CB5
-jmp       short 00007FFE19155C85
+jg        short 00007FFCF6045E35
+jmp       short 00007FFCF6045E05
 mov       rcx,[rsp+58]
 cmp       dword ptr [rcx+10],0
-jle       short 00007FFE19155C8D
+jle       short 00007FFCF6045E0D
 mov       rcx,[rsp+58]
-call      qword ptr [7FFE191066B8]
+call      qword ptr [7FFCF5FF6790]
 int       3
-mov       r11,7FFE18970A20
+mov       r11,7FFCF5840A08
 mov       edx,3
 call      qword ptr [r11]
 mov       esi,eax
-jmp       short 00007FFE19155C9E
+jmp       short 00007FFCF6045E1E
 mov       rcx,rbx
-mov       r11,7FFE18970A18
+mov       r11,7FFCF5840A00
 mov       edx,3
 call      qword ptr [r11]
 mov       esi,eax
-jmp       near ptr 00007FFE19155C9E
+jmp       near ptr 00007FFCF6045E1E
 mov       rcx,rbx
 mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-mov       r8,7FFE190DF1A0
-call      qword ptr [7FFE18A25920]
+mov       r8,7FFCF5FD0E08
+call      qword ptr [7FFCF58F5920]
 mov       rsi,rax
-mov       rcx,1967FE717B8
+mov       rcx,29D17DA1810
 mov       [rsp+48],rcx
 mov       dword ptr [rsp+50],258
-mov       rcx,1967FE71738
+mov       rcx,29D17DA1790
 mov       [rsp+38],rcx
-mov       rcx,1967FE71768
+mov       rcx,29D17DA17C0
 mov       [rsp+40],rcx
 mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogWarningMessageStruct
-call      qword ptr [7FFE18A25728]
-mov       r8,15601000298
+call      qword ptr [7FFCF58F5728]
+mov       r8,25C98C00290
 mov       r8,[r8]
 mov       [rsp+28],r8
 lea       r8,[rsp+48]
@@ -4009,7 +4009,7 @@ mov       edx,3
 xor       eax,eax
 mov       [rsp+20],rax
 call      rsi
-jmp       near ptr 00007FFE19155CA6
+jmp       near ptr 00007FFCF6045E26
 
 System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
 push      r15
@@ -4030,7 +4030,7 @@ add       eax,ecx
 mov       edx,esi
 ror       edx,5
 add       eax,edx
-mov       rdx,155EB000A10
+mov       rdx,25C82C00A10
 mov       rdx,[rdx]
 mov       rdx,[rdx+8]
 movsxd    r8,eax
@@ -4049,7 +4049,7 @@ mov       r14,[r9+10]
 mov       r15,[r9+18]
 mov       r13,[r9+20]
 cmp       eax,ebp
-jne       short 00007FFE18AD66E6
+jne       short 00007FFCF59A6786
 mov       rbp,rcx
 sub       rbp,r14
 mov       r14,rbx
@@ -4058,12 +4058,12 @@ or        rbp,r14
 mov       r14,rsi
 sub       r14,r13
 or        rbp,r14
-jne       short 00007FFE18AD66E6
+jne       short 00007FFCF59A6786
 mov       rbp,[r9+28]
 and       r11d,0FFFFFFFE
 cmp       r11d,[r9]
-jne       short 00007FFE18AD6706
-mov       rcx,7FFE191358E8
+jne       short 00007FFCF59A67A6
+mov       rcx,7FFCF6017F40
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rax,rbp
 add       rsp,20
@@ -4076,15 +4076,15 @@ pop       r14
 pop       r15
 ret
 test      r11d,r11d
-je        short 00007FFE18AD6706
+je        short 00007FFCF59A67A6
 inc       r10d
 add       r8d,r10d
 mov       r9d,[rdx+8]
 add       r9d,0FFFFFFFE
 and       r8d,r9d
 cmp       r10d,8
-jl        near ptr 00007FFE18AD6677
-mov       rcx,7FFE191358EC
+jl        near ptr 00007FFCF59A6717
+mov       rcx,7FFCF6017F44
 call      CORINFO_HELP_COUNTPROFILE32
 mov       rcx,rdi
 mov       rdx,rbx
@@ -4097,16 +4097,16 @@ pop       rdi
 pop       r13
 pop       r14
 pop       r15
-jmp       qword ptr [7FFE18B9FFA8]
+jmp       qword ptr [7FFCF5A6FFA8]
 
 System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 mov       rax,[rcx+20]
 mov       rax,[rax-18]
 mov       rdx,rax
 test      dl,1
-jne       short 00007FFE19157C51
+jne       short 00007FFCF60480B1
 ret
-jmp       qword ptr [7FFE18A25C38]
+jmp       qword ptr [7FFCF58F5C38]
 
 </code></pre></td>
 </tr>

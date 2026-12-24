@@ -833,3 +833,6 @@ Docs/Benchmark[[:space:]]Results/DotNetTips.Spargine.Extensions.BenchmarkTests.A
 /Docs/Benchmark[[:space:]]Results/DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastReplaceBenchmark-disassembly-report.html filter=lfs diff=lfs merge=lfs -text
 /Docs/Benchmark[[:space:]]Results/DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastReplaceBenchmark-report.json filter=lfs diff=lfs merge=lfs -text
 /Docs/Benchmark[[:space:]]Results/DotNetTips.Spargine.Extensions.BenchmarkTests.ArrayExtensionsFastDotProductBenchmark-disassembly-report.html filter=lfs diff=lfs merge=lfs -text
+/Docs/Benchmark[[:space:]]Results/DotNetTips.Spargine.Tester.BenchmarkTests.RandomDataOrderingBenchmark-asm.html filter=lfs diff=lfs merge=lfs -text
+/Docs/Benchmark[[:space:]]Results/DotNetTips.Spargine.Tester.BenchmarkTests.RandomDataOrderingBenchmark-asm.pretty.diff.md filter=lfs diff=lfs merge=lfs -text
+/Docs/Benchmark[[:space:]]Results/DotNetTips.Spargine.Tester.BenchmarkTests.UnitTesterFileBenchmark-asm.html filter=lfs diff=lfs merge=lfs -text

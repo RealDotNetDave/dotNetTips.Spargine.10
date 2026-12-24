@@ -4,7 +4,7 @@
 // Created          : 01-03-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-26-2026
+// Last Modified On : 12-23-2026
 // ***********************************************************************
 // <copyright file="AddressRecord.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -42,6 +42,7 @@ namespace DotNetTips.Spargine.Tester.Models.RefTypes;
 /// </summary>
 [DataContract(Name = "addressRecord", Namespace = "http://DotNetTips.Spargine.Tester.Models.Ref")]
 [DebuggerDisplay("Id = {Id}, Address1 = {Address1}, City = {City}, Country = {Country}")]
+[MessagePack.MessagePackObject]
 [Serializable]
 [XmlRoot(ElementName = "AddressRecord", Namespace = "http://DotNetTips.Spargine.Tester.Models.Ref")]
 [Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineTester")]
@@ -76,7 +77,10 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	/// Thrown if <paramref name="id"/> does not meet length
 	/// requirements.
 	/// </exception>
+	// MessagePack uses positional keys. Only the ID is a constructor argument.
+	// Populate the remaining fields through their init accessors, including Phone.
 	[JsonConstructor]
+	[MessagePack.SerializationConstructor]
 	[Information(nameof(AddressRecord), UnitTestStatus = UnitTestStatus.Completed, Status = Status.Available)]
 	public AddressRecord([NotNull] string id)
 	{
@@ -118,6 +122,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	/// Thrown if the value is not between 0 and 100 characters.
 	/// </exception>
 	[DataMember(Name = "address1", IsRequired = false, Order = 1)]
+	[MessagePack.Key(1)]
 	[Display(Name = "Address Line 1")]
 	[JsonPropertyName("address1")]
 	[MaxLength(100, ErrorMessageResourceName = nameof(Resources.ErrorAddressLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
@@ -151,6 +156,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	/// Thrown if the value is not between 0 and 100 characters.
 	/// </exception>
 	[DataMember(Name = "address2", IsRequired = false, Order = 2)]
+	[MessagePack.Key(2)]
 	[Display(Name = "Address Line 2")]
 	[JsonPropertyName("address2")]
 	[MaxLength(100, ErrorMessageResourceName = nameof(Resources.ErrorAddressLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
@@ -183,6 +189,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	/// Thrown if the value is not between 0 and 100 characters.
 	/// </exception>
 	[DataMember(Name = "city", IsRequired = false, Order = 3)]
+	[MessagePack.Key(3)]
 	[Display(Name = "City")]
 	[JsonPropertyName("city")]
 	[MaxLength(100, ErrorMessageResourceName = nameof(Resources.ErrorCityLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
@@ -215,6 +222,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	/// Thrown if the value is not between 0 and 55 characters.
 	/// </exception>
 	[DataMember(Name = "country", IsRequired = false, Order = 4)]
+	[MessagePack.Key(4)]
 	[Display(Name = "Country")]
 	[JsonPropertyName("country")]
 	[MaxLength(55, ErrorMessageResourceName = nameof(Resources.ErrorCountryLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
@@ -248,6 +256,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	/// Thrown if the value is longer than 60 characters.
 	/// </exception>
 	[DataMember(Name = "countyProvince", IsRequired = false, Order = 5)]
+	[MessagePack.Key(5)]
 	[Display(Name = "County/Province")]
 	[JsonPropertyName("countyProvince")]
 	[MaxLength(60, ErrorMessageResourceName = nameof(Resources.ErrorCountyProvinceLengthIsLimitedToCharacter), ErrorMessageResourceType = typeof(Resources))]
@@ -281,6 +290,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	/// Thrown if the value is not between 10 and 50 characters.
 	/// </exception>
 	[DataMember(Name = "id", IsRequired = true, Order = 0)]
+	[MessagePack.Key(0)]
 	[DisallowNull]
 	[Display(Name = "Identifier")]
 	[JsonPropertyName("id")]
@@ -316,6 +326,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	/// Thrown if the value is not between 0 and 50 characters.
 	/// </exception>
 	[DataMember(Name = "phone", IsRequired = false, Order = 6)]
+	[MessagePack.Key(6)]
 	[Display(Name = "Phone Number")]
 	[JsonPropertyName("phone")]
 	[MaxLength(50, ErrorMessageResourceName = nameof(Resources.ErrorMessagePhoneNumberIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
@@ -354,6 +365,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	/// Thrown if the value is not between 0 and 25 characters.
 	/// </exception>
 	[DataMember(Name = "postalCode", IsRequired = false, Order = 7)]
+	[MessagePack.Key(7)]
 	[Display(Name = "Postal Code")]
 	[JsonPropertyName("postalCode")]
 	[MaxLength(25, ErrorMessageResourceName = nameof(Resources.ErrorPostalCodeLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]
@@ -387,6 +399,7 @@ public sealed record AddressRecord : IAddress<AddressRecord>
 	/// Thrown if the value is not between 0 and 60 characters.
 	/// </exception>
 	[DataMember(Name = "state", IsRequired = false, Order = 8)]
+	[MessagePack.Key(8)]
 	[Display(Name = "State")]
 	[JsonPropertyName("state")]
 	[MaxLength(60, ErrorMessageResourceName = nameof(Resources.ErrorStateLengthIsLimitedToCharacters), ErrorMessageResourceType = typeof(Resources))]

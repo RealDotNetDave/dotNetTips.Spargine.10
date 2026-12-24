@@ -9,6 +9,6 @@ Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
 EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
 
 ```
-| Method                           | Mean     | Error    | StdDev   | StdErr   | Min      | Q1       | Median   | Q3       | Max      | Op/s         | CI99.9% Margin | Iterations | Baseline | Code Size | Exceptions | Gen0   | Allocated |
-|--------------------------------- |---------:|---------:|---------:|---------:|---------:|---------:|---------:|---------:|---------:|-------------:|---------------:|-----------:|--------- |----------:|-----------:|-------:|----------:|
-| &#39;StopwatchScope.Start + Dispose&#39; | 59.83 ns | 0.268 ns | 0.251 ns | 0.065 ns | 59.53 ns | 59.62 ns | 59.79 ns | 59.99 ns | 60.41 ns | 16,715,396.2 |       7.468 ns |      15.00 | No       |     463 B |          - | 0.0013 |      40 B |
+| Method                           | Mean     | Error    | StdDev   | StdErr   | Min      | Q1       | Median   | Q3       | Max      | Op/s         | Iterations | Baseline | Gen0   | Code Size | Exceptions | Allocated |
+|--------------------------------- |---------:|---------:|---------:|---------:|---------:|---------:|---------:|---------:|---------:|-------------:|-----------:|--------- |-------:|----------:|-----------:|----------:|
+| &#39;StopwatchScope.Start + Dispose&#39; | 59.40 ns | 0.221 ns | 0.206 ns | 0.053 ns | 59.08 ns | 59.21 ns | 59.43 ns | 59.53 ns | 59.83 ns | 16,836,279.0 |      15.00 | No       | 0.0013 |     463 B |          - |      40 B |

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DotNetTips.Spargine.Extensions.BenchmarkTests.ReadOnlyMemoryExtensionsBenchmark-20261222-224906</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
+Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  Job-PSYKRA : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>EvaluateOverhead=True  Runtime=.NET 10.0  Server=True  
+Categories=Collections  
+</code></pre>
+
+<table>
+<thead><tr><th>Method      </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min</th><th>Q1 </th><th>Median</th><th>Q3 </th><th>Max</th><th>Op/s     </th><th>Iterations</th><th>Baseline</th><th>Code Size</th><th>Exceptions</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>IsEqualTo</td><td>3.8118 ns</td><td>0.0473 ns</td><td>0.0419 ns</td><td>0.0112 ns</td><td>3.7480 ns</td><td>3.7770 ns</td><td>3.8108 ns</td><td>3.8424 ns</td><td>3.8930 ns</td><td>262,340,012.1</td><td>14.00</td><td>No</td><td>632 B</td><td>-</td><td>-</td>
+</tr><tr><td>IsNotEmpty</td><td>0.2233 ns</td><td>0.0061 ns</td><td>0.0058 ns</td><td>0.0015 ns</td><td>0.2155 ns</td><td>0.2193 ns</td><td>0.2221 ns</td><td>0.2260 ns</td><td>0.2351 ns</td><td>4,477,523,449.3</td><td>15.00</td><td>No</td><td>25 B</td><td>-</td><td>-</td>
+</tr><tr><td>ToArrayIfNeeded</td><td>4.3824 ns</td><td>0.0130 ns</td><td>0.0115 ns</td><td>0.0031 ns</td><td>4.3664 ns</td><td>4.3728 ns</td><td>4.3822 ns</td><td>4.3917 ns</td><td>4.4032 ns</td><td>228,184,055.8</td><td>14.00</td><td>No</td><td>533 B</td><td>-</td><td>-</td>
+</tr><tr><td>TryGetArraySegment</td><td>1.9297 ns</td><td>0.0354 ns</td><td>0.0314 ns</td><td>0.0084 ns</td><td>1.8709 ns</td><td>1.9054 ns</td><td>1.9287 ns</td><td>1.9504 ns</td><td>1.9919 ns</td><td>518,218,703.2</td><td>14.00</td><td>No</td><td>318 B</td><td>-</td><td>-</td>
+</tr></tbody></table>
+</body>
+</html>

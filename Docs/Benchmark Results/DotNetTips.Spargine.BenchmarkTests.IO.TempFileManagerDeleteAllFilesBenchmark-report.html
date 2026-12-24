@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerDeleteAllFilesBenchmark-20261209-194713</title>
+<title>DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerDeleteAllFilesBenchmark-20261223-162721</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,7 +13,7 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7940/22H2/2022Update)
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
 Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
 .NET SDK 11.0.101
   [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
@@ -24,11 +24,11 @@ InvocationCount=1  UnrollFactor=1  Categories=IO
 </code></pre>
 
 <table>
-<thead><tr><th>Method  </th><th>FileCount</th><th>Mean      </th><th>Error   </th><th>StdDev  </th><th>StdErr</th><th>Median    </th><th>Min       </th><th>Q1        </th><th>Q3        </th><th>Max       </th><th>Op/s</th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Code Size</th><th>Exceptions</th><th>Allocated</th>
+<thead><tr><th>Method  </th><th>FileCount</th><th>Mean      </th><th>Error   </th><th>StdDev  </th><th>StdErr</th><th>Min       </th><th>Q1        </th><th>Median    </th><th>Q3        </th><th>Max       </th><th>Op/s</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>DeleteAllFiles</td><td>10</td><td>1,852,570.2 ns</td><td>85,750.3 ns</td><td>237,613.8 ns</td><td>25,187.0 ns</td><td>1,760,350.0 ns</td><td>1,636,150.0 ns</td><td>1,708,750.0 ns</td><td>1,888,550.0 ns</td><td>2,528,450.0 ns</td><td>539.791</td><td>-12,549.0 ns</td><td>89.00</td><td>No</td><td>9,225 B</td><td>-</td><td>8.84 KB</td>
-</tr><tr><td>DeleteAllFiles</td><td>100</td><td>13,815,947.2 ns</td><td>259,346.0 ns</td><td>433,308.9 ns</td><td>72,218.2 ns</td><td>13,712,400.0 ns</td><td>13,144,100.0 ns</td><td>13,532,300.0 ns</td><td>14,044,675.0 ns</td><td>14,970,500.0 ns</td><td>72.380</td><td>-36,091.1 ns</td><td>36.00</td><td>No</td><td>NA</td><td>-</td><td>10.95 KB</td>
-</tr><tr><td>DeleteAllFiles</td><td>1000</td><td>139,464,860.0 ns</td><td>2,705,182.0 ns</td><td>2,530,428.9 ns</td><td>653,353.9 ns</td><td>139,355,300.0 ns</td><td>134,488,000.0 ns</td><td>138,233,000.0 ns</td><td>141,475,400.0 ns</td><td>143,567,200.0 ns</td><td>7.170</td><td>-326,669.5 ns</td><td>15.00</td><td>No</td><td>NA</td><td>-</td><td>32.02 KB</td>
+</thead><tbody><tr><td>DeleteAllFiles</td><td>10</td><td>1,867,434.8 ns</td><td>56,340.6 ns</td><td>158,909.6 ns</td><td>16,567.5 ns</td><td>1,602,950.0 ns</td><td>1,748,525.0 ns</td><td>1,834,500.0 ns</td><td>1,947,200.0 ns</td><td>2,412,250.0 ns</td><td>535.494</td><td>92.00</td><td>No</td><td>-</td><td>9,234 B</td><td>8.81 KB</td>
+</tr><tr><td>DeleteAllFiles</td><td>100</td><td>14,388,231.0 ns</td><td>286,081.8 ns</td><td>340,560.1 ns</td><td>74,316.3 ns</td><td>13,969,250.0 ns</td><td>14,135,350.0 ns</td><td>14,278,450.0 ns</td><td>14,548,550.0 ns</td><td>15,176,150.0 ns</td><td>69.501</td><td>21.00</td><td>No</td><td>-</td><td>NA</td><td>10.95 KB</td>
+</tr><tr><td>DeleteAllFiles</td><td>1000</td><td>146,351,903.2 ns</td><td>2,878,222.7 ns</td><td>4,395,350.5 ns</td><td>789,428.2 ns</td><td>139,571,200.0 ns</td><td>142,872,700.0 ns</td><td>146,488,000.0 ns</td><td>148,612,600.0 ns</td><td>155,280,300.0 ns</td><td>6.833</td><td>31.00</td><td>No</td><td>-</td><td>NA</td><td>32.02 KB</td>
 </tr></tbody></table>
 </body>
 </html>

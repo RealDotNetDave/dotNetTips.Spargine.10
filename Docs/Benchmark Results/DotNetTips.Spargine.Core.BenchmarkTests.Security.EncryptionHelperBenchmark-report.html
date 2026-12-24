@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DotNetTips.Spargine.Core.BenchmarkTests.Security.EncryptionHelperBenchmark-20261212-160236</title>
+<title>DotNetTips.Spargine.Core.BenchmarkTests.Security.EncryptionHelperBenchmark-20261223-200803</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -23,18 +23,18 @@ Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
 </code></pre>
 
 <table>
-<thead><tr><th>Method              </th><th>Categories  </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min </th><th>Q1  </th><th>Median</th><th>Q3  </th><th>Max </th><th>Op/s </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Allocated native memory</th><th>Native memory leak</th><th>Code Size</th>
+<thead><tr><th>Method              </th><th>Categories  </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min </th><th>Q1  </th><th>Median</th><th>Q3  </th><th>Max </th><th>Op/s </th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Allocated native memory</th><th>Native memory leak</th><th>Code Size</th>
 </tr>
-</thead><tbody><tr><td>AesDecrypt</td><td>Encryption</td><td>4,454.2 ns</td><td>22.58 ns</td><td>21.13 ns</td><td>5.45 ns</td><td>4,413.3 ns</td><td>4,441.4 ns</td><td>4,460.0 ns</td><td>4,470.8 ns</td><td>4,481.5 ns</td><td>224,507.1</td><td>4.773 ns</td><td>15.00</td><td>No</td><td>-</td><td>654 B</td><td>42 B</td><td>NA</td>
-</tr><tr><td>AesEncrypt</td><td>Encryption</td><td>3,583.3 ns</td><td>11.58 ns</td><td>10.26 ns</td><td>2.74 ns</td><td>3,558.6 ns</td><td>3,579.6 ns</td><td>3,584.4 ns</td><td>3,588.2 ns</td><td>3,600.7 ns</td><td>279,068.7</td><td>5.629 ns</td><td>14.00</td><td>No</td><td>-</td><td>654 B</td><td>45 B</td><td>NA</td>
-</tr><tr><td>AesGcmDecrypt</td><td>Encryption</td><td>2,468.0 ns</td><td>9.03 ns</td><td>7.54 ns</td><td>2.09 ns</td><td>2,449.2 ns</td><td>2,465.9 ns</td><td>2,471.0 ns</td><td>2,471.8 ns</td><td>2,476.4 ns</td><td>405,179.9</td><td>5.455 ns</td><td>13.00</td><td>No</td><td>-</td><td>3,262 B</td><td>-</td><td>NA</td>
-</tr><tr><td>AesGcmEncrypt</td><td>Encryption</td><td>2,352.5 ns</td><td>13.98 ns</td><td>11.67 ns</td><td>3.24 ns</td><td>2,336.1 ns</td><td>2,343.3 ns</td><td>2,349.8 ns</td><td>2,362.5 ns</td><td>2,371.9 ns</td><td>425,079.9</td><td>4.881 ns</td><td>13.00</td><td>No</td><td>-</td><td>3,262 B</td><td>-</td><td>13,617 B</td>
-</tr><tr><td>GenerateAesIV</td><td>Encryption</td><td>294.6 ns</td><td>2.24 ns</td><td>2.10 ns</td><td>0.54 ns</td><td>291.2 ns</td><td>292.8 ns</td><td>294.6 ns</td><td>295.9 ns</td><td>299.4 ns</td><td>3,394,309.0</td><td>7.229 ns</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>GenerateAesKey</td><td>Encryption</td><td>379.0 ns</td><td>1.40 ns</td><td>1.17 ns</td><td>0.32 ns</td><td>377.0 ns</td><td>378.6 ns</td><td>379.1 ns</td><td>379.5 ns</td><td>380.8 ns</td><td>2,638,675.8</td><td>6.338 ns</td><td>13.00</td><td>No</td><td>-</td><td>32 B</td><td>-</td><td>NA</td>
-</tr><tr><td>GenerateRandomKey</td><td>Strings,Encryption</td><td>188.3 ns</td><td>0.46 ns</td><td>0.38 ns</td><td>0.11 ns</td><td>187.6 ns</td><td>188.1 ns</td><td>188.3 ns</td><td>188.5 ns</td><td>189.0 ns</td><td>5,311,570.3</td><td>6.447 ns</td><td>13.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>865 B</td>
-</tr><tr><td>SimpleSHA256Decrypt</td><td>Encryption</td><td>5,013.3 ns</td><td>19.98 ns</td><td>17.71 ns</td><td>4.73 ns</td><td>4,985.0 ns</td><td>5,002.7 ns</td><td>5,016.0 ns</td><td>5,022.4 ns</td><td>5,043.0 ns</td><td>199,469.0</td><td>4.633 ns</td><td>14.00</td><td>No</td><td>-</td><td>980 B</td><td>-</td><td>NA</td>
-</tr><tr><td>SimpleSHA256Encrypt</td><td>Encryption</td><td>4,659.3 ns</td><td>17.23 ns</td><td>16.12 ns</td><td>4.16 ns</td><td>4,632.0 ns</td><td>4,651.9 ns</td><td>4,662.8 ns</td><td>4,671.0 ns</td><td>4,681.3 ns</td><td>214,622.7</td><td>5.419 ns</td><td>15.00</td><td>No</td><td>-</td><td>980 B</td><td>31 B</td><td>NA</td>
-</tr><tr><td>VerifySHA256HashedPassword</td><td>Encryption</td><td>1,039.1 ns</td><td>4.72 ns</td><td>3.94 ns</td><td>1.09 ns</td><td>1,034.1 ns</td><td>1,035.5 ns</td><td>1,038.9 ns</td><td>1,041.7 ns</td><td>1,046.6 ns</td><td>962,330.5</td><td>5.954 ns</td><td>13.00</td><td>No</td><td>-</td><td>326 B</td><td>-</td><td>3,698 B</td>
+</thead><tbody><tr><td>AesDecrypt</td><td>Encryption</td><td>4,425.9 ns</td><td>19.66 ns</td><td>16.42 ns</td><td>4.55 ns</td><td>4,405.6 ns</td><td>4,413.3 ns</td><td>4,423.0 ns</td><td>4,433.0 ns</td><td>4,466.8 ns</td><td>225,944.8</td><td>13.00</td><td>No</td><td>-</td><td>654 B</td><td>40 B</td><td>NA</td>
+</tr><tr><td>AesEncrypt</td><td>Encryption</td><td>3,584.0 ns</td><td>18.84 ns</td><td>17.62 ns</td><td>4.55 ns</td><td>3,553.9 ns</td><td>3,575.2 ns</td><td>3,588.8 ns</td><td>3,594.3 ns</td><td>3,618.6 ns</td><td>279,016.3</td><td>15.00</td><td>No</td><td>-</td><td>654 B</td><td>46 B</td><td>NA</td>
+</tr><tr><td>AesGcmDecrypt</td><td>Encryption</td><td>2,457.0 ns</td><td>25.15 ns</td><td>23.53 ns</td><td>6.07 ns</td><td>2,431.5 ns</td><td>2,440.8 ns</td><td>2,449.0 ns</td><td>2,471.7 ns</td><td>2,512.0 ns</td><td>406,994.1</td><td>15.00</td><td>No</td><td>-</td><td>3,262 B</td><td>-</td><td>NA</td>
+</tr><tr><td>AesGcmEncrypt</td><td>Encryption</td><td>2,329.8 ns</td><td>7.89 ns</td><td>6.16 ns</td><td>1.78 ns</td><td>2,312.4 ns</td><td>2,329.1 ns</td><td>2,330.5 ns</td><td>2,332.1 ns</td><td>2,337.6 ns</td><td>429,216.1</td><td>12.00</td><td>No</td><td>-</td><td>3,262 B</td><td>-</td><td>13,617 B</td>
+</tr><tr><td>GenerateAesIV</td><td>Encryption</td><td>287.9 ns</td><td>3.03 ns</td><td>2.83 ns</td><td>0.73 ns</td><td>282.3 ns</td><td>285.7 ns</td><td>288.7 ns</td><td>289.2 ns</td><td>292.9 ns</td><td>3,473,327.7</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>GenerateAesKey</td><td>Encryption</td><td>380.2 ns</td><td>1.33 ns</td><td>1.18 ns</td><td>0.32 ns</td><td>378.4 ns</td><td>379.7 ns</td><td>379.9 ns</td><td>380.6 ns</td><td>382.7 ns</td><td>2,630,486.7</td><td>14.00</td><td>No</td><td>-</td><td>32 B</td><td>-</td><td>NA</td>
+</tr><tr><td>GenerateRandomKey</td><td>Strings,Encryption</td><td>199.0 ns</td><td>0.92 ns</td><td>0.86 ns</td><td>0.22 ns</td><td>197.5 ns</td><td>198.2 ns</td><td>199.4 ns</td><td>199.6 ns</td><td>200.3 ns</td><td>5,025,101.8</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>-</td><td>865 B</td>
+</tr><tr><td>SimpleSHA256Decrypt</td><td>Encryption</td><td>5,057.7 ns</td><td>25.78 ns</td><td>24.12 ns</td><td>6.23 ns</td><td>5,010.8 ns</td><td>5,043.2 ns</td><td>5,059.4 ns</td><td>5,073.2 ns</td><td>5,101.6 ns</td><td>197,717.1</td><td>15.00</td><td>No</td><td>-</td><td>980 B</td><td>-</td><td>NA</td>
+</tr><tr><td>SimpleSHA256Encrypt</td><td>Encryption</td><td>4,476.4 ns</td><td>14.45 ns</td><td>13.52 ns</td><td>3.49 ns</td><td>4,449.6 ns</td><td>4,468.4 ns</td><td>4,473.3 ns</td><td>4,487.9 ns</td><td>4,498.7 ns</td><td>223,396.2</td><td>15.00</td><td>No</td><td>-</td><td>980 B</td><td>38 B</td><td>NA</td>
+</tr><tr><td>VerifySHA256HashedPassword</td><td>Encryption</td><td>1,092.6 ns</td><td>11.01 ns</td><td>9.76 ns</td><td>2.61 ns</td><td>1,082.1 ns</td><td>1,085.5 ns</td><td>1,090.6 ns</td><td>1,097.4 ns</td><td>1,111.6 ns</td><td>915,208.7</td><td>14.00</td><td>No</td><td>-</td><td>326 B</td><td>-</td><td>3,698 B</td>
 </tr></tbody></table>
 </body>
 </html>

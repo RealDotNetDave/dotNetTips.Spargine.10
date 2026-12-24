@@ -4,7 +4,7 @@
 // Created          : 11-13-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-21-2026
+// Last Modified On : 12-23-2026
 // ***********************************************************************
 // <copyright file="Benchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -26,7 +26,9 @@ using System.Runtime.CompilerServices;
 
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Diagnosers;
+
 using BenchmarkDotNet.Diagnostics.Windows.Configs;
+
 using BenchmarkDotNet.Engines;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Order;
@@ -47,22 +49,18 @@ namespace DotNetTips.Spargine.Benchmarking;
 /// Provides an abstract base for benchmark tests, including setup and cleanup routines, 
 /// methods for consuming objects, generating random data, and updating test entities. 
 /// It also includes properties for accessing various test data and configurations.
-/// Additional BenchmarkDotNet attributes can be added as needed.[AsciiDocExporter],
-/// [Atlassian], [ConcurrencyVisualizerProfiler], [ConfidenceIntervalErrorColumn],
-/// [CsvMeasurementsExporter], [CsvExporter], [Full], [GitHub], [HardwareCounters], [HtmlExporter],
-/// [KurtosisColumn], [LogicalGroupColumn], [MemoryDiagnoser], [MValueColumn],
-/// [NamespaceColumn], [NativeMemoryProfiler], [PlainExporter], [RankColumn], [SkewnessColumn],
-/// [StatisticalTestColumn], [StackOverflow], [TailCallDiagnoser], [ThreadingDiagnoser]
-/// *Note: [MemoryDiagnoser] was removed from base class since it was causing issues with benchmark tests. 
+/// Individual benchmark classes opt into memory diagnostics. Define SPARGINE_ISOLATE_MEMORY
+/// in the Benchmarking project to omit the three inherited profilers during a focused allocation run.
+/// This does not change the GC mode, workload, counts or the setup and cleanup entry points.
 /// </summary>
 [AllStatisticsColumn]
 [BaselineColumn]
 [CategoriesColumn]
 [DisassemblyDiagnoser(printSource: true, exportGithubMarkdown: true, exportCombinedDisassemblyReport: true, exportDiff: true, exportHtml: true)]
-[EvaluateOverhead]
 [ExceptionDiagnoser]
-[GcServer(true)]
 [InliningDiagnoser(logFailuresOnly: true, filterByNamespace: true)]
+[EvaluateOverhead]
+[GcServer(true)]
 [IterationsColumn]
 [JsonExporter(indentJson: true)]
 [Orderer(SummaryOrderPolicy.Method, methodOrderPolicy: MethodOrderPolicy.Alphabetical)]
@@ -454,6 +452,7 @@ public abstract class Benchmark
 	public virtual Task CleanupAsync()
 	{
 		this.Cleanup();
+
 		return Task.CompletedTask;
 	}
 
@@ -498,6 +497,7 @@ public abstract class Benchmark
 	public ValueTask ConsumeAsync<T>(T obj)
 	{
 		this.Consumer.Consume(obj);
+
 		return ValueTask.CompletedTask;
 	}
 
@@ -519,11 +519,13 @@ public abstract class Benchmark
 	public async Task ConsumeAsyncEnumerableAsync<T>([DisallowNull] IAsyncEnumerable<T> source, CancellationToken cancellationToken = default)
 	{
 		source = source.ArgumentNotNull(paramName: nameof(source));
+
 		cancellationToken.ThrowIfCancellationRequested();
 
 		await foreach (var item in source.WithCancellation(cancellationToken).ConfigureAwait(false))
 		{
 			cancellationToken.ThrowIfCancellationRequested();
+
 			this.Consume(item);
 		}
 	}
@@ -730,6 +732,7 @@ public abstract class Benchmark
 	public byte[] GetByteArray(int count = 1)
 	{
 		count = count.ArgumentInRange(1, paramName: nameof(count));
+
 		return this.GetByteArrayByLength(count);
 	}
 
@@ -890,6 +893,7 @@ public abstract class Benchmark
 	public virtual Task SetupAsync()
 	{
 		this.Setup();
+
 		return Task.CompletedTask;
 	}
 
@@ -923,7 +927,9 @@ public abstract class Benchmark
 	public virtual Task SimulateWorkAsync([DisallowNull] object item, CancellationToken cancellationToken = default)
 	{
 		cancellationToken.ThrowIfCancellationRequested();
+
 		_ = SimulateWork(item);
+
 		return Task.CompletedTask;
 	}
 

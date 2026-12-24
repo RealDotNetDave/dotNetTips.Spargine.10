@@ -7,12 +7,12 @@
        xor       eax,eax
        mov       [rsp+28],rax
        mov       rbx,rcx
-       mov       rcx,20046C00D48
+       mov       rcx,22145000D48
        mov       rcx,[rcx]
        mov       edx,3
        mov       r8d,1
        xor       r9d,r9d
-       call      qword ptr [7FFE1904EC70]; DotNetTips.Spargine.Core.ExecutionHelper.ProgressiveRetry(System.Action, Byte, Int32, Microsoft.Extensions.Logging.ILogger)
+       call      qword ptr [7FFCF5F7ED18]; DotNetTips.Spargine.Core.ExecutionHelper.ProgressiveRetry(System.Action, Byte, Int32, Microsoft.Extensions.Logging.ILogger)
        mov       [rsp+28],rax
        mov       rbx,[rbx+90]
        mov       rdx,[rsp+28]
@@ -126,12 +126,12 @@ M01_L00:
        xor       ecx,ecx
        mov       [r14+8],rcx
        mov       byte ptr [r14+1D],0
-       mov       rcx,2005CC00278
+       mov       rcx,22145002268
        mov       r15,[rcx]
        mov       r13,[r15+18]
        cmp       [r13],r13b
        mov       rcx,r13
-       call      qword ptr [7FFE1904F030]; System.Threading.Lock.EnterAndGetCurrentThreadId()
+       call      qword ptr [7FFCF5F7F0D8]; System.Threading.Lock.EnterAndGetCurrentThreadId()
        mov       ecx,eax
        mov       [rbp-140],r13
        mov       [rbp-7C],ecx
@@ -211,7 +211,7 @@ M01_L03:
        test      dword ptr [rcx],1000000
        jne       near ptr M01_L26
        mov       rcx,r10
-       call      qword ptr [7FFE18A05818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
+       call      qword ptr [7FFCF5915818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
        mov       rax,[rbp-0C8]
 M01_L04:
        lea       rcx,[r13+8]
@@ -228,7 +228,7 @@ M01_L05:
        cmp       qword ptr [r13+8],0
        jne       near ptr M01_L06
        xor       ecx,ecx
-       call      qword ptr [7FFE18A05A88]; System.Collections.HashHelpers.GetPrime(Int32)
+       call      qword ptr [7FFCF5915A88]; System.Collections.HashHelpers.GetPrime(Int32)
        mov       [rbp-60],eax
        movsxd    rdx,eax
        mov       rcx,offset MT_System.Int32[]
@@ -261,7 +261,7 @@ M01_L06:
        je        short M01_L08
        mov       rcx,r10
        mov       edx,r12d
-       mov       r11,7FFE18950A90
+       mov       r11,7FFCF5860A70
        call      qword ptr [r11]
        jmp       short M01_L09
 M01_L07:
@@ -308,7 +308,7 @@ M01_L10:
        mov       edx,[rcx+r11+18]
        mov       rcx,r8
        mov       r8d,[rbp-50]
-       mov       r11,7FFE18950A88
+       mov       r11,7FFCF5860A68
        call      qword ptr [r11]
        test      eax,eax
        mov       rcx,[rbp-0D8]
@@ -355,11 +355,11 @@ M01_L15:
        cmp       [rcx+8],r12d
        jne       short M01_L16
        mov       ecx,[r13+38]
-       call      qword ptr [7FFE18B75020]; System.Collections.HashHelpers.ExpandPrime(Int32)
+       call      qword ptr [7FFCF5A85020]; System.Collections.HashHelpers.ExpandPrime(Int32)
        mov       edx,eax
        mov       rcx,r13
        xor       r8d,r8d
-       call      qword ptr [7FFE1904F618]; System.Collections.Generic.Dictionary`2[[System.Int32, System.Private.CoreLib],[System.Boolean, System.Private.CoreLib]].Resize(Int32, Boolean)
+       call      qword ptr [7FFCF5F7FCD8]; System.Collections.Generic.Dictionary`2[[System.Int32, System.Private.CoreLib],[System.Boolean, System.Private.CoreLib]].Resize(Int32, Boolean)
        mov       r8,[r13+8]
        mov       ecx,[rbp-58]
        mov       edx,ecx
@@ -436,25 +436,25 @@ M01_L21:
        inc       dword ptr [r15+24]
        jmp       near ptr M01_L38
 M01_L22:
-       call      qword ptr [7FFE18C27A08]
+       call      qword ptr [7FFCF5B37A08]
        int       3
 M01_L23:
        mov       ecx,r12d
-       call      qword ptr [7FFE190D67F0]
+       call      qword ptr [7FFCF6006238]
        int       3
 M01_L24:
        mov       ecx,16
        mov       edx,0D
-       call      qword ptr [7FFE18FA6640]
+       call      qword ptr [7FFCF5ED6688]
        int       3
 M01_L25:
        mov       ecx,7
        mov       edx,0F
-       call      qword ptr [7FFE18FA6640]
+       call      qword ptr [7FFCF5ED6688]
        int       3
 M01_L26:
        mov       rcx,r10
-       call      qword ptr [7FFE18A057A0]; System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+       call      qword ptr [7FFCF59157A0]; System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
        mov       rax,[rbp-0C8]
        jmp       near ptr M01_L04
 M01_L27:
@@ -472,13 +472,13 @@ M01_L31:
 M01_L32:
        mov       rcx,rdx
        xor       edx,edx
-       call      qword ptr [7FFE19046D30]; System.Array.GetLowerBound(Int32)
+       call      qword ptr [7FFCF5F76DD8]; System.Array.GetLowerBound(Int32)
        mov       [rbp-54],eax
        mov       rax,[rbp-0C8]
 M01_L33:
        mov       rcx,rax
        xor       edx,edx
-       call      qword ptr [7FFE19046D30]; System.Array.GetLowerBound(Int32)
+       call      qword ptr [7FFCF5F76DD8]; System.Array.GetLowerBound(Int32)
        mov       r9d,eax
        mov       [rsp+20],r12d
        xor       ecx,ecx
@@ -486,15 +486,15 @@ M01_L33:
        mov       rcx,[rbp-0D0]
        mov       edx,[rbp-54]
        mov       r8,[rbp-0C8]
-       call      qword ptr [7FFE19046D48]; System.Array.CopyImpl(System.Array, Int32, System.Array, Int32, Int32, Boolean)
+       call      qword ptr [7FFCF5F76DF0]; System.Array.CopyImpl(System.Array, Int32, System.Array, Int32, Int32, Boolean)
        mov       rax,[rbp-0C8]
        jmp       near ptr M01_L04
 M01_L34:
-       mov       rcx,240DBD814C0
+       mov       rcx,261D9FA1518
        mov       [r13+8],rcx
        jmp       near ptr M01_L05
 M01_L35:
-       call      qword ptr [7FFE1904FCF0]
+       call      qword ptr [7FFCF60043D8]
        int       3
 M01_L36:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -506,13 +506,13 @@ M01_L37:
        mov       r8,[r12+8]
        mov       rcx,[r12+8]
        lea       edx,[r9+1]
-       call      qword ptr [7FFE18F2D5A8]; System.Array.Copy(System.Array, Int32, System.Array, Int32, Int32)
+       call      qword ptr [7FFCF5E5D5F0]; System.Array.Copy(System.Array, Int32, System.Array, Int32, Int32)
        mov       edx,[rbp-50]
        jmp       near ptr M01_L20
 M01_L38:
        mov       rcx,[rbp-140]
        mov       edx,[rbp-7C]
-       call      qword ptr [7FFE1904F168]; System.Threading.Lock.Exit(ThreadId)
+       call      qword ptr [7FFCF5F7F210]; System.Threading.Lock.Exit(ThreadId)
        mov       r15d,[rbp-50]
        mov       ecx,r15d
        not       ecx
@@ -524,7 +524,7 @@ M01_L38:
        lea       rcx,[rsi+8]
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
-       mov       rcx,2005CC00290
+       mov       rcx,22145002280
        mov       rdi,[rcx]
        lea       rcx,[rsi+10]
        mov       rdx,rdi
@@ -601,12 +601,12 @@ M01_L39:
        xor       ecx,ecx
        mov       [r14+8],rcx
        mov       byte ptr [r14+1D],0
-       mov       rcx,2005CC00298
+       mov       rcx,22145002288
        mov       r15,[rcx]
        mov       r13,[r15+18]
        cmp       [r13],r13b
        mov       rcx,r13
-       call      qword ptr [7FFE1904F030]; System.Threading.Lock.EnterAndGetCurrentThreadId()
+       call      qword ptr [7FFCF5F7F0D8]; System.Threading.Lock.EnterAndGetCurrentThreadId()
        mov       ecx,eax
        mov       [rbp-148],r13
        mov       [rbp-80],ecx
@@ -668,7 +668,7 @@ M01_L42:
        mov       rcx,[rbp-150]
        mov       r8d,r12d
        mov       rdx,rax
-       call      qword ptr [7FFE18B75050]; System.Array.Copy(System.Array, System.Array, Int32)
+       call      qword ptr [7FFCF5A85050]; System.Array.Copy(System.Array, System.Array, Int32)
        mov       rax,[rbp-108]
 M01_L43:
        lea       rcx,[r13+8]
@@ -685,7 +685,7 @@ M01_L44:
        cmp       qword ptr [r13+8],0
        jne       near ptr M01_L45
        xor       ecx,ecx
-       call      qword ptr [7FFE18A05A88]; System.Collections.HashHelpers.GetPrime(Int32)
+       call      qword ptr [7FFCF5915A88]; System.Collections.HashHelpers.GetPrime(Int32)
        mov       [rbp-78],eax
        movsxd    rdx,eax
        mov       rcx,offset MT_System.Int32[]
@@ -718,7 +718,7 @@ M01_L45:
        je        short M01_L47
        mov       rcx,r10
        mov       edx,r12d
-       mov       r11,7FFE18950AA0
+       mov       r11,7FFCF5860A80
        call      qword ptr [r11]
        jmp       short M01_L48
 M01_L46:
@@ -771,7 +771,7 @@ M01_L49:
        mov       edx,[r8+rcx+18]
        mov       rcx,[rbp-118]
        mov       r8d,[rbp-68]
-       mov       r11,7FFE18950A98
+       mov       r11,7FFCF5860A78
        call      qword ptr [r11]
        test      eax,eax
        mov       rcx,[rbp-0B0]
@@ -846,11 +846,11 @@ M01_L56:
        cmp       edx,r12d
        jne       short M01_L57
        mov       ecx,[r13+38]
-       call      qword ptr [7FFE18B75020]; System.Collections.HashHelpers.ExpandPrime(Int32)
+       call      qword ptr [7FFCF5A85020]; System.Collections.HashHelpers.ExpandPrime(Int32)
        mov       edx,eax
        mov       rcx,r13
        xor       r8d,r8d
-       call      qword ptr [7FFE1904F618]; System.Collections.Generic.Dictionary`2[[System.Int32, System.Private.CoreLib],[System.Boolean, System.Private.CoreLib]].Resize(Int32, Boolean)
+       call      qword ptr [7FFCF5F7FCD8]; System.Collections.Generic.Dictionary`2[[System.Int32, System.Private.CoreLib],[System.Boolean, System.Private.CoreLib]].Resize(Int32, Boolean)
        mov       r8,[r13+8]
        mov       ecx,[rbp-6C]
        mov       edx,ecx
@@ -915,31 +915,31 @@ M01_L61:
        inc       dword ptr [r15+24]
        jmp       near ptr M01_L71
 M01_L62:
-       call      qword ptr [7FFE18C27A08]
+       call      qword ptr [7FFCF5B37A08]
        int       3
 M01_L63:
        mov       ecx,r12d
-       call      qword ptr [7FFE190D67F0]
+       call      qword ptr [7FFCF6006238]
        int       3
 M01_L64:
        mov       ecx,16
        mov       edx,0D
-       call      qword ptr [7FFE18FA6640]
+       call      qword ptr [7FFCF5ED6688]
        int       3
 M01_L65:
        mov       ecx,7
        mov       edx,0F
-       call      qword ptr [7FFE18FA6640]
+       call      qword ptr [7FFCF5ED6688]
        int       3
 M01_L66:
-       mov       rcx,240DBD814C0
+       mov       rcx,261D9FA1518
        mov       [r13+8],rcx
        jmp       near ptr M01_L44
 M01_L67:
        mov       [rbp-110],r8
        jmp       near ptr M01_L52
 M01_L68:
-       call      qword ptr [7FFE1904FCF0]
+       call      qword ptr [7FFCF60043D8]
        int       3
 M01_L69:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -951,7 +951,7 @@ M01_L70:
        mov       r8,[r12+8]
        mov       rcx,[r12+8]
        lea       edx,[r9+1]
-       call      qword ptr [7FFE18F2D5A8]; System.Array.Copy(System.Array, Int32, System.Array, Int32, Int32)
+       call      qword ptr [7FFCF5E5D5F0]; System.Array.Copy(System.Array, Int32, System.Array, Int32, Int32)
        mov       eax,[rbp-68]
        jmp       near ptr M01_L60
 M01_L71:
@@ -960,7 +960,7 @@ M01_L71:
        mov       rcx,[rbp-148]
        mov       edx,[rbp-80]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE1904F168]; System.Threading.Lock.Exit(ThreadId)
+       call      qword ptr [7FFCF5F7F210]; System.Threading.Lock.Exit(ThreadId)
 M01_L72:
        mov       eax,[rbp-68]
        mov       ecx,eax
@@ -973,7 +973,7 @@ M01_L72:
        lea       rcx,[rsi+8]
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
-       mov       rcx,20046C00048
+       mov       rcx,22145000048
        mov       rdi,[rcx]
        lea       rcx,[rsi+10]
        mov       rdx,rdi
@@ -1050,8 +1050,8 @@ M01_L75:
        mov       rax,offset DotNetTips.Spargine.Core.BenchmarkTests.ExecutionHelperBenchmark+<>c.<.cctor>b__11_0()
        cmp       [rcx+18],rax
        jne       short M01_L79
-       mov       rcx,240DBD81720
-       call      00007FFE78630F30
+       mov       rcx,261D9FA1778
+       call      00007FFD55500F30
        test      eax,eax
        je        short M01_L77
 M01_L76:
@@ -1061,8 +1061,8 @@ M01_L76:
        mov       byte ptr [rax+24],1
        jmp       short M01_L80
 M01_L77:
-       mov       rcx,240DBD81720
-       call      qword ptr [7FFE18A0E970]; System.Runtime.CompilerServices.RuntimeHelpers.<GetHashCode>g__GetHashCodeWorker|15_0(System.Object)
+       mov       rcx,261D9FA1778
+       call      qword ptr [7FFCF591E970]; System.Runtime.CompilerServices.RuntimeHelpers.<GetHashCode>g__GetHashCodeWorker|15_0(System.Object)
        jmp       short M01_L76
 M01_L78:
        call      CORINFO_HELP_OVERFLOW
@@ -1086,42 +1086,42 @@ M01_L80:
        pop       rbp
        ret
 M01_L81:
-       call      qword ptr [7FFE18FAEFE8]
+       call      qword ptr [7FFCF5EDF030]
        mov       ecx,252E
-       mov       rdx,7FFE18CD4F20
-       call      qword ptr [7FFE18C27798]
+       mov       rdx,7FFCF5BE4F20
+       call      qword ptr [7FFCF5B37798]
        mov       rbx,rax
        mov       ecx,1AD3
-       mov       rdx,7FFE18CD4F20
-       call      qword ptr [7FFE18C27798]
+       mov       rdx,7FFCF5BE4F20
+       call      qword ptr [7FFCF5B37798]
        mov       rdx,rax
        mov       rcx,rbx
-       call      qword ptr [7FFE18A07840]; System.String.Concat(System.String, System.String)
+       call      qword ptr [7FFCF5917840]; System.String.Concat(System.String, System.String)
        mov       rbx,rax
        mov       ecx,10EB
-       mov       rdx,7FFE18CD4F20
-       call      qword ptr [7FFE18C27798]
+       mov       rdx,7FFCF5BE4F20
+       call      qword ptr [7FFCF5B37798]
        mov       rdx,rax
        mov       rcx,rbx
-       call      qword ptr [7FFE18A07840]; System.String.Concat(System.String, System.String)
+       call      qword ptr [7FFCF5917840]; System.String.Concat(System.String, System.String)
        mov       rbx,rax
        mov       rcx,offset MT_System.ArgumentNullException
        call      CORINFO_HELP_NEWSFAST
        mov       rsi,rax
-       call      qword ptr [7FFE190D78E8]
+       call      qword ptr [7FFCF60075D0]
        mov       r8,rax
        mov       rdx,rbx
        mov       rcx,rsi
-       call      qword ptr [7FFE190D69E8]
+       call      qword ptr [7FFCF60067D8]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M01_L82:
-       call      qword ptr [7FFE18FAFED0]
+       call      qword ptr [7FFCF5EDFE88]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M01_L83
-       call      qword ptr [7FFE190D7A08]
+       call      qword ptr [7FFCF6007750]
        mov       rbx,rax
 M01_L83:
        mov       rcx,offset MT_System.ArgumentOutOfRangeException
@@ -1129,8 +1129,8 @@ M01_L83:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,240DBD81418
-       call      qword ptr [7FFE18C2DA70]
+       mov       rdx,261D9FA1470
+       call      qword ptr [7FFCF5B3DA70]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
@@ -1139,15 +1139,15 @@ M01_L84:
        test      cl,cl
        je        short M01_L85
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE18FAFEB8]
+       call      qword ptr [7FFCF5EDFE70]
        mov       ebx,eax
        jmp       near ptr M01_L00
 M01_L85:
-       call      qword ptr [7FFE18FAFED0]
+       call      qword ptr [7FFCF5EDFE88]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M01_L86
-       call      qword ptr [7FFE190D7A08]
+       call      qword ptr [7FFCF6007750]
        mov       rbx,rax
 M01_L86:
        mov       rcx,offset MT_System.ArgumentOutOfRangeException
@@ -1155,14 +1155,14 @@ M01_L86:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,240DBD81448
-       call      qword ptr [7FFE18C2DA70]
+       mov       rdx,261D9FA14A0
+       call      qword ptr [7FFCF5B3DA70]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M01_L87:
        mov       rcx,[rbp+28]
-       mov       r11,7FFE18950A80
+       mov       r11,7FFCF5860A60
        mov       edx,4
        call      qword ptr [r11]
        mov       ebx,eax
@@ -1174,45 +1174,45 @@ M01_L88:
        mov       rbx,rcx
        mov       rcx,[rbp-0C0]
        mov       rdx,rbx
-       call      qword ptr [7FFE1904EE08]
+       call      qword ptr [7FFCF5F7EEB0]
        cmp       dword ptr [rbp-40],0
        je        near ptr M01_L91
-       call      qword ptr [7FFE190452D8]; System.Globalization.CultureInfo.get_InvariantCulture()
+       call      qword ptr [7FFCF5F75320]; System.Globalization.CultureInfo.get_InvariantCulture()
        mov       rsi,rax
-       test      byte ptr [7FFE190B3748],1
+       test      byte ptr [7FFCF5FE5B18],1
        jne       short M01_L89
        mov       rcx,offset MT_DotNetTips.Spargine.Core.ExecutionHelper
        call      System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 M01_L89:
-       mov       rcx,2005CC00270
+       mov       rcx,22145002260
        mov       rdx,[rcx]
        mov       rcx,rsi
        mov       r8d,[rbp-3C]
-       call      qword ptr [7FFE1904EDA8]
+       call      qword ptr [7FFCF5F7EE50]
        mov       rsi,rax
        mov       rcx,[rbp+28]
-       mov       r11,7FFE18950AA8
+       mov       r11,7FFCF5860A88
        mov       edx,4
        call      qword ptr [r11]
        test      eax,eax
        je        near ptr M01_L91
        mov       rcx,[rbp+28]
        mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-       mov       r8,7FFE191AF5C0
-       call      qword ptr [7FFE18A05920]; System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
+       mov       r8,7FFCF60DA8C0
+       call      qword ptr [7FFCF5915920]; System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
        mov       rdi,rax
-       mov       rcx,240DBD81758
+       mov       rcx,261D9FA17D8
        mov       [rbp-90],rcx
        mov       dword ptr [rbp-88],1F4
        mov       [rbp-0A0],rsi
-       mov       rcx,240DBD81488
+       mov       rcx,261D9FA14E0
        mov       [rbp-98],rcx
-       test      byte ptr [7FFE191AF400],1
+       test      byte ptr [7FFCF60DA700],1
        jne       short M01_L90
        mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogExceptionMessageStruct
        call      System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 M01_L90:
-       mov       r8,2005CC002F0
+       mov       r8,22145002300
        mov       r8,[r8]
        mov       [rsp+28],r8
        lea       r8,[rbp-90]
@@ -1228,14 +1228,14 @@ M01_L91:
        mov       ecx,[rbp+20]
        imul      ecx,[rbp-3C]
        jo        short M01_L93
-       call      qword ptr [7FFE18C27720]; System.Threading.Thread.Sleep(Int32)
+       call      qword ptr [7FFCF5B37720]; System.Threading.Thread.Sleep(Int32)
        lea       rax,[M01_L75]
        add       rsp,38
        ret
 M01_L92:
        mov       rcx,[rbp-0C0]
        mov       edx,[rbp-3C]
-       call      qword ptr [7FFE1904EDF0]; DotNetTips.Spargine.Core.SimpleResult`1[[System.Int32, System.Private.CoreLib]].SetValue(Int32)
+       call      qword ptr [7FFCF5F7EE98]; DotNetTips.Spargine.Core.SimpleResult`1[[System.Int32, System.Private.CoreLib]].SetValue(Int32)
        lea       rax,[M01_L80]
        add       rsp,38
        ret
@@ -1247,7 +1247,7 @@ M01_L93:
        je        short M01_L94
        mov       rcx,[rbp-140]
        mov       edx,[rbp-7C]
-       call      qword ptr [7FFE1904F168]; System.Threading.Lock.Exit(ThreadId)
+       call      qword ptr [7FFCF5F7F210]; System.Threading.Lock.Exit(ThreadId)
 M01_L94:
        nop
        add       rsp,38
@@ -1258,7 +1258,7 @@ M01_L94:
        mov       rcx,[rbp-148]
        mov       edx,[rbp-80]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE1904F168]; System.Threading.Lock.Exit(ThreadId)
+       call      qword ptr [7FFCF5F7F210]; System.Threading.Lock.Exit(ThreadId)
 M01_L95:
        nop
        add       rsp,38
@@ -1275,12 +1275,12 @@ M01_L95:
        xor       eax,eax
        mov       [rsp+28],rax
        mov       rbx,rcx
-       mov       rcx,19D0D000D50
+       mov       rcx,1ED35800D50
        mov       rcx,[rcx]
        mov       edx,3
        mov       r8d,1
        xor       r9d,r9d
-       call      qword ptr [7FFE1906E7A8]; DotNetTips.Spargine.Core.ExecutionHelper.ProgressiveRetry(System.Action, Byte, Int32, Microsoft.Extensions.Logging.ILogger)
+       call      qword ptr [7FFCF5F4ED00]; DotNetTips.Spargine.Core.ExecutionHelper.ProgressiveRetry(System.Action, Byte, Int32, Microsoft.Extensions.Logging.ILogger)
        mov       [rsp+28],rax
        mov       rbx,[rbx+90]
        mov       rdx,[rsp+28]
@@ -1394,12 +1394,12 @@ M01_L00:
        xor       ecx,ecx
        mov       [r14+8],rcx
        mov       byte ptr [r14+1D],0
-       mov       rcx,19D0D002270
+       mov       rcx,1ED4B800270
        mov       r15,[rcx]
        mov       r13,[r15+18]
        cmp       [r13],r13b
        mov       rcx,r13
-       call      qword ptr [7FFE1906EB68]; System.Threading.Lock.EnterAndGetCurrentThreadId()
+       call      qword ptr [7FFCF5F4F0C0]; System.Threading.Lock.EnterAndGetCurrentThreadId()
        mov       ecx,eax
        mov       [rbp-148],r13
        mov       [rbp-7C],ecx
@@ -1479,7 +1479,7 @@ M01_L03:
        test      dword ptr [rcx],1000000
        jne       near ptr M01_L26
        mov       rcx,r10
-       call      qword ptr [7FFE18A45818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
+       call      qword ptr [7FFCF58E5818]; System.SpanHelpers.Memmove(Byte ByRef, Byte ByRef, UIntPtr)
        mov       rax,[rbp-0D0]
 M01_L04:
        lea       rcx,[r13+8]
@@ -1496,7 +1496,7 @@ M01_L05:
        cmp       qword ptr [r13+8],0
        jne       near ptr M01_L06
        xor       ecx,ecx
-       call      qword ptr [7FFE18A45A88]; System.Collections.HashHelpers.GetPrime(Int32)
+       call      qword ptr [7FFCF58E5A88]; System.Collections.HashHelpers.GetPrime(Int32)
        mov       [rbp-60],eax
        movsxd    rdx,eax
        mov       rcx,offset MT_System.Int32[]
@@ -1529,7 +1529,7 @@ M01_L06:
        je        short M01_L08
        mov       rcx,r10
        mov       edx,r12d
-       mov       r11,7FFE18990A98
+       mov       r11,7FFCF5830A78
        call      qword ptr [r11]
        jmp       short M01_L09
 M01_L07:
@@ -1576,7 +1576,7 @@ M01_L10:
        mov       edx,[rcx+r11+18]
        mov       rcx,r8
        mov       r8d,[rbp-50]
-       mov       r11,7FFE18990A90
+       mov       r11,7FFCF5830A70
        call      qword ptr [r11]
        test      eax,eax
        mov       rcx,[rbp-0E0]
@@ -1623,11 +1623,11 @@ M01_L15:
        cmp       [rcx+8],r12d
        jne       short M01_L16
        mov       ecx,[r13+38]
-       call      qword ptr [7FFE18BB5020]; System.Collections.HashHelpers.ExpandPrime(Int32)
+       call      qword ptr [7FFCF5A55020]; System.Collections.HashHelpers.ExpandPrime(Int32)
        mov       edx,eax
        mov       rcx,r13
        xor       r8d,r8d
-       call      qword ptr [7FFE19105EA8]; System.Collections.Generic.Dictionary`2[[System.Int32, System.Private.CoreLib],[System.Boolean, System.Private.CoreLib]].Resize(Int32, Boolean)
+       call      qword ptr [7FFCF5FE6430]; System.Collections.Generic.Dictionary`2[[System.Int32, System.Private.CoreLib],[System.Boolean, System.Private.CoreLib]].Resize(Int32, Boolean)
        mov       r8,[r13+8]
        mov       ecx,[rbp-58]
        mov       edx,ecx
@@ -1704,25 +1704,25 @@ M01_L21:
        inc       dword ptr [r15+24]
        jmp       near ptr M01_L38
 M01_L22:
-       call      qword ptr [7FFE18C67A08]
+       call      qword ptr [7FFCF5B07A08]
        int       3
 M01_L23:
        mov       ecx,r12d
-       call      qword ptr [7FFE19106730]
+       call      qword ptr [7FFCF5FE6688]
        int       3
 M01_L24:
        mov       ecx,16
        mov       edx,0D
-       call      qword ptr [7FFE18FE6640]
+       call      qword ptr [7FFCF5EA6688]
        int       3
 M01_L25:
        mov       ecx,7
        mov       edx,0F
-       call      qword ptr [7FFE18FE6640]
+       call      qword ptr [7FFCF5EA6688]
        int       3
 M01_L26:
        mov       rcx,r10
-       call      qword ptr [7FFE18A457A0]; System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
+       call      qword ptr [7FFCF58E57A0]; System.Buffer.BulkMoveWithWriteBarrier(Byte ByRef, Byte ByRef, UIntPtr)
        mov       rax,[rbp-0D0]
        jmp       near ptr M01_L04
 M01_L27:
@@ -1740,13 +1740,13 @@ M01_L31:
 M01_L32:
        mov       rcx,rdx
        xor       edx,edx
-       call      qword ptr [7FFE19066868]; System.Array.GetLowerBound(Int32)
+       call      qword ptr [7FFCF5F46DC0]; System.Array.GetLowerBound(Int32)
        mov       [rbp-54],eax
        mov       rax,[rbp-0D0]
 M01_L33:
        mov       rcx,rax
        xor       edx,edx
-       call      qword ptr [7FFE19066868]; System.Array.GetLowerBound(Int32)
+       call      qword ptr [7FFCF5F46DC0]; System.Array.GetLowerBound(Int32)
        mov       r9d,eax
        mov       [rsp+20],r12d
        xor       ecx,ecx
@@ -1754,15 +1754,15 @@ M01_L33:
        mov       rcx,[rbp-0D8]
        mov       edx,[rbp-54]
        mov       r8,[rbp-0D0]
-       call      qword ptr [7FFE19066880]; System.Array.CopyImpl(System.Array, Int32, System.Array, Int32, Int32, Boolean)
+       call      qword ptr [7FFCF5F46DD8]; System.Array.CopyImpl(System.Array, Int32, System.Array, Int32, Int32, Boolean)
        mov       rax,[rbp-0D0]
        jmp       near ptr M01_L04
 M01_L34:
-       mov       rcx,1DDA20C14C0
+       mov       rcx,22DCA5D1518
        mov       [r13+8],rcx
        jmp       near ptr M01_L05
 M01_L35:
-       call      qword ptr [7FFE1906FCD8]
+       call      qword ptr [7FFCF5FE4240]
        int       3
 M01_L36:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -1774,13 +1774,13 @@ M01_L37:
        mov       r8,[r12+8]
        mov       rcx,[r12+8]
        lea       edx,[r9+1]
-       call      qword ptr [7FFE18F6D5A8]; System.Array.Copy(System.Array, Int32, System.Array, Int32, Int32)
+       call      qword ptr [7FFCF5E2D5F0]; System.Array.Copy(System.Array, Int32, System.Array, Int32, Int32)
        mov       edx,[rbp-50]
        jmp       near ptr M01_L20
 M01_L38:
        mov       rcx,[rbp-148]
        mov       edx,[rbp-7C]
-       call      qword ptr [7FFE1906ECA0]; System.Threading.Lock.Exit(ThreadId)
+       call      qword ptr [7FFCF5F4F1F8]; System.Threading.Lock.Exit(ThreadId)
        mov       r15d,[rbp-50]
        mov       ecx,r15d
        not       ecx
@@ -1792,7 +1792,7 @@ M01_L38:
        lea       rcx,[rsi+8]
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
-       mov       rcx,19D0D002288
+       mov       rcx,1ED4B800288
        mov       rdi,[rcx]
        lea       rcx,[rsi+10]
        mov       rdx,rdi
@@ -1869,12 +1869,12 @@ M01_L39:
        xor       ecx,ecx
        mov       [r14+8],rcx
        mov       byte ptr [r14+1D],0
-       mov       rcx,19D0D002290
+       mov       rcx,1ED4B800290
        mov       r15,[rcx]
        mov       r13,[r15+18]
        cmp       [r13],r13b
        mov       rcx,r13
-       call      qword ptr [7FFE1906EB68]; System.Threading.Lock.EnterAndGetCurrentThreadId()
+       call      qword ptr [7FFCF5F4F0C0]; System.Threading.Lock.EnterAndGetCurrentThreadId()
        mov       ecx,eax
        mov       [rbp-150],r13
        mov       [rbp-80],ecx
@@ -1936,7 +1936,7 @@ M01_L42:
        mov       rcx,[rbp-158]
        mov       r8d,r12d
        mov       rdx,rax
-       call      qword ptr [7FFE18BB5050]; System.Array.Copy(System.Array, System.Array, Int32)
+       call      qword ptr [7FFCF5A55050]; System.Array.Copy(System.Array, System.Array, Int32)
        mov       rax,[rbp-110]
 M01_L43:
        lea       rcx,[r13+8]
@@ -1953,7 +1953,7 @@ M01_L44:
        cmp       qword ptr [r13+8],0
        jne       near ptr M01_L45
        xor       ecx,ecx
-       call      qword ptr [7FFE18A45A88]; System.Collections.HashHelpers.GetPrime(Int32)
+       call      qword ptr [7FFCF58E5A88]; System.Collections.HashHelpers.GetPrime(Int32)
        mov       [rbp-78],eax
        movsxd    rdx,eax
        mov       rcx,offset MT_System.Int32[]
@@ -1986,7 +1986,7 @@ M01_L45:
        je        short M01_L47
        mov       rcx,r10
        mov       edx,r12d
-       mov       r11,7FFE18990AA8
+       mov       r11,7FFCF5830A88
        call      qword ptr [r11]
        jmp       short M01_L48
 M01_L46:
@@ -2039,7 +2039,7 @@ M01_L49:
        mov       edx,[r8+rcx+18]
        mov       rcx,[rbp-120]
        mov       r8d,[rbp-68]
-       mov       r11,7FFE18990AA0
+       mov       r11,7FFCF5830A80
        call      qword ptr [r11]
        test      eax,eax
        mov       rcx,[rbp-0B0]
@@ -2114,11 +2114,11 @@ M01_L56:
        cmp       edx,r12d
        jne       short M01_L57
        mov       ecx,[r13+38]
-       call      qword ptr [7FFE18BB5020]; System.Collections.HashHelpers.ExpandPrime(Int32)
+       call      qword ptr [7FFCF5A55020]; System.Collections.HashHelpers.ExpandPrime(Int32)
        mov       edx,eax
        mov       rcx,r13
        xor       r8d,r8d
-       call      qword ptr [7FFE19105EA8]; System.Collections.Generic.Dictionary`2[[System.Int32, System.Private.CoreLib],[System.Boolean, System.Private.CoreLib]].Resize(Int32, Boolean)
+       call      qword ptr [7FFCF5FE6430]; System.Collections.Generic.Dictionary`2[[System.Int32, System.Private.CoreLib],[System.Boolean, System.Private.CoreLib]].Resize(Int32, Boolean)
        mov       r8,[r13+8]
        mov       ecx,[rbp-6C]
        mov       edx,ecx
@@ -2183,31 +2183,31 @@ M01_L61:
        inc       dword ptr [r15+24]
        jmp       near ptr M01_L71
 M01_L62:
-       call      qword ptr [7FFE18C67A08]
+       call      qword ptr [7FFCF5B07A08]
        int       3
 M01_L63:
        mov       ecx,r12d
-       call      qword ptr [7FFE19106730]
+       call      qword ptr [7FFCF5FE6688]
        int       3
 M01_L64:
        mov       ecx,16
        mov       edx,0D
-       call      qword ptr [7FFE18FE6640]
+       call      qword ptr [7FFCF5EA6688]
        int       3
 M01_L65:
        mov       ecx,7
        mov       edx,0F
-       call      qword ptr [7FFE18FE6640]
+       call      qword ptr [7FFCF5EA6688]
        int       3
 M01_L66:
-       mov       rcx,1DDA20C14C0
+       mov       rcx,22DCA5D1518
        mov       [r13+8],rcx
        jmp       near ptr M01_L44
 M01_L67:
        mov       [rbp-118],r8
        jmp       near ptr M01_L52
 M01_L68:
-       call      qword ptr [7FFE1906FCD8]
+       call      qword ptr [7FFCF5FE4240]
        int       3
 M01_L69:
        call      CORINFO_HELP_RNGCHKFAIL
@@ -2219,7 +2219,7 @@ M01_L70:
        mov       r8,[r12+8]
        mov       rcx,[r12+8]
        lea       edx,[r9+1]
-       call      qword ptr [7FFE18F6D5A8]; System.Array.Copy(System.Array, Int32, System.Array, Int32, Int32)
+       call      qword ptr [7FFCF5E2D5F0]; System.Array.Copy(System.Array, Int32, System.Array, Int32, Int32)
        mov       eax,[rbp-68]
        jmp       near ptr M01_L60
 M01_L71:
@@ -2228,7 +2228,7 @@ M01_L71:
        mov       rcx,[rbp-150]
        mov       edx,[rbp-80]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE1906ECA0]; System.Threading.Lock.Exit(ThreadId)
+       call      qword ptr [7FFCF5F4F1F8]; System.Threading.Lock.Exit(ThreadId)
 M01_L72:
        mov       eax,[rbp-68]
        mov       ecx,eax
@@ -2241,7 +2241,7 @@ M01_L72:
        lea       rcx,[rsi+8]
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
-       mov       rcx,19D0D000048
+       mov       rcx,1ED35800048
        mov       rdi,[rcx]
        lea       rcx,[rsi+10]
        mov       rdx,rdi
@@ -2343,11 +2343,11 @@ M01_L77:
        call      CORINFO_HELP_NEWSFAST
        mov       rbx,rax
        mov       ecx,0FDC
-       mov       rdx,7FFE18D12E38
+       mov       rdx,7FFCF5BB2E38
        call      System.String.StrCns(UInt32, IntPtr)
        mov       rdx,rax
        mov       rcx,rbx
-       call      qword ptr [7FFE18DC6208]; System.InvalidOperationException..ctor(System.String)
+       call      qword ptr [7FFCF5C66208]; System.InvalidOperationException..ctor(System.String)
        mov       rcx,rbx
        call      CORINFO_HELP_THROW
        int       3
@@ -2373,42 +2373,42 @@ M01_L80:
        pop       rbp
        ret
 M01_L81:
-       call      qword ptr [7FFE18FEEB38]
+       call      qword ptr [7FFCF5EAF030]
        mov       ecx,252E
-       mov       rdx,7FFE18D14F20
+       mov       rdx,7FFCF5BB4F20
        call      System.String.StrCns(UInt32, IntPtr)
        mov       rbx,rax
        mov       ecx,1AD3
-       mov       rdx,7FFE18D14F20
+       mov       rdx,7FFCF5BB4F20
        call      System.String.StrCns(UInt32, IntPtr)
        mov       rdx,rax
        mov       rcx,rbx
-       call      qword ptr [7FFE18A47840]; System.String.Concat(System.String, System.String)
+       call      qword ptr [7FFCF58E7840]; System.String.Concat(System.String, System.String)
        mov       rbx,rax
        mov       ecx,10EB
-       mov       rdx,7FFE18D14F20
+       mov       rdx,7FFCF5BB4F20
        call      System.String.StrCns(UInt32, IntPtr)
        mov       rdx,rax
        mov       rcx,rbx
-       call      qword ptr [7FFE18A47840]; System.String.Concat(System.String, System.String)
+       call      qword ptr [7FFCF58E7840]; System.String.Concat(System.String, System.String)
        mov       rbx,rax
        mov       rcx,offset MT_System.ArgumentNullException
        call      CORINFO_HELP_NEWSFAST
        mov       rsi,rax
-       call      qword ptr [7FFE191063D0]
+       call      qword ptr [7FFCF5FE65E0]
        mov       r8,rax
        mov       rdx,rbx
        mov       rcx,rsi
-       call      qword ptr [7FFE191063E8]
+       call      qword ptr [7FFCF5FE65F8]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M01_L82:
-       call      qword ptr [7FFE18FEFA20]
+       call      qword ptr [7FFCF5EAFE88]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M01_L83
-       call      qword ptr [7FFE19106BC8]
+       call      qword ptr [7FFCF5FE6DF0]
        mov       rbx,rax
 M01_L83:
        mov       rcx,offset MT_System.ArgumentOutOfRangeException
@@ -2416,8 +2416,8 @@ M01_L83:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,1DDA20C1418
-       call      qword ptr [7FFE18C6DA70]
+       mov       rdx,22DCA5D1470
+       call      qword ptr [7FFCF5B0DA70]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
@@ -2426,15 +2426,15 @@ M01_L84:
        test      cl,cl
        je        short M01_L85
        lea       rcx,[rbp-48]
-       call      qword ptr [7FFE18FEFA08]
+       call      qword ptr [7FFCF5EAFE70]
        mov       ebx,eax
        jmp       near ptr M01_L00
 M01_L85:
-       call      qword ptr [7FFE18FEFA20]
+       call      qword ptr [7FFCF5EAFE88]
        mov       rbx,rax
        test      rbx,rbx
        jne       short M01_L86
-       call      qword ptr [7FFE19106BC8]
+       call      qword ptr [7FFCF5FE6DF0]
        mov       rbx,rax
 M01_L86:
        mov       rcx,offset MT_System.ArgumentOutOfRangeException
@@ -2442,14 +2442,14 @@ M01_L86:
        mov       rsi,rax
        mov       rcx,rsi
        mov       r8,rbx
-       mov       rdx,1DDA20C1448
-       call      qword ptr [7FFE18C6DA70]
+       mov       rdx,22DCA5D14A0
+       call      qword ptr [7FFCF5B0DA70]
        mov       rcx,rsi
        call      CORINFO_HELP_THROW
        int       3
 M01_L87:
        mov       rcx,[rbp+28]
-       mov       r11,7FFE18990A88
+       mov       r11,7FFCF5830A68
        mov       edx,4
        call      qword ptr [r11]
        mov       ebx,eax
@@ -2461,45 +2461,45 @@ M01_L88:
        mov       rbx,rcx
        mov       rcx,[rbp-0C0]
        mov       rdx,rbx
-       call      qword ptr [7FFE1906E940]; DotNetTips.Spargine.Core.SimpleResult`1[[System.Int32, System.Private.CoreLib]].AddException(System.Exception)
+       call      qword ptr [7FFCF5F4EE98]; DotNetTips.Spargine.Core.SimpleResult`1[[System.Int32, System.Private.CoreLib]].AddException(System.Exception)
        cmp       dword ptr [rbp-40],0
        je        near ptr M01_L91
-       call      qword ptr [7FFE19064E28]; System.Globalization.CultureInfo.get_InvariantCulture()
+       call      qword ptr [7FFCF5F452F0]; System.Globalization.CultureInfo.get_InvariantCulture()
        mov       rsi,rax
-       test      byte ptr [7FFE190D3748],1
+       test      byte ptr [7FFCF5FB5B18],1
        jne       short M01_L89
        mov       rcx,offset MT_DotNetTips.Spargine.Core.ExecutionHelper
        call      System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 M01_L89:
-       mov       rcx,19D0D002268
+       mov       rcx,1ED4B800268
        mov       rdx,[rcx]
        mov       rcx,rsi
        mov       r8d,[rbp-3C]
-       call      qword ptr [7FFE1906E8E0]
+       call      qword ptr [7FFCF5F4EE38]
        mov       rsi,rax
        mov       rcx,[rbp+28]
-       mov       r11,7FFE18990AB0
+       mov       r11,7FFCF5830A90
        mov       edx,4
        call      qword ptr [r11]
        test      eax,eax
        je        near ptr M01_L91
        mov       rcx,[rbp+28]
        mov       rdx,offset MT_Microsoft.Extensions.Logging.ILogger
-       mov       r8,7FFE19149EA8
-       call      qword ptr [7FFE18A45920]; System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
+       mov       r8,7FFCF601B2A0
+       call      qword ptr [7FFCF58E5920]; System.Runtime.CompilerServices.VirtualDispatchHelpers.VirtualFunctionPointer(System.Object, IntPtr, IntPtr)
        mov       rdi,rax
-       mov       rcx,1DDA20C1860
+       mov       rcx,22DCA5D18B8
        mov       [rbp-90],rcx
        mov       dword ptr [rbp-88],1F4
        mov       [rbp-0A0],rsi
-       mov       rcx,1DDA20C1488
+       mov       rcx,22DCA5D14E0
        mov       [rbp-98],rcx
-       test      byte ptr [7FFE19149CE8],1
+       test      byte ptr [7FFCF601B0E0],1
        jne       short M01_L90
        mov       rcx,offset MT_DotNetTips.Spargine.Core.Logging.FastLoggerExtensions+__LogExceptionMessageStruct
        call      System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
 M01_L90:
-       mov       r8,19D0D0022F8
+       mov       r8,1ED4B800318
        mov       r8,[r8]
        mov       [rsp+28],r8
        lea       r8,[rbp-90]
@@ -2515,14 +2515,14 @@ M01_L91:
        mov       ecx,[rbp+20]
        imul      ecx,[rbp-3C]
        jo        short M01_L93
-       call      qword ptr [7FFE18C67720]; System.Threading.Thread.Sleep(Int32)
+       call      qword ptr [7FFCF5B07720]; System.Threading.Thread.Sleep(Int32)
        lea       rax,[M01_L75]
        add       rsp,38
        ret
 M01_L92:
        mov       rcx,[rbp-0C0]
        mov       edx,[rbp-3C]
-       call      qword ptr [7FFE1906E928]; DotNetTips.Spargine.Core.SimpleResult`1[[System.Int32, System.Private.CoreLib]].SetValue(Int32)
+       call      qword ptr [7FFCF5F4EE80]; DotNetTips.Spargine.Core.SimpleResult`1[[System.Int32, System.Private.CoreLib]].SetValue(Int32)
        lea       rax,[M01_L80]
        add       rsp,38
        ret
@@ -2534,7 +2534,7 @@ M01_L93:
        je        short M01_L94
        mov       rcx,[rbp-148]
        mov       edx,[rbp-7C]
-       call      qword ptr [7FFE1906ECA0]; System.Threading.Lock.Exit(ThreadId)
+       call      qword ptr [7FFCF5F4F1F8]; System.Threading.Lock.Exit(ThreadId)
 M01_L94:
        nop
        add       rsp,38
@@ -2545,7 +2545,7 @@ M01_L94:
        mov       rcx,[rbp-150]
        mov       edx,[rbp-80]
        cmp       [rcx],ecx
-       call      qword ptr [7FFE1906ECA0]; System.Threading.Lock.Exit(ThreadId)
+       call      qword ptr [7FFCF5F4F1F8]; System.Threading.Lock.Exit(ThreadId)
 M01_L95:
        nop
        add       rsp,38
@@ -2580,7 +2580,7 @@ M00_L00:
        mov       rbx,[rax+10]
        test      rbx,rbx
        jne       short M00_L01
-       call      qword ptr [7FFE18C3FD20]; System.Threading.Thread.InitializeCurrentThread()
+       call      qword ptr [7FFCF5B0FD20]; System.Threading.Thread.InitializeCurrentThread()
        mov       rbx,rax
 M00_L01:
        mov       [rbp-40],rbx
@@ -2589,7 +2589,7 @@ M00_L01:
        mov       rdx,[rbx+10]
        mov       [rbp-50],rdx
        lea       rcx,[rbp-38]
-       call      qword ptr [7FFE190370D8]; DotNetTips.Spargine.Core.BenchmarkTests.ExecutionHelperBenchmark+<ProgressiveRetryAsyncSuccess>d__4.MoveNext()
+       call      qword ptr [7FFCF5F3ED48]; DotNetTips.Spargine.Core.BenchmarkTests.ExecutionHelperBenchmark+<ProgressiveRetryAsyncSuccess>d__4.MoveNext()
        nop
        mov       rdx,[rbp-50]
        cmp       rdx,[rbx+10]
@@ -2627,15 +2627,15 @@ M00_L06:
 M00_L07:
        mov       rcx,rsi
        mov       rdx,[rbp-48]
-       call      qword ptr [7FFE190C4990]
+       call      qword ptr [7FFCF5FD7A38]
        jmp       short M00_L04
 M00_L08:
        mov       ecx,4
-       call      qword ptr [7FFE190C4060]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
+       call      qword ptr [7FFCF5FD5D88]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
        jmp       near ptr M00_L00
 M00_L09:
        lea       rcx,[rbp-28]
-       call      qword ptr [7FFE190C4360]
+       call      qword ptr [7FFCF5FD6658]
        jmp       short M00_L05
        sub       rsp,28
        mov       rdx,[rbp-50]
@@ -2665,7 +2665,7 @@ M00_L11:
 M00_L12:
        mov       rcx,rsi
        mov       rdx,[rbp-48]
-       call      qword ptr [7FFE190C4990]
+       call      qword ptr [7FFCF5FD7A38]
 M00_L13:
        nop
        add       rsp,28
@@ -2681,7 +2681,7 @@ M00_L13:
        ret
 M01_L00:
        xor       edx,edx
-       jmp       qword ptr [7FFE190C41F8]
+       jmp       qword ptr [7FFCF5FD64F0]
 ; Total bytes of code 26
 ```
 ```assembly
@@ -2701,17 +2701,17 @@ M01_L00:
        lea       rcx,[rbp-40]
        mov       [rbp-0A0],rcx
        lea       rcx,[rbp-98]
-       call      qword ptr [7FFE6AC49030]; CORINFO_HELP_JIT_PINVOKE_BEGIN
+       call      qword ptr [7FFD433C9030]; CORINFO_HELP_JIT_PINVOKE_BEGIN
        mov       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
        mov       rcx,[rbp-0A0]
        call      qword ptr [rax]
        lea       rcx,[rbp-98]
-       call      qword ptr [7FFE6AC49038]; CORINFO_HELP_JIT_PINVOKE_END
+       call      qword ptr [7FFD433C9038]; CORINFO_HELP_JIT_PINVOKE_END
        mov       rbx,[rbp-40]
-       call      qword ptr [7FFE6AC4AEB8]
+       call      qword ptr [7FFD433CAEB8]
        lea       rcx,[rax+10]
        mov       rdx,[rbp-40]
-       call      qword ptr [7FFE6AC48FE8]; CORINFO_HELP_ASSIGN_REF
+       call      qword ptr [7FFD433C8FE8]; CORINFO_HELP_ASSIGN_REF
        mov       rax,rbx
        add       rsp,88
        pop       rbx
@@ -2747,7 +2747,7 @@ M01_L00:
        je        near ptr M03_L13
        xor       eax,eax
        mov       [rbp-48],rax
-       mov       rax,1953A400D58
+       mov       rax,1DE08800D58
        mov       rax,[rax]
        mov       [rbp-70],rax
        mov       byte ptr [rbp-4C],3
@@ -2768,7 +2768,7 @@ M03_L00:
        mov       rsi,[rax+10]
        test      rsi,rsi
        jne       short M03_L01
-       call      qword ptr [7FFE18C3FD20]; System.Threading.Thread.InitializeCurrentThread()
+       call      qword ptr [7FFCF5B0FD20]; System.Threading.Thread.InitializeCurrentThread()
        mov       rsi,rax
 M03_L01:
        mov       [rbp-80],rsi
@@ -2777,7 +2777,7 @@ M03_L01:
        mov       rdx,[rsi+10]
        mov       [rbp-90],rdx
        lea       rcx,[rbp-70]
-       call      qword ptr [7FFE190373D8]; DotNetTips.Spargine.Core.ExecutionHelper+<ProgressiveRetryAsync>d__2.MoveNext()
+       call      qword ptr [7FFCF5F3F048]; DotNetTips.Spargine.Core.ExecutionHelper+<ProgressiveRetryAsync>d__2.MoveNext()
        nop
        mov       rdx,[rbp-90]
        cmp       rdx,[rsi+10]
@@ -2837,16 +2837,16 @@ M03_L08:
 M03_L09:
        mov       rcx,rdi
        mov       rdx,[rbp-88]
-       call      qword ptr [7FFE190C4990]
+       call      qword ptr [7FFCF5FD7A38]
        jmp       near ptr M03_L04
 M03_L10:
        mov       ecx,4
-       call      qword ptr [7FFE190C4060]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
+       call      qword ptr [7FFCF5FD5D88]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
        jmp       near ptr M03_L00
 M03_L11:
        lea       rcx,[rbp-48]
        mov       rdx,offset MT_System.Runtime.CompilerServices.AsyncTaskMethodBuilder<DotNetTips.Spargine.Core.SimpleResult<System.Int32>>
-       call      qword ptr [7FFE190C4318]
+       call      qword ptr [7FFCF5FD6610]
        jmp       near ptr M03_L05
 M03_L12:
        xor       ecx,ecx
@@ -2860,11 +2860,11 @@ M03_L12:
        mov       [rax+20],edx
        lea       rdx,[rax+10]
        mov       rcx,rax
-       call      qword ptr [7FFE190C49F0]
+       call      qword ptr [7FFCF5FD7A98]
        mov       r8,rax
        lea       rdx,[rbp-28]
-       mov       rcx,7FFE190D98A8
-       call      qword ptr [7FFE190C4A08]
+       mov       rcx,7FFCF60B21C0
+       call      qword ptr [7FFCF5FD7AB0]
        jmp       short M03_L16
 M03_L13:
        mov       rcx,[rbp+10]
@@ -2878,7 +2878,7 @@ M03_L13:
 M03_L14:
        mov       rcx,rdx
        xor       edx,edx
-       call      qword ptr [7FFE190C41F8]
+       call      qword ptr [7FFCF5FD64F0]
        jmp       near ptr M03_L07
 M03_L15:
        mov       rcx,[rbp+10]
@@ -2886,7 +2886,7 @@ M03_L15:
        add       rcx,10
        cmp       qword ptr [rcx],0
        jne       short M03_L17
-       mov       rdx,1953A400C08
+       mov       rdx,1DE08800C08
        mov       rdx,[rdx]
        call      CORINFO_HELP_CHECKED_ASSIGN_REF
 M03_L16:
@@ -2900,7 +2900,7 @@ M03_L16:
 M03_L17:
        mov       rcx,[rcx]
        xor       edx,edx
-       call      qword ptr [7FFE190C4348]
+       call      qword ptr [7FFCF5FD6640]
        jmp       short M03_L16
        sub       rsp,28
        mov       rdx,[rbp-90]
@@ -2930,7 +2930,7 @@ M03_L19:
 M03_L20:
        mov       rcx,rbx
        mov       rdx,[rbp-88]
-       call      qword ptr [7FFE190C4990]
+       call      qword ptr [7FFCF5FD7A38]
 M03_L21:
        nop
        add       rsp,28
@@ -2940,7 +2940,7 @@ M03_L21:
        mov       rcx,[rbp+10]
        mov       dword ptr [rcx+8],0FFFFFFFE
        add       rcx,10
-       call      qword ptr [7FFE19037210]
+       call      qword ptr [7FFCF5F3EE80]
        lea       rax,[M03_L16]
        add       rsp,28
        ret
@@ -2951,7 +2951,7 @@ M03_L21:
        push      rbx
        sub       rsp,20
        mov       ebx,ecx
-       call      qword ptr [7FFE6AC61D20]; Precode of System.Threading.Thread.GetThreadStaticsBase()
+       call      qword ptr [7FFD433E1D20]; Precode of System.Threading.Thread.GetThreadStaticsBase()
        mov       ecx,ebx
        and       ecx,0FFFFFF
        mov       edx,ecx
@@ -3016,7 +3016,7 @@ M04_L03:
        mov       [rbp-38],rcx
        mov       dword ptr [rbp-30],0FFFFFFFF
        mov       rcx,gs:[58]
-       mov       rcx,[rcx+30]
+       mov       rcx,[rcx+38]
        cmp       dword ptr [rcx+238],4
        jle       near ptr M00_L08
        mov       rcx,[rcx+240]
@@ -3027,7 +3027,7 @@ M00_L00:
        mov       rbx,[rax+10]
        test      rbx,rbx
        jne       short M00_L01
-       call      qword ptr [7FFE18C4FD20]; System.Threading.Thread.InitializeCurrentThread()
+       call      qword ptr [7FFCF5B1FD20]; System.Threading.Thread.InitializeCurrentThread()
        mov       rbx,rax
 M00_L01:
        mov       [rbp-40],rbx
@@ -3036,7 +3036,7 @@ M00_L01:
        mov       rdx,[rbx+10]
        mov       [rbp-50],rdx
        lea       rcx,[rbp-38]
-       call      qword ptr [7FFE190470C0]; DotNetTips.Spargine.Core.BenchmarkTests.ExecutionHelperBenchmark+<ProgressiveRetryAsyncWithRetries>d__5.MoveNext()
+       call      qword ptr [7FFCF5F5ED90]; DotNetTips.Spargine.Core.BenchmarkTests.ExecutionHelperBenchmark+<ProgressiveRetryAsyncWithRetries>d__5.MoveNext()
        nop
        mov       rdx,[rbp-50]
        cmp       rdx,[rbx+10]
@@ -3074,15 +3074,15 @@ M00_L06:
 M00_L07:
        mov       rcx,rsi
        mov       rdx,[rbp-48]
-       call      qword ptr [7FFE190E6988]
+       call      qword ptr [7FFCF5FFCCF0]
        jmp       short M00_L04
 M00_L08:
        mov       ecx,4
-       call      qword ptr [7FFE190E6820]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
+       call      qword ptr [7FFCF5FF7FC0]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
        jmp       near ptr M00_L00
 M00_L09:
        lea       rcx,[rbp-28]
-       call      qword ptr [7FFE190E76F0]
+       call      qword ptr [7FFCF5FFD800]
        jmp       short M00_L05
        sub       rsp,28
        mov       rdx,[rbp-50]
@@ -3112,7 +3112,7 @@ M00_L11:
 M00_L12:
        mov       rcx,rsi
        mov       rdx,[rbp-48]
-       call      qword ptr [7FFE190E6988]
+       call      qword ptr [7FFCF5FFCCF0]
 M00_L13:
        nop
        add       rsp,28
@@ -3121,23 +3121,15 @@ M00_L13:
 ```
 ```assembly
 ; BenchmarkDotNet.Helpers.AwaitHelper.GetResult(System.Threading.Tasks.Task)
-       push      rbp
-       sub       rsp,30
-       lea       rbp,[rsp+30]
-       xor       eax,eax
-       mov       [rbp-8],rax
-       mov       [rbp+10],rcx
-       mov       rcx,[rbp+10]
-       cmp       [rcx],ecx
-       call      qword ptr [7FFE18FCF558]; System.Threading.Tasks.Task.GetAwaiter()
-       mov       [rbp-8],rax
-       lea       rcx,[rbp-8]
-       call      qword ptr [7FFE18FCF570]; System.Runtime.CompilerServices.TaskAwaiter.GetResult()
-       nop
-       add       rsp,30
-       pop       rbp
+       mov       edx,[rcx+34]
+       and       edx,11000000
+       cmp       edx,1000000
+       jne       short M01_L00
        ret
-; Total bytes of code 53
+M01_L00:
+       xor       edx,edx
+       jmp       qword ptr [7FFCF5FF48A0]; System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(System.Threading.Tasks.Task, System.Threading.Tasks.ConfigureAwaitOptions)
+; Total bytes of code 26
 ```
 ```assembly
 ; System.Threading.Thread.InitializeCurrentThread()
@@ -3156,17 +3148,17 @@ M00_L13:
        lea       rcx,[rbp-40]
        mov       [rbp-0A0],rcx
        lea       rcx,[rbp-98]
-       call      qword ptr [7FFE6AC49030]; CORINFO_HELP_JIT_PINVOKE_BEGIN
+       call      qword ptr [7FFD433C9030]; CORINFO_HELP_JIT_PINVOKE_BEGIN
        mov       rax,[System.Collections.Generic.CollectionExtensions.AsReadOnly[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IList`1<System.__Canon>)]
        mov       rcx,[rbp-0A0]
        call      qword ptr [rax]
        lea       rcx,[rbp-98]
-       call      qword ptr [7FFE6AC49038]; CORINFO_HELP_JIT_PINVOKE_END
+       call      qword ptr [7FFD433C9038]; CORINFO_HELP_JIT_PINVOKE_END
        mov       rbx,[rbp-40]
-       call      qword ptr [7FFE6AC4AEB8]
+       call      qword ptr [7FFD433CAEB8]
        lea       rcx,[rax+10]
        mov       rdx,[rbp-40]
-       call      qword ptr [7FFE6AC48FE8]; CORINFO_HELP_ASSIGN_REF
+       call      qword ptr [7FFD433C8FE8]; CORINFO_HELP_ASSIGN_REF
        mov       rax,rbx
        add       rsp,88
        pop       rbx
@@ -3227,7 +3219,7 @@ M03_L01:
 M03_L02:
        xor       eax,eax
        mov       [rbp-48],rax
-       mov       rax,1B135C00D60
+       mov       rax,2047A000D60
        mov       rax,[rax]
        mov       [rbp-70],rax
        mov       byte ptr [rbp-4C],3
@@ -3237,7 +3229,7 @@ M03_L02:
        mov       [rbp-40],rax
        mov       dword ptr [rbp-58],0FFFFFFFF
        mov       rax,gs:[58]
-       mov       rax,[rax+30]
+       mov       rax,[rax+38]
        cmp       dword ptr [rax+238],4
        jle       near ptr M03_L12
        mov       rax,[rax+240]
@@ -3248,7 +3240,7 @@ M03_L03:
        mov       rsi,[rax+10]
        test      rsi,rsi
        jne       short M03_L04
-       call      qword ptr [7FFE18C4FD20]; System.Threading.Thread.InitializeCurrentThread()
+       call      qword ptr [7FFCF5B1FD20]; System.Threading.Thread.InitializeCurrentThread()
        mov       rsi,rax
        mov       rcx,[rbp+10]
 M03_L04:
@@ -3258,7 +3250,7 @@ M03_L04:
        mov       rdx,[rsi+10]
        mov       [rbp-98],rdx
        lea       rcx,[rbp-70]
-       call      qword ptr [7FFE190473C0]; DotNetTips.Spargine.Core.ExecutionHelper+<ProgressiveRetryAsync>d__2.MoveNext()
+       call      qword ptr [7FFCF5F5F090]; DotNetTips.Spargine.Core.ExecutionHelper+<ProgressiveRetryAsync>d__2.MoveNext()
        nop
        mov       rdx,[rbp-98]
        cmp       rdx,[rsi+10]
@@ -3306,11 +3298,11 @@ M03_L09:
        mov       [rax+20],edx
        lea       rdx,[rax+10]
        mov       rcx,rax
-       call      qword ptr [7FFE1904CA98]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib]].GetStateMachineBox[[DotNetTips.Spargine.Core.BenchmarkTests.ExecutionHelperBenchmark+<ProgressiveRetryAsyncWithRetries>d__5, DotNetTips.Spargine.Core.BenchmarkTests]](<ProgressiveRetryAsyncWithRetries>d__5 ByRef, System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult> ByRef)
+       call      qword ptr [7FFCF5FF4768]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib]].GetStateMachineBox[[DotNetTips.Spargine.Core.BenchmarkTests.ExecutionHelperBenchmark+<ProgressiveRetryAsyncWithRetries>d__5, DotNetTips.Spargine.Core.BenchmarkTests]](<ProgressiveRetryAsyncWithRetries>d__5 ByRef, System.Threading.Tasks.Task`1<System.Threading.Tasks.VoidTaskResult> ByRef)
        mov       r8,rax
        lea       rdx,[rbp-28]
-       mov       rcx,7FFE190A7FD8
-       call      qword ptr [7FFE1904CAB0]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib]].AwaitUnsafeOnCompleted[[System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1+ConfiguredTaskAwaiter[[System.__Canon, System.Private.CoreLib]], System.Private.CoreLib]](ConfiguredTaskAwaiter<System.__Canon> ByRef, System.Runtime.CompilerServices.IAsyncStateMachineBox)
+       mov       rcx,7FFCF6000578
+       call      qword ptr [7FFCF5FF4780]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib]].AwaitUnsafeOnCompleted[[System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1+ConfiguredTaskAwaiter[[System.__Canon, System.Private.CoreLib]], System.Private.CoreLib]](ConfiguredTaskAwaiter<System.__Canon> ByRef, System.Runtime.CompilerServices.IAsyncStateMachineBox)
        jmp       near ptr M03_L21
 M03_L10:
        mov       rdx,[rbp-90]
@@ -3319,37 +3311,37 @@ M03_L10:
 M03_L11:
        mov       rcx,rdi
        mov       rdx,[rbp-90]
-       call      qword ptr [7FFE190E6988]
+       call      qword ptr [7FFCF5FFCCF0]
        jmp       near ptr M03_L07
 M03_L12:
        mov       ecx,4
-       call      qword ptr [7FFE190E6820]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
+       call      qword ptr [7FFCF5FF7FC0]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
        mov       rcx,[rbp+10]
        jmp       near ptr M03_L03
 M03_L13:
        lea       rcx,[rbp-48]
        mov       rdx,offset MT_System.Runtime.CompilerServices.AsyncTaskMethodBuilder<DotNetTips.Spargine.Core.SimpleResult<System.Int32>>
-       call      qword ptr [7FFE190E76D8]
+       call      qword ptr [7FFCF5FFD7D0]
        jmp       near ptr M03_L08
 M03_L14:
        mov       rcx,rdx
        xor       edx,edx
-       call      qword ptr [7FFE1904CBD0]; System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(System.Threading.Tasks.Task, System.Threading.Tasks.ConfigureAwaitOptions)
+       call      qword ptr [7FFCF5FF48A0]; System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(System.Threading.Tasks.Task, System.Threading.Tasks.ConfigureAwaitOptions)
        jmp       near ptr M03_L01
 M03_L15:
        mov       rcx,[rbp+10]
        mov       dword ptr [rcx+8],0FFFFFFFE
        add       rcx,10
-       cmp       qword ptr [rcx],0
-       je        near ptr M03_L20
        mov       rbx,[rcx]
-       mov       rcx,1B14BC00288
+       test      rbx,rbx
+       je        near ptr M03_L20
+       mov       rcx,2047A0022A0
        mov       rsi,[rcx]
        cmp       byte ptr [rsi+9D],0
        je        short M03_L17
        mov       rcx,rbx
        cmp       [rcx],ecx
-       call      qword ptr [7FFE1904D6C8]
+       call      qword ptr [7FFCF5FF5398]
        mov       r8d,eax
        movzx     ecx,byte ptr [rsi+9D]
        test      ecx,ecx
@@ -3388,16 +3380,16 @@ M03_L18:
        test      rsi,rsi
        je        short M03_L19
        mov       rcx,rbx
-       call      qword ptr [7FFE190E7258]
+       call      qword ptr [7FFCF5FFD188]
        mov       rcx,[rsi+10]
        test      rcx,rcx
        jne       short M03_L25
 M03_L19:
        mov       rcx,rbx
-       call      qword ptr [7FFE1904D5D8]; System.Threading.Tasks.Task.FinishContinuations()
+       call      qword ptr [7FFCF5FF52A8]; System.Threading.Tasks.Task.FinishContinuations()
        jmp       short M03_L21
 M03_L20:
-       mov       rdx,1B135C00C08
+       mov       rdx,2047A000C08
        mov       rdx,[rdx]
        call      CORINFO_HELP_CHECKED_ASSIGN_REF
 M03_L21:
@@ -3412,21 +3404,21 @@ M03_L22:
        mov       rcx,rsi
        mov       edx,0F
        mov       r9d,1
-       call      qword ptr [7FFE190E7BE8]
+       call      qword ptr [7FFCF5FFCA68]
        jmp       near ptr M03_L17
 M03_L23:
        mov       rcx,rbx
        mov       edx,4000000
        mov       r8d,5600000
-       call      qword ptr [7FFE190E7240]
+       call      qword ptr [7FFCF5FFD170]
        test      eax,eax
        jne       near ptr M03_L18
 M03_L24:
        mov       ecx,18
-       call      qword ptr [7FFE190E7B10]
+       call      qword ptr [7FFCF5FFD710]
        int       3
 M03_L25:
-       call      qword ptr [7FFE190E7C00]
+       call      qword ptr [7FFCF5FFD7E8]
        jmp       short M03_L19
        sub       rsp,28
        mov       rdx,[rbp-98]
@@ -3456,7 +3448,7 @@ M03_L27:
 M03_L28:
        mov       rcx,rbx
        mov       rdx,[rbp-90]
-       call      qword ptr [7FFE190E6988]
+       call      qword ptr [7FFCF5FFCCF0]
 M03_L29:
        nop
        add       rsp,28
@@ -3466,18 +3458,18 @@ M03_L29:
        mov       rcx,[rbp+10]
        mov       dword ptr [rcx+8],0FFFFFFFE
        add       rcx,10
-       call      qword ptr [7FFE190471F8]
+       call      qword ptr [7FFCF5F5EEC8]
        lea       rax,[M03_L21]
        add       rsp,28
        ret
-; Total bytes of code 1093
+; Total bytes of code 1092
 ```
 ```assembly
 ; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
        push      rbx
        sub       rsp,20
        mov       ebx,ecx
-       call      qword ptr [7FFE6AC61D20]; Precode of System.Threading.Thread.GetThreadStaticsBase()
+       call      qword ptr [7FFD433E1D20]; Precode of System.Threading.Thread.GetThreadStaticsBase()
        mov       ecx,ebx
        and       ecx,0FFFFFF
        mov       edx,ecx
@@ -3526,22 +3518,50 @@ M04_L03:
 ; Total bytes of code 130
 ```
 ```assembly
-; System.Threading.Tasks.Task.GetAwaiter()
-       mov       rax,rcx
+; System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(System.Threading.Tasks.Task, System.Threading.Tasks.ConfigureAwaitOptions)
+       push      rsi
+       push      rbx
+       sub       rsp,28
+       mov       rbx,rcx
+       mov       esi,edx
+       test      dword ptr [rbx+34],1600000
+       jne       short M05_L00
+       mov       rcx,rbx
+       mov       edx,0FFFFFFFF
+       xor       r8d,r8d
+       call      qword ptr [7FFCF5FF48B8]; System.Threading.Tasks.Task.InternalWait(Int32, System.Threading.CancellationToken)
+M05_L00:
+       test      dword ptr [rbx+34],10000000
+       jne       short M05_L03
+M05_L01:
+       mov       ecx,[rbx+34]
+       and       ecx,1600000
+       cmp       ecx,1000000
+       jne       short M05_L04
+M05_L02:
+       add       rsp,28
+       pop       rbx
+       pop       rsi
        ret
-; Total bytes of code 4
-```
-```assembly
-; System.Runtime.CompilerServices.TaskAwaiter.GetResult()
-       mov       rcx,[rcx]
-       mov       edx,[rcx+34]
-       and       edx,11000000
-       cmp       edx,1000000
-       jne       short M06_L00
-       ret
-M06_L00:
-       xor       edx,edx
-       jmp       qword ptr [7FFE1904CBD0]; System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(System.Threading.Tasks.Task, System.Threading.Tasks.ConfigureAwaitOptions)
-; Total bytes of code 29
+M05_L03:
+       mov       rcx,rbx
+       mov       rax,[rbx]
+       mov       rax,[rax+40]
+       call      qword ptr [rax+20]
+       test      eax,eax
+       je        short M05_L01
+       mov       rcx,rbx
+       call      qword ptr [7FFCF5FFD758]
+       jmp       short M05_L01
+M05_L04:
+       test      sil,2
+       jne       short M05_L05
+       mov       rcx,rbx
+       call      qword ptr [7FFCF5FFD830]
+M05_L05:
+       mov       rcx,rbx
+       call      qword ptr [7FFCF5FFDCE0]
+       jmp       short M05_L02
+; Total bytes of code 124
 ```
 

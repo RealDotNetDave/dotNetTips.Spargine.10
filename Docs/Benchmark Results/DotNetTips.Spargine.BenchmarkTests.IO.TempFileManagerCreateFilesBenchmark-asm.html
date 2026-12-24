@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang='en'><head><meta charset='utf-8' /><head>
-<title>Pretty Output of DisassemblyDiagnoser for DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerCreateFilesBenchmark-20261209-194627</title>
+<title>Pretty Output of DisassemblyDiagnoser for DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerCreateFilesBenchmark-20261223-162539</title>
 
 <style type="text/css">
     pre { margin: 0px; }
@@ -71,7 +71,7 @@
 </tr><tr class="">
 <td></td><td><pre><code>cmp       [rcx],ecx</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC8EBF8]; DotNetTips.Spargine.IO.TempFileManager.CreateFile()</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FCBF648]; DotNetTips.Spargine.IO.TempFileManager.CreateFile()</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-8],rax</pre></code></td>
 </tr><tr class="">
@@ -79,9 +79,9 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       r8,[rbp-8]</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rdx,7FFDEACF4808</pre></code></td>
+<td></td><td><pre><code>mov       rdx,7FFC0FD2F150</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC8EBC8]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FCBF618]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>nop</pre></code></td>
 </tr><tr class="">
@@ -93,6 +93,15 @@
 </tr><tr><td colspan="{2}">&nbsp;</td></tr>
 <tr><th colspan="2" style="text-align: left;">DotNetTips.Spargine.IO.TempFileManager.CreateFile()</th><th></th></tr>
 <tr class="">
+<td></td><td><pre><code>		var randomFile = GenerateRandomFile();
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
+</tr><tr class="">
+<td></td><td><pre><code>		_ = this._files.TryAdd(randomFile, default);
+		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
+</tr><tr class="">
+<td></td><td><pre><code>		return randomFile;
+		^^^^^^^^^^^^^^^^^^</pre></code></td>
+</tr><tr class="">
 <td></td><td><pre><code>push      rbp</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>sub       rsp,30</pre></code></td>
@@ -105,15 +114,9 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp+10],rcx</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>		var randomFile = GenerateRandomFile();
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC8EC10]; DotNetTips.Spargine.IO.TempFileManager.GenerateRandomFile()</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FCBF660]; DotNetTips.Spargine.IO.TempFileManager.GenerateRandomFile()</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-8],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>		_ = this._files.TryAdd(randomFile, default);
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       rax,[rbp+10]</pre></code></td>
 </tr><tr class="">
@@ -125,10 +128,7 @@
 </tr><tr class="">
 <td></td><td><pre><code>cmp       [rcx],ecx</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC8EC28]; System.Collections.Concurrent.ConcurrentDictionary`2[[System.__Canon, System.Private.CoreLib],[System.Byte, System.Private.CoreLib]].TryAdd(System.__Canon, Byte)</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>		return randomFile;
-		^^^^^^^^^^^^^^^^^^</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FCBF678]; System.Collections.Concurrent.ConcurrentDictionary`2[[System.__Canon, System.Private.CoreLib],[System.Byte, System.Private.CoreLib]].TryAdd(System.__Canon, Byte)</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       rax,[rbp-8]</pre></code></td>
 </tr><tr class="">
@@ -181,9 +181,9 @@
 <tr class="evenMap">
 <td></td><td><pre><code>mov       rcx,[rbp+18]</pre></code></td>
 </tr><tr class="evenMap">
-<td></td><td><pre><code>mov       rdx,7FFDEACD87F8</pre></code></td>
+<td></td><td><pre><code>mov       rdx,7FFC0FD18858</pre></code></td>
 </tr><tr class="evenMap">
-<td></td><td><pre><code>call      qword ptr [7FFDEA857B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0F877B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td><pre><code>mov       [rbp-10],rax</pre></code></td>
 </tr><tr class="">
@@ -192,7 +192,7 @@
 <tr class="">
 <td></td><td><pre><code>mov       rcx,[rbp+10]</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC8F090]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FCBFAE0]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-18],rax</pre></code></td>
 </tr><tr class="">
@@ -204,7 +204,7 @@
 </tr><tr class="">
 <td></td><td><pre><code>cmp       [rcx],ecx</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC8F048]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FCBFA98]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>nop</pre></code></td>
 </tr><tr class="">
@@ -218,7 +218,7 @@
 <h2>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</h2>
 <h3>Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1)</h3>
 <table><tbody>
-<tr><th colspan="2" style="text-align: left;">DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerCreateFilesBenchmark.CreateFilesParallel()</th><th></th></tr>
+<tr><th colspan="2" style="text-align: left;">DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerCreateFilesBenchmark.CreateFilesSequential()</th><th></th></tr>
 <tr class="">
 <td></td><td><pre><code>push      rbp</pre></code></td>
 </tr><tr class="">
@@ -242,7 +242,7 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-18],rax</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       dword ptr [rbp-10],100</pre></code></td>
+<td></td><td><pre><code>mov       dword ptr [rbp-10],2</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>lea       rdx,[rbp-10]</pre></code></td>
 </tr><tr class="">
@@ -250,7 +250,7 @@
 </tr><tr class="">
 <td></td><td><pre><code>cmp       [rcx],ecx</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC77060]; DotNetTips.Spargine.IO.TempFileManager.CreateFiles(Int32 ByRef)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FCBEDC0]; DotNetTips.Spargine.IO.TempFileManager.CreateFiles(Int32 ByRef)</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-8],rax</pre></code></td>
 </tr><tr class="">
@@ -258,9 +258,9 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       r8,[rbp-8]</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rdx,7FFDEACAF808</pre></code></td>
+<td></td><td><pre><code>mov       rdx,7FFC0FD26F70</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC77030]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FCBED90]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>nop</pre></code></td>
 </tr><tr class="">
@@ -310,11 +310,11 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-10],rax</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rax,2A9199E0008</pre></code></td>
+<td></td><td><pre><code>mov       rax,1D585F60008</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rsp+20],rax</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rax,2A9199E3620</pre></code></td>
+<td></td><td><pre><code>mov       rax,1D585F63620</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rsp+28],rax</pre></code></td>
 </tr><tr class="">
@@ -326,17 +326,17 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       r8d,7FFFFFFF</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEABFC228]; DotNetTips.Spargine.Core.Validator.ArgumentInRange(Int32, Int32, Int32, System.Nullable`1<Int32> ByRef, System.String, System.String)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FC1FF30]; DotNetTips.Spargine.Core.Validator.ArgumentInRange(Int32, Int32, Int32, System.Nullable`1<Int32> ByRef, System.String, System.String)</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-4],eax</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC77078]; DotNetTips.Spargine.Core.App.MaxDegreeOfParallelism()</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FCBEDD8]; DotNetTips.Spargine.Core.App.MaxDegreeOfParallelism()</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>cmp       eax,[rbp-4]</pre></code></td>
 </tr><tr class="">
 <td></td><td id="5" class="reference" data-reference="5_M01_L00"><a href="#5_M01_L00"><pre><code>jg        short M01_L00</pre></code></a></td>
 </tr><tr class="">
-<td></td><td><pre><code>mov       rcx,7FFDEAF33858</pre></code></td>
+<td></td><td><pre><code>mov       rcx,7FFC0FF6DEC0</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>call      CORINFO_HELP_COUNTPROFILE32</pre></code></td>
 </tr><tr class="">
@@ -344,7 +344,7 @@
 </tr><tr class="">
 <td></td><td><pre><code>mov       edx,[rbp-4]</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC77090]; DotNetTips.Spargine.IO.TempFileManager.CreateFilesParallel(Int32)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FCBEDF0]</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>nop</pre></code></td>
 </tr><tr class="">
@@ -357,7 +357,7 @@
 <td id="5_M01_L00" class="label" data-label="5_M01_L00"><pre><code>M01_L00</pre></code></td>
 <td>&nbsp;</td></tr>
 <tr class="evenMap">
-<td></td><td><pre><code>mov       rcx,7FFDEAF3385C</pre></code></td>
+<td></td><td><pre><code>mov       rcx,7FFC0FF6DEC4</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td><pre><code>call      CORINFO_HELP_COUNTPROFILE32</pre></code></td>
 </tr><tr class="evenMap">
@@ -365,7 +365,7 @@
 </tr><tr class="evenMap">
 <td></td><td><pre><code>mov       edx,[rbp-4]</pre></code></td>
 </tr><tr class="evenMap">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC770A8]</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FCBEE08]; DotNetTips.Spargine.IO.TempFileManager.CreateFilesSequential(Int32)</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td><pre><code>nop</pre></code></td>
 </tr><tr class="evenMap">
@@ -418,9 +418,9 @@
 <tr class="evenMap">
 <td></td><td><pre><code>mov       rcx,[rbp+18]</pre></code></td>
 </tr><tr class="evenMap">
-<td></td><td><pre><code>mov       rdx,7FFDEAD75C08</pre></code></td>
+<td></td><td><pre><code>mov       rdx,7FFC0FDC5D38</pre></code></td>
 </tr><tr class="evenMap">
-<td></td><td><pre><code>call      qword ptr [7FFDEA867B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0F877B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)</pre></code></td>
 </tr><tr class="evenMap">
 <td></td><td><pre><code>mov       [rbp-10],rax</pre></code></td>
 </tr><tr class="">
@@ -429,7 +429,7 @@
 <tr class="">
 <td></td><td><pre><code>mov       rcx,[rbp+10]</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAD854D0]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FD775E8]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>mov       [rbp-18],rax</pre></code></td>
 </tr><tr class="">
@@ -441,236 +441,7 @@
 </tr><tr class="">
 <td></td><td><pre><code>cmp       [rcx],ecx</pre></code></td>
 </tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAD85488]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>nop</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>add       rsp,40</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>pop       rbp</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>ret</pre></code></td>
-</tr><tr><td colspan="{2}">&nbsp;</td></tr>
-</tbody></table>
-<h2>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</h2>
-<h3>Job: Job-JZFTPE(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True, InvocationCount=1, UnrollFactor=1)</h3>
-<table><tbody>
-<tr><th colspan="2" style="text-align: left;">DotNetTips.Spargine.BenchmarkTests.IO.TempFileManagerCreateFilesBenchmark.CreateFilesSequential()</th><th></th></tr>
-<tr class="">
-<td></td><td><pre><code>push      rbp</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>sub       rsp,40</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>lea       rbp,[rsp+40]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>vxorps    xmm4,xmm4,xmm4</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>vmovdqu   xmmword ptr [rbp-18],xmm4</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>xor       eax,eax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-8],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp+10],rcx</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rax,[rbp+10]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rax,[rax+1A8]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-18],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       dword ptr [rbp-10],2</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>lea       rdx,[rbp-10]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rcx,[rbp-18]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>cmp       [rcx],ecx</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC6E508]; DotNetTips.Spargine.IO.TempFileManager.CreateFiles(Int32 ByRef)</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-8],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rcx,[rbp+10]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       r8,[rbp-8]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rdx,7FFDEACD2FF0</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC6E4D8]; DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>nop</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>add       rsp,40</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>pop       rbp</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>ret</pre></code></td>
-</tr><tr><td colspan="{2}">&nbsp;</td></tr>
-<tr><th colspan="2" style="text-align: left;">DotNetTips.Spargine.IO.TempFileManager.CreateFiles(Int32 ByRef)</th><th></th></tr>
-<tr class="">
-<td></td><td><pre><code>push      rbp</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>sub       rsp,50</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>lea       rbp,[rsp+50]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>xor       eax,eax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-4],eax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-10],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp+10],rcx</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp+18],rdx</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>		var fileCount = count.ArgumentInRange(min: 1);
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rax,[rbp+18]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       eax,[rax]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-14],eax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>xor       eax,eax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-10],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rax,213F7F20008</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rsp+20],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rax,213F7F23620</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rsp+28],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>lea       r9,[rbp-10]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       ecx,[rbp-14]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       edx,1</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       r8d,7FFFFFFF</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEABEF810]; DotNetTips.Spargine.Core.Validator.ArgumentInRange(Int32, Int32, Int32, System.Nullable`1<Int32> ByRef, System.String, System.String)</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-4],eax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>		return fileCount < App.MaxDegreeOfParallelism()
-		^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>			? this.CreateFilesSequential(fileCount)
-			                                       </pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>			: this.CreateFilesParallel(fileCount);
-			                                      </pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC6E520]; DotNetTips.Spargine.Core.App.MaxDegreeOfParallelism()</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>cmp       eax,[rbp-4]</pre></code></td>
-</tr><tr class="">
-<td></td><td id="8" class="reference" data-reference="8_M01_L00"><a href="#8_M01_L00"><pre><code>jg        short M01_L00</pre></code></a></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rcx,[rbp+10]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       edx,[rbp-4]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC6E538]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>nop</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>add       rsp,50</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>pop       rbp</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>ret</pre></code></td>
-</tr><tr class="evenMap">
-<td id="8_M01_L00" class="label" data-label="8_M01_L00"><pre><code>M01_L00</pre></code></td>
-<td>&nbsp;</td></tr>
-<tr class="evenMap">
-<td></td><td><pre><code>mov       rcx,[rbp+10]</pre></code></td>
-</tr><tr class="evenMap">
-<td></td><td><pre><code>mov       edx,[rbp-4]</pre></code></td>
-</tr><tr class="evenMap">
-<td></td><td><pre><code>call      qword ptr [7FFDEAC6E550]; DotNetTips.Spargine.IO.TempFileManager.CreateFilesSequential(Int32)</pre></code></td>
-</tr><tr class="evenMap">
-<td></td><td><pre><code>nop</pre></code></td>
-</tr><tr class="evenMap">
-<td></td><td><pre><code>add       rsp,50</pre></code></td>
-</tr><tr class="evenMap">
-<td></td><td><pre><code>pop       rbp</pre></code></td>
-</tr><tr class="evenMap">
-<td></td><td><pre><code>ret</pre></code></td>
-</tr><tr><td colspan="{2}">&nbsp;</td></tr>
-<tr><th colspan="2" style="text-align: left;">DotNetTips.Spargine.Benchmarking.Benchmark.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon)</th><th></th></tr>
-<tr class="">
-<td></td><td><pre><code>push      rbp</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>sub       rsp,40</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>lea       rbp,[rsp+40]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>xor       eax,eax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-18],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-8],rdx</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp+10],rcx</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp+18],rdx</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp+20],r8</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rax,[rbp+18]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rax,[rax+18]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rax,[rax+10]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-20],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>cmp       qword ptr [rbp-20],0</pre></code></td>
-</tr><tr class="">
-<td></td><td id="9" class="reference" data-reference="9_M02_L00"><a href="#9_M02_L00"><pre><code>je        short M02_L00</pre></code></a></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rax,[rbp-20]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-10],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td id="9" class="reference" data-reference="9_M02_L01"><a href="#9_M02_L01"><pre><code>jmp       short M02_L01</pre></code></a></td>
-</tr><tr class="evenMap">
-<td id="9_M02_L00" class="label" data-label="9_M02_L00"><pre><code>M02_L00</pre></code></td>
-<td>&nbsp;</td></tr>
-<tr class="evenMap">
-<td></td><td><pre><code>mov       rcx,[rbp+18]</pre></code></td>
-</tr><tr class="evenMap">
-<td></td><td><pre><code>mov       rdx,7FFDEAD8D2B8</pre></code></td>
-</tr><tr class="evenMap">
-<td></td><td><pre><code>call      qword ptr [7FFDEA857B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)</pre></code></td>
-</tr><tr class="evenMap">
-<td></td><td><pre><code>mov       [rbp-10],rax</pre></code></td>
-</tr><tr class="">
-<td id="9_M02_L01" class="label" data-label="9_M02_L01"><pre><code>M02_L01</pre></code></td>
-<td>&nbsp;</td></tr>
-<tr class="">
-<td></td><td><pre><code>mov       rcx,[rbp+10]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAD56D30]; DotNetTips.Spargine.Benchmarking.Benchmark.get_Consumer()</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       [rbp-18],rax</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rcx,[rbp-18]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>lea       r8,[rbp+20]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>mov       rdx,[rbp-10]</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>cmp       [rcx],ecx</pre></code></td>
-</tr><tr class="">
-<td></td><td><pre><code>call      qword ptr [7FFDEAD56CE8]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)</pre></code></td>
+<td></td><td><pre><code>call      qword ptr [7FFC0FD775A0]; BenchmarkDotNet.Engines.Consumer.Consume[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)</pre></code></td>
 </tr><tr class="">
 <td></td><td><pre><code>nop</pre></code></td>
 </tr><tr class="">

@@ -4,7 +4,7 @@
 // Created          : 01-19-2019
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-21-2026
+// Last Modified On : 12-22-2026
 // ***********************************************************************
 // <copyright file="RandomData.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) dotNetTips.com - McCarter Consulting. All rights reserved.
@@ -20,6 +20,7 @@ using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
@@ -324,7 +325,7 @@ public static class RandomData
 		countyProvinceLength = countyProvinceLength.ArgumentInRange(min: 5, max: 50);
 
 
-		var addresses = new Collection<TAddress>();
+		var addresses = new Collection<TAddress>(new List<TAddress>(count));
 
 		for (var i = 0; i < count; i++)
 		{
@@ -1045,7 +1046,7 @@ public static class RandomData
 	/// <returns>A string containing a random number of the specified length.</returns>
 	/// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="length"/> is less than 1.</exception>
 	/// <remarks>
-	/// This method uses <see cref="Random"/> for generating each digit of the number. Ensure that the <see cref="Random"/> instance is properly initialized to avoid generating predictable sequences.
+	/// Digits are sampled uniformly. Leading zeroes are retained.
 	/// </remarks>
 	/// <example>Output: "446085072052112"</example>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1054,45 +1055,19 @@ public static class RandomData
 	{
 		length = length.ArgumentInRange(min: 1, defaultValue: 1);
 
-		// Fill all bytes in a single RNG call, map each to an ASCII digit '0'–'9' via modulo,
-		// then build the string from a span — avoids N individual GetInt32 calls,
-		// the StringBuilder pool round-trip, and the redundant Trim() allocation.
-		const int stackAllocThreshold = 256;
-
-		byte[]? rentedBytes = null;
-		char[]? rentedChars = null;
-
-		var bytes = length <= stackAllocThreshold
-			? stackalloc byte[length]
-			: (rentedBytes = ArrayPool<byte>.Shared.Rent(length)).AsSpan(0, length);
-
-		var chars = length <= stackAllocThreshold
-			? stackalloc char[length]
-			: (rentedChars = ArrayPool<char>.Shared.Rent(length)).AsSpan(0, length);
-
-		try
+		return string.Create(length, 0, static (digits, _) =>
 		{
-			RandomNumberGenerator.Fill(bytes);
+			const int range = 10;
+			const int domain = char.MaxValue + 1;
+			const int limit = domain - (domain % range);
 
-			for (var digitIndex = 0; digitIndex < length; digitIndex++)
+			RandomNumberGenerator.Fill(MemoryMarshal.AsBytes(digits));
+			foreach (ref var sample in digits)
 			{
-				chars[digitIndex] = (char)('0' + (bytes[digitIndex] % 10));
+				var digit = sample < limit ? sample % range : RandomNumberGenerator.GetInt32(range);
+				sample = (char)('0' + digit);
 			}
-
-			return new string(chars);
-		}
-		finally
-		{
-			if (rentedBytes is not null)
-			{
-				ArrayPool<byte>.Shared.Return(rentedBytes);
-			}
-
-			if (rentedChars is not null)
-			{
-				ArrayPool<char>.Shared.Return(rentedChars);
-			}
-		}
+		});
 	}
 
 	/// <summary>
@@ -1164,26 +1139,41 @@ public static class RandomData
 		var remaining = (long)first.Length * last.Length;
 		ArgumentOutOfRangeException.ThrowIfGreaterThan(count, remaining, nameof(count));
 
-		// A partial Fisher-Yates shuffle samples pairs without replacement. Only moved indices
-		// occupy storage, even when the complete Cartesian product is very large.
-		var moved = new Dictionary<long, long>(count);
 		var names = new PersonName[count];
 
-		for (var index = 0; index < names.Length; index++)
+		// Store 32-bit shuffle indices for ordinary name banks. Very large products still use 64 bits.
+		if (remaining <= int.MaxValue)
 		{
-			var slot = Random.Shared.NextInt64(remaining);
-			var pair = moved.GetValueOrDefault(slot, slot);
-			remaining--;
-
-			if (slot != remaining)
-			{
-				moved[slot] = moved.GetValueOrDefault(remaining, remaining);
-			}
-
-			names[index] = new PersonName(first[(int)(pair / last.Length)], last[(int)(pair % last.Length)]);
+			SampleNames<int>(names, first, last, remaining);
+		}
+		else
+		{
+			SampleNames<long>(names, first, last, remaining);
 		}
 
 		return Array.AsReadOnly(names);
+
+		// Partial Fisher-Yates over the Cartesian product. Only displaced positions need storage.
+		static void SampleNames<TIndex>(PersonName[] output, string[] firstNames, string[] lastNames, long available)
+			where TIndex : struct, IBinaryInteger<TIndex>
+		{
+			var moved = new Dictionary<TIndex, TIndex>(output.Length);
+			var random = Random.Shared;
+
+			for (var index = 0; index < output.Length; index++)
+			{
+				var slot = TIndex.CreateChecked(random.NextInt64(available));
+				var pair = long.CreateChecked(moved.GetValueOrDefault(slot, slot));
+				var tail = TIndex.CreateChecked(--available);
+
+				if (slot != tail)
+				{
+					moved[slot] = moved.GetValueOrDefault(tail, tail);
+				}
+
+				output[index] = new PersonName(firstNames[(int)(pair / lastNames.Length)], lastNames[(int)(pair % lastNames.Length)]);
+			}
+		}
 	}
 
 	/// <summary>
@@ -1197,14 +1187,14 @@ public static class RandomData
 	{
 		count = count.ArgumentInRange(min: 1, defaultValue: 2);
 
-		var records = new List<PersonRecord>(count);
+		var records = new PersonRecord[count];
 
 		for (var recordIndex = 0; recordIndex < count; recordIndex++)
 		{
-			records.Add(GeneratePersonRecord());
+			records[recordIndex] = GeneratePersonRecord();
 		}
 
-		return records.ToReadOnlyCollection();
+		return Array.AsReadOnly(records);
 	}
 
 	/// <summary>
@@ -1218,14 +1208,14 @@ public static class RandomData
 	{
 		count = count.ArgumentInRange(min: 1, defaultValue: 2);
 
-		var people = new List<Person>(count);
+		var people = new Person[count];
 
 		for (var index = 0; index < count; index++)
 		{
-			people.Add(GeneratePersonRef());
+			people[index] = GeneratePersonRef();
 		}
 
-		return people.ToReadOnlyCollection();
+		return Array.AsReadOnly(people);
 	}
 
 	/// <summary>
@@ -1239,14 +1229,14 @@ public static class RandomData
 	{
 		count = count.ArgumentInRange(min: 1, defaultValue: 2);
 
-		var people = new List<Models.ValueTypes.Person>(count);
+		var people = new Models.ValueTypes.Person[count];
 
 		for (var index = 0; index < count; index++)
 		{
-			people.Add(GeneratePersonVal());
+			people[index] = GeneratePersonVal();
 		}
 
-		return people.ToReadOnlyCollection();
+		return Array.AsReadOnly(people);
 	}
 
 	/// <summary>
@@ -1526,7 +1516,8 @@ public static class RandomData
 				content[byteIndex] = (byte)('a' + (content[byteIndex] % 26));
 			}
 
-			using var stream = new FileStream(fileName, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+			// The complete payload is already buffered. Avoid a second 4 KiB buffer for short writes.
+			using var stream = new FileStream(fileName, FileMode.CreateNew, FileAccess.Write, FileShare.None, bufferSize: 1);
 
 			stream.Write(content);
 		}
@@ -1780,17 +1771,19 @@ public static class RandomData
 
 		ArgumentOutOfRangeException.ThrowIfLessThan(maxLength, minLength);
 
-		var (lengths, totalChars) = ComputeWordLengths(count, minLength, maxLength);
-		var rented = ArrayPool<char>.Shared.Rent(totalChars);
-
+		// Keep both pools balanced if computing a length, renting characters or creating a string fails.
+		var lengths = ArrayPool<int>.Shared.Rent(count);
+		char[]? rented = null;
 		try
 		{
+			var totalChars = ComputeWordLengths(lengths.AsSpan(0, count), minLength, maxLength);
+			rented = ArrayPool<char>.Shared.Rent(totalChars);
 			var characters = rented.AsSpan(0, totalChars);
 			FillWordChars(characters, DefaultMinCharacter, DefaultMaxCharacter);
+
 			var strings = new string[count];
 			var offset = 0;
-
-			for (var index = 0; index < count; index++)
+			for (var index = 0; index < strings.Length; index++)
 			{
 				strings[index] = new string(characters.Slice(offset, lengths[index]));
 				offset += lengths[index];
@@ -1800,7 +1793,12 @@ public static class RandomData
 		}
 		finally
 		{
-			ArrayPool<char>.Shared.Return(rented);
+			if (rented is not null)
+			{
+				ArrayPool<char>.Shared.Return(rented);
+			}
+
+			ArrayPool<int>.Shared.Return(lengths);
 		}
 	}
 
@@ -1890,22 +1888,31 @@ public static class RandomData
 	/// <summary>Pre-computes per-word lengths and the total character count needed for <see cref="GenerateWords"/>.</summary>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	[Information(nameof(ComputeWordLengths), UnitTestStatus = UnitTestStatus.NotRequired, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.NotRequired, Status = Status.Available)]
-	private static (int[] Lengths, int TotalChars) ComputeWordLengths(int count, int minLength, int maxLength)
+	private static int ComputeWordLengths(Span<int> lengths, int minLength, int maxLength)
 	{
-		var lengths = new int[count];
-		var totalChars = 0;
-
-		for (var i = 0; i < count; i++)
+		if (minLength == maxLength)
 		{
-			var len = minLength == maxLength
-				? minLength
-				: RandomNumberGenerator.GetInt32(minLength, maxLength + 1);
-
-			lengths[i] = len;
-			totalChars = checked(totalChars + len);
+			lengths.Fill(minLength);
+			return checked(lengths.Length * minLength);
 		}
 
-		return (lengths, totalChars);
+		// One bulk fill instead of a separate RNG call per word. Both endpoints are inclusive.
+		// minLength is at least one, so the width fits even when maxLength is int.MaxValue.
+		var width = (uint)(maxLength - minLength + 1);
+		const ulong domain = 1UL << 32;
+		var limit = domain - (domain % width);
+		RandomNumberGenerator.Fill(MemoryMarshal.AsBytes(lengths));
+
+		var total = 0;
+		foreach (ref var length in lengths)
+		{
+			var sample = unchecked((uint)length);
+			var offset = sample < limit ? (int)(sample % width) : RandomNumberGenerator.GetInt32((int)width);
+			length = minLength + offset;
+			total = checked(total + length);
+		}
+
+		return total;
 	}
 
 	/// <summary>Iterates the format string and fills the StringBuilder with generated postal-code characters.</summary>
@@ -1931,7 +1938,19 @@ public static class RandomData
 
 		if (minCharacter == DefaultMinCharacter && maxCharacter == DefaultMaxCharacter)
 		{
-			RandomNumberGenerator.GetItems<char>("abcdefghijklmnopqrstuvwxyz".AsSpan(), chars);
+			// Each 16-bit sample below 65,520 maps evenly to one of the 26 letters.
+			// Resample only the 16 excess values. No scratch buffer or per-letter RNG on the common path.
+			const int alphabet = DefaultMaxCharacter - DefaultMinCharacter + 1;
+			const int domain = char.MaxValue + 1;
+			const int cutoff = domain - (domain % alphabet);
+
+			RandomNumberGenerator.Fill(MemoryMarshal.AsBytes(chars));
+			foreach (ref var code in chars)
+			{
+				var offset = code < cutoff ? code % alphabet : RandomNumberGenerator.GetInt32(alphabet);
+				code = (char)(DefaultMinCharacter + offset);
+			}
+
 			return;
 		}
 

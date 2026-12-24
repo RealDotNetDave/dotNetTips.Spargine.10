@@ -6,95 +6,95 @@
        push      r15
        push      r14
        push      r13
+       push      r12
        push      rdi
        push      rsi
        push      rbx
-       sub       rsp,70
-       lea       rbp,[rsp+0A0]
+       sub       rsp,58
+       lea       rbp,[rsp+90]
        xor       eax,eax
-       mov       [rbp-58],rax
-       vxorps    xmm4,xmm4,xmm4
-       vmovdqu   ymmword ptr [rbp-50],ymm4
+       mov       [rbp-40],rax
+       mov       [rbp-48],rax
        mov       [rbp+10],rcx
        mov       rcx,offset MT_DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository+<>c__DisplayClass2_0
        call      CORINFO_HELP_NEWSFAST
        mov       rbx,rax
-       mov       rcx,1CFB64F13F0
+       mov       rcx,2DB6BF61448
        mov       [rbx+8],rcx
        mov       rdx,[rbx+8]
        lea       rcx,[rbx+8]
        call      CORINFO_HELP_ASSIGN_REF
-       call      qword ptr [7FFE190570D8]; DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository.GetCountryPhonePostalInfo()
+       call      qword ptr [7FFCF5F4E5E0]; DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository.GetCountryPhonePostalInfo()
        mov       rsi,rax
        mov       rcx,[rbx+8]
        mov       ecx,[rcx+8]
        cmp       ecx,2
-       je        near ptr M00_L42
+       je        near ptr M00_L59
        cmp       ecx,3
-       je        near ptr M00_L43
+       je        near ptr M00_L60
        test      rsi,rsi
-       je        near ptr M00_L44
+       je        near ptr M00_L61
        mov       rdi,offset MT_DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo[]
        cmp       [rsi],rdi
-       je        near ptr M00_L36
+       je        near ptr M00_L53
        mov       rcx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        cmp       [rsi],rcx
-       je        near ptr M00_L35
+       je        near ptr M00_L52
        mov       rcx,offset MT_System.Collections.ObjectModel.ReadOnlyCollection<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        cmp       [rsi],rcx
-       jne       near ptr M00_L50
+       jne       near ptr M00_L67
        mov       rcx,[rsi+8]
        cmp       [rcx],rdi
-       jne       near ptr M00_L46
+       jne       near ptr M00_L63
        mov       r14d,[rcx+8]
        test      r14d,r14d
-       je        near ptr M00_L49
+       je        near ptr M00_L66
 M00_L00:
        mov       rsi,[rsi+8]
        cmp       [rsi],rdi
-       jne       near ptr M00_L48
+       jne       near ptr M00_L65
        mov       edi,[rsi+8]
        test      edi,edi
-       jne       near ptr M00_L41
+       jne       near ptr M00_L58
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
-       test      byte ptr [7FFE190A6AD8],1
-       je        near ptr M00_L47
+       test      byte ptr [7FFCF5FBA718],1
+       je        near ptr M00_L64
 M00_L01:
-       mov       rcx,18F37400448
+       mov       rcx,29AD70024A8
        mov       r14,[rcx]
 M00_L02:
-       mov       [rbp-60],r14
-       cmp       qword ptr [rbp-60],0
-       je        near ptr M00_L11
-       mov       r14,[rbp-60]
+       mov       [rbp-58],r14
+       cmp       qword ptr [rbp-58],0
+       je        near ptr M00_L19
+       mov       r14,[rbp-58]
        mov       rsi,[r14]
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        cmp       rsi,rcx
-       jne       near ptr M00_L11
+       jne       near ptr M00_L19
        jmp       short M00_L05
 M00_L03:
        xor       eax,eax
 M00_L04:
        test      eax,eax
-       jne       near ptr M00_L23
+       jne       near ptr M00_L46
 M00_L05:
        mov       eax,[r14+8]
        inc       eax
        cmp       eax,[r14+0C]
-       jae       near ptr M00_L16
+       jae       near ptr M00_L33
        mov       [r14+8],eax
        mov       r10d,[r14+8]
        cmp       r10d,[r14+0C]
-       jae       near ptr M00_L21
+       jae       near ptr M00_L44
        mov       rdi,[r14+10]
        cmp       r10d,[rdi+8]
-       jae       near ptr M00_L22
+       jae       near ptr M00_L45
        mov       ecx,r10d
        mov       r15,[rdi+rcx*8+10]
        mov       rcx,[r15+18]
        mov       r13,[rbx+8]
        cmp       rcx,r13
-       je        near ptr M00_L15
+       je        near ptr M00_L29
        test      rcx,rcx
        je        short M00_L03
        test      r13,r13
@@ -103,262 +103,412 @@ M00_L05:
        cmp       edx,[r13+8]
        jne       short M00_L03
        add       rcx,0C
-       lea       rdx,[r13+0C]
-       mov       r8d,[r13+8]
-       cmp       r8d,8
+       lea       r8,[r13+0C]
+       mov       r9d,[r13+8]
+       cmp       r9d,8
        jl        short M00_L07
-       cmp       r8d,10
+       cmp       r9d,10
        jl        short M00_L06
-       call      qword ptr [7FFE190E7348]
-       jmp       short M00_L08
+       mov       rdx,r8
+       mov       r8d,r9d
+       call      qword ptr [7FFCF5FDCF00]
+       jmp       near ptr M00_L13
 M00_L06:
-       call      qword ptr [7FFE1905D710]; System.Globalization.Ordinal.EqualsIgnoreCase_Vector[[System.Runtime.Intrinsics.Vector128`1[[System.UInt16, System.Private.CoreLib]], System.Private.CoreLib]](Char ByRef, Char ByRef, Int32)
-       jmp       short M00_L08
+       mov       rdx,r8
+       mov       r8d,r9d
+       call      qword ptr [7FFCF5FD4C18]; System.Globalization.Ordinal.EqualsIgnoreCase_Vector[[System.Runtime.Intrinsics.Vector128`1[[System.UInt16, System.Private.CoreLib]], System.Private.CoreLib]](Char ByRef, Char ByRef, Int32)
+       jmp       near ptr M00_L13
 M00_L07:
-       call      qword ptr [7FFE190E7360]
+       xor       r12d,r12d
+       cmp       r9d,4
+       jb        short M00_L09
 M00_L08:
-       jmp       near ptr M00_L04
+       mov       rdx,[rcx+r12]
+       mov       rax,[r8+r12]
+       mov       r10,rdx
+       or        r10,rax
+       mov       r11,r10
+       shr       r11,20
+       or        r11d,r10d
+       test      r11d,0FF80FF80
+       jne       near ptr M00_L31
+       xor       rax,rdx
+       shl       rax,2
+       mov       r10,5000500050005
+       add       rdx,r10
+       mov       r10,0A000A000A000A0
+       or        rdx,r10
+       mov       r10,1A001A001A001A
+       add       rdx,r10
+       mov       r10,0FF7FFF7FFF7FFF7F
+       or        rdx,r10
+       test      rdx,rax
+       jne       near ptr M00_L16
+       add       r12,8
+       add       r9d,0FFFFFFFC
+       cmp       r9d,4
+       jae       short M00_L08
 M00_L09:
-       xor       eax,eax
+       cmp       r9d,2
+       jae       short M00_L14
 M00_L10:
-       test      eax,eax
-       jne       near ptr M00_L23
+       test      r9d,r9d
+       jne       short M00_L15
 M00_L11:
-       mov       r14,[rbp-60]
+       mov       r10d,1
+M00_L12:
+       mov       eax,r10d
+M00_L13:
+       jmp       near ptr M00_L04
+M00_L14:
+       mov       edx,[rcx+r12]
+       mov       eax,[r8+r12]
+       mov       r10d,edx
+       or        r10d,eax
+       test      r10d,0FF80FF80
+       jne       near ptr M00_L30
+       xor       eax,edx
+       shl       eax,2
+       add       edx,50005
+       or        edx,0A000A0
+       add       edx,1A001A
+       or        edx,0FF7FFF7F
+       test      edx,eax
+       jne       short M00_L16
+       add       r12,4
+       add       r9d,0FFFFFFFE
+       jmp       short M00_L10
+M00_L15:
+       movzx     edx,word ptr [rcx+r12]
+       movzx     eax,word ptr [r8+r12]
+       mov       r10d,edx
+       or        r10d,eax
+       cmp       r10d,7F
+       ja        near ptr M00_L30
+       cmp       edx,eax
+       je        short M00_L11
+       or        edx,20
+       lea       r10d,[rdx-61]
+       cmp       r10d,19
+       ja        short M00_L16
+       or        eax,20
+       cmp       edx,eax
+       sete      r10b
+       movzx     r10d,r10b
+       jmp       near ptr M00_L12
+M00_L16:
+       xor       r10d,r10d
+       jmp       near ptr M00_L12
+M00_L17:
+       xor       eax,eax
+M00_L18:
+       test      eax,eax
+       jne       near ptr M00_L46
+M00_L19:
+       mov       r14,[rbp-58]
        mov       rsi,[r14]
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        cmp       rsi,rcx
-       jne       near ptr M00_L17
+       jne       near ptr M00_L34
        mov       eax,[r14+8]
        inc       eax
        cmp       eax,[r14+0C]
-       jae       near ptr M00_L18
+       jae       near ptr M00_L35
        mov       [r14+8],eax
        mov       ecx,[r14+8]
        cmp       ecx,[r14+0C]
-       jae       near ptr M00_L21
+       jae       near ptr M00_L44
        mov       rdi,[r14+10]
        mov       r10d,[r14+8]
        cmp       r10d,[rdi+8]
-       jae       near ptr M00_L22
+       jae       near ptr M00_L45
        mov       ecx,r10d
        mov       r15,[rdi+rcx*8+10]
        mov       rcx,[r15+18]
        mov       r13,[rbx+8]
        cmp       rcx,r13
-       je        near ptr M00_L20
+       je        near ptr M00_L43
        test      rcx,rcx
-       je        short M00_L09
+       je        short M00_L17
        test      r13,r13
-       je        short M00_L09
+       je        short M00_L17
        mov       edx,[rcx+8]
        cmp       edx,[r13+8]
-       jne       near ptr M00_L09
+       jne       near ptr M00_L17
        add       rcx,0C
-       lea       rdx,[r13+0C]
-       mov       r8d,[r13+8]
-       cmp       r8d,8
-       jl        short M00_L13
-       cmp       r8d,10
-       jl        short M00_L12
-       call      qword ptr [7FFE190E7348]
-       jmp       short M00_L14
-M00_L12:
-       call      qword ptr [7FFE1905D710]; System.Globalization.Ordinal.EqualsIgnoreCase_Vector[[System.Runtime.Intrinsics.Vector128`1[[System.UInt16, System.Private.CoreLib]], System.Private.CoreLib]](Char ByRef, Char ByRef, Int32)
-       jmp       short M00_L14
-M00_L13:
-       call      qword ptr [7FFE190E7360]
-M00_L14:
-       jmp       near ptr M00_L10
-M00_L15:
+       lea       r8,[r13+0C]
+       mov       r9d,[r13+8]
+       cmp       r9d,8
+       jl        short M00_L21
+       cmp       r9d,10
+       jl        short M00_L20
+       mov       rdx,r8
+       mov       r8d,r9d
+       call      qword ptr [7FFCF5FDCF00]
+       jmp       near ptr M00_L27
+M00_L20:
+       mov       rdx,r8
+       mov       r8d,r9d
+       call      qword ptr [7FFCF5FD4C18]; System.Globalization.Ordinal.EqualsIgnoreCase_Vector[[System.Runtime.Intrinsics.Vector128`1[[System.UInt16, System.Private.CoreLib]], System.Private.CoreLib]](Char ByRef, Char ByRef, Int32)
+       jmp       near ptr M00_L27
+M00_L21:
+       xor       r12d,r12d
+       cmp       r9d,4
+       jb        short M00_L23
+M00_L22:
+       mov       rdx,[rcx+r12]
+       mov       rax,[r8+r12]
+       mov       r10,rdx
+       or        r10,rax
+       mov       r11,r10
+       shr       r11,20
+       or        r11d,r10d
+       test      r11d,0FF80FF80
+       jne       near ptr M00_L37
+       xor       rax,rdx
+       shl       rax,2
+       mov       r10,5000500050005
+       add       r10,rdx
+       mov       rdx,0A000A000A000A0
+       or        rdx,r10
+       mov       r10,1A001A001A001A
+       add       rdx,r10
+       mov       r10,0FF7FFF7FFF7FFF7F
+       or        rdx,r10
+       test      rdx,rax
+       jne       short M00_L28
+       add       r12,8
+       add       r9d,0FFFFFFFC
+       cmp       r9d,4
+       jae       short M00_L22
+M00_L23:
+       cmp       r9d,2
+       jae       near ptr M00_L38
+M00_L24:
+       test      r9d,r9d
+       jne       near ptr M00_L39
+M00_L25:
+       mov       r10d,1
+M00_L26:
+       mov       eax,r10d
+M00_L27:
+       jmp       near ptr M00_L18
+M00_L28:
+       xor       r10d,r10d
+       jmp       short M00_L26
+M00_L29:
        mov       eax,1
        jmp       near ptr M00_L04
-M00_L16:
+M00_L30:
+       test      edx,0FF80FF80
+       je        near ptr M00_L16
+       test      eax,0FF80FF80
+       jne       short M00_L32
+       jmp       near ptr M00_L16
+M00_L31:
+       mov       r10,0FF80FF80FF80FF80
+       test      r10,rdx
+       je        near ptr M00_L16
+       mov       rdx,0FF80FF80FF80FF80
+       test      rdx,rax
+       je        near ptr M00_L16
+M00_L32:
+       add       rcx,r12
+       add       r8,r12
+       mov       edx,r9d
+       call      qword ptr [7FFCF5FDD098]
+       test      eax,eax
+       sete      r10b
+       movzx     r10d,r10b
+       jmp       near ptr M00_L12
+M00_L33:
        mov       ecx,[r14+0C]
        mov       [r14+8],ecx
-       jmp       near ptr M00_L51
-M00_L17:
+       jmp       near ptr M00_L68
+M00_L34:
        mov       rcx,r14
-       mov       r11,7FFE18980940
+       mov       r11,7FFCF5840AD0
        call      qword ptr [r11]
        test      eax,eax
-       jne       short M00_L19
-       jmp       near ptr M00_L51
-M00_L18:
+       jne       short M00_L36
+       jmp       near ptr M00_L68
+M00_L35:
        mov       ecx,[r14+0C]
        mov       [r14+8],ecx
-       jmp       near ptr M00_L51
-M00_L19:
+       jmp       near ptr M00_L68
+M00_L36:
        mov       rcx,r14
-       mov       r11,7FFE18980948
+       mov       r11,7FFCF5840AD8
        call      qword ptr [r11]
        mov       r15,rax
        mov       rcx,rbx
        mov       rdx,r15
        mov       rax,offset DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository+<>c__DisplayClass2_0.<GetCountryPhonePostalInfo>b__2(DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo)
        call      rax
-       jmp       near ptr M00_L10
-M00_L20:
+       jmp       near ptr M00_L18
+M00_L37:
+       mov       r10,0FF80FF80FF80FF80
+       test      r10,rdx
+       je        near ptr M00_L28
+       mov       rdx,0FF80FF80FF80FF80
+       test      rdx,rax
+       je        near ptr M00_L28
+       jmp       short M00_L41
+M00_L38:
+       mov       edx,[rcx+r12]
+       mov       eax,[r8+r12]
+       mov       r10d,edx
+       or        r10d,eax
+       test      r10d,0FF80FF80
+       jne       short M00_L40
+       xor       eax,edx
+       shl       eax,2
+       add       edx,50005
+       or        edx,0A000A0
+       add       edx,1A001A
+       or        edx,0FF7FFF7F
+       test      edx,eax
+       jne       near ptr M00_L28
+       add       r12,4
+       add       r9d,0FFFFFFFE
+       jmp       near ptr M00_L24
+M00_L39:
+       movzx     edx,word ptr [rcx+r12]
+       movzx     eax,word ptr [r8+r12]
+       mov       r10d,edx
+       or        r10d,eax
+       cmp       r10d,7F
+       jbe       short M00_L42
+M00_L40:
+       test      edx,0FF80FF80
+       je        near ptr M00_L28
+       test      eax,0FF80FF80
+       je        near ptr M00_L28
+M00_L41:
+       add       rcx,r12
+       add       r8,r12
+       mov       edx,r9d
+       call      qword ptr [7FFCF5FDD098]
+       test      eax,eax
+       sete      r10b
+       movzx     r10d,r10b
+       jmp       near ptr M00_L26
+M00_L42:
+       cmp       edx,eax
+       je        near ptr M00_L25
+       or        edx,20
+       lea       r10d,[rdx-61]
+       cmp       r10d,19
+       ja        near ptr M00_L28
+       or        eax,20
+       cmp       edx,eax
+       sete      r10b
+       movzx     r10d,r10b
+       jmp       near ptr M00_L26
+M00_L43:
        mov       eax,1
-       jmp       near ptr M00_L10
-M00_L21:
+       jmp       near ptr M00_L18
+M00_L44:
        mov       ecx,[r14+8]
-       call      qword ptr [7FFE190E72A0]
+       call      qword ptr [7FFCF5FDD7A0]
        int       3
-M00_L22:
+M00_L45:
        call      CORINFO_HELP_RNGCHKFAIL
        int       3
-M00_L23:
+M00_L46:
        mov       rsi,[r14]
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        cmp       rsi,rcx
-       jne       near ptr M00_L52
-M00_L24:
+       jne       near ptr M00_L69
+M00_L47:
        test      r15,r15
-       je        near ptr M00_L53
+       je        near ptr M00_L70
        mov       rbx,[r15+30]
-M00_L25:
+M00_L48:
        test      rbx,rbx
-       je        near ptr M00_L54
+       je        near ptr M00_L71
        cmp       dword ptr [rbx+8],0
-       je        near ptr M00_L54
-       mov       rsi,1CFB64F1420
+       je        near ptr M00_L71
+       mov       rsi,2DB6BF61478
        xor       edi,edi
-M00_L26:
+M00_L49:
        cmp       edi,0A
-       jae       near ptr M00_L60
+       jae       near ptr M00_L75
        movzx     ecx,word ptr [rsi+rdi*2+0C]
        cmp       ecx,100
-       jge       near ptr M00_L55
-       mov       rax,7FFE69FD6C20
+       jge       near ptr M00_L72
+       cmp       ecx,100
+       jae       near ptr M00_L75
+       mov       rax,7FFD42756C20
        test      byte ptr [rax+rcx],80
-       jne       near ptr M00_L56
-M00_L27:
+       jne       near ptr M00_L73
+M00_L50:
        mov       rcx,rbx
-       call      qword ptr [7FFE1905D728]; System.Text.RegularExpressions.RegexCache.GetOrAdd(System.String)
-       mov       rbx,rax
-       mov       edi,0A
-       xor       ecx,ecx
-       test      byte ptr [rbx+40],40
-       cmove     edi,ecx
-       mov       [rbp-68],rbx
-       cmp       edi,0A
-       ja        near ptr M00_L58
-       lea       rcx,[rbx+30]
-       xor       eax,eax
-       mov       r14,rax
-       xchg      r14,[rcx]
-       test      r14,r14
-       je        near ptr M00_L59
-M00_L28:
-       mov       [rbp-70],r14
-       mov       rdx,[rbx+48]
-       mov       rcx,r14
-       cmp       [rcx],ecx
-       call      qword ptr [7FFE18FDE130]; System.Text.RegularExpressions.RegexRunner.InitializeTimeout(System.TimeSpan)
-       mov       [r14+8],rsi
-       add       rsi,0C
-       mov       [rbp-58],rsi
-       mov       dword ptr [rbp-50],0A
-       xor       r8d,r8d
-       mov       [rsp+20],r8d
-       lea       r8,[rbp-58]
-       mov       rdx,rbx
-       mov       rcx,r14
-       mov       r9d,edi
-       cmp       [rcx],ecx
-       call      qword ptr [7FFE18FDE148]; System.Text.RegularExpressions.RegexRunner.InitializeForScan(System.Text.RegularExpressions.Regex, System.ReadOnlySpan`1<Char>, Int32, System.Text.RegularExpressions.RegexRunnerMode)
-       mov       [rbp-58],rsi
-       mov       dword ptr [rbp-50],0A
-       lea       rdx,[rbp-58]
-       mov       rcx,r14
-       mov       rax,[r14]
-       mov       rax,[rax+40]
-       call      qword ptr [rax+20]
-       mov       rsi,[r14+28]
-       mov       rcx,[rsi+50]
-       cmp       dword ptr [rcx+8],0
-       jbe       short M00_L31
-       cmp       dword ptr [rcx+10],0
-       jg        short M00_L30
-       xor       ecx,ecx
-       mov       [rsi+8],rcx
-       test      byte ptr [7FFE19027F18],1
-       je        short M00_L32
-M00_L29:
-       mov       rcx,18F37400430
-       mov       rdi,[rcx]
-       jmp       short M00_L33
-M00_L30:
-       xor       ecx,ecx
-       mov       [rsi+8],rcx
-       xor       edi,edi
-       jmp       short M00_L33
-M00_L31:
-       call      CORINFO_HELP_RNGCHKFAIL
-       int       3
-M00_L32:
-       mov       rcx,offset MT_System.Text.RegularExpressions.Match
-       call      qword ptr [7FFE18A35728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       jmp       short M00_L29
-M00_L33:
-       xor       ecx,ecx
-       mov       [r14+8],rcx
-       lea       rcx,[rbx+30]
-       mov       rdx,r14
-       call      CORINFO_HELP_ASSIGN_REF
-       test      rdi,rdi
-       jne       near ptr M00_L57
-       mov       ebx,2
-M00_L34:
-       mov       [rbp-48],ebx
+       call      qword ptr [7FFCF5FD4C30]; System.Text.RegularExpressions.RegexCache.GetOrAdd(System.String)
+       mov       ecx,0A
+       xor       edx,edx
+       test      byte ptr [rax+40],40
+       cmove     ecx,edx
+       mov       [rsp+20],edx
+       mov       dword ptr [rsp+28],0A
+       mov       [rsp+30],ecx
+       mov       rcx,rax
+       mov       r8d,0FFFFFFFF
+       mov       r9,rsi
+       call      qword ptr [7FFCF5FD5F68]; System.Text.RegularExpressions.Regex.RunSingleMatch(System.Text.RegularExpressions.RegexRunnerMode, Int32, System.String, Int32, Int32, Int32)
+       test      rax,rax
+       jne       near ptr M00_L74
+       mov       ecx,2
+M00_L51:
+       mov       [rbp-50],ecx
        mov       rcx,[rbp+10]
        mov       rcx,[rcx+90]
-       cmp       [rcx],cl
-       lea       rcx,[rbp-48]
-       call      qword ptr [7FFE1905EC58]; BenchmarkDotNet.Engines.DeadCodeEliminationHelper.KeepAliveWithoutBoxingReadonly[[DotNetTips.Spargine.Core.Data.PostalCodeState, DotNetTips.Spargine.10.Core]](DotNetTips.Spargine.Core.Data.PostalCodeState ByRef)
+       lea       rdx,[rbp-50]
+       cmp       [rcx],ecx
+       call      qword ptr [7FFCF5FD60A0]; BenchmarkDotNet.Engines.Consumer.Consume[[DotNetTips.Spargine.Core.Data.PostalCodeState, DotNetTips.Spargine.10.Core]](DotNetTips.Spargine.Core.Data.PostalCodeState ByRef)
        nop
-       add       rsp,70
+       add       rsp,58
        pop       rbx
        pop       rsi
        pop       rdi
+       pop       r12
        pop       r13
        pop       r14
        pop       r15
        pop       rbp
        ret
-M00_L35:
+M00_L52:
        mov       r15d,[rsi+10]
        mov       r14,[rsi+8]
        cmp       [r14+8],r15d
-       jb        near ptr M00_L45
+       jb        near ptr M00_L62
        add       r14,10
-       jmp       short M00_L37
-M00_L36:
+       jmp       short M00_L54
+M00_L53:
        lea       r14,[rsi+10]
        mov       r15d,[rsi+8]
-M00_L37:
+M00_L54:
        xor       esi,esi
        cmp       esi,r15d
-       jge       short M00_L39
-M00_L38:
+       jge       short M00_L56
+M00_L55:
        mov       rdi,[r14+rsi*8]
        mov       rcx,rbx
        mov       rdx,rdi
        mov       rax,offset DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository+<>c__DisplayClass2_0.<GetCountryPhonePostalInfo>b__2(DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo)
        call      rax
        test      eax,eax
-       jne       short M00_L40
+       jne       short M00_L57
        inc       esi
        cmp       esi,r15d
-       jl        short M00_L38
-M00_L39:
+       jl        short M00_L55
+M00_L56:
        xor       r15d,r15d
-       jmp       near ptr M00_L24
-M00_L40:
+       jmp       near ptr M00_L47
+M00_L57:
        mov       r15,rdi
-       jmp       near ptr M00_L24
-M00_L41:
+       jmp       near ptr M00_L47
+M00_L58:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        call      CORINFO_HELP_NEWSFAST
        mov       r14,rax
@@ -368,138 +518,116 @@ M00_L41:
        mov       rdx,rsi
        call      CORINFO_HELP_ASSIGN_REF
        jmp       near ptr M00_L02
-M00_L42:
+M00_L59:
        mov       rcx,offset MT_System.Func<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo, System.Boolean>
        call      CORINFO_HELP_NEWSFAST
        mov       r15,rax
        mov       rcx,r15
        mov       rdx,rbx
-       mov       r8,7FFE19053078
-       call      qword ptr [7FFE18A36BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
-       lea       r9,[rbp-38]
-       mov       rdx,rsi
-       mov       r8,r15
-       mov       rcx,7FFE190A68A8
-       call      qword ptr [7FFE19054018]; System.Linq.Enumerable.TryGetFirst[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<System.__Canon>, System.Func`2<System.__Canon,Boolean>, Boolean ByRef)
-       mov       r15,rax
-       jmp       near ptr M00_L24
-M00_L43:
-       mov       rcx,offset MT_System.Func<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo, System.Boolean>
-       call      CORINFO_HELP_NEWSFAST
-       mov       r15,rax
-       mov       rcx,r15
-       mov       rdx,rbx
-       mov       r8,7FFE19053090
-       call      qword ptr [7FFE18A36BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       mov       r8,7FFCF5F4A580
+       call      qword ptr [7FFCF58F6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
        lea       r9,[rbp-40]
        mov       rdx,rsi
        mov       r8,r15
-       mov       rcx,7FFE190A68A8
-       call      qword ptr [7FFE19054018]; System.Linq.Enumerable.TryGetFirst[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<System.__Canon>, System.Func`2<System.__Canon,Boolean>, Boolean ByRef)
+       mov       rcx,7FFCF5FBA4E8
+       call      qword ptr [7FFCF5F47600]; System.Linq.Enumerable.TryGetFirst[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<System.__Canon>, System.Func`2<System.__Canon,Boolean>, Boolean ByRef)
        mov       r15,rax
-       jmp       near ptr M00_L24
-M00_L44:
+       jmp       near ptr M00_L47
+M00_L60:
+       mov       rcx,offset MT_System.Func<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo, System.Boolean>
+       call      CORINFO_HELP_NEWSFAST
+       mov       r15,rax
+       mov       rcx,r15
+       mov       rdx,rbx
+       mov       r8,7FFCF5F4A598
+       call      qword ptr [7FFCF58F6BB0]; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+       lea       r9,[rbp-48]
+       mov       rdx,rsi
+       mov       r8,r15
+       mov       rcx,7FFCF5FBA4E8
+       call      qword ptr [7FFCF5F47600]; System.Linq.Enumerable.TryGetFirst[[System.__Canon, System.Private.CoreLib]](System.Collections.Generic.IEnumerable`1<System.__Canon>, System.Func`2<System.__Canon,Boolean>, Boolean ByRef)
+       mov       r15,rax
+       jmp       near ptr M00_L47
+M00_L61:
        mov       ecx,11
-       call      qword ptr [7FFE18C57E88]
+       call      qword ptr [7FFCF5B17E58]
        int       3
-M00_L45:
-       call      qword ptr [7FFE18C57A38]
+M00_L62:
+       call      qword ptr [7FFCF5B17A08]
        int       3
-M00_L46:
-       mov       r11,7FFE18980958
+M00_L63:
+       mov       r11,7FFCF5840AE8
        call      qword ptr [r11]
        mov       r14d,eax
        test      r14d,r14d
-       je        short M00_L49
+       je        short M00_L66
        jmp       near ptr M00_L00
-M00_L47:
-       call      qword ptr [7FFE18A35728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+M00_L64:
+       call      qword ptr [7FFCF58F5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
        jmp       near ptr M00_L01
-M00_L48:
+M00_L65:
        mov       rcx,rsi
-       mov       r11,7FFE18980960
+       mov       r11,7FFCF5840AF0
        call      qword ptr [r11]
        mov       r14,rax
        jmp       near ptr M00_L02
-M00_L49:
+M00_L66:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
-       call      qword ptr [7FFE18A35728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rcx,18F37400448
+       call      qword ptr [7FFCF58F5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rcx,29AD70024A8
        mov       r14,[rcx]
        jmp       near ptr M00_L02
-M00_L50:
+M00_L67:
        mov       rcx,rsi
-       mov       r11,7FFE18980938
+       mov       r11,7FFCF5840AC8
        call      qword ptr [r11]
        mov       r14,rax
        jmp       near ptr M00_L02
-M00_L51:
-       call      M00_L61
-       jmp       near ptr M00_L39
-M00_L52:
+M00_L68:
+       call      M00_L76
+       jmp       near ptr M00_L56
+M00_L69:
        mov       rcx,r14
-       mov       r11,7FFE18980950
+       mov       r11,7FFCF5840AE0
        call      qword ptr [r11]
-       jmp       near ptr M00_L24
-M00_L53:
+       jmp       near ptr M00_L47
+M00_L70:
        xor       ebx,ebx
-       jmp       near ptr M00_L25
-M00_L54:
-       mov       ebx,1
-       jmp       near ptr M00_L34
-M00_L55:
-       call      qword ptr [7FFE190E78D0]
+       jmp       near ptr M00_L48
+M00_L71:
+       mov       ecx,1
+       jmp       near ptr M00_L51
+M00_L72:
+       call      qword ptr [7FFCF5FDE190]
        test      eax,eax
-       je        near ptr M00_L27
-M00_L56:
+       je        near ptr M00_L50
+M00_L73:
        inc       edi
        cmp       edi,0A
-       jl        near ptr M00_L26
-M00_L57:
-       xor       ebx,ebx
-       jmp       near ptr M00_L34
-M00_L58:
-       mov       ecx,0E
-       xor       edx,edx
-       call      qword ptr [7FFE190E7960]
-       int       3
-M00_L59:
-       mov       rcx,[rbx+10]
-       mov       rax,[rcx]
-       mov       rax,[rax+40]
-       call      qword ptr [rax+20]
-       mov       r14,rax
-       jmp       near ptr M00_L28
-M00_L60:
+       jl        near ptr M00_L49
+M00_L74:
+       xor       ecx,ecx
+       jmp       near ptr M00_L51
+M00_L75:
        call      CORINFO_HELP_RNGCHKFAIL
        int       3
-M00_L61:
-       sub       rsp,28
-       cmp       qword ptr [rbp-60],0
-       je        short M00_L62
-       mov       r14,[rbp-60]
+M00_L76:
+       sub       rsp,38
+       cmp       qword ptr [rbp-58],0
+       je        short M00_L77
+       mov       r14,[rbp-58]
        mov       rsi,[r14]
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        cmp       rsi,rcx
-       je        short M00_L62
+       je        short M00_L77
        mov       rcx,r14
-       mov       r11,7FFE18980950
+       mov       r11,7FFCF5840AE0
        call      qword ptr [r11]
-M00_L62:
+M00_L77:
        nop
-       add       rsp,28
+       add       rsp,38
        ret
-       sub       rsp,28
-       xor       ecx,ecx
-       mov       rdx,[rbp-70]
-       mov       [rdx+8],rcx
-       mov       rax,[rbp-68]
-       lea       rcx,[rax+30]
-       call      CORINFO_HELP_ASSIGN_REF
-       nop
-       add       rsp,28
-       ret
-; Total bytes of code 1841
+; Total bytes of code 2374
 ```
 ```assembly
 ; DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository.GetCountryPhonePostalInfo()
@@ -515,20 +643,20 @@ M00_L62:
        xor       edx,edx
        mov       [rbp-18],rdx
        lea       rdx,[rbp-18]
-       mov       rbx,1CFB64F1488
+       mov       rbx,2DB6BF614E0
        mov       rcx,rbx
-       call      qword ptr [7FFE18A35998]; System.Threading.Monitor.Enter(System.Object, Boolean ByRef)
-       mov       rsi,18F37400220
+       call      System.Threading.Monitor.Enter(System.Object, Boolean ByRef)
+       mov       rsi,29AD7002220
        cmp       qword ptr [rsi],0
        je        short M01_L01
 M01_L00:
        mov       rsi,[rsi]
        lea       rdx,[rbp-18]
        mov       rcx,rbx
-       call      qword ptr [7FFE18A359B0]; System.Threading.Monitor.ExitIfLockTaken(System.Object, Boolean ByRef)
+       call      System.Threading.Monitor.ExitIfLockTaken(System.Object, Boolean ByRef)
        jmp       short M01_L02
 M01_L01:
-       call      qword ptr [7FFE190570F0]; DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository.DeserializeCountryPhonePostalInfo()
+       call      qword ptr [7FFCF5F4E5F8]; DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository.DeserializeCountryPhonePostalInfo()
        mov       rdx,rax
        mov       rcx,rsi
        call      CORINFO_HELP_ASSIGN_REF
@@ -542,13 +670,13 @@ M01_L02:
        ret
        sub       rsp,28
        lea       rdx,[rbp-18]
-       mov       rbx,1CFB64F1488
+       mov       rbx,2DB6BF614E0
        mov       rcx,rbx
-       call      qword ptr [7FFE18A359B0]; System.Threading.Monitor.ExitIfLockTaken(System.Object, Boolean ByRef)
+       call      System.Threading.Monitor.ExitIfLockTaken(System.Object, Boolean ByRef)
        nop
        add       rsp,28
        ret
-; Total bytes of code 138
+; Total bytes of code 135
 ```
 ```assembly
 ; System.Globalization.Ordinal.EqualsIgnoreCase_Vector[[System.Runtime.Intrinsics.Vector128`1[[System.UInt16, System.Private.CoreLib]], System.Private.CoreLib]](Char ByRef, Char ByRef, Int32)
@@ -559,9 +687,9 @@ M01_L02:
        movsxd    r9,r8d
        lea       rax,[r9-8]
        xor       r10d,r10d
-       vbroadcastss xmm0,dword ptr [7FFE18ADEED0]
-       vbroadcastss xmm1,dword ptr [7FFE18ADEED4]
-       vbroadcastss xmm2,dword ptr [7FFE18ADEED8]
+       vbroadcastss xmm0,dword ptr [7FFCF60607B0]
+       vbroadcastss xmm1,dword ptr [7FFCF60607B4]
+       vbroadcastss xmm2,dword ptr [7FFCF60607B8]
 M02_L00:
        vmovups   xmm3,[rcx+r10*2]
        vmovups   xmm4,[rdx+r10*2]
@@ -612,7 +740,7 @@ M02_L03:
        cmp       r8w,[rbx+r11*2]
        je        short M02_L03
 M02_L04:
-       vbroadcastss xmm2,dword ptr [7FFE18ADEED8]
+       vbroadcastss xmm2,dword ptr [7FFCF60607B8]
        vpand     xmm0,xmm2,xmm4
        vmovaps   [rsp+60],xmm0
        vxorps    xmm0,xmm0,xmm0
@@ -697,9 +825,9 @@ M02_L10:
        vpor      xmm4,xmm4,xmm0
        vpsubw    xmm6,xmm3,xmm1
        vpand     xmm5,xmm6,xmm5
-       vbroadcastss xmm6,dword ptr [7FFE18ADEEDC]
+       vbroadcastss xmm6,dword ptr [7FFCF60607BC]
        vpaddw    xmm5,xmm5,xmm6
-       vpcmpgtw  xmm5,xmm5,[7FFE18ADEEE0]
+       vpcmpgtw  xmm5,xmm5,[7FFCF60607C0]
        vptest    xmm5,xmm5
        jne       near ptr M02_L06
        vpcmpeqw  xmm3,xmm3,xmm4
@@ -819,7 +947,7 @@ M02_L24:
        add       r8,rdx
        sub       r9d,r10d
        mov       edx,r9d
-       call      qword ptr [7FFE190E74E0]
+       call      qword ptr [7FFCF5FDD098]
        test      eax,eax
        sete      al
        movzx     eax,al
@@ -833,9 +961,9 @@ M02_L25:
        vpor      xmm4,xmm4,xmm0
        vpsubw    xmm0,xmm3,xmm1
        vpand     xmm0,xmm0,xmm2
-       vbroadcastss xmm6,dword ptr [7FFE18ADEEDC]
+       vbroadcastss xmm6,dword ptr [7FFCF60607BC]
        vpaddw    xmm0,xmm0,xmm6
-       vpcmpgtw  xmm0,xmm0,[7FFE18ADEEE0]
+       vpcmpgtw  xmm0,xmm0,[7FFCF60607C0]
        vptest    xmm0,xmm0
        jne       near ptr M02_L06
        vpcmpeqw  xmm3,xmm3,xmm4
@@ -867,7 +995,7 @@ M03_L01:
 M03_L02:
        mov       rcx,rdx
        mov       rdx,rax
-       jmp       qword ptr [7FFE1905D6F8]; System.String.EqualsOrdinalIgnoreCaseNoLengthCheck(System.String, System.String)
+       jmp       qword ptr [7FFCF5FD4C00]; System.String.EqualsOrdinalIgnoreCaseNoLengthCheck(System.String, System.String)
 M03_L03:
        mov       eax,1
        jmp       short M03_L01
@@ -891,7 +1019,7 @@ M03_L03:
        test      rbx,rbx
        je        near ptr M04_L07
        mov       rcx,gs:[58]
-       mov       rcx,[rcx+30]
+       mov       rcx,[rcx+40]
        cmp       dword ptr [rcx+238],2
        jle       near ptr M04_L08
        mov       rcx,[rcx+240]
@@ -902,11 +1030,11 @@ M04_L00:
        mov       rsi,[rax+10]
        test      rsi,rsi
        jne       short M04_L01
-       mov       rax,18F21400110
+       mov       rax,29AD7000110
        mov       rsi,[rax]
        test      rsi,rsi
        jne       short M04_L01
-       mov       rax,18F214000F0
+       mov       rax,29AD70000F0
        mov       rsi,[rax]
        test      rsi,rsi
        je        near ptr M04_L09
@@ -917,7 +1045,7 @@ M04_L01:
        mov       rdi,[rsi+40]
 M04_L02:
        xor       ebp,ebp
-       mov       r8,18F37400398
+       mov       r8,29AD70023A0
        mov       r14,[r8]
        test      r14,r14
        je        near ptr M04_L14
@@ -955,14 +1083,14 @@ M04_L06:
        ret
 M04_L07:
        mov       ecx,0C
-       call      qword ptr [7FFE190E78E8]
+       call      qword ptr [7FFCF5FDE1A8]
        int       3
 M04_L08:
        mov       ecx,2
-       call      qword ptr [7FFE190E7918]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
+       call      qword ptr [7FFCF5FDCF60]; System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32)
        jmp       near ptr M04_L00
 M04_L09:
-       call      qword ptr [7FFE18C55E30]; System.Globalization.CultureInfo.InitializeUserDefaultCulture()
+       call      qword ptr [7FFCF5B15E00]; System.Globalization.CultureInfo.InitializeUserDefaultCulture()
        mov       rsi,rax
        jmp       near ptr M04_L01
 M04_L10:
@@ -982,7 +1110,7 @@ M04_L11:
        mov       r8d,[rbx+8]
        add       r8d,r8d
        add       rdx,0C
-       call      qword ptr [7FFE18A3FC00]; System.SpanHelpers.SequenceEqual(Byte ByRef, Byte ByRef, UIntPtr)
+       call      qword ptr [7FFCF58FFBD0]; System.SpanHelpers.SequenceEqual(Byte ByRef, Byte ByRef, UIntPtr)
        test      eax,eax
        je        short M04_L13
        jmp       near ptr M04_L03
@@ -996,13 +1124,13 @@ M04_L12:
        mov       r8d,[rdi+8]
        add       r8d,r8d
        lea       rdx,[rbp+0C]
-       call      qword ptr [7FFE18A3FC00]; System.SpanHelpers.SequenceEqual(Byte ByRef, Byte ByRef, UIntPtr)
+       call      qword ptr [7FFCF58FFBD0]; System.SpanHelpers.SequenceEqual(Byte ByRef, Byte ByRef, UIntPtr)
        test      eax,eax
        jne       near ptr M04_L04
 M04_L13:
        mov       rbp,[r14+10]
 M04_L14:
-       cmp       dword ptr [7FFE1897B170],0
+       cmp       dword ptr [7FFCF583B170],0
        je        short M04_L15
        mov       [rsp+28],rbx
        mov       [rsp+30],rdi
@@ -1010,17 +1138,17 @@ M04_L14:
        mov       [rsp+38],edx
        mov       qword ptr [rsp+40],0FFFFFFFFFFFFD8F0
        lea       rdx,[rsp+28]
-       mov       rcx,18F374003A0
+       mov       rcx,29AD70023A8
        mov       rcx,[rcx]
        lea       r8,[rsp+48]
-       call      qword ptr [7FFE190A7ED8]; Precode of System.Collections.Concurrent.ConcurrentDictionary`2[[System.Text.RegularExpressions.RegexCache+Key, System.Text.RegularExpressions],[System.__Canon, System.Private.CoreLib]].TryGetValue(Key, System.__Canon ByRef)
+       call      qword ptr [7FFCF5FBBB18]; Precode of System.Collections.Concurrent.ConcurrentDictionary`2[[System.Text.RegularExpressions.RegexCache+Key, System.Text.RegularExpressions],[System.__Canon, System.Private.CoreLib]].TryGetValue(Key, System.__Canon ByRef)
        test      eax,eax
        je        short M04_L15
        mov       rcx,[rsp+48]
        inc       rbp
        mov       [rcx+10],rbp
        mov       rdx,[rsp+48]
-       mov       rcx,18F37400398
+       mov       rcx,29AD70023A0
        call      CORINFO_HELP_ASSIGN_REF
        mov       rcx,[rsp+48]
        mov       rbp,[rcx+8]
@@ -1035,7 +1163,7 @@ M04_L16:
        mov       rcx,rbp
        mov       rdx,rbx
        mov       r8,rsi
-       call      qword ptr [7FFE1905D980]; System.Text.RegularExpressions.Regex..ctor(System.String, System.Globalization.CultureInfo)
+       call      qword ptr [7FFCF5FD4E88]; System.Text.RegularExpressions.Regex..ctor(System.String, System.Globalization.CultureInfo)
        mov       [rsp+28],rbx
        mov       [rsp+30],rdi
        xor       ecx,ecx
@@ -1043,174 +1171,337 @@ M04_L16:
        mov       qword ptr [rsp+40],0FFFFFFFFFFFFD8F0
        lea       rcx,[rsp+28]
        mov       rdx,rbp
-       call      qword ptr [7FFE1905EA00]; System.Text.RegularExpressions.RegexCache.Add(Key, System.Text.RegularExpressions.Regex)
+       call      qword ptr [7FFCF5FD5E90]; System.Text.RegularExpressions.RegexCache.Add(Key, System.Text.RegularExpressions.Regex)
        jmp       near ptr M04_L06
 ; Total bytes of code 635
 ```
 ```assembly
-; System.Text.RegularExpressions.RegexRunner.InitializeTimeout(System.TimeSpan)
-       mov       byte ptr [rcx+68],0
-       cmp       rdx,0FFFFFFFFFFFFD8F0
-       jne       short M05_L00
-       ret
-M05_L00:
-       jmp       qword ptr [7FFE190E7990]
-; Total bytes of code 20
-```
-```assembly
-; System.Text.RegularExpressions.RegexRunner.InitializeForScan(System.Text.RegularExpressions.Regex, System.ReadOnlySpan`1<Char>, Int32, System.Text.RegularExpressions.RegexRunnerMode)
+; System.Text.RegularExpressions.Regex.RunSingleMatch(System.Text.RegularExpressions.RegexRunnerMode, Int32, System.String, Int32, Int32, Int32)
+       push      rbp
+       push      r15
        push      r14
+       push      r13
+       push      r12
        push      rdi
        push      rsi
-       push      rbp
        push      rbx
-       sub       rsp,30
-       mov       rbx,rcx
-       mov       esi,r9d
-       mov       edi,[r8+8]
-       mov       ecx,[rsp+80]
-       mov       [rbx+60],ecx
-       lea       rcx,[rbx+30]
+       sub       rsp,78
+       lea       rbp,[rsp+0B0]
+       xor       eax,eax
+       mov       [rbp-50],rax
+       mov       [rbp+10],rcx
+       mov       esi,edx
+       mov       edi,r8d
+       mov       rbx,r9
+       mov       r15d,[rbp+30]
+       mov       r14d,[rbp+38]
+       mov       r13d,[rbp+40]
+       mov       r12d,[rbx+8]
+       cmp       r12d,r13d
+       jb        near ptr M05_L21
+       cmp       r12d,r14d
+       jb        near ptr M05_L22
+       lea       rax,[rcx+30]
+       xor       edx,edx
+       xchg      rdx,[rax]
+       mov       rax,rdx
+       test      rax,rax
+       je        near ptr M05_L23
+M05_L00:
+       mov       [rbp-58],rax
+       mov       rdx,[rcx+48]
+       mov       [rbp-60],rax
+       mov       rcx,rax
+       cmp       [rcx],ecx
+       call      qword ptr [7FFCF5F45728]; System.Text.RegularExpressions.RegexRunner.InitializeTimeout(System.TimeSpan)
+       mov       rax,[rbp-60]
+       lea       rcx,[rax+8]
+       mov       rdx,rbx
        call      CORINFO_HELP_ASSIGN_REF
-       mov       [rbx+48],esi
+       mov       ecx,r15d
+       mov       edx,r14d
+       add       rcx,rdx
+       mov       edx,r12d
+       cmp       rcx,rdx
+       ja        near ptr M05_L08
+       mov       ecx,r15d
+       lea       r12,[rbx+rcx*2+0C]
+       sub       r13d,r15d
+       mov       rax,[rbp-60]
+       mov       [rax+60],esi
+       mov       [rbp-60],rax
+       lea       rcx,[rax+30]
+       mov       rdx,[rbp+10]
+       call      CORINFO_HELP_ASSIGN_REF
+       mov       rax,[rbp-60]
+       mov       [rax+48],r13d
        xor       ecx,ecx
-       mov       [rbx+40],ecx
-       mov       [rbx+44],edi
-       mov       [rbx+4C],esi
-       mov       rsi,[rbx+28]
-       test      rsi,rsi
-       je        short M06_L04
-       mov       rdx,[rbx+8]
-       lea       rcx,[rsi+8]
+       mov       [rax+40],ecx
+       mov       [rax+44],r14d
+       mov       [rax+4C],r13d
+       mov       r13,[rax+28]
+       test      r13,r13
+       je        near ptr M05_L11
+       mov       rdx,[rax+8]
+       lea       rcx,[r13+8]
        call      CORINFO_HELP_ASSIGN_REF
        xor       ecx,ecx
-       mov       [rsi+34],ecx
-       mov       [rsi+5C],edi
-       mov       rcx,[rsi+50]
+       mov       [r13+34],ecx
+       mov       [r13+5C],r14d
+       mov       rcx,[r13+50]
        mov       eax,[rcx+8]
        test      eax,eax
-       jle       short M06_L01
+       jle       short M05_L02
        add       rcx,10
-M06_L00:
+M05_L01:
        xor       edx,edx
        mov       [rcx],edx
        add       rcx,4
        dec       eax
-       jne       short M06_L00
-M06_L01:
-       mov       byte ptr [rsi+60],0
-       mov       rcx,[rsi+38]
+       jne       short M05_L01
+M05_L02:
+       mov       byte ptr [r13+60],0
+       mov       rcx,[r13+38]
        test      rcx,rcx
-       je        short M06_L02
+       je        short M05_L03
        xor       eax,eax
        mov       [rcx+18],rax
-M06_L02:
-       mov       rcx,[rbx+20]
+M05_L03:
+       mov       rdx,[rbp-58]
+       mov       rcx,[rdx+20]
        test      rcx,rcx
-       je        near ptr M06_L07
-       mov       rax,[rbx+10]
+       je        near ptr M05_L14
+       mov       rax,[rdx+10]
        mov       eax,[rax+8]
-       mov       [rbx+50],eax
-       mov       rax,[rbx+18]
+       mov       [rdx+50],eax
+       mov       rax,[rdx+18]
        mov       eax,[rax+8]
-       mov       [rbx+54],eax
+       mov       [rdx+54],eax
        mov       ecx,[rcx+8]
-       mov       [rbx+58],ecx
-M06_L03:
-       add       rsp,30
-       pop       rbx
-       pop       rbp
-       pop       rsi
-       pop       rdi
-       pop       r14
-       ret
-M06_L04:
-       mov       rsi,[rbx+30]
-       mov       rbp,[rsi+18]
-       test      rbp,rbp
-       je        short M06_L06
+       mov       [rdx+58],ecx
+M05_L04:
+       test      edi,edi
+       je        near ptr M05_L15
+M05_L05:
+       mov       [rbp-50],r12
+       mov       [rbp-48],r14d
+       lea       rdx,[rbp-50]
+       mov       rcx,[rbp-58]
+       mov       rax,[rcx]
+       mov       rax,[rax+40]
+       call      qword ptr [rax+20]
+       mov       rcx,[rbp-58]
+       mov       rdi,[rcx+28]
+       mov       rax,[rdi+50]
+       cmp       dword ptr [rax+8],0
+       jbe       near ptr M05_L17
+       cmp       dword ptr [rax+10],0
+       jg        short M05_L09
+       xor       eax,eax
+       mov       [rdi+8],rax
+       test      byte ptr [7FFCF5F3E218],1
+       je        near ptr M05_L19
+M05_L06:
+       mov       rdx,29AD7002480
+       mov       rdi,[rdx]
+M05_L07:
+       jmp       near ptr M05_L20
+M05_L08:
+       mov       ecx,21
+       call      qword ptr [7FFCF5B178D0]
+       int       3
+M05_L09:
+       test      esi,esi
+       jne       short M05_L10
+       xor       edx,edx
+       mov       [rdi+8],rdx
+       xor       edi,edi
+       jmp       short M05_L07
+M05_L10:
+       lea       rcx,[rdi+8]
+       mov       rdx,rbx
+       call      CORINFO_HELP_ASSIGN_REF
+       xor       edx,edx
+       mov       rcx,[rbp-58]
+       mov       [rcx+28],rdx
+       mov       edx,[rcx+4C]
+       mov       rcx,rdi
+       mov       r8d,r15d
+       mov       r9d,esi
+       call      qword ptr [7FFCF5FDE1F0]
+       jmp       short M05_L07
+M05_L11:
+       mov       [rbp-60],rax
+       mov       r13,[rax+30]
+       mov       rdx,[r13+18]
+       mov       [rbp-80],rdx
+       test      rdx,rdx
+       je        short M05_L12
        mov       rcx,offset MT_System.Text.RegularExpressions.MatchSparse
        call      CORINFO_HELP_NEWSFAST
-       mov       r14,rax
-       mov       rdx,rsi
-       mov       [rsp+20],edi
-       mov       r8d,[rsi+44]
-       mov       r9,[rbx+8]
-       mov       rcx,r14
-       call      qword ptr [7FFE18FDE1A8]; System.Text.RegularExpressions.Match..ctor(System.Text.RegularExpressions.Regex, Int32, System.String, Int32)
-       lea       rcx,[r14+68]
-       mov       rdx,rbp
+       mov       rdx,rax
+       mov       [rbp-70],rdx
+       mov       rax,r13
+       mov       r10,[rbp-80]
+       mov       [rbp-78],r10
+       mov       [rsp+20],r14d
+       mov       r8d,[r13+44]
+       mov       r13,[rbp-60]
+       mov       r9,[r13+8]
+       mov       rcx,rdx
+       mov       rdx,rax
+       call      qword ptr [7FFCF5F457A0]; System.Text.RegularExpressions.Match..ctor(System.Text.RegularExpressions.Regex, Int32, System.String, Int32)
+       mov       rdx,[rbp-70]
+       lea       rcx,[rdx+68]
+       mov       rdx,[rbp-78]
        call      CORINFO_HELP_ASSIGN_REF
-M06_L05:
-       lea       rcx,[rbx+28]
-       mov       rdx,r14
-       call      CORINFO_HELP_ASSIGN_REF
-       jmp       near ptr M06_L02
-M06_L06:
+       mov       rdx,[rbp-70]
+       jmp       short M05_L13
+M05_L12:
        mov       rcx,offset MT_System.Text.RegularExpressions.Match
        call      CORINFO_HELP_NEWSFAST
-       mov       r14,rax
-       mov       [rsp+20],edi
-       mov       r8d,[rsi+44]
-       mov       rdx,rsi
-       mov       r9,[rbx+8]
-       mov       rcx,r14
-       call      qword ptr [7FFE18FDE1A8]; System.Text.RegularExpressions.Match..ctor(System.Text.RegularExpressions.Regex, Int32, System.String, Int32)
-       jmp       short M06_L05
-M06_L07:
-       mov       rcx,rbx
-       mov       rax,[rbx]
+       mov       [rbp-68],rax
+       mov       [rsp+20],r14d
+       mov       r8d,[r13+44]
+       mov       rdx,r13
+       mov       r13,[rbp-60]
+       mov       r9,[r13+8]
+       mov       rcx,[rbp-68]
+       call      qword ptr [7FFCF5F457A0]; System.Text.RegularExpressions.Match..ctor(System.Text.RegularExpressions.Regex, Int32, System.String, Int32)
+       mov       rdx,[rbp-68]
+       mov       [rbp-60],r13
+M05_L13:
+       mov       r13,[rbp-60]
+       lea       rcx,[r13+28]
+       call      CORINFO_HELP_ASSIGN_REF
+       jmp       near ptr M05_L03
+M05_L14:
+       mov       rcx,rdx
+       mov       rax,[rdx]
        mov       rax,[rax+40]
        call      qword ptr [rax+38]
-       mov       esi,[rbx+5C]
-       shl       esi,3
-       mov       edi,esi
+       mov       rcx,[rbp-58]
+       mov       r13d,[rcx+5C]
+       shl       r13d,3
+       mov       edx,r13d
+       mov       eax,20
+       cmp       r13d,20
+       cmovl     edx,eax
+       mov       eax,10
+       cmp       r13d,10
+       cmovl     r13d,eax
+       mov       [rbp-3C],edx
+       movsxd    rdx,edx
+       mov       rcx,offset MT_System.Int32[]
+       call      CORINFO_HELP_NEWARR_1_VC
+       mov       rcx,[rbp-58]
+       lea       rcx,[rcx+10]
+       mov       rdx,rax
+       call      CORINFO_HELP_ASSIGN_REF
+       mov       rcx,[rbp-58]
+       mov       edx,[rbp-3C]
+       mov       [rcx+50],edx
+       movsxd    rdx,r13d
+       mov       rcx,offset MT_System.Int32[]
+       call      CORINFO_HELP_NEWARR_1_VC
+       mov       rcx,[rbp-58]
+       lea       rcx,[rcx+18]
+       mov       rdx,rax
+       call      CORINFO_HELP_ASSIGN_REF
+       mov       rcx,[rbp-58]
+       mov       [rcx+54],r13d
+       mov       rcx,offset MT_System.Int32[]
        mov       edx,20
-       cmp       esi,20
-       cmovl     edi,edx
-       mov       edx,10
-       cmp       esi,10
-       cmovl     esi,edx
-       movsxd    rdx,edi
-       mov       rcx,offset MT_System.Int32[]
        call      CORINFO_HELP_NEWARR_1_VC
-       lea       rcx,[rbx+10]
+       mov       rcx,[rbp-58]
+       lea       rcx,[rcx+20]
        mov       rdx,rax
        call      CORINFO_HELP_ASSIGN_REF
-       mov       [rbx+50],edi
-       movsxd    rdx,esi
-       mov       rcx,offset MT_System.Int32[]
-       call      CORINFO_HELP_NEWARR_1_VC
-       lea       rcx,[rbx+18]
-       mov       rdx,rax
+       mov       rcx,[rbp-58]
+       mov       dword ptr [rcx+58],20
+       mov       rdx,rcx
+       jmp       near ptr M05_L04
+M05_L15:
+       mov       ecx,r14d
+       mov       eax,1
+       mov       r8,[rbp+10]
+       test      byte ptr [r8+40],40
+       je        short M05_L16
+       xor       ecx,ecx
+       mov       eax,0FFFFFFFF
+M05_L16:
+       cmp       [rdx+48],ecx
+       jne       short M05_L18
+       mov       rcx,offset MT_System.Text.RegularExpressions.Match
+       call      qword ptr [7FFCF58F5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rdx,29AD7002480
+       mov       rdi,[rdx]
+       jmp       short M05_L20
+M05_L17:
+       call      CORINFO_HELP_RNGCHKFAIL
+       int       3
+M05_L18:
+       mov       rdx,[rbp-58]
+       add       [rdx+4C],eax
+       jmp       near ptr M05_L05
+M05_L19:
+       mov       rcx,offset MT_System.Text.RegularExpressions.Match
+       call      qword ptr [7FFCF58F5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       jmp       near ptr M05_L06
+M05_L20:
+       xor       edx,edx
+       mov       rcx,[rbp-58]
+       mov       [rcx+8],rdx
+       mov       rdx,[rbp+10]
+       lea       rcx,[rdx+30]
+       mov       rdx,[rbp-58]
        call      CORINFO_HELP_ASSIGN_REF
-       mov       [rbx+54],esi
-       mov       rcx,offset MT_System.Int32[]
-       mov       edx,20
-       call      CORINFO_HELP_NEWARR_1_VC
-       lea       rcx,[rbx+20]
-       mov       rdx,rax
+       mov       rax,rdi
+       add       rsp,78
+       pop       rbx
+       pop       rsi
+       pop       rdi
+       pop       r12
+       pop       r13
+       pop       r14
+       pop       r15
+       pop       rbp
+       ret
+M05_L21:
+       mov       ecx,0E
+       xor       edx,edx
+       call      qword ptr [7FFCF5FDE1D8]
+       int       3
+M05_L22:
+       mov       ecx,8
+       mov       edx,2
+       call      qword ptr [7FFCF5FDE1D8]
+       int       3
+M05_L23:
+       mov       rax,[rcx+10]
+       mov       rcx,rax
+       mov       rax,[rax]
+       mov       rax,[rax+40]
+       call      qword ptr [rax+20]
+       mov       rcx,[rbp+10]
+       jmp       near ptr M05_L00
+       sub       rsp,28
+       xor       ecx,ecx
+       mov       rdx,[rbp-58]
+       mov       [rdx+8],rcx
+       mov       rax,[rbp+10]
+       lea       rcx,[rax+30]
        call      CORINFO_HELP_ASSIGN_REF
-       mov       dword ptr [rbx+58],20
-       jmp       near ptr M06_L03
-; Total bytes of code 460
+       nop
+       add       rsp,28
+       ret
+; Total bytes of code 1122
 ```
 ```assembly
-; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rax,[rcx+20]
-       mov       rax,[rax-18]
-       mov       rdx,rax
-       test      dl,1
-       jne       short M07_L00
-       ret
-M07_L00:
-       jmp       qword ptr [7FFE18A35C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
-; Total bytes of code 23
-```
-```assembly
-; BenchmarkDotNet.Engines.DeadCodeEliminationHelper.KeepAliveWithoutBoxingReadonly[[DotNetTips.Spargine.Core.Data.PostalCodeState, DotNetTips.Spargine.10.Core]](DotNetTips.Spargine.Core.Data.PostalCodeState ByRef)
-       ret
-; Total bytes of code 1
+; BenchmarkDotNet.Engines.Consumer.Consume[[DotNetTips.Spargine.Core.Data.PostalCodeState, DotNetTips.Spargine.10.Core]](DotNetTips.Spargine.Core.Data.PostalCodeState ByRef)
+       mov       rcx,rdx
+       jmp       qword ptr [7FFCF5FD60E8]; BenchmarkDotNet.Engines.DeadCodeEliminationHelper.KeepAliveWithoutBoxingReadonly[[DotNetTips.Spargine.Core.Data.PostalCodeState, DotNetTips.Spargine.10.Core]](DotNetTips.Spargine.Core.Data.PostalCodeState ByRef)
+; Total bytes of code 9
 ```
 ```assembly
 ; System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
@@ -1220,7 +1511,7 @@ M07_L00:
        mov       rbx,rcx
        mov       rsi,r8
        test      rdx,rdx
-       je        short M09_L00
+       je        short M07_L00
        lea       rcx,[rbx+8]
        call      CORINFO_HELP_ASSIGN_REF
        mov       [rbx+18],rsi
@@ -1228,8 +1519,8 @@ M07_L00:
        pop       rbx
        pop       rsi
        ret
-M09_L00:
-       call      qword ptr [7FFE190E76A8]
+M07_L00:
+       call      qword ptr [7FFCF5FDD0B0]
        int       3
 ; Total bytes of code 44
 ```
@@ -1251,134 +1542,134 @@ M09_L00:
        mov       rdi,rdx
        mov       rsi,r8
        test      rdi,rdi
-       je        near ptr M10_L71
+       je        near ptr M08_L71
        test      rsi,rsi
-       je        near ptr M10_L72
+       je        near ptr M08_L72
        mov       rcx,[rbx+18]
        mov       r14,[rcx+28]
        test      r14,r14
-       je        near ptr M10_L66
-M10_L00:
+       je        near ptr M08_L66
+M08_L00:
        mov       rcx,[r14+18]
        mov       rax,[rcx+28]
        test      rax,rax
-       je        near ptr M10_L67
-M10_L01:
+       je        near ptr M08_L67
+M08_L01:
        cmp       [rdi],rax
-       je        near ptr M10_L61
+       je        near ptr M08_L61
        mov       rcx,[r14+18]
        cmp       qword ptr [rcx+8],30
-       jle       near ptr M10_L68
+       jle       near ptr M08_L68
        mov       rax,[rcx+30]
        test      rax,rax
-       je        near ptr M10_L68
-M10_L02:
+       je        near ptr M08_L68
+M08_L02:
        cmp       [rdi],rax
-       je        near ptr M10_L60
+       je        near ptr M08_L60
        mov       rcx,[rbx+18]
        cmp       qword ptr [rcx+8],30
-       jle       near ptr M10_L69
+       jle       near ptr M08_L69
        mov       r11,[rcx+30]
        test      r11,r11
-       je        near ptr M10_L69
-M10_L03:
+       je        near ptr M08_L69
+M08_L03:
        mov       rcx,offset MT_System.Collections.ObjectModel.ReadOnlyCollection<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        cmp       [rdi],rcx
-       jne       near ptr M10_L78
+       jne       near ptr M08_L78
        mov       rcx,[rdi+8]
        mov       r11,offset MT_DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo[]
        cmp       [rcx],r11
-       jne       near ptr M10_L74
+       jne       near ptr M08_L74
        mov       r14d,[rcx+8]
        test      r14d,r14d
-       je        near ptr M10_L77
-M10_L04:
+       je        near ptr M08_L77
+M08_L04:
        mov       rdi,[rdi+8]
        mov       rcx,offset MT_DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo[]
        cmp       [rdi],rcx
-       jne       near ptr M10_L76
+       jne       near ptr M08_L76
        mov       r14d,[rdi+8]
        test      r14d,r14d
-       jne       near ptr M10_L70
-       test      byte ptr [7FFE190A6AD8],1
-       je        near ptr M10_L75
-M10_L05:
-       mov       rcx,18F37400448
+       jne       near ptr M08_L70
+       test      byte ptr [7FFCF5FBA718],1
+       je        near ptr M08_L75
+M08_L05:
+       mov       rcx,29AD70024A8
        mov       r15,[rcx]
-M10_L06:
+M08_L06:
        mov       [rbp-48],r15
        cmp       qword ptr [rbp-48],0
-       je        near ptr M10_L27
+       je        near ptr M08_L27
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        mov       r15,[rbp-48]
        cmp       [r15],rcx
-       jne       near ptr M10_L27
+       jne       near ptr M08_L27
        mov       rcx,offset DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository+<>c__DisplayClass2_0.<GetCountryPhonePostalInfo>b__2(DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo)
        cmp       [rsi+18],rcx
-       jne       near ptr M10_L27
-       jmp       short M10_L10
-M10_L07:
+       jne       near ptr M08_L27
+       jmp       short M08_L10
+M08_L07:
        mov       r10d,[r15+8]
        cmp       r10d,[r15+0C]
-       jae       near ptr M10_L56
+       jae       near ptr M08_L56
        mov       rdi,[r15+10]
        cmp       r10d,[rdi+8]
-       jae       near ptr M10_L57
+       jae       near ptr M08_L57
        mov       ecx,r10d
        mov       r14,[rdi+rcx*8+10]
        mov       r13,[rsi+8]
        mov       rcx,[r14+18]
        mov       r12,[r13+8]
        cmp       rcx,r12
-       je        near ptr M10_L39
+       je        near ptr M08_L39
        test      rcx,rcx
-       je        short M10_L08
+       je        short M08_L08
        test      r12,r12
-       je        short M10_L08
+       je        short M08_L08
        mov       edx,[rcx+8]
        cmp       edx,[r12+8]
-       je        short M10_L12
-M10_L08:
+       je        short M08_L12
+M08_L08:
        xor       eax,eax
-M10_L09:
+M08_L09:
        test      eax,eax
-       jne       short M10_L11
-M10_L10:
+       jne       short M08_L11
+M08_L10:
        mov       eax,[r15+8]
        inc       eax
        cmp       eax,[r15+0C]
-       jae       near ptr M10_L43
+       jae       near ptr M08_L43
        mov       [r15+8],eax
        mov       rcx,[rbx+18]
        cmp       qword ptr [rcx+8],38
-       jle       short M10_L07
-       jmp       short M10_L07
-M10_L11:
+       jle       short M08_L07
+       jmp       short M08_L07
+M08_L11:
        mov       r9,[rbp+28]
        mov       byte ptr [r9],1
-       jmp       near ptr M10_L58
-M10_L12:
+       jmp       near ptr M08_L58
+M08_L12:
        add       rcx,0C
        lea       r8,[r12+0C]
        mov       r9d,[r12+8]
        cmp       r9d,8
-       jl        short M10_L14
+       jl        short M08_L14
        cmp       r9d,10
-       jl        short M10_L13
+       jl        short M08_L13
        mov       rdx,r8
        mov       r8d,r9d
-       call      qword ptr [7FFE190E7348]
-       jmp       near ptr M10_L20
-M10_L13:
+       call      qword ptr [7FFCF5FDCF00]
+       jmp       near ptr M08_L20
+M08_L13:
        mov       rdx,r8
        mov       r8d,r9d
-       call      qword ptr [7FFE1905D710]; System.Globalization.Ordinal.EqualsIgnoreCase_Vector[[System.Runtime.Intrinsics.Vector128`1[[System.UInt16, System.Private.CoreLib]], System.Private.CoreLib]](Char ByRef, Char ByRef, Int32)
-       jmp       near ptr M10_L20
-M10_L14:
+       call      qword ptr [7FFCF5FD4C18]; System.Globalization.Ordinal.EqualsIgnoreCase_Vector[[System.Runtime.Intrinsics.Vector128`1[[System.UInt16, System.Private.CoreLib]], System.Private.CoreLib]](Char ByRef, Char ByRef, Int32)
+       jmp       near ptr M08_L20
+M08_L14:
        xor       edx,edx
        cmp       r9d,4
-       jb        short M10_L16
-M10_L15:
+       jb        short M08_L16
+M08_L15:
        mov       rax,[rcx+rdx]
        mov       r10,[r8+rdx]
        mov       r11,rax
@@ -1387,7 +1678,7 @@ M10_L15:
        shr       rdi,20
        or        edi,r11d
        test      edi,0FF80FF80
-       jne       near ptr M10_L41
+       jne       near ptr M08_L41
        xor       r10,rax
        shl       r10,2
        mov       r11,5000500050005
@@ -1399,30 +1690,30 @@ M10_L15:
        mov       r11,0FF7FFF7FFF7FFF7F
        or        rax,r11
        test      rax,r10
-       jne       near ptr M10_L23
+       jne       near ptr M08_L23
        add       rdx,8
        add       r9d,0FFFFFFFC
        cmp       r9d,4
-       jae       short M10_L15
-M10_L16:
+       jae       short M08_L15
+M08_L16:
        cmp       r9d,2
-       jae       short M10_L21
-M10_L17:
+       jae       short M08_L21
+M08_L17:
        test      r9d,r9d
-       jne       short M10_L22
-M10_L18:
+       jne       short M08_L22
+M08_L18:
        mov       r10d,1
-M10_L19:
+M08_L19:
        mov       eax,r10d
-M10_L20:
-       jmp       near ptr M10_L09
-M10_L21:
+M08_L20:
+       jmp       near ptr M08_L09
+M08_L21:
        mov       edi,[rcx+rdx]
        mov       eax,[r8+rdx]
        mov       r10d,edi
        or        r10d,eax
        test      r10d,0FF80FF80
-       jne       near ptr M10_L40
+       jne       near ptr M08_L40
        xor       eax,edi
        shl       eax,2
        add       edi,50005
@@ -1430,108 +1721,108 @@ M10_L21:
        add       edi,1A001A
        or        edi,0FF7FFF7F
        test      edi,eax
-       jne       short M10_L23
+       jne       short M08_L23
        add       rdx,4
        add       r9d,0FFFFFFFE
-       jmp       short M10_L17
-M10_L22:
+       jmp       short M08_L17
+M08_L22:
        movzx     edi,word ptr [rcx+rdx]
        movzx     eax,word ptr [r8+rdx]
        mov       r10d,edi
        or        r10d,eax
        cmp       r10d,7F
-       ja        near ptr M10_L40
+       ja        near ptr M08_L40
        cmp       edi,eax
-       je        short M10_L18
+       je        short M08_L18
        or        edi,20
        lea       r10d,[rdi-61]
        cmp       r10d,19
-       ja        short M10_L23
+       ja        short M08_L23
        or        eax,20
        cmp       edi,eax
        sete      r10b
        movzx     r10d,r10b
-       jmp       near ptr M10_L19
-M10_L23:
+       jmp       near ptr M08_L19
+M08_L23:
        xor       r10d,r10d
-       jmp       near ptr M10_L19
-M10_L24:
+       jmp       near ptr M08_L19
+M08_L24:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        cmp       [r15],rcx
-       jne       near ptr M10_L46
+       jne       near ptr M08_L46
        mov       r10d,[r15+8]
        cmp       r10d,[r15+0C]
-       jae       near ptr M10_L56
+       jae       near ptr M08_L56
        mov       rdi,[r15+10]
        cmp       r10d,[rdi+8]
-       jae       near ptr M10_L57
+       jae       near ptr M08_L57
        mov       ecx,r10d
        mov       r14,[rdi+rcx*8+10]
        mov       rcx,offset DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository+<>c__DisplayClass2_0.<GetCountryPhonePostalInfo>b__2(DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo)
        cmp       [rsi+18],rcx
-       jne       near ptr M10_L47
+       jne       near ptr M08_L47
        mov       r13,[rsi+8]
        mov       rcx,[r14+18]
        mov       r12,[r13+8]
        cmp       rcx,r12
-       je        near ptr M10_L55
+       je        near ptr M08_L55
        test      rcx,rcx
-       je        short M10_L25
+       je        short M08_L25
        test      r12,r12
-       je        short M10_L25
+       je        short M08_L25
        mov       edx,[rcx+8]
        cmp       edx,[r12+8]
-       je        short M10_L30
-M10_L25:
+       je        short M08_L30
+M08_L25:
        xor       eax,eax
-M10_L26:
+M08_L26:
        test      eax,eax
-       jne       near ptr M10_L11
-M10_L27:
+       jne       near ptr M08_L11
+M08_L27:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        mov       r15,[rbp-48]
        cmp       [r15],rcx
-       jne       near ptr M10_L44
+       jne       near ptr M08_L44
        mov       eax,[r15+8]
        inc       eax
        cmp       eax,[r15+0C]
-       jae       near ptr M10_L45
+       jae       near ptr M08_L45
        mov       [r15+8],eax
-M10_L28:
+M08_L28:
        mov       rcx,[rbx+18]
        cmp       qword ptr [rcx+8],38
-       jle       short M10_L29
+       jle       short M08_L29
        mov       r11,[rcx+38]
        test      r11,r11
-       jne       near ptr M10_L24
-M10_L29:
+       jne       near ptr M08_L24
+M08_L29:
        mov       rcx,rbx
-       mov       rdx,7FFE19123D48
-       call      qword ptr [7FFE18C57B88]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       mov       rdx,7FFCF60D9010
+       call      qword ptr [7FFCF5B17B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
        mov       r11,rax
-       jmp       near ptr M10_L24
-M10_L30:
+       jmp       near ptr M08_L24
+M08_L30:
        add       rcx,0C
        lea       r8,[r12+0C]
        mov       r9d,[r12+8]
        cmp       r9d,8
-       jl        short M10_L32
+       jl        short M08_L32
        cmp       r9d,10
-       jl        short M10_L31
+       jl        short M08_L31
        mov       rdx,r8
        mov       r8d,r9d
-       call      qword ptr [7FFE190E7348]
-       jmp       near ptr M10_L38
-M10_L31:
+       call      qword ptr [7FFCF5FDCF00]
+       jmp       near ptr M08_L38
+M08_L31:
        mov       rdx,r8
        mov       r8d,r9d
-       call      qword ptr [7FFE1905D710]; System.Globalization.Ordinal.EqualsIgnoreCase_Vector[[System.Runtime.Intrinsics.Vector128`1[[System.UInt16, System.Private.CoreLib]], System.Private.CoreLib]](Char ByRef, Char ByRef, Int32)
-       jmp       near ptr M10_L38
-M10_L32:
+       call      qword ptr [7FFCF5FD4C18]; System.Globalization.Ordinal.EqualsIgnoreCase_Vector[[System.Runtime.Intrinsics.Vector128`1[[System.UInt16, System.Private.CoreLib]], System.Private.CoreLib]](Char ByRef, Char ByRef, Int32)
+       jmp       near ptr M08_L38
+M08_L32:
        xor       edx,edx
        cmp       r9d,4
-       jb        short M10_L34
-M10_L33:
+       jb        short M08_L34
+M08_L33:
        mov       rax,[rcx+rdx]
        mov       r10,[r8+rdx]
        mov       r11,rax
@@ -1540,7 +1831,7 @@ M10_L33:
        shr       rdi,20
        or        edi,r11d
        test      edi,0FF80FF80
-       jne       near ptr M10_L48
+       jne       near ptr M08_L48
        xor       r10,rax
        shl       r10,2
        mov       r11,5000500050005
@@ -1552,87 +1843,87 @@ M10_L33:
        mov       r11,0FF7FFF7FFF7FFF7F
        or        rax,r11
        test      rax,r10
-       jne       near ptr M10_L54
+       jne       near ptr M08_L54
        add       rdx,8
        add       r9d,0FFFFFFFC
        cmp       r9d,4
-       jae       short M10_L33
-M10_L34:
+       jae       short M08_L33
+M08_L34:
        cmp       r9d,2
-       jae       near ptr M10_L49
-M10_L35:
+       jae       near ptr M08_L49
+M08_L35:
        test      r9d,r9d
-       jne       near ptr M10_L50
-M10_L36:
+       jne       near ptr M08_L50
+M08_L36:
        mov       r10d,1
-M10_L37:
+M08_L37:
        mov       eax,r10d
-M10_L38:
-       jmp       near ptr M10_L26
-M10_L39:
+M08_L38:
+       jmp       near ptr M08_L26
+M08_L39:
        mov       eax,1
-       jmp       near ptr M10_L09
-M10_L40:
+       jmp       near ptr M08_L09
+M08_L40:
        test      edi,0FF80FF80
-       je        near ptr M10_L23
+       je        near ptr M08_L23
        test      eax,0FF80FF80
-       jne       short M10_L42
-       jmp       near ptr M10_L23
-M10_L41:
+       jne       short M08_L42
+       jmp       near ptr M08_L23
+M08_L41:
        mov       r11,0FF80FF80FF80FF80
        test      r11,rax
-       je        near ptr M10_L23
+       je        near ptr M08_L23
        mov       rax,0FF80FF80FF80FF80
        test      rax,r10
-       je        near ptr M10_L23
-M10_L42:
+       je        near ptr M08_L23
+M08_L42:
        add       rcx,rdx
        add       r8,rdx
        mov       edx,r9d
-       call      qword ptr [7FFE190E74E0]
+       call      qword ptr [7FFCF5FDD098]
        test      eax,eax
        sete      r10b
        movzx     r10d,r10b
-       jmp       near ptr M10_L19
-M10_L43:
+       jmp       near ptr M08_L19
+M08_L43:
        mov       ecx,[r15+0C]
        mov       [r15+8],ecx
-       jmp       near ptr M10_L79
-M10_L44:
+       jmp       near ptr M08_L79
+M08_L44:
        mov       rcx,r15
-       mov       r11,7FFE18980998
+       mov       r11,7FFCF5840B28
        call      qword ptr [r11]
        test      eax,eax
-       jne       near ptr M10_L28
-       jmp       near ptr M10_L79
-M10_L45:
+       jne       near ptr M08_L28
+       jmp       near ptr M08_L79
+M08_L45:
        mov       ecx,[r15+0C]
        mov       [r15+8],ecx
-       jmp       near ptr M10_L79
-M10_L46:
+       jmp       near ptr M08_L79
+M08_L46:
        mov       rcx,r15
        call      qword ptr [r11]
        mov       r14,rax
-M10_L47:
+M08_L47:
        mov       rdx,r14
        mov       rcx,[rsi+8]
        call      qword ptr [rsi+18]
-       jmp       near ptr M10_L26
-M10_L48:
+       jmp       near ptr M08_L26
+M08_L48:
        mov       r11,0FF80FF80FF80FF80
        test      r11,rax
-       je        near ptr M10_L54
+       je        near ptr M08_L54
        mov       rax,0FF80FF80FF80FF80
        test      rax,r10
-       je        near ptr M10_L54
-       jmp       short M10_L52
-M10_L49:
+       je        near ptr M08_L54
+       jmp       short M08_L52
+M08_L49:
        mov       edi,[rcx+rdx]
        mov       eax,[r8+rdx]
        mov       r10d,edi
        or        r10d,eax
        test      r10d,0FF80FF80
-       jne       short M10_L51
+       jne       short M08_L51
        xor       eax,edi
        shl       eax,2
        lea       r10d,[rdi+50005]
@@ -1640,61 +1931,61 @@ M10_L49:
        add       r10d,1A001A
        or        r10d,0FF7FFF7F
        test      r10d,eax
-       jne       short M10_L54
+       jne       short M08_L54
        add       rdx,4
        add       r9d,0FFFFFFFE
-       jmp       near ptr M10_L35
-M10_L50:
+       jmp       near ptr M08_L35
+M08_L50:
        movzx     edi,word ptr [rcx+rdx]
        movzx     eax,word ptr [r8+rdx]
        mov       r10d,edi
        or        r10d,eax
        cmp       r10d,7F
-       jbe       short M10_L53
-M10_L51:
+       jbe       short M08_L53
+M08_L51:
        test      edi,0FF80FF80
-       je        short M10_L54
+       je        short M08_L54
        test      eax,0FF80FF80
-       je        short M10_L54
-M10_L52:
+       je        short M08_L54
+M08_L52:
        add       rcx,rdx
        add       r8,rdx
        mov       edx,r9d
-       call      qword ptr [7FFE190E74E0]
+       call      qword ptr [7FFCF5FDD098]
        test      eax,eax
        sete      r10b
        movzx     r10d,r10b
-       jmp       near ptr M10_L37
-M10_L53:
+       jmp       near ptr M08_L37
+M08_L53:
        cmp       edi,eax
-       je        near ptr M10_L36
+       je        near ptr M08_L36
        or        edi,20
        lea       r10d,[rdi-61]
        cmp       r10d,19
-       ja        short M10_L54
+       ja        short M08_L54
        or        eax,20
        cmp       edi,eax
        sete      r10b
        movzx     r10d,r10b
-       jmp       near ptr M10_L37
-M10_L54:
+       jmp       near ptr M08_L37
+M08_L54:
        xor       r10d,r10d
-       jmp       near ptr M10_L37
-M10_L55:
+       jmp       near ptr M08_L37
+M08_L55:
        mov       eax,1
-       jmp       near ptr M10_L26
-M10_L56:
+       jmp       near ptr M08_L26
+M08_L56:
        mov       ecx,[r15+8]
-       call      qword ptr [7FFE190E72A0]
+       call      qword ptr [7FFCF5FDD7A0]
        int       3
-M10_L57:
+M08_L57:
        call      CORINFO_HELP_RNGCHKFAIL
        int       3
-M10_L58:
+M08_L58:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        cmp       [r15],rcx
-       jne       near ptr M10_L80
-M10_L59:
+       jne       near ptr M08_L80
+M08_L59:
        mov       rax,r14
        add       rsp,38
        pop       rbx
@@ -1706,31 +1997,31 @@ M10_L59:
        pop       r15
        pop       rbp
        ret
-M10_L60:
+M08_L60:
        mov       r15d,[rdi+10]
        mov       rbx,[rdi+8]
        cmp       [rbx+8],r15d
-       jb        near ptr M10_L73
+       jb        near ptr M08_L73
        add       rbx,10
-       jmp       short M10_L62
-M10_L61:
+       jmp       short M08_L62
+M08_L61:
        lea       rbx,[rdi+10]
        mov       r15d,[rdi+8]
-M10_L62:
+M08_L62:
        xor       edi,edi
        cmp       edi,r15d
-       jge       short M10_L64
-M10_L63:
+       jge       short M08_L64
+M08_L63:
        mov       r14,[rbx+rdi*8]
        mov       rdx,r14
        mov       rcx,[rsi+8]
        call      qword ptr [rsi+18]
        test      eax,eax
-       jne       short M10_L65
+       jne       short M08_L65
        inc       edi
        cmp       edi,r15d
-       jl        short M10_L63
-M10_L64:
+       jl        short M08_L63
+M08_L64:
        mov       r9,[rbp+28]
        mov       byte ptr [r9],0
        xor       eax,eax
@@ -1744,7 +2035,7 @@ M10_L64:
        pop       r15
        pop       rbp
        ret
-M10_L65:
+M08_L65:
        mov       r9,[rbp+28]
        mov       byte ptr [r9],1
        mov       rax,r14
@@ -1758,29 +2049,29 @@ M10_L65:
        pop       r15
        pop       rbp
        ret
-M10_L66:
+M08_L66:
        mov       rcx,rbx
-       mov       rdx,7FFE19123BE8
-       call      qword ptr [7FFE18C57B88]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       mov       rdx,7FFCF60D8EB0
+       call      qword ptr [7FFCF5B17B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
        mov       r14,rax
-       jmp       near ptr M10_L00
-M10_L67:
+       jmp       near ptr M08_L00
+M08_L67:
        mov       rcx,r14
-       mov       rdx,7FFE19123FA0
-       call      qword ptr [7FFE18C57B88]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
-       jmp       near ptr M10_L01
-M10_L68:
+       mov       rdx,7FFCF60D92B0
+       call      qword ptr [7FFCF5B17B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       jmp       near ptr M08_L01
+M08_L68:
        mov       rcx,r14
-       mov       rdx,7FFE19124030
-       call      qword ptr [7FFE18C57B88]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
-       jmp       near ptr M10_L02
-M10_L69:
+       mov       rdx,7FFCF60D9340
+       call      qword ptr [7FFCF5B17B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       jmp       near ptr M08_L02
+M08_L69:
        mov       rcx,rbx
-       mov       rdx,7FFE19123C90
-       call      qword ptr [7FFE18C57B88]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
+       mov       rdx,7FFCF60D8F58
+       call      qword ptr [7FFCF5B17B58]; System.Runtime.CompilerServices.GenericsHelpers.Method(IntPtr, IntPtr)
        mov       r11,rax
-       jmp       near ptr M10_L03
-M10_L70:
+       jmp       near ptr M08_L03
+M08_L70:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        call      CORINFO_HELP_NEWSFAST
        mov       r15,rax
@@ -1789,70 +2080,82 @@ M10_L70:
        lea       rcx,[r15+10]
        mov       rdx,rdi
        call      CORINFO_HELP_ASSIGN_REF
-       jmp       near ptr M10_L06
-M10_L71:
+       jmp       near ptr M08_L06
+M08_L71:
        mov       ecx,11
-       call      qword ptr [7FFE18C57E88]
+       call      qword ptr [7FFCF5B17E58]
        int       3
-M10_L72:
+M08_L72:
        mov       ecx,0C
-       call      qword ptr [7FFE18C57E88]
+       call      qword ptr [7FFCF5B17E58]
        int       3
-M10_L73:
-       call      qword ptr [7FFE18C57A38]
+M08_L73:
+       call      qword ptr [7FFCF5B17A08]
        int       3
-M10_L74:
-       mov       r11,7FFE189809A8
+M08_L74:
+       mov       r11,7FFCF5840B38
        call      qword ptr [r11]
        mov       r14d,eax
        test      r14d,r14d
-       je        short M10_L77
-       jmp       near ptr M10_L04
-M10_L75:
+       je        short M08_L77
+       jmp       near ptr M08_L04
+M08_L75:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
-       call      qword ptr [7FFE18A35728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       jmp       near ptr M10_L05
-M10_L76:
+       call      qword ptr [7FFCF58F5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       jmp       near ptr M08_L05
+M08_L76:
        mov       rcx,rdi
-       mov       r11,7FFE189809B0
+       mov       r11,7FFCF5840B40
        call      qword ptr [r11]
        mov       r15,rax
-       jmp       near ptr M10_L06
-M10_L77:
+       jmp       near ptr M08_L06
+M08_L77:
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
-       call      qword ptr [7FFE18A35728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
-       mov       rcx,18F37400448
+       call      qword ptr [7FFCF58F5728]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rcx,29AD70024A8
        mov       r15,[rcx]
-       jmp       near ptr M10_L06
-M10_L78:
+       jmp       near ptr M08_L06
+M08_L78:
        mov       rcx,rdi
        call      qword ptr [r11]
        mov       r15,rax
-       jmp       near ptr M10_L06
-M10_L79:
-       call      M10_L81
-       jmp       near ptr M10_L64
-M10_L80:
+       jmp       near ptr M08_L06
+M08_L79:
+       call      M08_L81
+       jmp       near ptr M08_L64
+M08_L80:
        mov       rcx,r15
-       mov       r11,7FFE189809A0
+       mov       r11,7FFCF5840B30
        call      qword ptr [r11]
-       jmp       near ptr M10_L59
-M10_L81:
+       jmp       near ptr M08_L59
+M08_L81:
        sub       rsp,28
        cmp       qword ptr [rbp-48],0
-       je        short M10_L82
+       je        short M08_L82
        mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Core.Data.Models.CountryPhonePostalInfo>
        mov       r15,[rbp-48]
        cmp       [r15],rcx
-       je        short M10_L82
+       je        short M08_L82
        mov       rcx,r15
-       mov       r11,7FFE189809A0
+       mov       r11,7FFCF5840B30
        call      qword ptr [r11]
-M10_L82:
+M08_L82:
        nop
        add       rsp,28
        ret
 ; Total bytes of code 2231
+```
+```assembly
+; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+       mov       rax,[rcx+20]
+       mov       rax,[rax-18]
+       mov       rdx,rax
+       test      dl,1
+       jne       short M09_L00
+       ret
+M09_L00:
+       jmp       qword ptr [7FFCF58F5C38]; System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBaseSlow(System.Runtime.CompilerServices.MethodTable*)
+; Total bytes of code 23
 ```
 
 ## .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3 (Job: Job-PSYKRA(EvaluateOverhead=True, Runtime=.NET 10.0, Server=True))
@@ -1864,7 +2167,7 @@ M10_L82:
        xor       eax,eax
        mov       [rsp+28],rax
        mov       rbx,rcx
-       call      qword ptr [7FFE1906EBE0]; DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository.GetCountryPhonePostalInfo()
+       call      qword ptr [7FFCF5F4ED78]; DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository.GetCountryPhonePostalInfo()
        mov       [rsp+28],rax
        mov       rbx,[rbx+90]
        mov       rdx,[rsp+28]
@@ -1891,10 +2194,10 @@ M10_L82:
        xor       edx,edx
        mov       [rbp-18],rdx
        lea       rdx,[rbp-18]
-       mov       rbx,25209D213F0
+       mov       rbx,335744B1448
        mov       rcx,rbx
        call      System.Threading.Monitor.Enter(System.Object, Boolean ByRef)
-       mov       rsi,21174C02240
+       mov       rsi,2F4DF402238
        cmp       qword ptr [rsi],0
        je        short M01_L01
 M01_L00:
@@ -1904,7 +2207,7 @@ M01_L00:
        call      System.Threading.Monitor.ExitIfLockTaken(System.Object, Boolean ByRef)
        jmp       short M01_L02
 M01_L01:
-       call      qword ptr [7FFE1906EBF8]; DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository.DeserializeCountryPhonePostalInfo()
+       call      qword ptr [7FFCF5F4ED90]; DotNetTips.Spargine.Core.Data.CountryPhonePostalInfoRepository.DeserializeCountryPhonePostalInfo()
        mov       rdx,rax
        mov       rcx,rsi
        call      CORINFO_HELP_ASSIGN_REF
@@ -1918,7 +2221,7 @@ M01_L02:
        ret
        sub       rsp,28
        lea       rdx,[rbp-18]
-       mov       rbx,25209D213F0
+       mov       rbx,335744B1448
        mov       rcx,rbx
        call      System.Threading.Monitor.ExitIfLockTaken(System.Object, Boolean ByRef)
        nop

@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DotNetTips.Spargine.Tester.BenchmarkTests.Data.CountryRepositoryBenchmark-20261211-003017</title>
+<title>DotNetTips.Spargine.Tester.BenchmarkTests.Data.CountryRepositoryBenchmark-20261223-130950</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,7 +13,7 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7940/22H2/2022Update)
+BenchmarkDotNet v0.15.8, Windows 10 (10.0.19045.7943/22H2/2022Update)
 Intel Core i5-10400 CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
 .NET SDK 11.0.101
   [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
@@ -24,11 +24,11 @@ Categories=Real World
 </code></pre>
 
 <table>
-<thead><tr><th>Method                </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min</th><th>Q1 </th><th>Median</th><th>Q3 </th><th>Max</th><th>Op/s  </th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Code Size</th><th>Exceptions</th><th>Gen0</th><th>Allocated</th>
+<thead><tr><th>Method                </th><th>Mean</th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min</th><th>Q1 </th><th>Median</th><th>Q3 </th><th>Max</th><th>Op/s  </th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Gen0</th><th>Code Size</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>&#39;GetCountry: By CountryCode&#39;</td><td>867.17 ns</td><td>3.785 ns</td><td>3.355 ns</td><td>0.897 ns</td><td>862.52 ns</td><td>864.13 ns</td><td>867.11 ns</td><td>869.34 ns</td><td>873.07 ns</td><td>1,153,173.9</td><td>6.552 ns</td><td>14.00</td><td>No</td><td>1,768 B</td><td>-</td><td>0.0010</td><td>32 B</td>
-</tr><tr><td>&#39;GetCountry: By CountryName&#39;</td><td>683.23 ns</td><td>5.475 ns</td><td>5.121 ns</td><td>1.322 ns</td><td>674.80 ns</td><td>679.63 ns</td><td>682.14 ns</td><td>687.52 ns</td><td>691.59 ns</td><td>1,463,641.8</td><td>6.839 ns</td><td>15.00</td><td>No</td><td>6,160 B</td><td>-</td><td>0.0019</td><td>104 B</td>
-</tr><tr><td>GetCountries</td><td>20.11 ns</td><td>0.077 ns</td><td>0.072 ns</td><td>0.018 ns</td><td>20.02 ns</td><td>20.06 ns</td><td>20.08 ns</td><td>20.16 ns</td><td>20.27 ns</td><td>49,736,254.8</td><td>7.491 ns</td><td>15.00</td><td>No</td><td>197 B</td><td>-</td><td>-</td><td>-</td>
+</thead><tbody><tr><td>&#39;GetCountry: By CountryCode&#39;</td><td>891.65 ns</td><td>16.827 ns</td><td>15.740 ns</td><td>4.064 ns</td><td>868.04 ns</td><td>878.58 ns</td><td>891.22 ns</td><td>901.34 ns</td><td>925.45 ns</td><td>1,121,517.7</td><td>15.00</td><td>No</td><td>-</td><td>0.0010</td><td>1,767 B</td><td>32 B</td>
+</tr><tr><td>&#39;GetCountry: By CountryName&#39;</td><td>658.13 ns</td><td>12.461 ns</td><td>11.047 ns</td><td>2.952 ns</td><td>639.23 ns</td><td>652.54 ns</td><td>658.00 ns</td><td>662.44 ns</td><td>677.06 ns</td><td>1,519,465.5</td><td>14.00</td><td>No</td><td>-</td><td>0.0019</td><td>6,160 B</td><td>104 B</td>
+</tr><tr><td>GetCountries</td><td>20.13 ns</td><td>0.206 ns</td><td>0.193 ns</td><td>0.050 ns</td><td>19.65 ns</td><td>20.10 ns</td><td>20.13 ns</td><td>20.29 ns</td><td>20.35 ns</td><td>49,666,315.6</td><td>15.00</td><td>No</td><td>-</td><td>-</td><td>194 B</td><td>-</td>
 </tr></tbody></table>
 </body>
 </html>

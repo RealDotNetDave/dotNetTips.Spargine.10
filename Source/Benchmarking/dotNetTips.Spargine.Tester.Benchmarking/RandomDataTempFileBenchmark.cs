@@ -4,7 +4,7 @@
 // Created          : 12-21-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-21-2026
+// Last Modified On : 12-22-2026
 // ***********************************************************************
 // <copyright file="RandomDataTempFileBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -13,7 +13,6 @@
 // ***********************************************************************
 
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Loggers;
 
 using DotNetTips.Spargine.Benchmarking;
 
@@ -24,7 +23,7 @@ namespace DotNetTips.Spargine.Tester.BenchmarkTests;
 /// File removal runs outside the timed workload and only inside this case's private directory.
 /// </summary>
 [BenchmarkCategory(Categories.Collections, Categories.IO)]
-[InvocationCount(256, 1)]
+[InvocationCount(384, 1)]
 public class RandomDataTempFileBenchmark : LargeCountBenchmark
 {
 	private string _directory = null!;
@@ -35,15 +34,10 @@ public class RandomDataTempFileBenchmark : LargeCountBenchmark
 	[IterationCleanup]
 	public void DeleteGeneratedFiles()
 	{
-		var fileCount = 0;
-
 		foreach (var file in Directory.EnumerateFiles(this._directory, "*.dotnettips.temp"))
 		{
 			File.Delete(file);
-			fileCount++;
 		}
-
-		ConsoleLogger.Default.WriteLine(LogKind.Info, $"Files deleted: {fileCount}.");
 	}
 
 	[Benchmark(Description = nameof(RandomData.GenerateTempFile))]
@@ -58,7 +52,5 @@ public class RandomDataTempFileBenchmark : LargeCountBenchmark
 		base.Setup();
 
 		this._directory = this.CreateTemporaryDirectory().FullName;
-
-		ConsoleLogger.Default.WriteLine(LogKind.Info, $"Temp Directory: {this._directory}");
 	}
 }

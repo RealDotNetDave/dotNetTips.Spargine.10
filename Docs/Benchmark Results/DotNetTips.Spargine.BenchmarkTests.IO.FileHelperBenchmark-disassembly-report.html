@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileHelperBenchmark-20261209-181157</title>
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.BenchmarkTests.IO.FileHelperBenchmark-20261223-144057</title>
 
 <style type="text/css">
     table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -14,7 +14,7 @@
 <body>
 <table>
 <thead>
-<tr><th colspan="2">DotNetTips.Spargine.BenchmarkTests.IO.FileHelperBenchmark-20261209-181157</th></tr>
+<tr><th colspan="2">DotNetTips.Spargine.BenchmarkTests.IO.FileHelperBenchmark-20261223-144057</th></tr>
 <tr>
 <th>CalculateTotalFileSize .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
 <th>FileHasInvalidChars .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
@@ -34,37 +34,37 @@ sub       rsp,28
 mov       rbx,rcx
 mov       rcx,[rbx+1B0]
 test      rcx,rcx
-je        near ptr 00007FFDEA6D8968
+je        near ptr 00007FFC0FD9ADE8
 lea       rsi,[rcx+10]
 mov       edi,[rcx+8]
 test      edi,edi
-je        near ptr 00007FFDEA6D8971
+je        near ptr 00007FFC0FD9ADF1
 xor       ebp,ebp
 xor       r14d,r14d
 mov       r15,[rsi+r14*8]
 test      r15,r15
-je        short 00007FFDEA6D8975
+je        short 00007FFC0FD9ADF5
 mov       rcx,r15
-call      qword ptr [7FFDEAA24DF0]
+call      qword ptr [7FFC0FA44E38]
 test      eax,eax
-je        short 00007FFDEA6D8975
+je        short 00007FFC0FD9ADF5
 cmp       dword ptr [r15+28],0FFFFFFFF
-je        short 00007FFDEA6D8979
+je        short 00007FFC0FD9ADF9
 cmp       dword ptr [r15+28],0
-jne       near ptr 00007FFDEA6D89D5
+jne       near ptr 00007FFC0FD9AE55
 test      byte ptr [r15+30],10
-jne       short 00007FFDEA6D8997
+jne       short 00007FFC0FD9AE17
 cmp       dword ptr [r15+28],0
-jne       near ptr 00007FFDEA6D89D5
+jne       near ptr 00007FFC0FD9AE55
 mov       ecx,[r15+4C]
 shl       rcx,20
 mov       eax,[r15+50]
 or        rcx,rax
 add       rbp,rcx
-jo        near ptr 00007FFDEA6D89EF
+jo        near ptr 00007FFC0FD9AE6F
 inc       r14d
 cmp       r14d,edi
-jl        short 00007FFDEA6D88F3
+jl        short 00007FFC0FD9AD73
 mov       rax,rbp
 mov       rcx,[rbx+90]
 mov       [rcx+18],rax
@@ -78,35 +78,35 @@ pop       r15
 ret
 xor       esi,esi
 xor       edi,edi
-jmp       near ptr 00007FFDEA6D88E6
+jmp       near ptr 00007FFC0FD9AD66
 xor       eax,eax
-jmp       short 00007FFDEA6D8950
+jmp       short 00007FFC0FD9ADD0
 xor       ecx,ecx
-jmp       short 00007FFDEA6D893C
+jmp       short 00007FFC0FD9ADBC
 vxorps    ymm0,ymm0,ymm0
 vmovdqu   ymmword ptr [r15+30],ymm0
 vmovdqu   xmmword ptr [r15+44],xmm0
 mov       rcx,r15
-call      qword ptr [7FFDEACE7108]
-jmp       near ptr 00007FFDEA6D8910
+call      qword ptr [7FFC0FD3E568]
+jmp       near ptr 00007FFC0FD9AD90
 mov       rcx,offset MT_System.IO.FileNotFoundException
 call      CORINFO_HELP_NEWSFAST
 mov       rbp,rax
-call      qword ptr [7FFDEACE7120]
+call      qword ptr [7FFC0FD3E580]
 mov       rcx,rax
 mov       rdx,[r15+8]
-call      qword ptr [7FFDEACE69E8]
+call      qword ptr [7FFC0FC0EC40]
 mov       rdx,rax
 mov       r8,[r15+8]
 mov       rcx,rbp
-call      qword ptr [7FFDEACE7138]
+call      qword ptr [7FFC0FD3E598]
 mov       rcx,rbp
 call      CORINFO_HELP_THROW
 int       3
 mov       ecx,[r15+28]
 mov       rdx,[r15+8]
 xor       r8d,r8d
-call      qword ptr [7FFDEACE6310]
+call      qword ptr [7FFC0FD3DD58]
 mov       rcx,rax
 call      CORINFO_HELP_THROW
 int       3
@@ -129,41 +129,41 @@ mov       [rbp-2C8],rax
 vxorps    xmm4,xmm4,xmm4
 vmovdqu   ymmword ptr [rbp-2C0],ymm4
 mov       [rbp-2A0],rax
-mov       rax,0CC1059552B92
+mov       rax,8BAAB01BF85F
 mov       [rbp-38],rax
 mov       rbx,rcx
 cmp       dword ptr [rbx+28],0FFFFFFFF
-jne       near ptr 00007FFDEA6D863C
+jne       near ptr 00007FFC0FD9AAAC
 mov       rsi,[rbx+8]
 lea       rdi,[rbx+30]
 xor       r14d,r14d
 test      rsi,rsi
-je        short 00007FFDEA6D8482
+je        short 00007FFC0FD9A8F2
 mov       r15d,[rsi+8]
 test      r15d,r15d
-je        short 00007FFDEA6D8482
+je        short 00007FFC0FD9A8F2
 lea       r13d,[r15-1]
 mov       ecx,r13d
 movzx     ecx,word ptr [rsi+rcx*2+0C]
 cmp       ecx,5C
-je        near ptr 00007FFDEA6D8671
+je        near ptr 00007FFC0FD9AAE1
 cmp       ecx,2F
 sete      cl
 movzx     ecx,cl
 test      ecx,ecx
-jne       near ptr 00007FFDEA6D867B
+jne       near ptr 00007FFC0FD9AAEB
 mov       r15,rsi
 xor       ecx,ecx
 mov       [rbp-298],rcx
 mov       [rbp-294],ecx
-call      00007FFDEA618C60
+call      00007FFC0F638CC0
 lea       rdx,[rbp-294]
 mov       ecx,1
-call      00007FFDEA618C78
+call      00007FFC0F638CD8
 mov       esi,eax
-call      00007FFDEA618C90
+call      00007FFC0F638CF0
 mov       ecx,eax
-call      00007FFE4A2D1B60
+call      00007FFC6F2D1B60
 test      esi,esi
 setne     cl
 movzx     ecx,cl
@@ -173,128 +173,128 @@ mov       [rbp-2B4],cl
 mov       ecx,[rbp-294]
 mov       [rbp-2B8],ecx
 test      r15,r15
-je        short 00007FFDEA6D84FF
+je        short 00007FFC0FD9A96F
 cmp       dword ptr [r15+8],104
-jge       near ptr 00007FFDEA6D8571
+jge       near ptr 00007FFC0FD9A9E1
 mov       rcx,r15
-call      qword ptr [7FFDEA84F288]
+call      qword ptr [7FFC0F86FE58]
 test      eax,eax
-jne       short 00007FFDEA6D8571
+jne       short 00007FFC0FD9A9E1
 mov       rsi,r15
 mov       [rbp-2A0],rdi
 mov       r13,rdi
 test      rsi,rsi
-je        short 00007FFDEA6D857F
+je        short 00007FFC0FD9A9EF
 add       rsi,0C
 mov       [rbp-2A8],rsi
 xor       ecx,ecx
-call      00007FFDEA618C60
+call      00007FFC0F638CC0
 mov       rcx,rsi
 mov       r8,r13
 xor       edx,edx
-call      00007FFDEA618CA8
+call      00007FFC0F638D08
 mov       esi,eax
-call      00007FFDEA618C90
+call      00007FFC0F638CF0
 mov       ecx,eax
 xor       eax,eax
 mov       [rbp-2A8],rax
 mov       [rbp-2A0],rax
-call      00007FFE4A2D1B60
+call      00007FFC6F2D1B60
 test      esi,esi
-jne       near ptr 00007FFDEA6D85FD
-call      00007FFE4A2D1B40
+jne       near ptr 00007FFC0FD9AA6D
+call      00007FFC6F2D1B40
 mov       r14d,eax
 mov       ecx,r14d
-call      qword ptr [7FFDEAC66E98]
+call      qword ptr [7FFC0FCA7CC0]
 test      eax,eax
-jne       near ptr 00007FFDEA6D85FD
-jmp       short 00007FFDEA6D8583
+jne       near ptr 00007FFC0FD9AA6D
+jmp       short 00007FFC0FD9A9F3
 mov       rcx,r15
-call      qword ptr [7FFDEAC66F10]
+call      qword ptr [7FFC0FCA7D38]
 mov       rsi,rax
-jmp       short 00007FFDEA6D8502
+jmp       short 00007FFC0FD9A972
 xor       esi,esi
-jmp       short 00007FFDEA6D8515
+jmp       short 00007FFC0FD9A985
 lea       rcx,[rbp-288]
 mov       edx,250
-call      qword ptr [7FFDEA6257E8]
+call      qword ptr [7FFC0F6457E8]
 lea       rdx,[rbp-288]
 mov       rcx,r15
-call      qword ptr [7FFDEACE7318]
+call      qword ptr [7FFC0FD3F138]
 mov       [rbp-2D0],rax
 mov       rcx,[rbp-2D0]
 cmp       [rcx],ecx
-call      qword ptr [7FFDEA7203A8]
+call      qword ptr [7FFC0F7403A8]
 test      eax,eax
-je        short 00007FFDEA6D85C9
-call      00007FFE4A2D1B40
+je        short 00007FFC0FD9AA39
+call      00007FFC6F2D1B40
 mov       r14d,eax
-jmp       short 00007FFDEA6D85DD
+jmp       short 00007FFC0FD9AA4D
 xor       r14d,r14d
 lea       rdx,[rbp-288]
 mov       rcx,rdi
-call      qword ptr [7FFDEACE7330]
+call      qword ptr [7FFC0FD3F150]
 nop
 mov       rcx,[rbp-2D0]
 mov       edx,1
-call      qword ptr [7FFDEA62C768]
+call      qword ptr [7FFC0F64C780]
 mov       rcx,[rbp-2D0]
-call      qword ptr [7FFDEA627AE0]
+call      qword ptr [7FFC0F647AF8]
 nop
 cmp       byte ptr [rbp-2B4],0
-je        short 00007FFDEA6D8631
+je        short 00007FFC0FD9AAA1
 xor       ecx,ecx
 mov       [rbp-2B0],ecx
-call      00007FFDEA618C60
+call      00007FFC0F638CC0
 lea       rdx,[rbp-2B0]
 mov       ecx,[rbp-2B8]
-call      00007FFDEA618C78
-call      00007FFDEA618C90
+call      00007FFC0F638CD8
+call      00007FFC0F638CF0
 mov       ecx,eax
-call      00007FFE4A2D1B60
+call      00007FFC6F2D1B60
 test      r14d,r14d
-jne       short 00007FFDEA6D8654
+jne       short 00007FFC0FD9AAC4
 mov       eax,r14d
 mov       [rbx+28],eax
 cmp       dword ptr [rbx+28],0
-jne       short 00007FFDEA6D8667
+jne       short 00007FFC0FD9AAD7
 cmp       dword ptr [rbx+30],0FFFFFFFF
-je        short 00007FFDEA6D8667
+je        short 00007FFC0FD9AAD7
 test      byte ptr [rbx+30],10
 sete      al
 movzx     eax,al
-jmp       short 00007FFDEA6D8669
+jmp       short 00007FFC0FD9AAD9
 lea       eax,[r14-2]
 cmp       eax,1
-ja        short 00007FFDEA6D86B9
+ja        short 00007FFC0FD9AB29
 mov       dword ptr [rdi],0FFFFFFFF
 xor       eax,eax
-jmp       short 00007FFDEA6D8639
+jmp       short 00007FFC0FD9AAA9
 xor       eax,eax
 mov       [rbp-28C],eax
-jmp       short 00007FFDEA6D86C5
+jmp       short 00007FFC0FD9AB35
 mov       ecx,1
-jmp       near ptr 00007FFDEA6D847A
+jmp       near ptr 00007FFC0FD9A8EA
 lea       rcx,[rsi+0C]
 mov       [rbp-2C8],rcx
 mov       [rbp-2C0],r15d
 lea       rcx,[rbp-2C8]
-call      qword ptr [7FFDEAC66EC8]
+call      qword ptr [7FFC0FCA7CF0]
 cmp       eax,r15d
-je        near ptr 00007FFDEA6D8482
+je        near ptr 00007FFC0FD9A8F2
 mov       r8d,r13d
 mov       rcx,rsi
 xor       edx,edx
-call      qword ptr [7FFDEA79F450]
+call      qword ptr [7FFC0F7BF450]
 mov       r15,rax
-jmp       near ptr 00007FFDEA6D8485
+jmp       near ptr 00007FFC0FD9A8F5
 cmp       r14d,15
-jne       near ptr 00007FFDEA6D8636
-jmp       short 00007FFDEA6D865D
+jne       near ptr 00007FFC0FD9AAA6
+jmp       short 00007FFC0FD9AACD
 mov       eax,[rbp-28C]
-mov       r8,0CC1059552B92
+mov       r8,8BAAB01BF85F
 cmp       [rbp-38],r8
-je        short 00007FFDEA6D86E0
+je        short 00007FFC0FD9AB50
 call      CORINFO_HELP_FAIL_FAST
 nop
 add       rsp,2C0
@@ -309,28 +309,28 @@ ret
 sub       rsp,28
 vzeroupper
 cmp       qword ptr [rbp-2D0],0
-je        short 00007FFDEA6D8723
+je        short 00007FFC0FD9AB93
 mov       rcx,[rbp-2D0]
 mov       edx,1
-call      qword ptr [7FFDEA62C768]
+call      qword ptr [7FFC0F64C780]
 mov       rcx,[rbp-2D0]
-call      qword ptr [7FFDEA627AE0]
+call      qword ptr [7FFC0F647AF8]
 nop
 add       rsp,28
 ret
 sub       rsp,28
 vzeroupper
 cmp       byte ptr [rbp-2B4],0
-je        short 00007FFDEA6D8764
+je        short 00007FFC0FD9ABD4
 xor       ecx,ecx
 mov       [rbp-2B0],ecx
-call      00007FFDEA618C60
+call      00007FFC0F638CC0
 lea       rdx,[rbp-2B0]
 mov       ecx,[rbp-2B8]
-call      00007FFDEA618C78
-call      00007FFDEA618C90
+call      00007FFC0F638CD8
+call      00007FFC0F638CF0
 mov       ecx,eax
-call      00007FFE4A2D1B60
+call      00007FFC6F2D1B60
 nop
 add       rsp,28
 ret
@@ -338,7 +338,7 @@ sub       rsp,28
 vzeroupper
 xor       eax,eax
 mov       [rbp-28C],eax
-lea       rax,[7FFDEA6D86C5]
+lea       rax,[7FFC0FD9AB35]
 add       rsp,28
 ret
 
@@ -352,48 +352,48 @@ sub       rsp,20
 mov       rbx,rcx
 mov       rcx,[rbx+1B0]
 cmp       dword ptr [rcx+8],0
-jbe       near ptr 00007FFDEADC5788
+jbe       near ptr 00007FFC0F6DBD28
 mov       rsi,[rcx+10]
 test      rsi,rsi
-je        near ptr 00007FFDEADC5526
+je        near ptr 00007FFC0F6DBAC6
 mov       rax,[rsi+18]
 test      rax,rax
-je        near ptr 00007FFDEADC55BC
+je        near ptr 00007FFC0F6DBB5C
 test      rax,rax
-jne       near ptr 00007FFDEADC551A
+jne       near ptr 00007FFC0F6DBABA
 xor       ecx,ecx
 xor       edx,edx
-mov       rax,1C0720002C8
+mov       rax,22ADF4002A8
 mov       rax,[rax]
 mov       r8,rcx
 mov       r10d,edx
 add       rax,8
 mov       r9,r8
 cmp       r10d,8
-jl        near ptr 00007FFDEADC55DD
+jl        near ptr 00007FFC0F6DBB7D
 cmp       r10d,10
-jle       near ptr 00007FFDEADC56F4
+jle       near ptr 00007FFC0F6DBC94
 vmovups   ymm0,[rax]
 cmp       r10d,20
-jg        near ptr 00007FFDEADC5636
+jg        near ptr 00007FFC0F6DBBD6
 add       r10d,0FFFFFFF0
 movsxd    rax,r10d
 lea       rax,[r8+rax*2]
 cmp       r9,rax
 mov       rcx,r9
 cmova     rcx,rax
-vbroadcastss ymm1,dword ptr [7FFDEADC57A0]
+vbroadcastss ymm1,dword ptr [7FFC0F6DBD40]
 vpminuw   ymm2,ymm1,[rcx]
 vpminuw   ymm1,ymm1,[rax]
 vpackuswb ymm1,ymm2,ymm1
 vpshufb   ymm0,ymm0,ymm1
 vpsrld    ymm1,ymm1,4
-vpand     ymm1,ymm1,[7FFDEADC57C0]
-vbroadcastsd ymm2,qword ptr [7FFDEADC57E0]
+vpand     ymm1,ymm1,[7FFC0F6DBD60]
+vbroadcastsd ymm2,qword ptr [7FFC0F6DBD80]
 vpshufb   ymm1,ymm2,ymm1
 vpand     ymm0,ymm1,ymm0
 vptest    ymm0,ymm0
-jne       near ptr 00007FFDEADC56C1
+jne       near ptr 00007FFC0F6DBC61
 mov       ecx,0FFFFFFFF
 mov       eax,ecx
 not       eax
@@ -408,54 +408,54 @@ pop       rdi
 ret
 lea       rcx,[rax+0C]
 mov       edx,[rax+8]
-jmp       near ptr 00007FFDEADC5462
-call      qword ptr [7FFDEAC0F1F8]
+jmp       near ptr 00007FFC0F6DBA02
+call      qword ptr [7FFC0FBF75B8]
 mov       ecx,0A39
-mov       rdx,7FFDEAD1BF58
-call      qword ptr [7FFDEA877798]
+mov       rdx,7FFC0FCB7D18
+call      qword ptr [7FFC0F857798]
 mov       rbx,rax
 mov       ecx,1AD3
-mov       rdx,7FFDEA934F20
-call      qword ptr [7FFDEA877798]
+mov       rdx,7FFC0F904F20
+call      qword ptr [7FFC0F857798]
 mov       rdx,rax
 mov       rcx,rbx
-call      qword ptr [7FFDEA657840]
+call      qword ptr [7FFC0F637858]
 mov       rbx,rax
 mov       ecx,1
-mov       rdx,7FFDEAD1BF58
-call      qword ptr [7FFDEA877798]
+mov       rdx,7FFC0FCB7D18
+call      qword ptr [7FFC0F857798]
 mov       rdx,rax
 mov       rcx,rbx
-call      qword ptr [7FFDEA657840]
+call      qword ptr [7FFC0F637858]
 mov       rbx,rax
 mov       rcx,offset MT_System.ArgumentNullException
 call      CORINFO_HELP_NEWSFAST
 mov       rsi,rax
-call      qword ptr [7FFDEAD6C8D0]
+call      qword ptr [7FFC0FD46AF0]
 mov       r8,rax
 mov       rdx,rbx
 mov       rcx,rsi
-call      qword ptr [7FFDEAD678A0]
+call      qword ptr [7FFC0FD45C68]
 mov       rcx,rsi
 call      CORINFO_HELP_THROW
 int       3
 mov       rcx,[rsi+10]
-call      qword ptr [7FFDEAD677F8]
+call      qword ptr [7FFC0FD44DC8]
 mov       rdi,rax
 lea       rcx,[rsi+18]
 mov       rdx,rdi
 call      CORINFO_HELP_ASSIGN_REF
 mov       rax,rdi
-jmp       near ptr 00007FFDEADC5455
+jmp       near ptr 00007FFC0F6DB9F5
 mov       ecx,edx
 lea       rcx,[r8+rcx*2]
 cmp       r9,rcx
-je        near ptr 00007FFDEADC54F9
+je        near ptr 00007FFC0F6DBA99
 movzx     edx,word ptr [r9]
 cmp       [rax],al
 lea       r10,[rax+20]
 cmp       edx,100
-jge       short 00007FFDEADC561A
+jge       short 00007FFC0F6DBBBA
 cmp       [r10],r10b
 mov       r11d,edx
 sar       r11d,5
@@ -464,34 +464,34 @@ bt        r10d,edx
 setb      dl
 movzx     edx,dl
 test      edx,edx
-jne       short 00007FFDEADC5628
+jne       short 00007FFC0F6DBBC8
 add       r9,2
 cmp       r9,rcx
-jne       short 00007FFDEADC55EC
-jmp       near ptr 00007FFDEADC54F9
+jne       short 00007FFC0F6DBB8C
+jmp       near ptr 00007FFC0F6DBA99
 mov       rcx,r9
 sub       rcx,r8
 shr       rcx,1
-jmp       near ptr 00007FFDEADC54FE
+jmp       near ptr 00007FFC0F6DBA9E
 lea       eax,[r10-20]
 movsxd    rdx,eax
 lea       rcx,[r8+rdx*2]
-vbroadcastss ymm1,dword ptr [7FFDEADC57A0]
+vbroadcastss ymm1,dword ptr [7FFC0F6DBD40]
 vpminuw   ymm2,ymm1,[r9]
 vpminuw   ymm1,ymm1,[r9+20]
 vpackuswb ymm1,ymm2,ymm1
 vpshufb   ymm2,ymm0,ymm1
 vpsrld    ymm1,ymm1,4
-vpand     ymm1,ymm1,[7FFDEADC57C0]
-vbroadcastsd ymm3,qword ptr [7FFDEADC57E0]
+vpand     ymm1,ymm1,[7FFC0F6DBD60]
+vbroadcastsd ymm3,qword ptr [7FFC0F6DBD80]
 vpshufb   ymm1,ymm3,ymm1
 vpand     ymm1,ymm1,ymm2
 vptest    ymm1,ymm1
-jne       short 00007FFDEADC5692
+jne       short 00007FFC0F6DBC32
 add       r9,40
 cmp       r9,rcx
-jb        short 00007FFDEADC5641
-jmp       near ptr 00007FFDEADC549E
+jb        short 00007FFC0F6DBBE1
+jmp       near ptr 00007FFC0F6DBA3E
 mov       rcx,r9
 sub       rcx,r8
 shr       rcx,1
@@ -504,7 +504,7 @@ not       r9d
 xor       eax,eax
 tzcnt     eax,r9d
 add       ecx,eax
-jmp       near ptr 00007FFDEADC54FE
+jmp       near ptr 00007FFC0F6DBA9E
 vpermq    ymm0,ymm0,0D8
 vxorps    ymm1,ymm1,ymm1
 vpcmpeqb  ymm0,ymm1,ymm0
@@ -513,13 +513,13 @@ mov       edx,r9d
 not       edx
 tzcnt     edx,edx
 cmp       edx,10
-jl        short 00007FFDEADC56E7
+jl        short 00007FFC0F6DBC87
 mov       rcx,rax
 add       edx,0FFFFFFF0
 sub       rcx,r8
 shr       rcx,1
 add       ecx,edx
-jmp       near ptr 00007FFDEADC54FE
+jmp       near ptr 00007FFC0F6DBA9E
 vmovups   xmm0,[rax]
 add       edx,0FFFFFFF8
 movsxd    rax,edx
@@ -528,31 +528,31 @@ cmp       rcx,rax
 mov       rdx,rcx
 cmova     rdx,rax
 vmovups   xmm1,[rdx]
-vpminuw   xmm1,xmm1,[7FFDEADC57F0]
+vpminuw   xmm1,xmm1,[7FFC0F6DBD90]
 vmovups   xmm2,[rax]
-vpminuw   xmm2,xmm2,[7FFDEADC57F0]
+vpminuw   xmm2,xmm2,[7FFC0F6DBD90]
 vpackuswb xmm1,xmm1,xmm2
 vpsrld    xmm2,xmm1,4
-vpand     xmm2,xmm2,[7FFDEADC57C0]
+vpand     xmm2,xmm2,[7FFC0F6DBD60]
 vpshufb   xmm0,xmm0,xmm1
-vmovsd    xmm1,qword ptr [7FFDEADC57E0]
+vmovsd    xmm1,qword ptr [7FFC0F6DBD80]
 vpshufb   xmm1,xmm1,xmm2
 vpand     xmm0,xmm1,xmm0
 vptest    xmm0,xmm0
-je        near ptr 00007FFDEADC54F9
+je        near ptr 00007FFC0F6DBA99
 vxorps    xmm1,xmm1,xmm1
 vpcmpeqb  xmm0,xmm1,xmm0
 vpmovmskb r8d,xmm0
 not       r8d
 tzcnt     r8d,r8d
 cmp       r8d,8
-jl        short 00007FFDEADC5779
+jl        short 00007FFC0F6DBD19
 mov       rdx,rax
 add       r8d,0FFFFFFF8
 sub       rdx,rcx
 shr       rdx,1
 lea       ecx,[rdx+r8]
-jmp       near ptr 00007FFDEADC54FE
+jmp       near ptr 00007FFC0F6DBA9E
 call      CORINFO_HELP_RNGCHKFAIL
 int       3
 
@@ -568,22 +568,22 @@ sub       rsp,20
 mov       rbx,rcx
 mov       rsi,rdx
 test      rbx,rbx
-je        near ptr 00007FFDEADCF4FE
+je        near ptr 00007FFC0F6E963E
 mov       edi,[rbx+8]
 test      edi,edi
-je        near ptr 00007FFDEADCF4FE
+je        near ptr 00007FFC0F6E963E
 test      rsi,rsi
-je        short 00007FFDEADCF4EC
+je        short 00007FFC0F6E962C
 mov       ebp,[rsi+8]
 test      ebp,ebp
-je        short 00007FFDEADCF4EC
+je        short 00007FFC0F6E962C
 mov       r14d,edi
 lea       edx,[r14+rbp]
 test      edx,edx
-jl        near ptr 00007FFDEADCF53D
+jl        near ptr 00007FFC0F6E967D
 movsxd    rdx,edx
 mov       rcx,offset MT_System.String
-call      00007FFE4A2D4D30
+call      00007FFC6F2D4D30
 mov       r15,rax
 cmp       [r15],r15b
 lea       r13,[r15+0C]
@@ -591,13 +591,13 @@ mov       rcx,r13
 mov       r8d,edi
 add       r8,r8
 lea       rdx,[rbx+0C]
-call      qword ptr [7FFDEA655818]
+call      qword ptr [7FFC0F635818]
 mov       ecx,r14d
 lea       rcx,[r13+rcx*2]
 mov       r8d,ebp
 add       r8,r8
 lea       rdx,[rsi+0C]
-call      qword ptr [7FFDEA655818]
+call      qword ptr [7FFC0F635818]
 mov       rax,r15
 add       rsp,20
 pop       rbx
@@ -619,14 +619,14 @@ pop       r14
 pop       r15
 ret
 test      rsi,rsi
-je        short 00007FFDEADCF512
+je        short 00007FFC0F6E9652
 mov       ebp,[rsi+8]
 test      ebp,ebp
 sete      al
 movzx     eax,al
 test      eax,eax
-je        short 00007FFDEADCF52B
-mov       rax,200F10C0008
+je        short 00007FFC0F6E966B
+mov       rax,26B5E480008
 add       rsp,20
 pop       rbx
 pop       rbp
@@ -646,7 +646,7 @@ pop       r13
 pop       r14
 pop       r15
 ret
-call      qword ptr [7FFDEAD666D0]
+call      qword ptr [7FFC0FD45170]
 int       3
 
 </code></pre></td>

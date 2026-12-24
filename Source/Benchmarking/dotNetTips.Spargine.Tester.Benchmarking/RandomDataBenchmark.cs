@@ -4,7 +4,7 @@
 // Created          : 10-22-2023
 //
 // Last Modified By : David McCarter
-// Last Modified On : 09-14-2026
+// Last Modified On : 12-22-2026
 // ***********************************************************************
 // <copyright file="RandomDataBenchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter
@@ -12,8 +12,8 @@
 // <summary></summary>
 // ***********************************************************************
 
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Diagnostics.Windows.Configs;
 
 using DotNetTips.Spargine.Benchmarking;
 using DotNetTips.Spargine.Extensions;
@@ -21,59 +21,28 @@ using DotNetTips.Spargine.Tester.Data;
 using DotNetTips.Spargine.Tester.Extensions;
 using DotNetTips.Spargine.Tester.Models.RefTypes;
 
-using Microsoft.VSDiagnostics;
-
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
 
 namespace DotNetTips.Spargine.Tester.BenchmarkTests;
 
 [BenchmarkCategory(Categories.RealWorld)]
-[CPUUsageDiagnoser]
 [MemoryDiagnoser]
-[TailCallDiagnoser]
 public class RandomDataBenchmark : Benchmark
 {
 
+	// Generating a path does not open a file. No directory needs to be created or deleted.
 	private readonly string _filePath = Path.Combine(
-		Environment.GetFolderPath(
-			Environment.SpecialFolder.ApplicationData,
-			Environment.SpecialFolderOption.DoNotVerify),
+		Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.DoNotVerify),
 		"BenchmarkTests");
 
-	public override void Cleanup()
-	{
-		base.Cleanup();
-
-		if (Directory.Exists(this._filePath))
-		{
-			Directory.Delete(this._filePath, true);
-		}
-	}
-
-	[Benchmark(Description = "Creating: " + nameof(Person))]
-	public void CreatePerson01()
-	{
-		var person = RandomData.GeneratePerson<Person>();
-
-		this.Consume(person);
-	}
-
-	[Benchmark(Description = "Creating: " + nameof(Person))]
-	public void CreatePerson04()
-	{
-		var person = RandomData.GeneratePerson<Person>();
-
-		this.Consume(person);
-	}
-
 	[Benchmark(Description = "Creating: " + nameof(PersonRecord))]
+	[MethodImpl(MethodImplOptions.NoInlining)]
 	public void CreatePerson05()
 	{
 		var person = RandomData.GeneratePerson<PersonRecord>();
 
 		this.Consume(person);
 	}
-
 
 	[Benchmark(Description = nameof(RandomData.GenerateAddress) + ": Ref")]
 	public void GenerateAddressRef()
@@ -211,7 +180,6 @@ public class RandomDataBenchmark : Benchmark
 		this.Consume(result);
 	}
 
-
 	[Benchmark(Description = nameof(RandomData.GenerateInteger))]
 	public void GenerateInteger()
 	{
@@ -281,6 +249,7 @@ public class RandomDataBenchmark : Benchmark
 	}
 
 	[Benchmark(Description = nameof(RandomData.GeneratePerson) + ": Val")]
+	[MethodImpl(MethodImplOptions.NoInlining)]
 	public void GeneratePersonVal()
 	{
 		var result = RandomData.GeneratePerson<Models.ValueTypes.Person>();
@@ -427,26 +396,16 @@ public class RandomDataBenchmark : Benchmark
 	}
 
 	[Benchmark(Description = "PropertiesToString(): " + nameof(Person))]
+	[MethodImpl(MethodImplOptions.NoInlining)]
 	public void PropertiesToString01()
 	{
-		var person = RandomData.GeneratePerson<Person>();
-
-		this.Consume(person.PropertiesToString());
+		this.Consume(this.PersonRef01.PropertiesToString());
 	}
 
 	[Benchmark(Description = "PropertiesToString(): " + nameof(PersonRecord))]
+	[MethodImpl(MethodImplOptions.NoInlining)]
 	public void PropertiesToString02()
 	{
-		var person = RandomData.GeneratePerson<PersonRecord>();
-
-		this.Consume(person.PropertiesToString());
+		this.Consume(this.PersonRecord01.PropertiesToString());
 	}
-
-	public override void Setup()
-	{
-		base.Setup();
-
-		_ = Directory.CreateDirectory(this._filePath);
-	}
-
 }

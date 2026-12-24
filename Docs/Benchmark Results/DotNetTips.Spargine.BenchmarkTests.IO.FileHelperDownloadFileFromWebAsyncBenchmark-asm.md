@@ -10,16 +10,16 @@
        vxorps    xmm4,xmm4,xmm4
        vmovdqu   ymmword ptr [rbp-20],ymm4
        mov       [rbp+10],rcx
-       call      qword ptr [7FFDEAC8F180]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create()
+       call      qword ptr [7FFC0FC9F660]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create()
        mov       [rbp-18],rax
        mov       rax,[rbp+10]
        mov       [rbp-28],rax
        mov       dword ptr [rbp-20],0FFFFFFFF
        lea       rdx,[rbp-28]
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFDEAD573F0]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start[[DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDownloadFileFromWebAsyncBenchmark+<DownloadFileFromWebAsync>d__11, DotNetTips.Spargine.BenchmarkTests]](<DownloadFileFromWebAsync>d__11 ByRef)
+       call      qword ptr [7FFC0FD579A8]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start[[DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDownloadFileFromWebAsyncBenchmark+<DownloadFileFromWebAsync>d__11, DotNetTips.Spargine.BenchmarkTests]](<DownloadFileFromWebAsync>d__11 ByRef)
        lea       rcx,[rbp-18]
-       call      qword ptr [7FFDEAC8F198]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task()
+       call      qword ptr [7FFC0FC9F678]; System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task()
        nop
        add       rsp,50
        pop       rbp
@@ -36,10 +36,10 @@
        mov       [rbp+10],rcx
        mov       rcx,[rbp+10]
        cmp       [rcx],ecx
-       call      qword ptr [7FFDEAC8EB38]; System.Threading.Tasks.Task.GetAwaiter()
+       call      qword ptr [7FFC0FC9EFD0]; System.Threading.Tasks.Task.GetAwaiter()
        mov       [rbp-8],rax
        lea       rcx,[rbp-8]
-       call      qword ptr [7FFDEAC8EB50]; System.Runtime.CompilerServices.TaskAwaiter.GetResult()
+       call      qword ptr [7FFC0FC9EFE8]; System.Runtime.CompilerServices.TaskAwaiter.GetResult()
        nop
        add       rsp,30
        pop       rbp
@@ -60,7 +60,7 @@
        mov       [rbp+10],rcx
        mov       [rbp+18],rdx
        mov       rcx,[rbp+18]
-       call      qword ptr [7FFDEAD57408]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDownloadFileFromWebAsyncBenchmark+<DownloadFileFromWebAsync>d__11, DotNetTips.Spargine.BenchmarkTests]](<DownloadFileFromWebAsync>d__11 ByRef)
+       call      qword ptr [7FFC0FD579C0]; System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[[DotNetTips.Spargine.BenchmarkTests.IO.FileHelperDownloadFileFromWebAsyncBenchmark+<DownloadFileFromWebAsync>d__11, DotNetTips.Spargine.BenchmarkTests]](<DownloadFileFromWebAsync>d__11 ByRef)
        nop
        add       rsp,20
        pop       rbp
@@ -74,9 +74,8 @@
        je        short M04_L00
        ret
 M04_L00:
-       lea       rax,[System.Threading.Tasks.TaskFactory`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib]].FromAsyncTrim[[System.__Canon, System.Private.CoreLib],[System.IO.Stream+ReadWriteParameters, System.Private.CoreLib]](System.__Canon, ReadWriteParameters, System.Func`5<System.__Canon,ReadWriteParameters,System.AsyncCallback,System.Object,System.IAsyncResult>, System.Func`3<System.__Canon,System.IAsyncResult,System.Threading.Tasks.VoidTaskResult>)]
-       jmp       qword ptr [rax]
-; Total bytes of code 19
+       jmp       qword ptr [7FFC0FFC6610]
+; Total bytes of code 15
 ```
 ```assembly
 ; System.Threading.Tasks.Task.GetAwaiter()
@@ -87,15 +86,14 @@ M04_L00:
 ```assembly
 ; System.Runtime.CompilerServices.TaskAwaiter.GetResult()
        mov       rcx,[rcx]
-       mov       eax,[rcx+34]
-       and       eax,11000000
-       cmp       eax,1000000
+       mov       edx,[rcx+34]
+       and       edx,11000000
+       cmp       edx,1000000
        jne       short M06_L00
        ret
 M06_L00:
-       lea       rax,[System.Threading.Tasks.TaskFactory`1[[System.Threading.Tasks.VoidTaskResult, System.Private.CoreLib]].FromAsyncTrim[[System.__Canon, System.Private.CoreLib],[System.IO.Stream+ReadWriteParameters, System.Private.CoreLib]](System.__Canon, ReadWriteParameters, System.Func`5<System.__Canon,ReadWriteParameters,System.AsyncCallback,System.Object,System.IAsyncResult>, System.Func`3<System.__Canon,System.IAsyncResult,System.Threading.Tasks.VoidTaskResult>)]
        xor       edx,edx
-       jmp       qword ptr [rax]
-; Total bytes of code 31
+       jmp       qword ptr [7FFC0FD5E718]; System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(System.Threading.Tasks.Task, System.Threading.Tasks.ConfigureAwaitOptions)
+; Total bytes of code 29
 ```
 

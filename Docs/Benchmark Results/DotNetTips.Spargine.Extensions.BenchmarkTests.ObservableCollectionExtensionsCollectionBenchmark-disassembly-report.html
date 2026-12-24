@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark-20261222-220831</title>
+
+<style type="text/css">
+    table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+    td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: left; }
+    tr { background-color: #fff; border-top: 1px solid #ccc; }
+    tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<table>
+<thead>
+<tr><th colspan="8">ObservableCollectionExtensionsCollectionBenchmark.'IsNotEmpty: With Count'</th></tr>
+<tr>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithCount()
+push      rbp
+push      rsi
+push      rbx
+sub       rsp,20
+lea       rbp,[rsp+30]
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A99D0F1
+mov       r11,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A99D0E0
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A99D0CF
+mov       esi,[rcx+10]
+movsxd    rax,esi
+cmp       rax,5
+sete      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rbp
+ret
+mov       r11,7FFE3A190E78
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A99D0B0
+mov       r11,7FFE3A190E70
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A99D0B0
+xor       eax,eax
+jmp       short 00007FFE3A99D0BD
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithCount()
+push      rbp
+push      rsi
+push      rbx
+sub       rsp,20
+lea       rbp,[rsp+30]
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A942701
+mov       r11,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A9426F0
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A9426DF
+mov       esi,[rcx+10]
+movsxd    rax,esi
+cmp       rax,5
+sete      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rbp
+ret
+mov       r11,7FFE3A170B80
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A9426C0
+mov       r11,7FFE3A170B78
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A9426C0
+xor       eax,eax
+jmp       short 00007FFE3A9426CD
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithCount()
+push      rbp
+push      rsi
+push      rbx
+sub       rsp,20
+lea       rbp,[rsp+30]
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A951FE1
+mov       r11,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A951FD0
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A951FBF
+mov       esi,[rcx+10]
+movsxd    rax,esi
+cmp       rax,5
+sete      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rbp
+ret
+mov       r11,7FFE3A180B80
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A951FA0
+mov       r11,7FFE3A180B78
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A951FA0
+xor       eax,eax
+jmp       short 00007FFE3A951FAD
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithCount()
+push      rbp
+push      rsi
+push      rbx
+sub       rsp,20
+lea       rbp,[rsp+30]
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A966ED1
+mov       r11,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A966EC0
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A966EAF
+mov       esi,[rcx+10]
+movsxd    rax,esi
+cmp       rax,5
+sete      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rbp
+ret
+mov       r11,7FFE3A190DC0
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A966E90
+mov       r11,7FFE3A190DB8
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A966E90
+xor       eax,eax
+jmp       short 00007FFE3A966E9D
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithCount()
+push      rbp
+push      rsi
+push      rbx
+sub       rsp,20
+lea       rbp,[rsp+30]
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A952E21
+mov       r11,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A952E10
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A952DFF
+mov       esi,[rcx+10]
+movsxd    rax,esi
+cmp       rax,5
+sete      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rbp
+ret
+mov       r11,7FFE3A180B80
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A952DE0
+mov       r11,7FFE3A180B78
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A952DE0
+xor       eax,eax
+jmp       short 00007FFE3A952DED
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithCount()
+push      rbp
+push      rsi
+push      rbx
+sub       rsp,20
+lea       rbp,[rsp+30]
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A9472A1
+mov       r11,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A947290
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A94727F
+mov       esi,[rcx+10]
+movsxd    rax,esi
+cmp       rax,5
+sete      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rbp
+ret
+mov       r11,7FFE3A170DC0
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A947260
+mov       r11,7FFE3A170DB8
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A947260
+xor       eax,eax
+jmp       short 00007FFE3A94726D
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithCount()
+push      rbp
+push      rsi
+push      rbx
+sub       rsp,20
+lea       rbp,[rsp+30]
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A9EE2D1
+mov       r11,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A9EE2C0
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A9EE2AF
+mov       esi,[rcx+10]
+movsxd    rax,esi
+cmp       rax,5
+sete      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rbp
+ret
+mov       r11,7FFE3A170FA8
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A9EE290
+mov       r11,7FFE3A170FA0
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A9EE290
+xor       eax,eax
+jmp       short 00007FFE3A9EE29D
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithCount()
+push      rbp
+push      rsi
+push      rbx
+sub       rsp,20
+lea       rbp,[rsp+30]
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3AB1AB01
+mov       r11,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3AB1AAF0
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3AB1AADF
+mov       esi,[rcx+10]
+movsxd    rax,esi
+cmp       rax,5
+sete      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,20
+pop       rbx
+pop       rsi
+pop       rbp
+ret
+mov       r11,7FFE3A171200
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3AB1AAC0
+mov       r11,7FFE3A1711F8
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3AB1AAC0
+xor       eax,eax
+jmp       short 00007FFE3AB1AACD
+
+</code></pre></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr><th colspan="8">ObservableCollectionExtensionsCollectionBenchmark.'IsNotEmpty: With Predicate'</th></tr>
+<tr>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithPredicate()
+push      rbp
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,28
+lea       rbp,[rsp+50]
+mov       [rbp+10],rcx
+mov       rbx,[rcx+2E8]
+mov       rax,1DBF8C00B18
+mov       rsi,[rax]
+test      rsi,rsi
+je        near ptr 00007FFE3A93298A
+test      rbx,rbx
+je        near ptr 00007FFE3A932A47
+mov       rax,[rbx]
+mov       rdx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Person[]
+cmp       rax,rdx
+je        near ptr 00007FFE3A93295D
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,rdx
+je        near ptr 00007FFE3A932946
+mov       r8,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,r8
+jne       near ptr 00007FFE3A932A13
+mov       rbx,[rbx+8]
+cmp       [rbx],rdx
+jne       near ptr 00007FFE3A9329FB
+cmp       dword ptr [rbx+10],0
+je        near ptr 00007FFE3A9329DA
+mov       rcx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       r14d,[rbx+14]
+lea       rcx,[rdi+8]
+mov       rdx,rbx
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rdi+10],rcx
+mov       [rdi+18],r14d
+mov       [rdi+1C],ecx
+mov       [rbp-30],rdi
+cmp       qword ptr [rbp-30],0
+je        near ptr 00007FFE3A93281D
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+jne       near ptr 00007FFE3A93281D
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],rdx
+jne       near ptr 00007FFE3A93281D
+lea       rdi,[rcx+8]
+mov       rdx,[rdi]
+mov       rax,rdx
+mov       r8d,[rdi+10]
+cmp       r8d,[rdx+14]
+jne       near ptr 00007FFE3A932902
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jae       short 00007FFE3A93280B
+mov       rsi,[rax+8]
+cmp       r8d,[rsi+8]
+jae       near ptr 00007FFE3A932909
+mov       edx,r8d
+mov       rdx,[rsi+rdx*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r14,[rdx+30]
+test      r14,r14
+je        short 00007FFE3A932806
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        short 00007FFE3A93279A
+jmp       near ptr 00007FFE3A93290F
+xor       r15d,r15d
+jmp       short 00007FFE3A9327FC
+xor       edx,edx
+mov       [rdi+8],rdx
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A932A2B
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+je        short 00007FFE3A932849
+mov       r11,7FFE3A160B50
+call      qword ptr [r11]
+test      eax,eax
+jne       short 00007FFE3A9328B8
+jmp       near ptr 00007FFE3A932A2B
+lea       rdi,[rcx+8]
+mov       rax,[rdi]
+mov       edx,[rdi+10]
+mov       r8,[rdi]
+cmp       edx,[r8+14]
+jne       near ptr 00007FFE3A932902
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jb        short 00007FFE3A93287C
+xor       eax,eax
+mov       [rdi+8],rax
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A932A2B
+mov       rdx,[rax+8]
+cmp       r8d,[rdx+8]
+jae       near ptr 00007FFE3A932909
+mov       eax,r8d
+mov       rdx,[rdx+rax*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r11,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],r11
+jne       short 00007FFE3A9328CC
+jmp       short 00007FFE3A9328DC
+mov       rcx,[rbp-30]
+mov       r11,7FFE3A160B58
+call      qword ptr [r11]
+mov       rdx,rax
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+mov       r15d,eax
+mov       rcx,[rbp-30]
+jmp       short 00007FFE3A9328F7
+mov       r14,[rdx+30]
+test      r14,r14
+jne       short 00007FFE3A9328EA
+xor       r15d,r15d
+jmp       short 00007FFE3A9328F7
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        near ptr 00007FFE3A93281D
+jmp       short 00007FFE3A93290F
+call      qword ptr [7FFE3A43C138]
+int       3
+call      CORINFO_HELP_RNGCHKFAIL
+int       3
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+jne       near ptr 00007FFE3A932A35
+mov       edi,1
+mov       rcx,[rbp+10]
+mov       rax,[rcx+90]
+mov       [rax+4C],dil
+add       rsp,28
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+pop       rbp
+ret
+mov       edi,[rbx+10]
+mov       r14,[rbx+8]
+cmp       [r14+8],edi
+jb        near ptr 00007FFE3A9329D3
+add       r14,10
+jmp       short 00007FFE3A932964
+lea       r14,[rbx+10]
+mov       edi,[rbx+8]
+xor       ebx,ebx
+cmp       ebx,edi
+jge       short 00007FFE3A93297F
+mov       rdx,[r14+rbx*8]
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+jne       short 00007FFE3A932983
+inc       ebx
+cmp       ebx,edi
+jl        short 00007FFE3A93296A
+xor       edi,edi
+jmp       short 00007FFE3A93292A
+mov       edi,1
+jmp       short 00007FFE3A93292A
+mov       rcx,offset MT_System.Func<DotNetTips.Spargine.Tester.Models.RefTypes.Person, System.Boolean>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rdx,1DBF8C00B10
+mov       rdx,[rdx]
+mov       rcx,rsi
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+call      qword ptr [7FFE3A216BB0]
+mov       rcx,1DBF8C00B18
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       near ptr 00007FFE3A9326D2
+call      qword ptr [7FFE3A437A08]
+int       3
+mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+mov       rcx,1DBF8C00B30
+mov       rdi,[rcx]
+jmp       near ptr 00007FFE3A93275D
+mov       rcx,rbx
+mov       r11,7FFE3A160B68
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A93275D
+mov       rcx,rbx
+mov       r11,7FFE3A160B48
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A93275D
+call      00007FFE3A932A4E
+jmp       near ptr 00007FFE3A93297F
+mov       r11,7FFE3A160B60
+call      qword ptr [r11]
+jmp       near ptr 00007FFE3A932925
+xor       edi,edi
+jmp       near ptr 00007FFE3A93292A
+sub       rsp,28
+cmp       qword ptr [rbp-30],0
+je        short 00007FFE3A932A7C
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+je        short 00007FFE3A932A7C
+mov       r11,7FFE3A160B60
+call      qword ptr [r11]
+nop
+add       rsp,28
+ret
+
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+mov       rax,[rdx+30]
+test      rax,rax
+je        short 00007FFE3A9330B4
+cmp       dword ptr [rax+8],0
+setg      al
+movzx     eax,al
+ret
+xor       eax,eax
+jmp       short 00007FFE3A9330B3
+
+System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rsi,r8
+test      rdx,rdx
+je        short 00007FFE3A95B4B5
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rbx+18],rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFE3AA0EB68]
+int       3
+
+System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+mov       rax,[rcx+20]
+mov       rax,[rax-18]
+mov       rdx,rax
+test      dl,1
+jne       short 00007FFE3A931121
+ret
+jmp       qword ptr [7FFE3A215C38]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithPredicate()
+push      rbp
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,28
+lea       rbp,[rsp+50]
+mov       [rbp+10],rcx
+mov       rbx,[rcx+2E8]
+mov       rax,28BA0800B18
+mov       rsi,[rax]
+test      rsi,rsi
+je        near ptr 00007FFE3A942ACA
+test      rbx,rbx
+je        near ptr 00007FFE3A942B87
+mov       rax,[rbx]
+mov       rdx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Person[]
+cmp       rax,rdx
+je        near ptr 00007FFE3A942A9D
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,rdx
+je        near ptr 00007FFE3A942A86
+mov       r8,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,r8
+jne       near ptr 00007FFE3A942B53
+mov       rbx,[rbx+8]
+cmp       [rbx],rdx
+jne       near ptr 00007FFE3A942B3B
+cmp       dword ptr [rbx+10],0
+je        near ptr 00007FFE3A942B1A
+mov       rcx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       r14d,[rbx+14]
+lea       rcx,[rdi+8]
+mov       rdx,rbx
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rdi+10],rcx
+mov       [rdi+18],r14d
+mov       [rdi+1C],ecx
+mov       [rbp-30],rdi
+cmp       qword ptr [rbp-30],0
+je        near ptr 00007FFE3A94295D
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+jne       near ptr 00007FFE3A94295D
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],rdx
+jne       near ptr 00007FFE3A94295D
+lea       rdi,[rcx+8]
+mov       rdx,[rdi]
+mov       rax,rdx
+mov       r8d,[rdi+10]
+cmp       r8d,[rdx+14]
+jne       near ptr 00007FFE3A942A42
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jae       short 00007FFE3A94294B
+mov       rsi,[rax+8]
+cmp       r8d,[rsi+8]
+jae       near ptr 00007FFE3A942A49
+mov       edx,r8d
+mov       rdx,[rsi+rdx*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r14,[rdx+30]
+test      r14,r14
+je        short 00007FFE3A942946
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        short 00007FFE3A9428DA
+jmp       near ptr 00007FFE3A942A4F
+xor       r15d,r15d
+jmp       short 00007FFE3A94293C
+xor       edx,edx
+mov       [rdi+8],rdx
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A942B6B
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+je        short 00007FFE3A942989
+mov       r11,7FFE3A170B50
+call      qword ptr [r11]
+test      eax,eax
+jne       short 00007FFE3A9429F8
+jmp       near ptr 00007FFE3A942B6B
+lea       rdi,[rcx+8]
+mov       rax,[rdi]
+mov       edx,[rdi+10]
+mov       r8,[rdi]
+cmp       edx,[r8+14]
+jne       near ptr 00007FFE3A942A42
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jb        short 00007FFE3A9429BC
+xor       eax,eax
+mov       [rdi+8],rax
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A942B6B
+mov       rdx,[rax+8]
+cmp       r8d,[rdx+8]
+jae       near ptr 00007FFE3A942A49
+mov       eax,r8d
+mov       rdx,[rdx+rax*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r11,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],r11
+jne       short 00007FFE3A942A0C
+jmp       short 00007FFE3A942A1C
+mov       rcx,[rbp-30]
+mov       r11,7FFE3A170B58
+call      qword ptr [r11]
+mov       rdx,rax
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+mov       r15d,eax
+mov       rcx,[rbp-30]
+jmp       short 00007FFE3A942A37
+mov       r14,[rdx+30]
+test      r14,r14
+jne       short 00007FFE3A942A2A
+xor       r15d,r15d
+jmp       short 00007FFE3A942A37
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        near ptr 00007FFE3A94295D
+jmp       short 00007FFE3A942A4F
+call      qword ptr [7FFE3A44C138]
+int       3
+call      CORINFO_HELP_RNGCHKFAIL
+int       3
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+jne       near ptr 00007FFE3A942B75
+mov       edi,1
+mov       rcx,[rbp+10]
+mov       rax,[rcx+90]
+mov       [rax+4C],dil
+add       rsp,28
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+pop       rbp
+ret
+mov       edi,[rbx+10]
+mov       r14,[rbx+8]
+cmp       [r14+8],edi
+jb        near ptr 00007FFE3A942B13
+add       r14,10
+jmp       short 00007FFE3A942AA4
+lea       r14,[rbx+10]
+mov       edi,[rbx+8]
+xor       ebx,ebx
+cmp       ebx,edi
+jge       short 00007FFE3A942ABF
+mov       rdx,[r14+rbx*8]
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+jne       short 00007FFE3A942AC3
+inc       ebx
+cmp       ebx,edi
+jl        short 00007FFE3A942AAA
+xor       edi,edi
+jmp       short 00007FFE3A942A6A
+mov       edi,1
+jmp       short 00007FFE3A942A6A
+mov       rcx,offset MT_System.Func<DotNetTips.Spargine.Tester.Models.RefTypes.Person, System.Boolean>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rdx,28BA0800B10
+mov       rdx,[rdx]
+mov       rcx,rsi
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+call      qword ptr [7FFE3A226BB0]
+mov       rcx,28BA0800B18
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       near ptr 00007FFE3A942812
+call      qword ptr [7FFE3A447A08]
+int       3
+mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+mov       rcx,28BA0800B30
+mov       rdi,[rcx]
+jmp       near ptr 00007FFE3A94289D
+mov       rcx,rbx
+mov       r11,7FFE3A170B68
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A94289D
+mov       rcx,rbx
+mov       r11,7FFE3A170B48
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A94289D
+call      00007FFE3A942B8E
+jmp       near ptr 00007FFE3A942ABF
+mov       r11,7FFE3A170B60
+call      qword ptr [r11]
+jmp       near ptr 00007FFE3A942A65
+xor       edi,edi
+jmp       near ptr 00007FFE3A942A6A
+sub       rsp,28
+cmp       qword ptr [rbp-30],0
+je        short 00007FFE3A942BBC
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+je        short 00007FFE3A942BBC
+mov       r11,7FFE3A170B60
+call      qword ptr [r11]
+nop
+add       rsp,28
+ret
+
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+mov       rax,[rdx+30]
+test      rax,rax
+je        short 00007FFE3A943B14
+cmp       dword ptr [rax+8],0
+setg      al
+movzx     eax,al
+ret
+xor       eax,eax
+jmp       short 00007FFE3A943B13
+
+System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rsi,r8
+test      rdx,rdx
+je        short 00007FFE3A96B505
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rbx+18],rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFE3AA1EBE0]
+int       3
+
+System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+mov       rax,[rcx+20]
+mov       rax,[rax-18]
+mov       rdx,rax
+test      dl,1
+jne       short 00007FFE3A9427B1
+ret
+jmp       qword ptr [7FFE3A225C38]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithPredicate()
+push      rbp
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,28
+lea       rbp,[rsp+50]
+mov       [rbp+10],rcx
+mov       rbx,[rcx+2E8]
+mov       rax,2B49B800B18
+mov       rsi,[rax]
+test      rsi,rsi
+je        near ptr 00007FFE3A96328A
+test      rbx,rbx
+je        near ptr 00007FFE3A963348
+mov       rax,[rbx]
+mov       rdx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Person[]
+cmp       rax,rdx
+je        near ptr 00007FFE3A96325D
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,rdx
+je        near ptr 00007FFE3A963246
+mov       r8,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,r8
+jne       near ptr 00007FFE3A963314
+mov       rbx,[rbx+8]
+cmp       [rbx],rdx
+jne       near ptr 00007FFE3A9632FC
+cmp       dword ptr [rbx+10],0
+je        near ptr 00007FFE3A9632DA
+mov       rcx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       r14d,[rbx+14]
+lea       rcx,[rdi+8]
+mov       rdx,rbx
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rdi+10],rcx
+mov       [rdi+18],r14d
+mov       [rdi+1C],ecx
+mov       [rbp-30],rdi
+cmp       qword ptr [rbp-30],0
+je        near ptr 00007FFE3A96311D
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+jne       near ptr 00007FFE3A96311D
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],rdx
+jne       near ptr 00007FFE3A96311D
+lea       rdi,[rcx+8]
+mov       rdx,[rdi]
+mov       rax,rdx
+mov       r8d,[rdi+10]
+cmp       r8d,[rdx+14]
+jne       near ptr 00007FFE3A963202
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jae       short 00007FFE3A96310B
+mov       rsi,[rax+8]
+cmp       r8d,[rsi+8]
+jae       near ptr 00007FFE3A963209
+mov       edx,r8d
+mov       rdx,[rsi+rdx*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r14,[rdx+30]
+test      r14,r14
+je        short 00007FFE3A963106
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        short 00007FFE3A96309A
+jmp       near ptr 00007FFE3A96320F
+xor       r15d,r15d
+jmp       short 00007FFE3A9630FC
+xor       edx,edx
+mov       [rdi+8],rdx
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A96332C
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+je        short 00007FFE3A963149
+mov       r11,7FFE3A190B50
+call      qword ptr [r11]
+test      eax,eax
+jne       short 00007FFE3A9631B8
+jmp       near ptr 00007FFE3A96332C
+lea       rdi,[rcx+8]
+mov       rax,[rdi]
+mov       edx,[rdi+10]
+mov       r8,[rdi]
+cmp       edx,[r8+14]
+jne       near ptr 00007FFE3A963202
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jb        short 00007FFE3A96317C
+xor       eax,eax
+mov       [rdi+8],rax
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A96332C
+mov       rdx,[rax+8]
+cmp       r8d,[rdx+8]
+jae       near ptr 00007FFE3A963209
+mov       eax,r8d
+mov       rdx,[rdx+rax*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r11,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],r11
+jne       short 00007FFE3A9631CC
+jmp       short 00007FFE3A9631DC
+mov       rcx,[rbp-30]
+mov       r11,7FFE3A190B58
+call      qword ptr [r11]
+mov       rdx,rax
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+mov       r15d,eax
+mov       rcx,[rbp-30]
+jmp       short 00007FFE3A9631F7
+mov       r14,[rdx+30]
+test      r14,r14
+jne       short 00007FFE3A9631EA
+xor       r15d,r15d
+jmp       short 00007FFE3A9631F7
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        near ptr 00007FFE3A96311D
+jmp       short 00007FFE3A96320F
+call      qword ptr [7FFE3A46C138]
+int       3
+call      CORINFO_HELP_RNGCHKFAIL
+int       3
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+jne       near ptr 00007FFE3A963336
+mov       edi,1
+mov       rcx,[rbp+10]
+mov       rax,[rcx+90]
+mov       [rax+4C],dil
+add       rsp,28
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+pop       rbp
+ret
+mov       edi,[rbx+10]
+mov       r14,[rbx+8]
+cmp       [r14+8],edi
+jb        near ptr 00007FFE3A9632D3
+add       r14,10
+jmp       short 00007FFE3A963264
+lea       r14,[rbx+10]
+mov       edi,[rbx+8]
+xor       ebx,ebx
+cmp       ebx,edi
+jge       short 00007FFE3A96327F
+mov       rdx,[r14+rbx*8]
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+jne       short 00007FFE3A963283
+inc       ebx
+cmp       ebx,edi
+jl        short 00007FFE3A96326A
+xor       edi,edi
+jmp       short 00007FFE3A96322A
+mov       edi,1
+jmp       short 00007FFE3A96322A
+mov       rcx,offset MT_System.Func<DotNetTips.Spargine.Tester.Models.RefTypes.Person, System.Boolean>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rdx,2B49B800B10
+mov       rdx,[rdx]
+mov       rcx,rsi
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+call      qword ptr [7FFE3A246BB0]
+mov       rcx,2B49B800B18
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       near ptr 00007FFE3A962FD2
+call      qword ptr [7FFE3A467A08]
+int       3
+mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      qword ptr [7FFE3A245728]
+mov       rcx,2B49B800B30
+mov       rdi,[rcx]
+jmp       near ptr 00007FFE3A96305D
+mov       rcx,rbx
+mov       r11,7FFE3A190B68
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A96305D
+mov       rcx,rbx
+mov       r11,7FFE3A190B48
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A96305D
+call      00007FFE3A96334F
+jmp       near ptr 00007FFE3A96327F
+mov       r11,7FFE3A190B60
+call      qword ptr [r11]
+jmp       near ptr 00007FFE3A963225
+xor       edi,edi
+jmp       near ptr 00007FFE3A96322A
+sub       rsp,28
+cmp       qword ptr [rbp-30],0
+je        short 00007FFE3A96337D
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+je        short 00007FFE3A96337D
+mov       r11,7FFE3A190B60
+call      qword ptr [r11]
+nop
+add       rsp,28
+ret
+
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+mov       rax,[rdx+30]
+test      rax,rax
+je        short 00007FFE3A963AD4
+cmp       dword ptr [rax+8],0
+setg      al
+movzx     eax,al
+ret
+xor       eax,eax
+jmp       short 00007FFE3A963AD3
+
+System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rsi,r8
+test      rdx,rdx
+je        short 00007FFE3A98B515
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rbx+18],rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFE3AA3F720]
+int       3
+
+System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+mov       rax,[rcx+20]
+mov       rax,[rax-18]
+mov       rdx,rax
+test      dl,1
+jne       short 00007FFE3A967C61
+ret
+jmp       qword ptr [7FFE3A245C38]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithPredicate()
+push      rbp
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,28
+lea       rbp,[rsp+50]
+mov       [rbp+10],rcx
+mov       rbx,[rcx+2E8]
+mov       rax,221DA400B18
+mov       rsi,[rax]
+test      rsi,rsi
+je        near ptr 00007FFE3A931D8A
+test      rbx,rbx
+je        near ptr 00007FFE3A931E48
+mov       rax,[rbx]
+mov       rdx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Person[]
+cmp       rax,rdx
+je        near ptr 00007FFE3A931D5D
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,rdx
+je        near ptr 00007FFE3A931D46
+mov       r8,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,r8
+jne       near ptr 00007FFE3A931E14
+mov       rbx,[rbx+8]
+cmp       [rbx],rdx
+jne       near ptr 00007FFE3A931DFC
+cmp       dword ptr [rbx+10],0
+je        near ptr 00007FFE3A931DDA
+mov       rcx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       r14d,[rbx+14]
+lea       rcx,[rdi+8]
+mov       rdx,rbx
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rdi+10],rcx
+mov       [rdi+18],r14d
+mov       [rdi+1C],ecx
+mov       [rbp-30],rdi
+cmp       qword ptr [rbp-30],0
+je        near ptr 00007FFE3A931C1D
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+jne       near ptr 00007FFE3A931C1D
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],rdx
+jne       near ptr 00007FFE3A931C1D
+lea       rdi,[rcx+8]
+mov       rdx,[rdi]
+mov       rax,rdx
+mov       r8d,[rdi+10]
+cmp       r8d,[rdx+14]
+jne       near ptr 00007FFE3A931D02
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jae       short 00007FFE3A931C0B
+mov       rsi,[rax+8]
+cmp       r8d,[rsi+8]
+jae       near ptr 00007FFE3A931D09
+mov       edx,r8d
+mov       rdx,[rsi+rdx*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r14,[rdx+30]
+test      r14,r14
+je        short 00007FFE3A931C06
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        short 00007FFE3A931B9A
+jmp       near ptr 00007FFE3A931D0F
+xor       r15d,r15d
+jmp       short 00007FFE3A931BFC
+xor       edx,edx
+mov       [rdi+8],rdx
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A931E2C
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+je        short 00007FFE3A931C49
+mov       r11,7FFE3A160B50
+call      qword ptr [r11]
+test      eax,eax
+jne       short 00007FFE3A931CB8
+jmp       near ptr 00007FFE3A931E2C
+lea       rdi,[rcx+8]
+mov       rax,[rdi]
+mov       edx,[rdi+10]
+mov       r8,[rdi]
+cmp       edx,[r8+14]
+jne       near ptr 00007FFE3A931D02
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jb        short 00007FFE3A931C7C
+xor       eax,eax
+mov       [rdi+8],rax
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A931E2C
+mov       rdx,[rax+8]
+cmp       r8d,[rdx+8]
+jae       near ptr 00007FFE3A931D09
+mov       eax,r8d
+mov       rdx,[rdx+rax*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r11,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],r11
+jne       short 00007FFE3A931CCC
+jmp       short 00007FFE3A931CDC
+mov       rcx,[rbp-30]
+mov       r11,7FFE3A160B58
+call      qword ptr [r11]
+mov       rdx,rax
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+mov       r15d,eax
+mov       rcx,[rbp-30]
+jmp       short 00007FFE3A931CF7
+mov       r14,[rdx+30]
+test      r14,r14
+jne       short 00007FFE3A931CEA
+xor       r15d,r15d
+jmp       short 00007FFE3A931CF7
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        near ptr 00007FFE3A931C1D
+jmp       short 00007FFE3A931D0F
+call      qword ptr [7FFE3A43C138]
+int       3
+call      CORINFO_HELP_RNGCHKFAIL
+int       3
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+jne       near ptr 00007FFE3A931E36
+mov       edi,1
+mov       rcx,[rbp+10]
+mov       rax,[rcx+90]
+mov       [rax+4C],dil
+add       rsp,28
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+pop       rbp
+ret
+mov       edi,[rbx+10]
+mov       r14,[rbx+8]
+cmp       [r14+8],edi
+jb        near ptr 00007FFE3A931DD3
+add       r14,10
+jmp       short 00007FFE3A931D64
+lea       r14,[rbx+10]
+mov       edi,[rbx+8]
+xor       ebx,ebx
+cmp       ebx,edi
+jge       short 00007FFE3A931D7F
+mov       rdx,[r14+rbx*8]
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+jne       short 00007FFE3A931D83
+inc       ebx
+cmp       ebx,edi
+jl        short 00007FFE3A931D6A
+xor       edi,edi
+jmp       short 00007FFE3A931D2A
+mov       edi,1
+jmp       short 00007FFE3A931D2A
+mov       rcx,offset MT_System.Func<DotNetTips.Spargine.Tester.Models.RefTypes.Person, System.Boolean>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rdx,221DA400B10
+mov       rdx,[rdx]
+mov       rcx,rsi
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+call      qword ptr [7FFE3A216BB0]
+mov       rcx,221DA400B18
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       near ptr 00007FFE3A931AD2
+call      qword ptr [7FFE3A437A08]
+int       3
+mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      qword ptr [7FFE3A215728]
+mov       rcx,221DA400B30
+mov       rdi,[rcx]
+jmp       near ptr 00007FFE3A931B5D
+mov       rcx,rbx
+mov       r11,7FFE3A160B68
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A931B5D
+mov       rcx,rbx
+mov       r11,7FFE3A160B48
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A931B5D
+call      00007FFE3A931E4F
+jmp       near ptr 00007FFE3A931D7F
+mov       r11,7FFE3A160B60
+call      qword ptr [r11]
+jmp       near ptr 00007FFE3A931D25
+xor       edi,edi
+jmp       near ptr 00007FFE3A931D2A
+sub       rsp,28
+cmp       qword ptr [rbp-30],0
+je        short 00007FFE3A931E7D
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+je        short 00007FFE3A931E7D
+mov       r11,7FFE3A160B60
+call      qword ptr [r11]
+nop
+add       rsp,28
+ret
+
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+mov       rax,[rdx+30]
+test      rax,rax
+je        short 00007FFE3A933094
+cmp       dword ptr [rax+8],0
+setg      al
+movzx     eax,al
+ret
+xor       eax,eax
+jmp       short 00007FFE3A933093
+
+System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rsi,r8
+test      rdx,rdx
+je        short 00007FFE3A95B555
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rbx+18],rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFE3AA0F150]
+int       3
+
+System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+mov       rax,[rcx+20]
+mov       rax,[rax-18]
+mov       rdx,rax
+test      dl,1
+jne       short 00007FFE3A933BA1
+ret
+jmp       qword ptr [7FFE3A215C38]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithPredicate()
+push      rbp
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,28
+lea       rbp,[rsp+50]
+mov       [rbp+10],rcx
+mov       rbx,[rcx+2E8]
+mov       rax,17BBDC00B18
+mov       rsi,[rax]
+test      rsi,rsi
+je        near ptr 00007FFE3A93326A
+test      rbx,rbx
+je        near ptr 00007FFE3A933328
+mov       rax,[rbx]
+mov       rdx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Person[]
+cmp       rax,rdx
+je        near ptr 00007FFE3A93323D
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,rdx
+je        near ptr 00007FFE3A933226
+mov       r8,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,r8
+jne       near ptr 00007FFE3A9332F4
+mov       rbx,[rbx+8]
+cmp       [rbx],rdx
+jne       near ptr 00007FFE3A9332DC
+cmp       dword ptr [rbx+10],0
+je        near ptr 00007FFE3A9332BA
+mov       rcx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       r14d,[rbx+14]
+lea       rcx,[rdi+8]
+mov       rdx,rbx
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rdi+10],rcx
+mov       [rdi+18],r14d
+mov       [rdi+1C],ecx
+mov       [rbp-30],rdi
+cmp       qword ptr [rbp-30],0
+je        near ptr 00007FFE3A9330FD
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+jne       near ptr 00007FFE3A9330FD
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],rdx
+jne       near ptr 00007FFE3A9330FD
+lea       rdi,[rcx+8]
+mov       rdx,[rdi]
+mov       rax,rdx
+mov       r8d,[rdi+10]
+cmp       r8d,[rdx+14]
+jne       near ptr 00007FFE3A9331E2
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jae       short 00007FFE3A9330EB
+mov       rsi,[rax+8]
+cmp       r8d,[rsi+8]
+jae       near ptr 00007FFE3A9331E9
+mov       edx,r8d
+mov       rdx,[rsi+rdx*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r14,[rdx+30]
+test      r14,r14
+je        short 00007FFE3A9330E6
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        short 00007FFE3A93307A
+jmp       near ptr 00007FFE3A9331EF
+xor       r15d,r15d
+jmp       short 00007FFE3A9330DC
+xor       edx,edx
+mov       [rdi+8],rdx
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A93330C
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+je        short 00007FFE3A933129
+mov       r11,7FFE3A160B50
+call      qword ptr [r11]
+test      eax,eax
+jne       short 00007FFE3A933198
+jmp       near ptr 00007FFE3A93330C
+lea       rdi,[rcx+8]
+mov       rax,[rdi]
+mov       edx,[rdi+10]
+mov       r8,[rdi]
+cmp       edx,[r8+14]
+jne       near ptr 00007FFE3A9331E2
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jb        short 00007FFE3A93315C
+xor       eax,eax
+mov       [rdi+8],rax
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A93330C
+mov       rdx,[rax+8]
+cmp       r8d,[rdx+8]
+jae       near ptr 00007FFE3A9331E9
+mov       eax,r8d
+mov       rdx,[rdx+rax*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r11,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],r11
+jne       short 00007FFE3A9331AC
+jmp       short 00007FFE3A9331BC
+mov       rcx,[rbp-30]
+mov       r11,7FFE3A160B58
+call      qword ptr [r11]
+mov       rdx,rax
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+mov       r15d,eax
+mov       rcx,[rbp-30]
+jmp       short 00007FFE3A9331D7
+mov       r14,[rdx+30]
+test      r14,r14
+jne       short 00007FFE3A9331CA
+xor       r15d,r15d
+jmp       short 00007FFE3A9331D7
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        near ptr 00007FFE3A9330FD
+jmp       short 00007FFE3A9331EF
+call      qword ptr [7FFE3A43C138]
+int       3
+call      CORINFO_HELP_RNGCHKFAIL
+int       3
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+jne       near ptr 00007FFE3A933316
+mov       edi,1
+mov       rcx,[rbp+10]
+mov       rax,[rcx+90]
+mov       [rax+4C],dil
+add       rsp,28
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+pop       rbp
+ret
+mov       edi,[rbx+10]
+mov       r14,[rbx+8]
+cmp       [r14+8],edi
+jb        near ptr 00007FFE3A9332B3
+add       r14,10
+jmp       short 00007FFE3A933244
+lea       r14,[rbx+10]
+mov       edi,[rbx+8]
+xor       ebx,ebx
+cmp       ebx,edi
+jge       short 00007FFE3A93325F
+mov       rdx,[r14+rbx*8]
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+jne       short 00007FFE3A933263
+inc       ebx
+cmp       ebx,edi
+jl        short 00007FFE3A93324A
+xor       edi,edi
+jmp       short 00007FFE3A93320A
+mov       edi,1
+jmp       short 00007FFE3A93320A
+mov       rcx,offset MT_System.Func<DotNetTips.Spargine.Tester.Models.RefTypes.Person, System.Boolean>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rdx,17BBDC00B10
+mov       rdx,[rdx]
+mov       rcx,rsi
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+call      qword ptr [7FFE3A216BB0]
+mov       rcx,17BBDC00B18
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       near ptr 00007FFE3A932FB2
+call      qword ptr [7FFE3A437A08]
+int       3
+mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      qword ptr [7FFE3A215728]
+mov       rcx,17BBDC00B30
+mov       rdi,[rcx]
+jmp       near ptr 00007FFE3A93303D
+mov       rcx,rbx
+mov       r11,7FFE3A160B68
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A93303D
+mov       rcx,rbx
+mov       r11,7FFE3A160B48
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A93303D
+call      00007FFE3A93332F
+jmp       near ptr 00007FFE3A93325F
+mov       r11,7FFE3A160B60
+call      qword ptr [r11]
+jmp       near ptr 00007FFE3A933205
+xor       edi,edi
+jmp       near ptr 00007FFE3A93320A
+sub       rsp,28
+cmp       qword ptr [rbp-30],0
+je        short 00007FFE3A93335D
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+je        short 00007FFE3A93335D
+mov       r11,7FFE3A160B60
+call      qword ptr [r11]
+nop
+add       rsp,28
+ret
+
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+mov       rax,[rdx+30]
+test      rax,rax
+je        short 00007FFE3A933AB4
+cmp       dword ptr [rax+8],0
+setg      al
+movzx     eax,al
+ret
+xor       eax,eax
+jmp       short 00007FFE3A933AB3
+
+System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rsi,r8
+test      rdx,rdx
+je        short 00007FFE3A95B615
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rbx+18],rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFE3AA0F600]
+int       3
+
+System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+mov       rax,[rcx+20]
+mov       rax,[rax-18]
+mov       rdx,rax
+test      dl,1
+jne       short 00007FFE3A937CE1
+ret
+jmp       qword ptr [7FFE3A215C38]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithPredicate()
+push      rbp
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,28
+lea       rbp,[rsp+50]
+mov       [rbp+10],rcx
+mov       rbx,[rcx+2E8]
+mov       rax,1D9D0002B10
+mov       rsi,[rax]
+test      rsi,rsi
+je        near ptr 00007FFE3A9A09EA
+test      rbx,rbx
+je        near ptr 00007FFE3A9A0AA7
+mov       rax,[rbx]
+mov       rdx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Person[]
+cmp       rax,rdx
+je        near ptr 00007FFE3A9A09BD
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,rdx
+je        near ptr 00007FFE3A9A09A6
+mov       r8,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,r8
+jne       near ptr 00007FFE3A9A0A73
+mov       rbx,[rbx+8]
+cmp       [rbx],rdx
+jne       near ptr 00007FFE3A9A0A5B
+cmp       dword ptr [rbx+10],0
+je        near ptr 00007FFE3A9A0A3A
+mov       rcx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       r14d,[rbx+14]
+lea       rcx,[rdi+8]
+mov       rdx,rbx
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rdi+10],rcx
+mov       [rdi+18],r14d
+mov       [rdi+1C],ecx
+mov       [rbp-30],rdi
+cmp       qword ptr [rbp-30],0
+je        near ptr 00007FFE3A9A087D
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+jne       near ptr 00007FFE3A9A087D
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],rdx
+jne       near ptr 00007FFE3A9A087D
+lea       rdi,[rcx+8]
+mov       rdx,[rdi]
+mov       rax,rdx
+mov       r8d,[rdi+10]
+cmp       r8d,[rdx+14]
+jne       near ptr 00007FFE3A9A0962
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jae       short 00007FFE3A9A086B
+mov       rsi,[rax+8]
+cmp       r8d,[rsi+8]
+jae       near ptr 00007FFE3A9A0969
+mov       edx,r8d
+mov       rdx,[rsi+rdx*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r14,[rdx+30]
+test      r14,r14
+je        short 00007FFE3A9A0866
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        short 00007FFE3A9A07FA
+jmp       near ptr 00007FFE3A9A096F
+xor       r15d,r15d
+jmp       short 00007FFE3A9A085C
+xor       edx,edx
+mov       [rdi+8],rdx
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A9A0A8B
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+je        short 00007FFE3A9A08A9
+mov       r11,7FFE3A170DF8
+call      qword ptr [r11]
+test      eax,eax
+jne       short 00007FFE3A9A0918
+jmp       near ptr 00007FFE3A9A0A8B
+lea       rdi,[rcx+8]
+mov       rax,[rdi]
+mov       edx,[rdi+10]
+mov       r8,[rdi]
+cmp       edx,[r8+14]
+jne       near ptr 00007FFE3A9A0962
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jb        short 00007FFE3A9A08DC
+xor       eax,eax
+mov       [rdi+8],rax
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3A9A0A8B
+mov       rdx,[rax+8]
+cmp       r8d,[rdx+8]
+jae       near ptr 00007FFE3A9A0969
+mov       eax,r8d
+mov       rdx,[rdx+rax*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r11,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],r11
+jne       short 00007FFE3A9A092C
+jmp       short 00007FFE3A9A093C
+mov       rcx,[rbp-30]
+mov       r11,7FFE3A170E00
+call      qword ptr [r11]
+mov       rdx,rax
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+mov       r15d,eax
+mov       rcx,[rbp-30]
+jmp       short 00007FFE3A9A0957
+mov       r14,[rdx+30]
+test      r14,r14
+jne       short 00007FFE3A9A094A
+xor       r15d,r15d
+jmp       short 00007FFE3A9A0957
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        near ptr 00007FFE3A9A087D
+jmp       short 00007FFE3A9A096F
+call      qword ptr [7FFE3A44C138]
+int       3
+call      CORINFO_HELP_RNGCHKFAIL
+int       3
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+jne       near ptr 00007FFE3A9A0A95
+mov       edi,1
+mov       rcx,[rbp+10]
+mov       rax,[rcx+90]
+mov       [rax+4C],dil
+add       rsp,28
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+pop       rbp
+ret
+mov       edi,[rbx+10]
+mov       r14,[rbx+8]
+cmp       [r14+8],edi
+jb        near ptr 00007FFE3A9A0A33
+add       r14,10
+jmp       short 00007FFE3A9A09C4
+lea       r14,[rbx+10]
+mov       edi,[rbx+8]
+xor       ebx,ebx
+cmp       ebx,edi
+jge       short 00007FFE3A9A09DF
+mov       rdx,[r14+rbx*8]
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+jne       short 00007FFE3A9A09E3
+inc       ebx
+cmp       ebx,edi
+jl        short 00007FFE3A9A09CA
+xor       edi,edi
+jmp       short 00007FFE3A9A098A
+mov       edi,1
+jmp       short 00007FFE3A9A098A
+mov       rcx,offset MT_System.Func<DotNetTips.Spargine.Tester.Models.RefTypes.Person, System.Boolean>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rdx,1D9D0002B08
+mov       rdx,[rdx]
+mov       rcx,rsi
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+call      qword ptr [7FFE3A226BB0]
+mov       rcx,1D9D0002B10
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       near ptr 00007FFE3A9A0732
+call      qword ptr [7FFE3A447A08]
+int       3
+mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+mov       rcx,1D9D0002BB0
+mov       rdi,[rcx]
+jmp       near ptr 00007FFE3A9A07BD
+mov       rcx,rbx
+mov       r11,7FFE3A170E10
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A9A07BD
+mov       rcx,rbx
+mov       r11,7FFE3A170DF0
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3A9A07BD
+call      00007FFE3A9A0AAE
+jmp       near ptr 00007FFE3A9A09DF
+mov       r11,7FFE3A170E08
+call      qword ptr [r11]
+jmp       near ptr 00007FFE3A9A0985
+xor       edi,edi
+jmp       near ptr 00007FFE3A9A098A
+sub       rsp,28
+cmp       qword ptr [rbp-30],0
+je        short 00007FFE3A9A0ADC
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+je        short 00007FFE3A9A0ADC
+mov       r11,7FFE3A170E08
+call      qword ptr [r11]
+nop
+add       rsp,28
+ret
+
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+mov       rax,[rdx+30]
+test      rax,rax
+je        short 00007FFE3A9A0CE4
+cmp       dword ptr [rax+8],0
+setg      al
+movzx     eax,al
+ret
+xor       eax,eax
+jmp       short 00007FFE3A9A0CE3
+
+System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rsi,r8
+test      rdx,rdx
+je        short 00007FFE3A9B9265
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rbx+18],rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFE3AA0E190]
+int       3
+
+System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+mov       rax,[rcx+20]
+mov       rax,[rax-18]
+mov       rdx,rax
+test      dl,1
+jne       short 00007FFE3A99FEF1
+ret
+jmp       qword ptr [7FFE3A225C38]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithPredicate()
+push      rbp
+push      r15
+push      r14
+push      r13
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,30
+lea       rbp,[rsp+60]
+mov       [rbp+10],rcx
+mov       rbx,[rcx+2E8]
+mov       rax,19FCB400BE8
+mov       rsi,[rax]
+test      rsi,rsi
+je        near ptr 00007FFE3AB4CDE1
+test      rbx,rbx
+je        near ptr 00007FFE3AB4CE9E
+mov       rax,[rbx]
+mov       rdx,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Person[]
+cmp       rax,rdx
+je        near ptr 00007FFE3AB4CDAF
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,rdx
+je        near ptr 00007FFE3AB4CD97
+mov       r8,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       rax,r8
+jne       near ptr 00007FFE3AB4CE6A
+mov       rbx,[rbx+8]
+cmp       [rbx],rdx
+jne       near ptr 00007FFE3AB4CE52
+cmp       dword ptr [rbx+10],0
+je        near ptr 00007FFE3AB4CE31
+mov       rdi,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+mov       rcx,rdi
+call      CORINFO_HELP_NEWSFAST
+mov       rdi,rax
+mov       r14d,[rbx+14]
+lea       rcx,[rdi+8]
+mov       rdx,rbx
+call      CORINFO_HELP_ASSIGN_REF
+xor       ecx,ecx
+mov       [rdi+10],rcx
+mov       [rdi+18],r14d
+mov       [rdi+1C],ecx
+mov       [rbp-38],rdi
+cmp       qword ptr [rbp-38],0
+je        near ptr 00007FFE3AB4CC71
+mov       rcx,[rbp-38]
+mov       rbx,[rcx]
+mov       rdi,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdi
+jne       near ptr 00007FFE3AB4CC71
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],rdx
+jne       short 00007FFE3AB4CC71
+lea       r14,[rcx+8]
+mov       rdx,[r14]
+mov       rax,rdx
+mov       r8d,[r14+10]
+cmp       r8d,[rdx+14]
+jne       near ptr 00007FFE3AB4CD4A
+mov       r8d,[r14+14]
+cmp       r8d,[rax+10]
+jae       near ptr 00007FFE3AB4CD57
+mov       rsi,[rax+8]
+cmp       r8d,[rsi+8]
+jae       near ptr 00007FFE3AB4CD51
+mov       edx,r8d
+mov       rdx,[rsi+rdx*8+10]
+lea       rcx,[r14+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [r14+14]
+mov       rcx,[rbp-38]
+mov       rdx,[rcx+10]
+mov       r15,[rdx+30]
+test      r15,r15
+je        short 00007FFE3AB4CC6C
+cmp       dword ptr [r15+8],0
+setg      r13b
+movzx     r13d,r13b
+test      r13d,r13d
+je        short 00007FFE3AB4CBFB
+jmp       near ptr 00007FFE3AB4CD6A
+xor       r13d,r13d
+jmp       short 00007FFE3AB4CC62
+mov       rcx,[rbp-38]
+mov       rbx,[rcx]
+mov       rdi,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdi
+je        short 00007FFE3AB4CC9D
+mov       r11,7FFE3A171040
+call      qword ptr [r11]
+test      eax,eax
+jne       short 00007FFE3AB4CD00
+jmp       near ptr 00007FFE3AB4CE82
+lea       r14,[rcx+8]
+mov       rax,[r14]
+mov       edx,[r14+10]
+mov       r8,[r14]
+cmp       edx,[r8+14]
+jne       near ptr 00007FFE3AB4CD4A
+mov       r8d,[r14+14]
+cmp       r8d,[rax+10]
+jae       near ptr 00007FFE3AB4CD57
+mov       rdx,[rax+8]
+cmp       r8d,[rdx+8]
+jae       near ptr 00007FFE3AB4CD51
+mov       eax,r8d
+mov       rdx,[rdx+rax*8+10]
+lea       rcx,[r14+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [r14+14]
+mov       rcx,[rbp-38]
+mov       rdx,[rcx+10]
+mov       r11,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],r11
+jne       short 00007FFE3AB4CD14
+jmp       short 00007FFE3AB4CD24
+mov       rcx,[rbp-38]
+mov       r11,7FFE3A171048
+call      qword ptr [r11]
+mov       rdx,rax
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+mov       r13d,eax
+mov       rcx,[rbp-38]
+jmp       short 00007FFE3AB4CD3F
+mov       r15,[rdx+30]
+test      r15,r15
+jne       short 00007FFE3AB4CD32
+xor       r13d,r13d
+jmp       short 00007FFE3AB4CD3F
+cmp       dword ptr [r15+8],0
+setg      r13b
+movzx     r13d,r13b
+test      r13d,r13d
+je        near ptr 00007FFE3AB4CC71
+jmp       short 00007FFE3AB4CD6A
+call      qword ptr [7FFE3A44C138]
+int       3
+call      CORINFO_HELP_RNGCHKFAIL
+int       3
+xor       eax,eax
+mov       [r14+8],rax
+mov       dword ptr [r14+14],0FFFFFFFF
+jmp       near ptr 00007FFE3AB4CE82
+cmp       rbx,rdi
+jne       near ptr 00007FFE3AB4CE8C
+mov       r14d,1
+mov       rcx,[rbp+10]
+mov       rax,[rcx+90]
+mov       [rax+4C],r14b
+add       rsp,30
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r13
+pop       r14
+pop       r15
+pop       rbp
+ret
+mov       r14d,[rbx+10]
+mov       rdi,[rbx+8]
+cmp       [rdi+8],r14d
+jb        near ptr 00007FFE3AB4CE2A
+add       rdi,10
+jmp       short 00007FFE3AB4CDB7
+lea       rdi,[rbx+10]
+mov       r14d,[rbx+8]
+xor       ebx,ebx
+cmp       ebx,r14d
+jge       short 00007FFE3AB4CDD4
+mov       rdx,[rdi+rbx*8]
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+jne       short 00007FFE3AB4CDD9
+inc       ebx
+cmp       ebx,r14d
+jl        short 00007FFE3AB4CDBE
+xor       r14d,r14d
+jmp       short 00007FFE3AB4CD79
+mov       r14d,1
+jmp       short 00007FFE3AB4CD79
+mov       rcx,offset MT_System.Func<DotNetTips.Spargine.Tester.Models.RefTypes.Person, System.Boolean>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rdx,19FCB400BE0
+mov       rdx,[rdx]
+mov       rcx,rsi
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+call      qword ptr [7FFE3A226BB0]
+mov       rcx,19FCB400BE8
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       near ptr 00007FFE3AB4CB34
+call      qword ptr [7FFE3A447A08]
+int       3
+mov       rcx,offset MT_System.SZGenericArrayEnumerator<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+call      System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+mov       rcx,19FCB400C88
+mov       rdi,[rcx]
+jmp       near ptr 00007FFE3AB4CBC2
+mov       rcx,rbx
+mov       r11,7FFE3A171058
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3AB4CBC2
+mov       rcx,rbx
+mov       r11,7FFE3A171038
+call      qword ptr [r11]
+mov       rdi,rax
+jmp       near ptr 00007FFE3AB4CBC2
+call      00007FFE3AB4CEA6
+jmp       near ptr 00007FFE3AB4CDD4
+mov       r11,7FFE3A171050
+call      qword ptr [r11]
+jmp       near ptr 00007FFE3AB4CD73
+xor       r14d,r14d
+jmp       near ptr 00007FFE3AB4CD79
+sub       rsp,28
+cmp       qword ptr [rbp-38],0
+je        short 00007FFE3AB4CED4
+mov       rcx,[rbp-38]
+mov       rbx,[rcx]
+mov       rdi,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdi
+je        short 00007FFE3AB4CED4
+mov       r11,7FFE3A171050
+call      qword ptr [r11]
+nop
+add       rsp,28
+ret
+
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+mov       rax,[rdx+30]
+test      rax,rax
+je        short 00007FFE3AB4CFA4
+cmp       dword ptr [rax+8],0
+setg      al
+movzx     eax,al
+ret
+xor       eax,eax
+jmp       short 00007FFE3AB4CFA3
+
+System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rsi,r8
+test      rdx,rdx
+je        short 00007FFE3A9CB8A5
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rbx+18],rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFE3A936220]
+int       3
+
+System.Runtime.CompilerServices.StaticsHelpers.GetGCStaticBase(System.Runtime.CompilerServices.MethodTable*)
+mov       rax,[rcx+20]
+mov       rax,[rax-18]
+mov       rdx,rax
+test      dl,1
+jne       short 00007FFE3A9A4AA1
+ret
+jmp       qword ptr [7FFE3A225C38]
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmptyWithPredicate()
+push      rbp
+push      r15
+push      r14
+push      rdi
+push      rsi
+push      rbx
+sub       rsp,28
+lea       rbp,[rsp+50]
+mov       [rbp+10],rcx
+mov       rbx,[rcx+2E8]
+mov       rax,1CA3D800BE8
+mov       rsi,[rax]
+test      rsi,rsi
+je        near ptr 00007FFE3AB0B22A
+test      rbx,rbx
+je        near ptr 00007FFE3AB0B2A4
+mov       r11,[rbx]
+mov       rax,offset MT_DotNetTips.Spargine.Tester.Models.RefTypes.Person[]
+cmp       r11,rax
+je        near ptr 00007FFE3AB0B1E3
+mov       rax,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       r11,rax
+je        near ptr 00007FFE3AB0B1CC
+mov       rax,offset MT_System.Collections.ObjectModel.ObservableCollection<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       r11,rax
+jne       near ptr 00007FFE3AB0B27A
+mov       rcx,[rbx+8]
+mov       r11,7FFE3A1811F8
+call      qword ptr [r11]
+mov       rcx,rax
+mov       [rbp-30],rcx
+cmp       qword ptr [rbp-30],0
+je        near ptr 00007FFE3AB0B0CB
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+jne       near ptr 00007FFE3AB0B0CB
+mov       rdx,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],rdx
+jne       near ptr 00007FFE3AB0B0CB
+lea       rdi,[rcx+8]
+mov       rdx,[rdi]
+mov       rax,rdx
+mov       r8d,[rdi+10]
+cmp       r8d,[rdx+14]
+jne       near ptr 00007FFE3AB0B19E
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jae       short 00007FFE3AB0B0B4
+mov       rsi,[rax+8]
+cmp       r8d,[rsi+8]
+jae       near ptr 00007FFE3AB0B1A5
+mov       edx,r8d
+mov       rdx,[rsi+rdx*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r14,[rdx+30]
+test      r14,r14
+je        short 00007FFE3AB0B0C6
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        short 00007FFE3AB0B048
+jmp       near ptr 00007FFE3AB0B1AB
+xor       eax,eax
+mov       [rdi+8],rax
+mov       dword ptr [rdi+14],0FFFFFFFF
+jmp       near ptr 00007FFE3AB0B1C5
+xor       r15d,r15d
+jmp       short 00007FFE3AB0B0AA
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       rdx,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,rdx
+je        short 00007FFE3AB0B0F7
+mov       r11,7FFE3A1811E0
+call      qword ptr [r11]
+test      eax,eax
+jne       short 00007FFE3AB0B154
+jmp       near ptr 00007FFE3AB0B1C5
+lea       rdi,[rcx+8]
+mov       rax,[rdi]
+mov       edx,[rdi+10]
+mov       r8,[rdi]
+cmp       edx,[r8+14]
+jne       near ptr 00007FFE3AB0B19E
+mov       r8d,[rdi+14]
+cmp       r8d,[rax+10]
+jae       short 00007FFE3AB0B0B4
+mov       rdx,[rax+8]
+cmp       r8d,[rdx+8]
+jae       near ptr 00007FFE3AB0B1A5
+mov       eax,r8d
+mov       rdx,[rdx+rax*8+10]
+lea       rcx,[rdi+8]
+call      CORINFO_HELP_ASSIGN_REF
+inc       dword ptr [rdi+14]
+mov       rcx,[rbp-30]
+mov       rdx,[rcx+10]
+mov       r11,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+cmp       [rsi+18],r11
+jne       short 00007FFE3AB0B168
+jmp       short 00007FFE3AB0B178
+mov       rcx,[rbp-30]
+mov       r11,7FFE3A1811E8
+call      qword ptr [r11]
+mov       rdx,rax
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+mov       r15d,eax
+mov       rcx,[rbp-30]
+jmp       short 00007FFE3AB0B193
+mov       r14,[rdx+30]
+test      r14,r14
+jne       short 00007FFE3AB0B186
+xor       r15d,r15d
+jmp       short 00007FFE3AB0B193
+cmp       dword ptr [r14+8],0
+setg      r15b
+movzx     r15d,r15b
+test      r15d,r15d
+je        near ptr 00007FFE3AB0B0CB
+jmp       short 00007FFE3AB0B1AB
+call      qword ptr [7FFE3A45C138]
+int       3
+call      CORINFO_HELP_RNGCHKFAIL
+int       3
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+jne       near ptr 00007FFE3AB0B292
+mov       edi,1
+jmp       short 00007FFE3AB0B207
+call      00007FFE3AB0B2AB
+jmp       short 00007FFE3AB0B205
+mov       edi,[rbx+10]
+mov       r14,[rbx+8]
+cmp       [r14+8],edi
+jb        near ptr 00007FFE3AB0B273
+add       r14,10
+jmp       short 00007FFE3AB0B1EA
+lea       r14,[rbx+10]
+mov       edi,[rbx+8]
+xor       ebx,ebx
+cmp       ebx,edi
+jge       short 00007FFE3AB0B205
+mov       rdx,[r14+rbx*8]
+mov       rcx,[rsi+8]
+call      qword ptr [rsi+18]
+test      eax,eax
+jne       short 00007FFE3AB0B223
+inc       ebx
+cmp       ebx,edi
+jl        short 00007FFE3AB0B1F0
+xor       edi,edi
+mov       rcx,[rbp+10]
+mov       rax,[rcx+90]
+mov       [rax+4C],dil
+add       rsp,28
+pop       rbx
+pop       rsi
+pop       rdi
+pop       r14
+pop       r15
+pop       rbp
+ret
+mov       edi,1
+jmp       short 00007FFE3AB0B207
+mov       rcx,offset MT_System.Func<DotNetTips.Spargine.Tester.Models.RefTypes.Person, System.Boolean>
+call      CORINFO_HELP_NEWSFAST
+mov       rsi,rax
+mov       rdx,1CA3D800BE0
+mov       rdx,[rdx]
+mov       rcx,rsi
+mov       r8,offset DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+call      qword ptr [7FFE3A236BB0]
+mov       rcx,1CA3D800BE8
+mov       rdx,rsi
+call      CORINFO_HELP_ASSIGN_REF
+jmp       near ptr 00007FFE3AB0AFB2
+call      qword ptr [7FFE3A457A08]
+int       3
+mov       rcx,rbx
+mov       r11,7FFE3A1811D8
+call      qword ptr [r11]
+mov       rcx,rax
+jmp       near ptr 00007FFE3AB0B00B
+mov       r11,7FFE3A1811F0
+call      qword ptr [r11]
+jmp       near ptr 00007FFE3AB0B1BE
+xor       edi,edi
+jmp       near ptr 00007FFE3AB0B207
+sub       rsp,28
+cmp       qword ptr [rbp-30],0
+je        short 00007FFE3AB0B2D9
+mov       rcx,[rbp-30]
+mov       rbx,[rcx]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>+Enumerator
+cmp       rbx,r11
+je        short 00007FFE3AB0B2D9
+mov       r11,7FFE3A1811F0
+call      qword ptr [r11]
+nop
+add       rsp,28
+ret
+
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark+<>c.<IsNotEmptyWithPredicate>b__3_0(DotNetTips.Spargine.Tester.Models.RefTypes.Person)
+mov       rax,[rdx+30]
+test      rax,rax
+je        short 00007FFE3AB0B3A4
+cmp       dword ptr [rax+8],0
+setg      al
+movzx     eax,al
+ret
+xor       eax,eax
+jmp       short 00007FFE3AB0B3A3
+
+System.MulticastDelegate.CtorClosed(System.Object, IntPtr)
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rsi,r8
+test      rdx,rdx
+je        short 00007FFE3A9F7E95
+lea       rcx,[rbx+8]
+call      CORINFO_HELP_ASSIGN_REF
+mov       [rbx+18],rsi
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+call      qword ptr [7FFE3AA44000]
+int       3
+
+</code></pre></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr><th colspan="8">ObservableCollectionExtensionsCollectionBenchmark.IsNotEmpty</th></tr>
+<tr>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+<th>.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmpty()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A962035
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A962024
+mov       esi,[rcx+10]
+test      esi,esi
+setg      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       r11,7FFE3A190B18
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A96200B
+xor       eax,eax
+jmp       short 00007FFE3A962013
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmpty()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A961F55
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A961F44
+mov       esi,[rcx+10]
+test      esi,esi
+setg      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       r11,7FFE3A190B18
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A961F2B
+xor       eax,eax
+jmp       short 00007FFE3A961F33
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmpty()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A951CB5
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A951CA4
+mov       esi,[rcx+10]
+test      esi,esi
+setg      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       r11,7FFE3A180B18
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A951C8B
+xor       eax,eax
+jmp       short 00007FFE3A951C93
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmpty()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A966A95
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A966A84
+mov       esi,[rcx+10]
+test      esi,esi
+setg      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       r11,7FFE3A190D58
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A966A6B
+xor       eax,eax
+jmp       short 00007FFE3A966A73
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmpty()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A9E0EA5
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A9E0E94
+mov       esi,[rcx+10]
+test      esi,esi
+setg      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       r11,7FFE3A190DA8
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A9E0E7B
+xor       eax,eax
+jmp       short 00007FFE3A9E0E83
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmpty()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3A9BEC75
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3A9BEC64
+mov       esi,[rcx+10]
+test      esi,esi
+setg      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       r11,7FFE3A190DA0
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3A9BEC4B
+xor       eax,eax
+jmp       short 00007FFE3A9BEC53
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmpty()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3AA18835
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3AA18824
+mov       esi,[rcx+10]
+test      esi,esi
+setg      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       r11,7FFE3A180F98
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3AA1880B
+xor       eax,eax
+jmp       short 00007FFE3AA18813
+
+</code></pre></td>
+<td style="vertical-align:top;"><pre><code>
+DotNetTips.Spargine.Extensions.BenchmarkTests.ObservableCollectionExtensionsCollectionBenchmark.IsNotEmpty()
+push      rsi
+push      rbx
+sub       rsp,28
+mov       rbx,rcx
+mov       rcx,[rbx+2E8]
+test      rcx,rcx
+je        short 00007FFE3AB00FE5
+mov       rcx,[rcx+8]
+mov       r11,offset MT_System.Collections.Generic.List<DotNetTips.Spargine.Tester.Models.RefTypes.Person>
+cmp       [rcx],r11
+jne       short 00007FFE3AB00FD4
+mov       esi,[rcx+10]
+test      esi,esi
+setg      al
+movzx     eax,al
+mov       rcx,[rbx+90]
+mov       [rcx+4C],al
+add       rsp,28
+pop       rbx
+pop       rsi
+ret
+mov       r11,7FFE3A1611B8
+call      qword ptr [r11]
+mov       esi,eax
+jmp       short 00007FFE3AB00FBB
+xor       eax,eax
+jmp       short 00007FFE3AB00FC3
+
+</code></pre></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

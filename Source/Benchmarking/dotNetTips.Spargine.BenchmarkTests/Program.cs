@@ -32,7 +32,7 @@ public static class Program
 	/// <summary>
 	/// Defines the entry point of the application.
 	/// </summary>
-	public static void Main(string[] args)
+	public static void Main()
 	{
 		var config = DefaultConfig.Instance
 			.AddJob(Job.Default.WithRuntime(CoreRuntime.Latest))
@@ -41,7 +41,7 @@ public static class Program
 		config = config.WithOption(ConfigOptions.DisableOptimizationsValidator, true);
 
 		// Run All Tests
-		BenchmarkHelper.RunAllBenchmarks(config, args);
+		BenchmarkHelper.RunAllBenchmarks(config);
 
 		// Run Selected Tests
 		//BenchmarkHelper.RunBenchmarks(config, true,

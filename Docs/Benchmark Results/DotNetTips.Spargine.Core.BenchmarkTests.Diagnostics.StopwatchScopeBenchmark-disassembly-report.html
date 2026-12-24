@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DisassemblyDiagnoser Output DotNetTips.Spargine.Core.BenchmarkTests.Diagnostics.StopwatchScopeBenchmark-20261212-170425</title>
+<title>DisassemblyDiagnoser Output DotNetTips.Spargine.Core.BenchmarkTests.Diagnostics.StopwatchScopeBenchmark-20261223-211024</title>
 
 <style type="text/css">
     table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -14,7 +14,7 @@
 <body>
 <table>
 <thead>
-<tr><th colspan="1">DotNetTips.Spargine.Core.BenchmarkTests.Diagnostics.StopwatchScopeBenchmark-20261212-170425</th></tr>
+<tr><th colspan="1">DotNetTips.Spargine.Core.BenchmarkTests.Diagnostics.StopwatchScopeBenchmark-20261223-211024</th></tr>
 <tr>
 <th>CreateAndDispose .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3</th>
 </tr>
@@ -43,48 +43,48 @@ call      CORINFO_HELP_NEWSFAST
 mov       rsi,rax
 mov       [rbp-48],rsi
 cmp       byte ptr [rsi+18],0
-jne       short 00007FFE1913798D
+jne       short 00007FFCF6047D9D
 lea       rcx,[rbp-20]
-mov       rax,7FFEA0AD5D00
+mov       rax,7FFD85715D00
 call      rax
 mov       rax,[rbp-20]
 mov       rsi,[rbp-48]
 mov       [rsi+10],rax
 mov       byte ptr [rsi+18],1
-cmp       dword ptr [7FFE78973B10],0
-jne       near ptr 00007FFE19137A27
+cmp       dword ptr [7FFD55843B10],0
+jne       near ptr 00007FFCF6047E37
 mov       rsi,[rbp-48]
 mov       [rbp-58],rsi
 mov       rdi,[rsi+8]
 cmp       byte ptr [rsi+18],0
-je        short 00007FFE191379C7
+je        short 00007FFCF6047DD7
 lea       rcx,[rbp-28]
-mov       rax,7FFEA0AD5D00
+mov       rax,7FFD85715D00
 call      rax
 mov       rax,[rbp-28]
 mov       rsi,[rbp-48]
 sub       rax,[rsi+10]
 add       rdi,rax
-cmp       dword ptr [7FFE78973B10],0
-jne       short 00007FFE19137A11
+cmp       dword ptr [7FFD55843B10],0
+jne       short 00007FFCF6047E21
 vxorps    xmm0,xmm0,xmm0
 vcvtsi2sd xmm0,xmm0,rdi
 vcmpordsd xmm1,xmm0,xmm0
 vandpd    xmm1,xmm1,xmm0
 mov       rcx,7FFFFFFFFFFFFFFF
 vcvttsd2si rax,xmm1
-vucomisd  xmm0,qword ptr [7FFE19137AE0]
+vucomisd  xmm0,qword ptr [7FFCF6047EF0]
 cmovb     rcx,rax
 mov       [rbp-30],rcx
 mov       rbx,[rbp+10]
 mov       rcx,[rbx+90]
 cmp       [rcx],cl
 lea       rcx,[rbp-30]
-call      qword ptr [7FFE1904EDA8]
-jmp       short 00007FFE19137A18
+call      qword ptr [7FFCF5F5EF10]
+jmp       short 00007FFCF6047E28
 call      CORINFO_HELP_POLL_GC
-jmp       short 00007FFE191379C7
-call      00007FFE19137A31
+jmp       short 00007FFCF6047DD7
+call      00007FFCF6047E41
 nop
 add       rsp,68
 pop       rbx
@@ -93,15 +93,15 @@ pop       rdi
 pop       rbp
 ret
 call      CORINFO_HELP_POLL_GC
-jmp       near ptr 00007FFE1913798D
+jmp       near ptr 00007FFCF6047D9D
 sub       rsp,28
 vzeroupper
 mov       rax,[rbp-58]
 cmp       byte ptr [rax+18],0
-je        short 00007FFE19137A66
+je        short 00007FFCF6047E76
 mov       rbx,[rax+8]
 lea       rcx,[rbp-38]
-call      00007FFE18A08CA8
+call      00007FFCF58F8CA8
 mov       rcx,[rbp-38]
 mov       rax,[rbp-58]
 sub       rcx,[rax+10]
@@ -109,12 +109,12 @@ add       rcx,rbx
 mov       [rax+8],rcx
 mov       byte ptr [rax+18],0
 cmp       qword ptr [rbp-50],0
-je        short 00007FFE19137AD7
+je        short 00007FFCF6047EE7
 mov       rbx,[rax+8]
 cmp       byte ptr [rax+18],0
-je        short 00007FFE19137A8F
+je        short 00007FFCF6047E9F
 lea       rcx,[rbp-40]
-call      00007FFE18A08CA8
+call      00007FFCF58F8CA8
 mov       rdx,[rbp-40]
 mov       rax,[rbp-58]
 sub       rdx,[rax+10]
@@ -125,12 +125,12 @@ vcmpordsd xmm1,xmm0,xmm0
 vandpd    xmm1,xmm1,xmm0
 mov       rdx,7FFFFFFFFFFFFFFF
 vcvttsd2si rcx,xmm1
-vucomisd  xmm0,qword ptr [7FFE19137AE0]
+vucomisd  xmm0,qword ptr [7FFCF6047EF0]
 cmovb     rdx,rcx
 mov       rcx,offset DotNetTips.Spargine.Core.BenchmarkTests.Diagnostics.StopwatchScopeBenchmark+<>c.<Setup>b__2_0(System.TimeSpan)
 mov       rax,[rbp-50]
 cmp       [rax+18],rcx
-je        short 00007FFE19137AD7
+je        short 00007FFCF6047EE7
 mov       rcx,[rax+8]
 call      qword ptr [rax+18]
 nop

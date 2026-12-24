@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark-20261212-152938</title>
+<title>DotNetTips.Spargine.Core.BenchmarkTests.Threading.TaskTrackerBenchmark-20261223-193840</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -24,16 +24,16 @@ InvocationCount=1  UnrollFactor=1  Categories=Threading
 </code></pre>
 
 <table>
-<thead><tr><th>Method                                          </th><th>Mean </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Min  </th><th>Q1   </th><th>Median</th><th>Q3   </th><th>Max   </th><th>Op/s</th><th>CI99.9% Margin</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Allocated</th>
+<thead><tr><th>Method                                          </th><th>Mean </th><th>Error</th><th>StdDev</th><th>StdErr</th><th>Median</th><th>Min  </th><th>Q1   </th><th>Q3   </th><th>Max   </th><th>Op/s</th><th>Iterations</th><th>Baseline</th><th>Exceptions</th><th>Code Size</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>&#39;Register: duplicate pending task&#39;</td><td>23,333.0 ns</td><td>2,756.7 ns</td><td>7,730.2 ns</td><td>810.3 ns</td><td>9,100.0 ns</td><td>15,950.0 ns</td><td>24,300.0 ns</td><td>28,200.0 ns</td><td>43,400.0 ns</td><td>42,857.8</td><td>-359.7 ns</td><td>91.00</td><td>No</td><td>-</td><td>93 B</td><td>96 B</td>
-</tr><tr><td>&#39;Register: fresh pending task with callback&#39;</td><td>57,945.1 ns</td><td>3,509.4 ns</td><td>9,306.5 ns</td><td>1,027.7 ns</td><td>38,700.0 ns</td><td>52,675.0 ns</td><td>57,950.0 ns</td><td>61,975.0 ns</td><td>90,500.0 ns</td><td>17,257.7</td><td>-472.9 ns</td><td>82.00</td><td>No</td><td>-</td><td>343 B</td><td>520 B</td>
-</tr><tr><td>&#39;Register: fresh pending task&#39;</td><td>60,480.2 ns</td><td>3,840.7 ns</td><td>10,769.6 ns</td><td>1,129.0 ns</td><td>41,800.0 ns</td><td>52,800.0 ns</td><td>59,000.0 ns</td><td>64,400.0 ns</td><td>89,800.0 ns</td><td>16,534.3</td><td>-519.0 ns</td><td>91.00</td><td>No</td><td>-</td><td>93 B</td><td>520 B</td>
-</tr><tr><td>&#39;Unregister(Task): existing pending task&#39;</td><td>33,889.0 ns</td><td>3,278.3 ns</td><td>9,192.7 ns</td><td>963.7 ns</td><td>17,800.0 ns</td><td>27,850.0 ns</td><td>32,700.0 ns</td><td>38,050.0 ns</td><td>58,700.0 ns</td><td>29,508.1</td><td>-436.3 ns</td><td>91.00</td><td>No</td><td>-</td><td>90 B</td><td>64 B</td>
-</tr><tr><td>&#39;Unregister(Ulid): existing pending task&#39;</td><td>15,065.4 ns</td><td>1,416.6 ns</td><td>3,972.4 ns</td><td>416.4 ns</td><td>6,550.0 ns</td><td>12,300.0 ns</td><td>14,550.0 ns</td><td>17,450.0 ns</td><td>25,550.0 ns</td><td>66,377.3</td><td>-162.7 ns</td><td>91.00</td><td>No</td><td>-</td><td>51 B</td><td>-</td>
-</tr><tr><td>&#39;WaitForCompletionAsync: empty tracker&#39;</td><td>28,711.2 ns</td><td>2,192.6 ns</td><td>6,075.8 ns</td><td>644.0 ns</td><td>16,800.0 ns</td><td>24,800.0 ns</td><td>27,400.0 ns</td><td>31,500.0 ns</td><td>44,300.0 ns</td><td>34,829.6</td><td>-277.5 ns</td><td>89.00</td><td>No</td><td>-</td><td>318 B</td><td>-</td>
-</tr><tr><td>&#39;WaitForCompletionAsync: pending task signaled inline&#39;</td><td>77,341.3 ns</td><td>5,231.0 ns</td><td>14,754.1 ns</td><td>1,538.2 ns</td><td>36,850.0 ns</td><td>69,850.0 ns</td><td>74,950.0 ns</td><td>81,725.0 ns</td><td>118,750.0 ns</td><td>12,929.7</td><td>-723.1 ns</td><td>92.00</td><td>No</td><td>-</td><td>318 B</td><td>528 B</td>
-</tr><tr><td>&#39;WaitForCompletionAsync: pending task, zero timeout&#39;</td><td>48,902.3 ns</td><td>3,042.9 ns</td><td>8,278.4 ns</td><td>892.7 ns</td><td>32,200.0 ns</td><td>44,175.0 ns</td><td>48,000.0 ns</td><td>52,850.0 ns</td><td>73,400.0 ns</td><td>20,448.9</td><td>-403.3 ns</td><td>86.00</td><td>No</td><td>-</td><td>318 B</td><td>160 B</td>
+</thead><tbody><tr><td>&#39;Register: duplicate pending task&#39;</td><td>23,163.6 ns</td><td>2,692.1 ns</td><td>7,415.0 ns</td><td>790.4 ns</td><td>25,150.0 ns</td><td>10,100.0 ns</td><td>16,675.0 ns</td><td>27,825.0 ns</td><td>43,800.0 ns</td><td>43,171.1</td><td>88.00</td><td>No</td><td>-</td><td>93 B</td><td>96 B</td>
+</tr><tr><td>&#39;Register: fresh pending task with callback&#39;</td><td>66,605.9 ns</td><td>5,074.5 ns</td><td>14,395.4 ns</td><td>1,492.7 ns</td><td>62,550.0 ns</td><td>46,650.0 ns</td><td>57,450.0 ns</td><td>69,950.0 ns</td><td>109,050.0 ns</td><td>15,013.7</td><td>93.00</td><td>No</td><td>-</td><td>343 B</td><td>520 B</td>
+</tr><tr><td>&#39;Register: fresh pending task&#39;</td><td>62,144.4 ns</td><td>4,100.8 ns</td><td>11,363.3 ns</td><td>1,204.5 ns</td><td>59,550.0 ns</td><td>36,450.0 ns</td><td>55,950.0 ns</td><td>66,550.0 ns</td><td>95,950.0 ns</td><td>16,091.6</td><td>89.00</td><td>No</td><td>-</td><td>93 B</td><td>520 B</td>
+</tr><tr><td>&#39;Unregister(Task): existing pending task&#39;</td><td>35,813.8 ns</td><td>3,112.4 ns</td><td>8,520.2 ns</td><td>913.5 ns</td><td>34,900.0 ns</td><td>19,900.0 ns</td><td>30,350.0 ns</td><td>38,900.0 ns</td><td>59,200.0 ns</td><td>27,922.2</td><td>87.00</td><td>No</td><td>-</td><td>90 B</td><td>64 B</td>
+</tr><tr><td>&#39;Unregister(Ulid): existing pending task&#39;</td><td>15,004.2 ns</td><td>1,143.9 ns</td><td>3,282.0 ns</td><td>336.7 ns</td><td>14,600.0 ns</td><td>8,700.0 ns</td><td>12,550.0 ns</td><td>17,150.0 ns</td><td>24,300.0 ns</td><td>66,648.0</td><td>95.00</td><td>No</td><td>-</td><td>51 B</td><td>-</td>
+</tr><tr><td>&#39;WaitForCompletionAsync: empty tracker&#39;</td><td>27,307.5 ns</td><td>2,241.3 ns</td><td>6,135.6 ns</td><td>657.8 ns</td><td>26,350.0 ns</td><td>16,950.0 ns</td><td>22,850.0 ns</td><td>29,450.0 ns</td><td>43,650.0 ns</td><td>36,620.0</td><td>87.00</td><td>No</td><td>-</td><td>318 B</td><td>-</td>
+</tr><tr><td>&#39;WaitForCompletionAsync: pending task signaled inline&#39;</td><td>72,147.5 ns</td><td>3,248.1 ns</td><td>8,499.8 ns</td><td>950.3 ns</td><td>73,200.0 ns</td><td>50,750.0 ns</td><td>66,800.0 ns</td><td>76,750.0 ns</td><td>102,050.0 ns</td><td>13,860.5</td><td>80.00</td><td>No</td><td>-</td><td>318 B</td><td>528 B</td>
+</tr><tr><td>&#39;WaitForCompletionAsync: pending task, zero timeout&#39;</td><td>45,847.1 ns</td><td>3,341.3 ns</td><td>9,146.8 ns</td><td>980.6 ns</td><td>46,000.0 ns</td><td>26,900.0 ns</td><td>39,250.0 ns</td><td>50,450.0 ns</td><td>71,100.0 ns</td><td>21,811.6</td><td>87.00</td><td>No</td><td>-</td><td>318 B</td><td>160 B</td>
 </tr></tbody></table>
 </body>
 </html>

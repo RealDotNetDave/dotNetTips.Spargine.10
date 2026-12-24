@@ -10,9 +10,8 @@ Important JSON behavior:
 - This script supports both.
 
 Disassembly report behavior:
-- BenchmarkDotNet disassembly reports end with: -disassembly-report.html
-- OLD reports become: -disassembly-report-old.html
-- NEW reports become: -disassembly-report-new.html
+- Copy assembly Markdown, pretty diffs, and HTML reports to the review folder.
+- Insert -old or -new immediately before the final extension.
 
 Step 1:
 - Copy current *-report.csv files from Benchmark Results into docs\Charts\Data.
@@ -20,15 +19,19 @@ Step 1:
 - Anything under Benchmark Results\Archive is excluded.
 
 Step 2:
-- OLD reports are copied from Benchmark Results\Archive\2026APR into D:\temp\sparginebenchmarkreview.
+- OLD reports are copied from Benchmark Results\Archive\<ArchiveFolderName> into D:\temp\sparginebenchmarkreview.
   - *-report-full.json becomes *-report-full-old.json
   - *-report.json      becomes *-report-old.json
   - *-report.csv       becomes *-report-old.csv
+  - *-asm.md becomes *-asm-old.md
+  - *-asm.pretty.diff.md becomes *-asm.pretty.diff-old.md
   - *-disassembly-report.html becomes *-disassembly-report-old.html
 - NEW reports are copied from Benchmark Results into D:\temp\sparginebenchmarkreview.
   - *-report-full.json becomes *-report-full-new.json
   - *-report.json      becomes *-report-new.json
   - *-report.csv       becomes *-report-new.csv
+  - *-asm.md becomes *-asm-new.md
+  - *-asm.pretty.diff.md becomes *-asm.pretty.diff-new.md
   - *-disassembly-report.html becomes *-disassembly-report-new.html
 - NEW reports are discovered recursively under Benchmark Results.
 - Anything under Benchmark Results\Archive is excluded from the NEW report set.
@@ -54,6 +57,7 @@ $ErrorActionPreference = 'Stop'
 $archiveRoot = Join-Path $SourceRoot 'Archive'
 $oldSource = Join-Path $archiveRoot $ArchiveFolderName
 $currentSource = $SourceRoot
+$disassemblyFilters = @('*-asm.md', '*-asm.pretty.diff.md', '*-disassembly-report.html')
 
 # ----------------------------
 # Helpers
@@ -133,7 +137,10 @@ function Get-ReviewDisassemblyName {
 		[string]$Kind
 	)
 
-	return (Rename-Suffix -FileName $FileName -OldSuffix '-disassembly-report.html' -NewSuffix "-disassembly-report-$Kind.html")
+	# Keep compound names such as -asm.pretty.diff intact.
+	$baseName = [System.IO.Path]::GetFileNameWithoutExtension($FileName)
+	$extension = [System.IO.Path]::GetExtension($FileName)
+	return "${baseName}-${Kind}${extension}"
 }
 
 function Should-CopyFile {
@@ -366,7 +373,7 @@ foreach ($file in $currentCsvFiles) {
 }
 
 # ----------------------------
-# Step 2a: OLD reports from Archive\2026APR
+# Step 2a: OLD reports from Archive\<ArchiveFolderName>
 # ----------------------------
 $step2OldJson = New-StepSummary
 $step2OldCsv  = New-StepSummary
@@ -408,7 +415,7 @@ else {
 		Add-CopyResult -Summary $step2OldCsv -SourceFile $file -DestinationPath $destinationPath -DisplayName 'OLD CSV' -ForceCopy:$ForceCopy
 	}
 
-	$oldDisassemblyFiles = @(Get-BenchmarkReportFiles -Path $oldSource -Filters @('*-disassembly-report.html'))
+	$oldDisassemblyFiles = @(Get-BenchmarkReportFiles -Path $oldSource -Filters $disassemblyFilters)
 	Print-DiscoveredFiles -Label 'OLD disassembly reports' -Files $oldDisassemblyFiles
 
 	foreach ($file in $oldDisassemblyFiles) {
@@ -455,7 +462,7 @@ foreach ($file in $newCsvFiles) {
 	Add-CopyResult -Summary $step2NewCsv -SourceFile $file -DestinationPath $destinationPath -DisplayName 'NEW CSV' -ForceCopy:$ForceCopy
 }
 
-$newDisassemblyFiles = @(Get-BenchmarkReportFiles -Path $currentSource -Filters @('*-disassembly-report.html') -ExcludeDirectory $archiveRoot)
+$newDisassemblyFiles = @(Get-BenchmarkReportFiles -Path $currentSource -Filters $disassemblyFilters -ExcludeDirectory $archiveRoot)
 Print-DiscoveredFiles -Label 'NEW disassembly reports' -Files $newDisassemblyFiles
 
 foreach ($file in $newDisassemblyFiles) {
@@ -471,10 +478,10 @@ Print-StepSummary -Title 'Step 1 current CSV -> Charts\Data' -Summary $step1
 
 Print-StepSummary -Title 'Step 2a OLD JSON -> *-report-full-old.json or *-report-old.json' -Summary $step2OldJson
 Print-StepSummary -Title 'Step 2a OLD CSV  -> *-report-old.csv' -Summary $step2OldCsv
-Print-StepSummary -Title 'Step 2a OLD disassembly -> *-disassembly-report-old.html' -Summary $step2OldDisassembly
+Print-StepSummary -Title 'Step 2a OLD disassembly -> *-asm-old.md, *-asm.pretty.diff-old.md, *-disassembly-report-old.html' -Summary $step2OldDisassembly
 
 Print-StepSummary -Title 'Step 2b NEW JSON -> *-report-full-new.json or *-report-new.json' -Summary $step2NewJson
 Print-StepSummary -Title 'Step 2b NEW CSV  -> *-report-new.csv' -Summary $step2NewCsv
-Print-StepSummary -Title 'Step 2b NEW disassembly -> *-disassembly-report-new.html' -Summary $step2NewDisassembly
+Print-StepSummary -Title 'Step 2b NEW disassembly -> *-asm-new.md, *-asm.pretty.diff-new.md, *-disassembly-report-new.html' -Summary $step2NewDisassembly
 
 Write-Host "`nDone."
