@@ -17,6 +17,7 @@ using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Reports;
 
 using DotNetTips.Spargine.Benchmarking;
+using DotNetTips.Spargine.BenchmarkTests.IO;
 
 using Perfolizer.Horology;
 
@@ -41,11 +42,11 @@ public static class Program
 		config = config.WithOption(ConfigOptions.DisableOptimizationsValidator, true);
 
 		// Run All Tests
-		BenchmarkHelper.RunAllBenchmarks(config);
+		//BenchmarkHelper.RunAllBenchmarks(config);
 
 		// Run Selected Tests
-		//BenchmarkHelper.RunBenchmarks(config, true,
-		//	typeof(TempFileManagerCreateFilesBenchmark)
-		//	);
+		BenchmarkHelper.RunBenchmarks(config, true,
+			typeof(FileProcessorMoveFilesWithOriginalPathBenchmark)
+			);
 	}
 }
