@@ -4,7 +4,7 @@
 // Created          : 01-19-2019
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-22-2026
+// Last Modified On : 12-24-2026
 // ***********************************************************************
 // <copyright file="RandomData.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) dotNetTips.com - McCarter Consulting. All rights reserved.
@@ -325,7 +325,7 @@ public static class RandomData
 		countyProvinceLength = countyProvinceLength.ArgumentInRange(min: 5, max: 50);
 
 
-		var addresses = new Collection<TAddress>(new List<TAddress>(count));
+		var addresses = new Collection<TAddress>([with(count)]);
 
 		for (var i = 0; i < count; i++)
 		{

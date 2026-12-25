@@ -4,7 +4,7 @@
 // Created          : 09-15-2017
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-02-2026
+// Last Modified On : 12-24-2026
 // ***********************************************************************
 // <copyright file="ObjectExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     David McCarter - dotNetTips.com
@@ -1476,6 +1476,7 @@ public static class ObjectExtensions
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		[RequiresUnreferencedCode("MessagePack serialization may use runtime type discovery depending on resolver configuration.")]
+		[RequiresDynamicCode("Needed Due to New Version of Messagepack.")]
 		[Information(nameof(FastBinaryClone), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public T FastBinaryClone<T>()
 		{
@@ -1540,6 +1541,7 @@ public static class ObjectExtensions
 		[Pure]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		[RequiresUnreferencedCode("MessagePack serialization may use runtime type discovery depending on resolver configuration.")]
+		[RequiresDynamicCode("Needed Due to New Version of Messagepack.")]
 		[Information(nameof(FastBinaryClone), UnitTestStatus = UnitTestStatus.Completed, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Completed, Status = Status.Available)]
 		public T FastBinaryClone<T>([AllowNull] MessagePackSerializerOptions options = null)
 		{

@@ -1,10 +1,10 @@
-// ***********************************************************************
+﻿// ***********************************************************************
 // Assembly         : DotNetTips.Spargine.Benchmarking
 // Author           : David McCarter
 // Created          : 11-13-2021
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-23-2026
+// Last Modified On : 12-25-2026
 // ***********************************************************************
 // <copyright file="Benchmark.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -49,9 +49,8 @@ namespace DotNetTips.Spargine.Benchmarking;
 /// Provides an abstract base for benchmark tests, including setup and cleanup routines, 
 /// methods for consuming objects, generating random data, and updating test entities. 
 /// It also includes properties for accessing various test data and configurations.
-/// Individual benchmark classes opt into memory diagnostics. Define SPARGINE_ISOLATE_MEMORY
-/// in the Benchmarking project to omit the three inherited profilers during a focused allocation run.
-/// This does not change the GC mode, workload, counts or the setup and cleanup entry points.
+/// Individual benchmark classes opt into memory diagnostics. Disassembly, exception and
+/// inlining diagnostics are enabled by default for derived benchmark classes.
 /// </summary>
 [AllStatisticsColumn]
 [BaselineColumn]

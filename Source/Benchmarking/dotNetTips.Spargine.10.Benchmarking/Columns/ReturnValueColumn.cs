@@ -4,7 +4,7 @@
 // Created          : 08-03-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 11-29-2026
+// Last Modified On : 12-25-2026
 // ***********************************************************************
 // <copyright file="ReturnValueColumn.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -30,9 +30,9 @@ namespace DotNetTips.Spargine.Benchmarking.Columns;
 /// the return value of each benchmark workload.
 /// </summary>
 /// <remarks>
-/// The column attempts to instantiate the benchmark type, execute <c>Setup</c>,
-/// invoke the workload method, and then execute <c>Cleanup</c>. If a return value
-/// cannot be resolved safely, <c>N/A</c> is displayed.
+/// The column evaluates supported return-valued workloads outside measurement using the case parameters
+/// and configured global lifecycle methods. Workloads with arguments, no result, or unsupported
+/// asynchronous return types are skipped. If evaluation fails, <c>N/A</c> is displayed.
 /// </remarks>
 [Information(nameof(ReturnValueColumn), Status = Status.Available)]
 public sealed class ReturnValueColumn : IColumn
@@ -149,6 +149,22 @@ public sealed class ReturnValueColumn : IColumn
 	}
 
 	/// <summary>
+	/// Waits for an asynchronous global lifecycle method to complete.
+	/// </summary>
+	/// <param name="result">The result returned by the lifecycle method.</param>
+	private static void AwaitLifecycle(object? result)
+	{
+		if (result is Task task)
+		{
+			task.GetAwaiter().GetResult();
+		}
+		else if (result is ValueTask valueTask)
+		{
+			valueTask.GetAwaiter().GetResult();
+		}
+	}
+
+	/// <summary>
 	/// Formats the value.
 	/// </summary>
 	/// <param name="value">The value.</param>
@@ -186,53 +202,68 @@ public sealed class ReturnValueColumn : IColumn
 	{
 		try
 		{
-			var benchmarkType = benchmarkCase.Descriptor.Type;
-			var workloadMethod = benchmarkCase.Descriptor.WorkloadMethod;
+			var descriptor = benchmarkCase.Descriptor;
+			var workloadMethod = descriptor.WorkloadMethod;
+			var returnType = workloadMethod.ReturnType;
+			var isTaskResult = returnType.IsGenericType && returnType.GetGenericTypeDefinition() == typeof(Task<>);
+			var isValueTaskResult = returnType.IsGenericType && returnType.GetGenericTypeDefinition() == typeof(ValueTask<>);
 
-			if (workloadMethod.GetParameters().Length > 0)
+			if (workloadMethod.GetParameters().Length > 0 || returnType == typeof(void)
+				|| returnType == typeof(ValueTask) || (typeof(Task).IsAssignableFrom(returnType) && !isTaskResult))
 			{
 				return NotAvailable;
 			}
 
-			var instance = Activator.CreateInstance(benchmarkType);
+			var instance = Activator.CreateInstance(descriptor.Type);
 			if (instance is null)
 			{
 				return NotAvailable;
 			}
 
-			var setupMethod = benchmarkType.GetMethod("Setup", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-			_ = setupMethod?.Invoke(instance, null);
-
-			var returnValue = workloadMethod.Invoke(instance, null);
-
-			if (returnValue is Task task)
+			// Avoid changing static benchmark state in the reporting process.
+			const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+			foreach (var parameter in benchmarkCase.Parameters.Items)
 			{
-				task.GetAwaiter().GetResult();
-				returnValue = task.GetType().GetProperty("Result", BindingFlags.Instance | BindingFlags.Public)?.GetValue(task);
+				var property = descriptor.Type.GetProperty(parameter.Name, flags);
+				if (property?.SetMethod is not null)
+				{
+					property.SetValue(instance, parameter.Value);
+					continue;
+				}
+
+				var field = descriptor.Type.GetField(parameter.Name, flags);
+				if (field is null || field.IsInitOnly)
+				{
+					return NotAvailable;
+				}
+
+				field.SetValue(instance, parameter.Value);
 			}
 
-			var cleanupMethod = benchmarkType.GetMethod("Cleanup", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-			_ = cleanupMethod?.Invoke(instance, null);
+			try
+			{
+				AwaitLifecycle(descriptor.GlobalSetupMethod?.Invoke(instance, null));
+				var result = workloadMethod.Invoke(instance, null);
 
-			return FormatValue(returnValue, formatProvider);
+				if (isValueTaskResult)
+				{
+					result = returnType.GetMethod(nameof(ValueTask<>.AsTask))?.Invoke(result, null);
+				}
+
+				if (result is Task task)
+				{
+					task.GetAwaiter().GetResult();
+					result = task.GetType().GetProperty("Result", BindingFlags.Instance | BindingFlags.Public)?.GetValue(task);
+				}
+
+				return FormatValue(result, formatProvider);
+			}
+			finally
+			{
+				AwaitLifecycle(descriptor.GlobalCleanupMethod?.Invoke(instance, null));
+			}
 		}
-		catch (ArgumentException)
-		{
-			return NotAvailable;
-		}
-		catch (InvalidOperationException)
-		{
-			return NotAvailable;
-		}
-		catch (MemberAccessException)
-		{
-			return NotAvailable;
-		}
-		catch (TargetInvocationException)
-		{
-			return NotAvailable;
-		}
-		catch (NotSupportedException)
+		catch (Exception ex) when (ex is not OutOfMemoryException and not AccessViolationException)
 		{
 			return NotAvailable;
 		}

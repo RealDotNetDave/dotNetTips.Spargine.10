@@ -11,7 +11,7 @@
 
   <ItemGroup>
     <PackageReference Update="Microsoft.NET.Test.Sdk">
-      <VersionOverride>18.12.0</VersionOverride>
+      <VersionOverride>18.13.0</VersionOverride>
     </PackageReference>
   </ItemGroup>
 

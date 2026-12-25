@@ -42,7 +42,7 @@ namespace DotNetTips.Spargine.Extensions;
 /// generating hash codes for arrays, removing elements, and more. These methods are designed to be efficient and
 /// are optimized for performance where applicable.
 /// </remarks>
-[Information(Status = Status.Available, Documentation = "https://bit.ly/SpargineArrayExtensions")]
+[Information(Status = Status.UpdateDocumentation, Documentation = "https://bit.ly/SpargineArrayExtensions")]
 public static class ArrayExtensions
 {
 
@@ -2831,6 +2831,45 @@ public static class ArrayExtensions
 			array = array.ArgumentNotNull();
 
 			return (T[])array.Clone();
+		}
+
+		/// <summary>
+		/// Creates a new array containing a shallow copy of the elements in the source array
+		/// using span-based copying.
+		/// </summary>
+		/// <param name="result">
+		/// When this method returns, contains a new array of type <typeparamref name="T"/>
+		/// with the same length and elements as the source array. This parameter is passed
+		/// uninitialized.
+		/// </param>
+		/// <exception cref="ArgumentNullException">
+		/// The source array is <see langword="null"/>.
+		/// </exception>
+		/// <remarks>
+		/// <para>
+		/// This method uses <see cref="Span{T}.CopyTo(Span{T})"/> to efficiently copy
+		/// elements while preserving their original order.
+		/// </para>
+		/// <para>
+		/// For reference types, only the references are copied, not the referenced objects.
+		/// For value types, the values are copied.
+		/// </para>
+		/// <para>
+		/// The time complexity is O(n), and the space complexity is O(n),
+		/// where n is the length of the source array.
+		/// </para>
+		/// </remarks>
+		[Pure]
+		[return: NotNull]
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		[Information(nameof(FastCopy), author: "David McCarter", createdOn: "12/24/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Completed, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public void FastCopy(out T[] result)
+		{
+			array = array.ArgumentNotNull();
+
+			result = new T[array.Length];
+
+			array.AsSpan().CopyTo(result);
 		}
 
 		/// <summary>

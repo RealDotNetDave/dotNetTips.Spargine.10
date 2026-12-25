@@ -1,10 +1,10 @@
-// ***********************************************************************
+﻿// ***********************************************************************
 // Assembly         : DotNetTips.Spargine.10.Benchmarking
 // Author           : David McCarter
 // Created          : 01-01-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-09-2026
+// Last Modified On : 12-25-2026
 // ***********************************************************************
 // <copyright file="BenchmarkHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -22,6 +22,8 @@ using System.Runtime.Versioning;
 
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
+using BenchmarkDotNet.Diagnosers;
+using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 
@@ -651,6 +653,11 @@ public static class BenchmarkHelper
 					{
 						failedBenchmarks.Add(report.BenchmarkCase.DisplayInfo);
 					}
+					else if (GetMemoryDiagnosticWarning(report) is { } warning)
+					{
+						sw.AddDiagnosticEntry(warning);
+						ConsoleLogger.Default.WriteLine(LogKind.Warning, warning);
+					}
 				}
 
 				var totalBenchmarkTime = sw.Elapsed.Subtract(startTime);
@@ -751,6 +758,10 @@ public static class BenchmarkHelper
 						failed = true;
 						ConsoleLogger.Default.WriteLineError($"Benchmark failed: {report.BenchmarkCase.DisplayInfo}");
 					}
+					else if (GetMemoryDiagnosticWarning(report) is { } warning)
+					{
+						ConsoleLogger.Default.WriteLine(LogKind.Warning, warning);
+					}
 				}
 			}
 
@@ -768,6 +779,34 @@ public static class BenchmarkHelper
 
 			Environment.ExitCode = 1;
 		}
+	}
+
+	/// <summary>
+	/// Detects missing or suspicious memory diagnostic measurements without failing timing results.
+	/// </summary>
+	/// <param name="report">The completed benchmark report.</param>
+	/// <returns>A diagnostic warning, or <see langword="null"/> if none is detected.</returns>
+	private static string? GetMemoryDiagnosticWarning(BenchmarkReport report)
+	{
+		var benchmarkCase = report.BenchmarkCase;
+		if (!benchmarkCase.Config.GetDiagnosers().Any(static diagnoser => diagnoser is MemoryDiagnoser))
+		{
+			return null;
+		}
+
+		var stats = report.GcStats;
+		var allocated = stats.GetBytesAllocatedPerOperation(benchmarkCase);
+		if (stats.TotalOperations <= 0 || allocated is null)
+		{
+			return $"Memory diagnostic warning: Missing allocation measurement for {benchmarkCase.DisplayInfo}.";
+		}
+
+		if (allocated == 0 && (stats.Gen0Collections > 0 || stats.Gen1Collections > 0 || stats.Gen2Collections > 0))
+		{
+			return $"Memory diagnostic warning: Zero bytes per operation with recorded GC collections for {benchmarkCase.DisplayInfo}. Verify with a focused rerun.";
+		}
+
+		return null;
 	}
 
 	/// <summary>

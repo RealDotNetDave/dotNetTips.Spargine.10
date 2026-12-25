@@ -438,17 +438,6 @@ public class ObjectExtensionsTests : UnitTester
 		}
 	}
 
-	[TestMethod]
-	public void FastBinaryClone_WithNullOptions_UsesDefaults()
-	{
-		var person = RandomData.GeneratePerson<Person>();
-
-		var clone = person.FastBinaryClone<Person>(null);
-
-		Assert.IsNotNull(clone);
-		Assert.AreNotSame(person, clone);
-		Assert.AreEqual(person.Id, clone.Id);
-	}
 
 	[TestMethod]
 	public void FastBinaryClone_WithOptions_Null_ThrowsArgumentNullException()

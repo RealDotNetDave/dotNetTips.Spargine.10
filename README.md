@@ -1,8 +1,8 @@
-# DotNetTips.Spargine for Microsoft .NET 10 & 11: v2026.10.10.1 
+# DotNetTips.Spargine for Microsoft .NET 10 & 11: v2027.10.1.1 
 ![Spargine 10 banner](https://raw.githubusercontent.com/RealDotNetDave/dotNetTips.Spargine.10/master/Docs/Graphics/SPARGINE-10-BANNER-BACKGROUND-100.png)
 
 Open-source .NET assemblies from dotNetTips.com and [**David (dotNetDave) McCarter**](https://dotnettips.wordpress.com/about/). 
-This repository hosts the **dotNetTips.Spargine** codebase for .NET 10 & 11. Spargine encompasses foundational code that I’ve been building and perfecting since the early days of .NET 2. In addition to the core library, it includes a dedicated library to support efficient testing and another designed specifically for benchmarking your code, helping you achieve optimal performance with ease.
+This repository hosts the **dotNetTips.Spargine** codebase for **.NET 10 & 11**. Spargine encompasses foundational code that I’ve been building and perfecting since the early days of .NET 2. In addition to the core library, it includes a dedicated library to support efficient testing and another designed specifically for benchmarking your code, helping you achieve optimal performance with ease.
 
 Please support this project by [**clicking here**](https://github.com/sponsors/RealDotNetDave).  
 
@@ -12,17 +12,17 @@ All of the assemblies listed below can be found on NuGet by [clicking here](http
 # Projects
 ## Code Quality Stats
 ### DotNetTips.Spargine
-    Unit test coverage: 90.6%
+    Unit test coverage: 90%
 	Benchmark tests: 48
 ### DotNetTips.Spargine.Core
-    Unit test coverage: 88.6%
-    Benchmark tests: 1,527
+    Unit test coverage: 89.2%
+    Benchmark tests: 1,543
 ### DotNetTips.Spargine.Extensions
-    Unit test coverage: 93.8%
-    Benchmark tests: 2,925
+    Unit test coverage: 96.5%
+    Benchmark tests: 4,986
 ### DotNetTips.Spargine.Tester
-    Unit test coverage: 94.4%
-    Benchmark tests: 225
+    Unit test coverage: 96.3%
+    Benchmark tests: 313
 ## Below is the list of classes in this repository
 *  	**DotNetTips.Spargine:** Windows and File I/O Targeting Library.
     
