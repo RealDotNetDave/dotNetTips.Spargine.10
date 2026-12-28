@@ -1,10 +1,10 @@
-﻿// ***********************************************************************
+// ***********************************************************************
 // Assembly         : DotNetTips.Spargine.10.Benchmarking
 // Author           : David McCarter
 // Created          : 01-01-2026
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-25-2026
+// Last Modified On : 12-28-2026
 // ***********************************************************************
 // <copyright file="BenchmarkHelper.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -23,8 +23,8 @@ using System.Runtime.Versioning;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
-using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Loggers;
+using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 
 using DotNetTips.Spargine.Benchmarking.Properties;
@@ -446,13 +446,16 @@ public static class BenchmarkHelper
 	}
 
 	/// <summary>
-	/// Creates a benchmark configuration that preserves existing reports.
+	/// Uses the shared results directory for both the runner and the switcher.
+	/// Closed generic type arguments are already part of the exporter filenames.
+	/// Repeating the same benchmark can replace its previous reports.
 	/// </summary>
-	private static IConfig GetBenchmarkConfig(IConfig config, Type benchmarkType)
+	private static ManualConfig GetBenchmarkConfig(IConfig config)
 	{
-		return benchmarkType.IsGenericType
-			? ManualConfig.Create(config).WithOption(ConfigOptions.DontOverwriteResults, true)
-			: config;
+		// DontOverwriteResults selects a timestamped directory for the whole run.
+		return ManualConfig.Create(config)
+			.WithOption(ConfigOptions.DontOverwriteResults, false)
+			.AddLogger(ConsoleLogger.Default);
 	}
 
 	/// <summary>
@@ -469,6 +472,34 @@ public static class BenchmarkHelper
 		var arguments = string.Join(", ", benchmarkType.GetGenericArguments().Select(GetBenchmarkName));
 
 		return $"{name}<{arguments}>";
+	}
+
+	/// <summary>
+	/// Detects missing or suspicious memory diagnostic measurements without failing timing results.
+	/// </summary>
+	/// <param name="report">The completed benchmark report.</param>
+	/// <returns>A diagnostic warning, or <see langword="null"/> if none is detected.</returns>
+	private static string? GetMemoryDiagnosticWarning(BenchmarkReport report)
+	{
+		var benchmarkCase = report.BenchmarkCase;
+		if (!benchmarkCase.Config.GetDiagnosers().Any(static diagnoser => diagnoser is MemoryDiagnoser))
+		{
+			return null;
+		}
+
+		var stats = report.GcStats;
+		var allocated = stats.GetBytesAllocatedPerOperation(benchmarkCase);
+		if (stats.TotalOperations <= 0 || allocated is null)
+		{
+			return $"Memory diagnostic warning: Missing allocation measurement for {benchmarkCase.DisplayInfo}.";
+		}
+
+		if (allocated == 0 && (stats.Gen0Collections > 0 || stats.Gen1Collections > 0 || stats.Gen2Collections > 0))
+		{
+			return $"Memory diagnostic warning: Zero bytes per operation with recorded GC collections for {benchmarkCase.DisplayInfo}. Verify with a focused rerun.";
+		}
+
+		return null;
 	}
 
 	/// <summary>
@@ -605,7 +636,7 @@ public static class BenchmarkHelper
 					$"All benchmark types must inherit from {nameof(Benchmark)} and be from the calling assembly. Invalid types: {typeNamesCheck}", nameof(benchmarks));
 			}
 
-			config = config.AddLogger(ConsoleLogger.Default);
+			config = GetBenchmarkConfig(config);
 
 			var sw = PerformanceStopwatch.StartNew();
 
@@ -622,13 +653,12 @@ public static class BenchmarkHelper
 			{
 				var benchmarkType = benchmarks[benchmarkIndex];
 				var benchmarkName = GetBenchmarkName(benchmarkType);
-				var benchmarkConfig = GetBenchmarkConfig(config, benchmarkType);
 
 				ConsoleLogger.Default.WriteLineInfo($"Running benchmark {benchmarkIndex + 1} of {benchmarkCount}: {benchmarkName}");
 
 				ConsoleLogger.Default.WriteLineInfo(string.Empty);
 
-				using var runInfo = BenchmarkConverter.TypeToBenchmarks(benchmarkType, benchmarkConfig);
+				using var runInfo = BenchmarkConverter.TypeToBenchmarks(benchmarkType, config);
 
 				var testCount = runInfo.BenchmarksCases.Length;
 				totalTestCount += testCount;
@@ -637,7 +667,7 @@ public static class BenchmarkHelper
 
 				var startTime = sw.Elapsed;
 
-				var runSummary = BenchmarkRunner.Run(benchmarkType, benchmarkConfig);
+				var runSummary = BenchmarkRunner.Run(benchmarkType, config);
 
 				// BenchmarkDotNet reports "N/A" for failed cases in exported reports instead of
 				// surfacing an exception, so the resulting Summary must be inspected directly to
@@ -730,16 +760,11 @@ public static class BenchmarkHelper
 	/// </summary>
 	private static void RunWithArguments(IConfig config, string[] args, Type[] benchmarks)
 	{
-		config = config.AddLogger(ConsoleLogger.Default);
+		config = GetBenchmarkConfig(config);
 
 		try
 		{
 			// Preserve the switcher's command-line filtering and generic discovery.
-			if (benchmarks.Any(static type => type.IsGenericType))
-			{
-				config = ManualConfig.Create(config).WithOption(ConfigOptions.DontOverwriteResults, true);
-			}
-
 			var summaries = BenchmarkSwitcher.FromTypes(benchmarks).Run(args, config);
 			var failed = false;
 
@@ -779,34 +804,6 @@ public static class BenchmarkHelper
 
 			Environment.ExitCode = 1;
 		}
-	}
-
-	/// <summary>
-	/// Detects missing or suspicious memory diagnostic measurements without failing timing results.
-	/// </summary>
-	/// <param name="report">The completed benchmark report.</param>
-	/// <returns>A diagnostic warning, or <see langword="null"/> if none is detected.</returns>
-	private static string? GetMemoryDiagnosticWarning(BenchmarkReport report)
-	{
-		var benchmarkCase = report.BenchmarkCase;
-		if (!benchmarkCase.Config.GetDiagnosers().Any(static diagnoser => diagnoser is MemoryDiagnoser))
-		{
-			return null;
-		}
-
-		var stats = report.GcStats;
-		var allocated = stats.GetBytesAllocatedPerOperation(benchmarkCase);
-		if (stats.TotalOperations <= 0 || allocated is null)
-		{
-			return $"Memory diagnostic warning: Missing allocation measurement for {benchmarkCase.DisplayInfo}.";
-		}
-
-		if (allocated == 0 && (stats.Gen0Collections > 0 || stats.Gen1Collections > 0 || stats.Gen2Collections > 0))
-		{
-			return $"Memory diagnostic warning: Zero bytes per operation with recorded GC collections for {benchmarkCase.DisplayInfo}. Verify with a focused rerun.";
-		}
-
-		return null;
 	}
 
 	/// <summary>
