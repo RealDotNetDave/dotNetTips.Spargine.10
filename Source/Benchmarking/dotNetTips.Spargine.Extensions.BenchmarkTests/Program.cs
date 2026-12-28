@@ -45,7 +45,8 @@ internal sealed class Program
 
 		// Temp tests
 		BenchmarkHelper.RunBenchmarks(config, true,
-typeof(ObjectExtensionsBenchmark)
+typeof(ArrayExtensionsProcessingBenchmark),
+		 typeof(DataflowExtensionsBenchmark)
 		);
 
 		//REDO:
@@ -69,12 +70,14 @@ typeof(ObjectExtensionsBenchmark)
 		//	typeof(ArrayExtensionsFastReplaceBenchmark),
 		//	typeof(ArrayExtensionsSliceBenchmark),
 		//	typeof(ArrayExtensionsMutatingCollectionBenchmark),
+		//  typeof(ArrayExtensionsProcessingBenchmark),
 		//	typeof(AssemblyExtensionsBenchmark),
 		//	typeof(CharacterExtensionsBenchmark),
 		//	typeof(CollectionExtensionsCollectionBenchmark),
 		//	typeof(CollectionExtensionsMutatingCollectionBenchmark),
 		//	typeof(ConcurrentBagExtensionsCollectionBenchmark),
 		//	typeof(DataContextExtensionsBenchmark),
+		//  typeof(DataflowExtensionsBenchmark),
 		//	typeof(DataReaderExtensionsBenchmark),
 		//	typeof(DataTableExtensionsBenchmark),
 		//	typeof(DateTimeExtensionsBenchmark),

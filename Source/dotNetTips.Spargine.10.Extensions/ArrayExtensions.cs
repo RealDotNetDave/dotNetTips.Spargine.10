@@ -4,7 +4,7 @@
 // Created          : 11-21-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-21-2026
+// Last Modified On : 12-25-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensions.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -31,6 +31,7 @@ using DotNetTips.Spargine.Core;
 using DotNetTips.Spargine.Extensions.Properties;
 
 //'![](7050BB9CE02F97B17501B57A581147A7.png;https://bit.ly/Spargine ;;0.01188,0.01188)
+
 namespace DotNetTips.Spargine.Extensions;
 
 /// <summary>
@@ -45,6 +46,18 @@ namespace DotNetTips.Spargine.Extensions;
 [Information(Status = Status.UpdateDocumentation, Documentation = "https://bit.ly/SpargineArrayExtensions")]
 public static class ArrayExtensions
 {
+
+	/// <summary>Enumerates validated array slices without copying elements.</summary>
+	private static IEnumerable<ReadOnlyMemory<T>> EnumerateBatches<T>(T[] array, int batchSize)
+	{
+		for (var offset = 0; offset < array.Length;)
+		{
+			var length = Math.Min(batchSize, array.Length - offset);
+			yield return new ReadOnlyMemory<T>(array, offset, length);
+			offset += length;
+		}
+	}
+
 
 	/// <summary>
 	/// Calculates the average of a nonempty Double array using four vector accumulators.
@@ -1684,6 +1697,19 @@ public static class ArrayExtensions
 		return true;
 	}
 
+	/// <summary>Validates and resolves the requested concurrency.</summary>
+	private static int ResolveParallelDegree(int maxDegreeOfParallelism)
+	{
+		if (maxDegreeOfParallelism == -1)
+		{
+			return Environment.ProcessorCount;
+		}
+
+		ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxDegreeOfParallelism);
+
+		return maxDegreeOfParallelism;
+	}
+
 	/// <summary>
 	/// Provides extension methods for arrays of unmanaged numeric types.
 	/// </summary>
@@ -2516,6 +2542,175 @@ public static class ArrayExtensions
 	/// <param name="array">The array instance.</param>
 	extension<T>([DisallowNull] T[] array)
 	{
+		/// <summary>Enumerates zero-copy batches of the source array.</summary>
+		/// <param name="batchSize">Maximum number of elements in each batch; must be positive.</param>
+		/// <returns>A sequence of read-only memory views.</returns>
+		/// <remarks>Views share the source array. Do not modify the array while consumers use the views. An empty array yields no batches.</remarks>
+		/// <exception cref="ArgumentNullException">A required argument is null.</exception>
+		[Information(nameof(FastBatch), author: "David McCarter", createdOn: "12/25/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public IEnumerable<ReadOnlyMemory<T>> FastBatch(int batchSize)
+		{
+			ArgumentNullException.ThrowIfNull(array);
+			ArgumentOutOfRangeException.ThrowIfNegativeOrZero(batchSize);
+			return EnumerateBatches(array, batchSize);
+		}
+
+		/// <summary>Transforms array elements into a new array in source order.</summary>
+		/// <typeparam name="TResult">The result element type.</typeparam>
+		/// <param name="selector">Transformation delegate.</param>
+		/// <param name="maxDegreeOfParallelism">Maximum concurrency; -1 uses the processor count.</param>
+		/// <param name="parallelThreshold">Minimum length for parallel execution.</param>
+		/// <param name="cancellationToken">Cancellation token.</param>
+		/// <returns>The transformed array.</returns>
+		/// <remarks>Parallel delegates must be thread-safe. The threshold is a tuning parameter, not a universal performance guarantee.</remarks>
+		/// <exception cref="ArgumentNullException">A required argument is null.</exception>
+		[Information(nameof(FastTransform), author: "David McCarter", createdOn: "12/25/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public TResult[] FastTransform<TResult>([DisallowNull] Func<T, TResult> selector, int maxDegreeOfParallelism = -1, int parallelThreshold = 256, CancellationToken cancellationToken = default)
+		{
+			ArgumentNullException.ThrowIfNull(array);
+			ArgumentNullException.ThrowIfNull(selector);
+			ArgumentOutOfRangeException.ThrowIfNegativeOrZero(parallelThreshold);
+
+			var degree = ResolveParallelDegree(maxDegreeOfParallelism);
+
+			cancellationToken.ThrowIfCancellationRequested();
+
+			if (array.Length == 0)
+			{
+				return [];
+			}
+
+			var results = new TResult[array.Length];
+
+			if (degree == 1 || array.Length < parallelThreshold)
+			{
+				for (var index = 0; index < array.Length; index++)
+				{
+					cancellationToken.ThrowIfCancellationRequested();
+					results[index] = selector(array[index]);
+				}
+			}
+			else
+			{
+				_ = Parallel.For(0, array.Length, new ParallelOptions { MaxDegreeOfParallelism = degree, CancellationToken = cancellationToken }, index => results[index] = selector(array[index]));
+			}
+
+			return results;
+		}
+
+		/// <summary>Asynchronously transforms array elements in source order.</summary>
+		/// <typeparam name="TResult">The result element type.</typeparam>
+		/// <param name="selector">Asynchronous transformation delegate.</param>
+		/// <param name="maxDegreeOfParallelism">Maximum concurrency; -1 uses the processor count.</param>
+		/// <param name="cancellationToken">Cancellation token.</param>
+		/// <returns>A task containing the transformed array.</returns>
+		/// <remarks>Delegates must be thread-safe. Cancellation is cooperative. No partial result is returned on failure.</remarks>
+		/// <exception cref="ArgumentNullException">A required argument is null.</exception>
+		[Information(nameof(FastTransformAsync), author: "David McCarter", createdOn: "12/25/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public async Task<TResult[]> FastTransformAsync<TResult>([DisallowNull] Func<T, CancellationToken, ValueTask<TResult>> selector, int maxDegreeOfParallelism = -1, CancellationToken cancellationToken = default)
+		{
+			ArgumentNullException.ThrowIfNull(array);
+			ArgumentNullException.ThrowIfNull(selector);
+
+			var degree = ResolveParallelDegree(maxDegreeOfParallelism);
+
+			cancellationToken.ThrowIfCancellationRequested();
+
+			if (array.Length == 0)
+			{
+				return [];
+			}
+
+			var results = new TResult[array.Length];
+
+			if (degree == 1 || array.Length == 1)
+			{
+				for (var index = 0; index < array.Length; index++)
+				{
+					cancellationToken.ThrowIfCancellationRequested();
+					results[index] = await selector(array[index], cancellationToken).ConfigureAwait(false);
+				}
+			}
+			else
+			{
+				await Parallel.ForEachAsync(Enumerable.Range(0, array.Length), new ParallelOptions { MaxDegreeOfParallelism = degree, CancellationToken = cancellationToken }, async (index, token) =>
+				{
+					results[index] = await selector(array[index], token).ConfigureAwait(false);
+				}).ConfigureAwait(false);
+			}
+
+			return results;
+		}
+
+		/// <summary>Processes array elements asynchronously without allocating a result array.</summary>
+		/// <param name="action">Asynchronous processing delegate.</param>
+		/// <param name="maxDegreeOfParallelism">Maximum concurrency; -1 uses the processor count.</param>
+		/// <param name="cancellationToken">Cancellation token.</param>
+		/// <returns>A task representing completion.</returns>
+		/// <remarks>Delegates must be thread-safe. Side effects may already have occurred if processing fails.</remarks>
+		/// <exception cref="ArgumentNullException">A required argument is null.</exception>
+		[Information(nameof(FastProcessorAsync), author: "David McCarter", createdOn: "12/25/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public async Task FastProcessorAsync([DisallowNull] Func<T, CancellationToken, ValueTask> action, int maxDegreeOfParallelism = -1, CancellationToken cancellationToken = default)
+		{
+			ArgumentNullException.ThrowIfNull(array);
+			ArgumentNullException.ThrowIfNull(action);
+
+			var degree = ResolveParallelDegree(maxDegreeOfParallelism);
+
+			cancellationToken.ThrowIfCancellationRequested();
+
+			if (degree == 1 || array.Length <= 1)
+			{
+				foreach (var item in array)
+				{
+					cancellationToken.ThrowIfCancellationRequested();
+					await action(item, cancellationToken).ConfigureAwait(false);
+				}
+
+				return;
+			}
+
+			await Parallel.ForEachAsync(array, new ParallelOptions { MaxDegreeOfParallelism = degree, CancellationToken = cancellationToken }, action).ConfigureAwait(false);
+		}
+
+		/// <summary>Distributes every array element to each synchronous consumer.</summary>
+		/// <param name="consumers">Consumer delegates.</param>
+		/// <param name="maxDegreeOfParallelism">Maximum concurrent consumers; -1 uses the processor count.</param>
+		/// <param name="cancellationToken">Cancellation token.</param>
+		/// <remarks>Each consumer receives elements in source order. Consumers can run concurrently and must not modify the source array. Failure can leave partial delivery.</remarks>
+		/// <exception cref="ArgumentNullException">A required argument is null.</exception>
+		[Information(nameof(FastDistribute), author: "David McCarter", createdOn: "12/25/2026", UnitTestStatus = UnitTestStatus.None, OptimizationStatus = OptimizationStatus.Optimize, BenchmarkStatus = BenchmarkStatus.Benchmark, Status = Status.New)]
+		public void FastDistribute([DisallowNull] IReadOnlyList<Action<T>> consumers, int maxDegreeOfParallelism = -1, CancellationToken cancellationToken = default)
+		{
+			ArgumentNullException.ThrowIfNull(array);
+			ArgumentNullException.ThrowIfNull(consumers);
+
+			var degree = ResolveParallelDegree(maxDegreeOfParallelism);
+			var targets = consumers.ToArray();
+
+			foreach (var target in targets)
+			{
+				ArgumentNullException.ThrowIfNull(target);
+			}
+
+			cancellationToken.ThrowIfCancellationRequested();
+
+			if (array.Length == 0 || targets.Length == 0)
+			{
+				return;
+			}
+
+			_ = Parallel.For(0, targets.Length, new ParallelOptions { MaxDegreeOfParallelism = degree, CancellationToken = cancellationToken }, index =>
+			{
+				var target = targets[index];
+				foreach (var item in array)
+				{
+					cancellationToken.ThrowIfCancellationRequested();
+					target(item);
+				}
+			});
+		}
+
 		/// <summary>
 		/// Adds an item to the beginning of the specified array.
 		/// </summary>

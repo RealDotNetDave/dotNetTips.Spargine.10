@@ -1,10 +1,10 @@
-// ***********************************************************************
+﻿// ***********************************************************************
 // Assembly         : DotNetTips.Spargine.Extensions.Tests
 // Author           : David McCarter
 // Created          : 12-17-2020
 //
 // Last Modified By : David McCarter
-// Last Modified On : 12-18-2026
+// Last Modified On : 12-25-2026
 // ***********************************************************************
 // <copyright file="ArrayExtensionsTests.cs" company="dotNetTips.com - McCarter Consulting">
 //     Copyright (c) David McCarter - dotNetTips.com. All rights reserved.
@@ -7368,4 +7368,421 @@ public class ArrayExtensionsTests
 
 		CollectionAssert.AreEqual(expected, data);
 	}
+
+	[TestMethod]
+	[DataRow(0, 3)]
+	[DataRow(1, 3)]
+	[DataRow(6, 3)]
+	[DataRow(7, 3)]
+	[DataRow(7, 1)]
+	[DataRow(7, 20)]
+	public void FastBatch_PreservesOrderAndPartialBatch(int count, int size)
+	{
+		var source = Enumerable.Range(0, count).ToArray();
+		var batches = source.FastBatch(size).ToArray();
+		Assert.AreEqual((count + size - 1) / size, batches.Length);
+		CollectionAssert.AreEqual(source, batches.SelectMany(static batch => batch.ToArray()).ToArray());
+		for (var index = 0; index < batches.Length; index++)
+		{
+			Assert.AreEqual(Math.Min(size, count - index * size), batches[index].Length);
+		}
+	}
+
+	[TestMethod]
+	public void FastBatch_ReferencesOriginalArray()
+	{
+		var source = new[] { 1, 2, 3, 4, 5 };
+		var batches = source.FastBatch(2).ToArray();
+		for (var index = 0; index < batches.Length; index++)
+		{
+			Assert.IsTrue(System.Runtime.InteropServices.MemoryMarshal.TryGetArray(batches[index], out var segment));
+			Assert.AreSame(source, segment.Array);
+			Assert.AreEqual(index * 2, segment.Offset);
+		}
+		source[2] = 42;
+		Assert.AreEqual(42, batches[1].Span[0]);
+	}
+
+	[TestMethod]
+	public void FastBatch_NullArray_Throws()
+	{
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => ((int[])null!).FastBatch(2));
+	}
+
+	[TestMethod]
+	[DataRow(0)]
+	[DataRow(-1)]
+	public void FastBatch_InvalidSize_Throws(int size)
+	{
+		_ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new[] { 1 }.FastBatch(size));
+	}
+
+	[TestMethod]
+	[DataRow(0, 1, 256)]
+	[DataRow(1, 2, 256)]
+	[DataRow(255, 2, 256)]
+	[DataRow(256, 2, 256)]
+	[DataRow(257, 2, 256)]
+	[DataRow(1024, 1, 1)]
+	[DataRow(1024, -1, 1)]
+	public void FastTransform_PreservesOrder(int count, int degree, int threshold)
+	{
+		var source = Enumerable.Range(0, count).ToArray();
+		var expected = source.Select(static value => value * 2).ToArray();
+		var result = source.FastTransform(static value => value * 2, degree, threshold);
+		CollectionAssert.AreEqual(expected, result);
+		CollectionAssert.AreEqual(Enumerable.Range(0, count).ToArray(), source);
+	}
+
+	[TestMethod]
+	public void FastTransform_NullArray_Throws()
+	{
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => ((int[])null!).FastTransform(static value => value));
+	}
+
+	[TestMethod]
+	public void FastTransform_NullSelector_Throws()
+	{
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => new[] { 1 }.FastTransform((Func<int, int>)null!));
+	}
+
+	[TestMethod]
+	public void FastTransform_InvalidDegree_Throws()
+	{
+		_ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new[] { 1 }.FastTransform(static value => value, 0));
+	}
+
+	[TestMethod]
+	public void FastTransform_InvalidThreshold_Throws()
+	{
+		_ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new[] { 1 }.FastTransform(static value => value, parallelThreshold: 0));
+	}
+
+	[TestMethod]
+	public void FastTransform_SequentialSelectorFailure_Throws()
+	{
+		_ = Assert.ThrowsExactly<InvalidOperationException>(() => new[] { 1 }.FastTransform((Func<int, int>)(static _ => throw new InvalidOperationException()), 1));
+	}
+
+	[TestMethod]
+	public void FastTransform_PreCanceled_Throws()
+	{
+		_ = Assert.ThrowsExactly<OperationCanceledException>(() => new[] { 1 }.FastTransform(static value => value, cancellationToken: new CancellationToken(true)));
+	}
+
+	[TestMethod]
+	public void FastTransform_ParallelSelectorFailure_ThrowsAggregate()
+	{
+		var error = Assert.ThrowsExactly<AggregateException>(() => new[] { 1, 2 }.FastTransform((Func<int, int>)(static _ => throw new InvalidOperationException()), 2, 1));
+		Assert.IsTrue(error.Flatten().InnerExceptions.All(static exception => exception is InvalidOperationException));
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	[DataRow(0, 2)]
+	[DataRow(1, 2)]
+	[DataRow(64, 1)]
+	[DataRow(64, 4)]
+	[DataRow(64, -1)]
+	public async Task FastTransformAsync_PreservesOrder(int count, int degree)
+	{
+		var source = Enumerable.Range(0, count).ToArray();
+		var result = await source.FastTransformAsync(async (value, token) =>
+		{
+			await Task.Yield();
+			token.ThrowIfCancellationRequested();
+			return value * 2;
+		}, degree).WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+		CollectionAssert.AreEqual(source.Select(static value => value * 2).ToArray(), result);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastTransformAsync_SynchronousValueTask_ReturnsResults()
+	{
+		var result = await new[] { 1, 2, 3 }.FastTransformAsync(static (value, _) => ValueTask.FromResult(value * 2), 2).WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+		CollectionAssert.AreEqual(new[] { 2, 4, 6 }, result);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastTransformAsync_NullArray_Throws()
+	{
+		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => (((int[])null!).FastTransformAsync(static (value, _) => ValueTask.FromResult(value))).WaitAsync(TimeSpan.FromSeconds(10))).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastTransformAsync_NullSelector_Throws()
+	{
+		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => (new[] { 1 }.FastTransformAsync((Func<int, CancellationToken, ValueTask<int>>)null!)).WaitAsync(TimeSpan.FromSeconds(10))).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastTransformAsync_InvalidDegree_Throws()
+	{
+		_ = await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(() => (new[] { 1 }.FastTransformAsync(static (value, _) => ValueTask.FromResult(value), -2)).WaitAsync(TimeSpan.FromSeconds(10))).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastTransformAsync_SelectorFailure_Throws()
+	{
+		_ = await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => (new[] { 1, 2 }.FastTransformAsync(static (_, _) => ValueTask.FromException<int>(new InvalidOperationException()), 2)).WaitAsync(TimeSpan.FromSeconds(10))).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	[DataRow(0, 2)]
+	[DataRow(1, 2)]
+	[DataRow(64, 1)]
+	[DataRow(64, 4)]
+	[DataRow(64, -1)]
+	public async Task FastProcessorAsync_ProcessesEveryItemOnce(int count, int degree)
+	{
+		var source = Enumerable.Range(0, count).ToArray();
+		var visits = new int[count];
+		await source.FastProcessorAsync(async (value, token) =>
+		{
+			await Task.Yield();
+			token.ThrowIfCancellationRequested();
+			_ = Interlocked.Increment(ref visits[value]);
+		}, degree).WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+		CollectionAssert.AreEqual(Enumerable.Repeat(1, count).ToArray(), visits);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastProcessorAsync_NullArray_Throws()
+	{
+		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => (((int[])null!).FastProcessorAsync(static (_, _) => ValueTask.CompletedTask)).WaitAsync(TimeSpan.FromSeconds(10))).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastProcessorAsync_NullAction_Throws()
+	{
+		_ = await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => (new[] { 1 }.FastProcessorAsync(null!)).WaitAsync(TimeSpan.FromSeconds(10))).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastProcessorAsync_InvalidDegree_Throws()
+	{
+		_ = await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(() => (new[] { 1 }.FastProcessorAsync(static (_, _) => ValueTask.CompletedTask, 0)).WaitAsync(TimeSpan.FromSeconds(10))).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastProcessorAsync_ActionFailure_Throws()
+	{
+		_ = await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => (new[] { 1, 2 }.FastProcessorAsync(static (_, _) => ValueTask.FromException(new InvalidOperationException()), 2)).WaitAsync(TimeSpan.FromSeconds(10))).ConfigureAwait(false);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastTransformAsync_ConcurrencyIsBounded()
+	{
+		var source = Enumerable.Range(0, 16).ToArray();
+		var entered = 0;
+		var active = 0;
+		var exceeded = 0;
+		var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var operation = source.FastTransformAsync(async (value, token) =>
+		{
+			if (Interlocked.Increment(ref active) > 2)
+			{
+				_ = Interlocked.Exchange(ref exceeded, 1);
+			}
+			if (Interlocked.Increment(ref entered) == 2)
+			{
+				_ = ready.TrySetResult();
+			}
+			try
+			{
+				await release.Task.WaitAsync(token).ConfigureAwait(false);
+			}
+			finally
+			{
+				_ = Interlocked.Decrement(ref active);
+			}
+			return value;
+		}, 2);
+		try
+		{
+			await ready.Task.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+			Assert.AreEqual(2, Volatile.Read(ref active));
+		}
+		finally
+		{
+			_ = release.TrySetResult();
+			await operation.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+		}
+		Assert.AreEqual(0, exceeded);
+		Assert.AreEqual(source.Length, entered);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastTransformAsync_CancellationDuringProcessing()
+	{
+		using var cancellation = new CancellationTokenSource();
+		var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var operation = new[] { 1, 2, 3 }.FastTransformAsync(async (value, token) =>
+		{
+			_ = started.TrySetResult();
+			await Task.Delay(System.Threading.Timeout.InfiniteTimeSpan, token).ConfigureAwait(false);
+			return value;
+		}, 2, cancellation.Token);
+		try
+		{
+			await started.Task.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+		}
+		finally
+		{
+			await cancellation.CancelAsync().ConfigureAwait(false);
+		}
+		try
+		{
+			await operation.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+			Assert.Fail("Expected cancellation.");
+		}
+		catch (OperationCanceledException)
+		{
+			Assert.IsTrue(operation.IsCanceled);
+		}
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastProcessorAsync_ConcurrencyIsBounded()
+	{
+		var source = Enumerable.Range(0, 16).ToArray();
+		var entered = 0;
+		var active = 0;
+		var exceeded = 0;
+		var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var operation = source.FastProcessorAsync(async (value, token) =>
+		{
+			if (Interlocked.Increment(ref active) > 2)
+			{
+				_ = Interlocked.Exchange(ref exceeded, 1);
+			}
+			if (Interlocked.Increment(ref entered) == 2)
+			{
+				_ = ready.TrySetResult();
+			}
+			try
+			{
+				await release.Task.WaitAsync(token).ConfigureAwait(false);
+			}
+			finally
+			{
+				_ = Interlocked.Decrement(ref active);
+			}
+		}, 2);
+		try
+		{
+			await ready.Task.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+			Assert.AreEqual(2, Volatile.Read(ref active));
+		}
+		finally
+		{
+			_ = release.TrySetResult();
+			await operation.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+		}
+		Assert.AreEqual(0, exceeded);
+		Assert.AreEqual(source.Length, entered);
+	}
+
+	[TestMethod]
+	[Timeout(30000)]
+	public async Task FastProcessorAsync_CancellationDuringProcessing()
+	{
+		using var cancellation = new CancellationTokenSource();
+		var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+		var operation = new[] { 1, 2, 3 }.FastProcessorAsync(async (value, token) =>
+		{
+			_ = started.TrySetResult();
+			await Task.Delay(System.Threading.Timeout.InfiniteTimeSpan, token).ConfigureAwait(false);
+		}, 2, cancellation.Token);
+		try
+		{
+			await started.Task.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+		}
+		finally
+		{
+			await cancellation.CancelAsync().ConfigureAwait(false);
+		}
+		try
+		{
+			await operation.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+			Assert.Fail("Expected cancellation.");
+		}
+		catch (OperationCanceledException)
+		{
+			Assert.IsTrue(operation.IsCanceled);
+		}
+	}
+
+	[TestMethod]
+	[DataRow(0, 2)]
+	[DataRow(1, 2)]
+	[DataRow(64, 1)]
+	[DataRow(64, 4)]
+	public void FastDistribute_DeliversEveryItemInOrder(int count, int degree)
+	{
+		var source = Enumerable.Range(0, count).ToArray();
+		var first = new List<int>();
+		var second = new List<int>();
+		source.FastDistribute([first.Add, second.Add], degree);
+		CollectionAssert.AreEqual(source, first.ToArray());
+		CollectionAssert.AreEqual(source, second.ToArray());
+	}
+
+	[TestMethod]
+	public void FastDistribute_NullArray_Throws()
+	{
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => ((int[])null!).FastDistribute([]));
+	}
+
+	[TestMethod]
+	public void FastDistribute_NullConsumers_Throws()
+	{
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => new[] { 1 }.FastDistribute(null!));
+	}
+
+	[TestMethod]
+	public void FastDistribute_NullConsumer_Throws()
+	{
+		_ = Assert.ThrowsExactly<ArgumentNullException>(() => new[] { 1 }.FastDistribute([null!]));
+	}
+
+	[TestMethod]
+	public void FastDistribute_InvalidDegree_Throws()
+	{
+		_ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new[] { 1 }.FastDistribute([], 0));
+	}
+
+	[TestMethod]
+	public void FastDistribute_PreCanceled_Throws()
+	{
+		_ = Assert.ThrowsExactly<OperationCanceledException>(() => new[] { 1 }.FastDistribute([], cancellationToken: new CancellationToken(true)));
+	}
+
+	[TestMethod]
+	public void FastDistribute_ConsumerFailure_Throws()
+	{
+		_ = Assert.ThrowsExactly<AggregateException>(() => new[] { 1 }.FastDistribute([static _ => throw new InvalidOperationException()], 1));
+	}
+
+	[TestMethod]
+	public void FastDistribute_NoConsumers_Completes()
+	{
+		new[] { 1, 2 }.FastDistribute([]);
+	}
+
 }

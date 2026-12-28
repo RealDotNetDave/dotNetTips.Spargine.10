@@ -160,6 +160,15 @@ namespace DotNetTips.Spargine.Extensions.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A target declined a batch..
+        /// </summary>
+        internal static string Error {
+            get {
+                return ResourceManager.GetString("Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The arrays must have the same length..
         /// </summary>
         internal static string ErrorArraysMustHaveSameLength {
@@ -174,6 +183,24 @@ namespace DotNetTips.Spargine.Extensions.Properties {
         internal static string ErrorMatchingElementsChanged {
             get {
                 return ResourceManager.GetString("ErrorMatchingElementsChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A target declined a batch..
+        /// </summary>
+        internal static string ErrorTargetDeclinedBatch {
+            get {
+                return ResourceManager.GetString("ErrorTargetDeclinedBatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The target declined a message..
+        /// </summary>
+        internal static string ErrorTargetDeclinedMessage {
+            get {
+                return ResourceManager.GetString("ErrorTargetDeclinedMessage", resourceCulture);
             }
         }
         
@@ -480,6 +507,15 @@ namespace DotNetTips.Spargine.Extensions.Properties {
         internal static string TheOperationHasTimedOut {
             get {
                 return ResourceManager.GetString("TheOperationHasTimedOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The target declined a message..
+        /// </summary>
+        internal static string TheTargetDeclinedAMessage {
+            get {
+                return ResourceManager.GetString("TheTargetDeclinedAMessage", resourceCulture);
             }
         }
         
