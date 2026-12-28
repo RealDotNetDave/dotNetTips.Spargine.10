@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 07-10-2019
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 12-01-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-28-2026
 // ***********************************************************************
 // <copyright file="PersonValidator.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -39,7 +39,10 @@ public sealed partial class PersonValidator :
 	/// <param name="person">The value-type person whose annotated members are validated.</param>
 	/// <returns>A <see cref="ValidateOptionsResult"/> indicating whether validation succeeded or failed, including any validation error messages.</returns>
 	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
-	public ValidateOptionsResult Validate(string? name, ValuePerson person) => this.Validate(name, new ValuePersonOptions(person));
+	public ValidateOptionsResult Validate(string? name, ValuePerson person)
+	{
+		return this.Validate(name, new ValuePersonOptions(person));
+	}
 }
 
 

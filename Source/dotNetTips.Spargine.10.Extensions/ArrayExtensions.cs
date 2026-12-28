@@ -1171,6 +1171,8 @@ public static class ArrayExtensions
 		return written;
 	}
 
+
+	//!
 	/// <summary>
 	/// Finds the minimum and maximum floating-point values using AVX comparisons.
 	/// </summary>
@@ -1933,6 +1935,8 @@ public static class ArrayExtensions
 			return result;
 		}
 
+
+		//!![](426EF16F5A18CA3B063EE51163E9FFE7.png)
 		/// <summary>
 		/// Finds the minimum and maximum values in the array using hardware acceleration when available.
 		/// </summary>

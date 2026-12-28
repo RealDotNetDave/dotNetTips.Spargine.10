@@ -3,8 +3,8 @@
 // Author           : David McCarter
 // Created          : 07-10-2019
 //
-// Last Modified By : Copilot Agent
-// Last Modified On : 12-01-2026
+// Last Modified By : David McCarter
+// Last Modified On : 12-28-2026
 // ***********************************************************************
 // <copyright file="AddressValidator.cs" company="dotNetTips.com - McCarter Consulting">
 //     McCarter Consulting (David McCarter)
@@ -40,8 +40,10 @@ public sealed partial class AddressValidator :
 	/// <param name="address">The value-type address whose annotated members are validated.</param>
 	/// <returns>A <see cref="ValidateOptionsResult"/> indicating whether validation succeeded or failed, including any validation error messages.</returns>
 	[Information(nameof(Validate), UnitTestStatus = UnitTestStatus.Completed, Status = Status.New)]
-	public ValidateOptionsResult Validate(string? name, ValueAddress address) =>
-		this.Validate(name, new ValueAddressOptions(address));
+	public ValidateOptionsResult Validate(string? name, ValueAddress address)
+	{
+		return this.Validate(name, new ValueAddressOptions(address));
+	}
 }
 
 
