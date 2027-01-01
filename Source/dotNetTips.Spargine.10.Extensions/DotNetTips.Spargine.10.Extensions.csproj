@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
@@ -6,7 +6,7 @@
     <ApplicationIcon>SPARGINE-ICON-GRAPHIC-SMALL.ico</ApplicationIcon>
     <AssemblyName>$(MSBuildProjectName)</AssemblyName>
     <AssemblyTitle>DotNetTips.Spargine.10.Extensions</AssemblyTitle>
-    <AssemblyVersion>2026.10.12.27</AssemblyVersion>
+    <AssemblyVersion>2027.10.1.1</AssemblyVersion>
     <Authors>David McCarter</Authors>
     <AutoIncrementPackageRevision>true</AutoIncrementPackageRevision>
     <BaseOutputPath>..\..\AppBin</BaseOutputPath>
@@ -21,7 +21,7 @@
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <EnablePackageValidation>false</EnablePackageValidation>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <FileVersion>2026.10.12.27</FileVersion>
+    <FileVersion>2027.10.1.1</FileVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -48,7 +48,7 @@
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Title>DotNetTips.Spargine.10.Extensions</Title>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <Version>2026.10.12.27</Version>
+    <Version>2027.10.1.1</Version>
   </PropertyGroup>
   <PropertyGroup>
     <IsTrimmable>true</IsTrimmable>
@@ -66,6 +66,7 @@
 	  --JUN-JUL 2026: Added full benchmark coverage for all extension methods and improved trim safety and validation.
 	  --AUG 2026: Improved SocketExtensions, added ColorExtensions.Average coverage, refreshed collection/string/type extension benchmarks, and marked many extension APIs as stable.
 	  --OCT 2026: Fixed ColorExtensions.Average with expanded unit test coverage, updated SocketExtensions documentation status, marked ArrayExtensions, CollectionExtensions, DateTimeExtensions, DictionaryExtensions, NumericExtensions, StreamExtensions, StringExtensions, FileInfoExtensions, DirectoryInfoExtensions, MemoryExtensions, MessagePackExtensions, ReadOnlyMemoryExtensions, OpenTelemetryExtensions, and EfCoreModelBuilderExtensions APIs as stable, and updated OpenTelemetry.Api dependency to 1.18.0.
+	  --JAN 2027: Added .NET 11 targeting and Native AOT support, added high-performance ArrayExtensions APIs including FastMinMax, FastCount, FastAverage, FastDotProduct, FastIIndexsOf, and FastReplace, added span and ReadOnlySpan math and formatting overloads, refined collection and HTTP helpers, removed obsolete APIs, and refreshed benchmarks, documentation, package metadata, and unit-test coverage.
 	</PackageReleaseNotes>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
@@ -6,7 +6,7 @@
     <ApplicationIcon>SPARGINE-ICON-GRAPHIC-SMALL.ico</ApplicationIcon>
     <AssemblyName>$(MSBuildProjectName)</AssemblyName>
     <AssemblyTitle>DotNetTips.Spargine.10.Tester</AssemblyTitle>
-    <AssemblyVersion>2026.10.12.27</AssemblyVersion>
+    <AssemblyVersion>2027.10.1.1</AssemblyVersion>
     <Authors>David McCarter</Authors>
     <AutoIncrementPackageRevision>true</AutoIncrementPackageRevision>
     <BaseOutputPath>..\..\AppBin</BaseOutputPath>
@@ -21,7 +21,7 @@
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <EnablePackageValidation>false</EnablePackageValidation>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <FileVersion>2026.10.12.27</FileVersion>
+    <FileVersion>2027.10.1.1</FileVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -50,7 +50,7 @@
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Title>DotNetTips.Spargine.10.Tester</Title>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <Version>2026.10.12.27</Version>
+    <Version>2027.10.1.1</Version>
   </PropertyGroup>
   <PropertyGroup>
     <IsTrimmable>true</IsTrimmable>
@@ -68,6 +68,7 @@
 	  --JUN-JUL 2026: Added advanced random data generators including GenerateGuid, new benchmarks, and PerformanceStopwatch-based validation.
 	  --AUG 2026: Updated RandomData [Information] attributes and file headers and marked stable APIs as available.
 	  --OCT 2026: Updated RandomData [Information] attributes and status to Available, and updated OpenTelemetry.Api dependency to 1.18.0.
+	  --JAN 2027: Added .NET 11 targeting and Native AOT support, expanded person and address validation, added JSON serializer contexts for reference and value types, refreshed RandomData and converter implementations, improved benchmark and documentation metadata, removed obsolete APIs, and expanded unit-test coverage.
 	</PackageReleaseNotes>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

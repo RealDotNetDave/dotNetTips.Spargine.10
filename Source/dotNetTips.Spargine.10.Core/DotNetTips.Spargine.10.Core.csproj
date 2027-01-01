@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
@@ -6,7 +6,7 @@
     <ApplicationIcon>SPARGINE-ICON-GRAPHIC-SMALL.ico</ApplicationIcon>
     <AssemblyName>$(MSBuildProjectName)</AssemblyName>
     <AssemblyTitle>DotNetTips.Spargine.10.Core</AssemblyTitle>
-    <AssemblyVersion>2026.10.12.27</AssemblyVersion>
+    <AssemblyVersion>2027.10.1.1</AssemblyVersion>
     <Authors>David McCarter</Authors>
     <AutoIncrementPackageRevision>true</AutoIncrementPackageRevision>
     <BaseOutputPath>..\..\AppBin</BaseOutputPath>
@@ -21,7 +21,7 @@
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <EnablePackageValidation>false</EnablePackageValidation>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <FileVersion>2026.10.12.27</FileVersion>
+    <FileVersion>2027.10.1.1</FileVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -48,7 +48,7 @@
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Title>DotNetTips.Spargine.10.Core</Title>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <Version>2026.10.12.27</Version>
+    <Version>2027.10.1.1</Version>
   </PropertyGroup>
   <PropertyGroup>
     <IsTrimmable>true</IsTrimmable>
@@ -66,6 +66,7 @@
 	  --JUN-JUL 2026: Added new .NET 10+ APIs and validation, introduced InformationScanner, enhanced trim safety, and refactored to PerformanceStopwatch.
 	  --AUG 2026: Added ThreadPoolHelper, expanded BenchmarkDotNet coverage, refined Crockford32, and marked EnumHelper, TypeHelper, TaskHelper, NetworkHelper, and JsonSerialization APIs as stable.
 	  --OCT 2026: Added ThreadPoolHelper and ThreadPoolStatistics APIs, added CodeCredit property to InformationAttribute, updated Crockford32 documentation, marked EnumHelper, NetworkHelper, JsonSerialization, TypeHelper, and TaskHelper APIs as stable, and updated OpenTelemetry.Api dependency to 1.18.0.
+	  --JAN 2027: Added .NET 11 targeting and Native AOT support, expanded XML and JSON serialization, added whitespace validation helpers and hash format validation, improved cached custom regex support, refined HTTP and network handling, expanded TaskTracker and ServiceProxy capabilities, added span and high-performance collection APIs, and refreshed analyzer, package, benchmark, documentation, and unit-test coverage.
 	</PackageReleaseNotes>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
@@ -6,7 +6,7 @@
     <ApplicationIcon>SPARGINE-ICON-GRAPHIC-SMALL.ico</ApplicationIcon>
     <AssemblyName>$(MSBuildProjectName)</AssemblyName>
     <AssemblyTitle>DotNetTips.Spargine.10</AssemblyTitle>
-    <AssemblyVersion>2026.10.12.27</AssemblyVersion>
+    <AssemblyVersion>2027.10.1.1</AssemblyVersion>
     <Authors>David McCarter</Authors>
     <AutoIncrementPackageRevision>true</AutoIncrementPackageRevision>
     <BaseOutputPath>..\..\AppBin</BaseOutputPath>
@@ -21,7 +21,7 @@
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <EnablePackageValidation>false</EnablePackageValidation>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <FileVersion>2026.10.12.27</FileVersion>
+    <FileVersion>2027.10.1.1</FileVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -47,7 +47,7 @@
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Title>DotNetTips.Spargine.10</Title>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <Version>2026.10.12.27</Version>
+    <Version>2027.10.1.1</Version>
   </PropertyGroup>
   <PropertyGroup>
     <IsTrimmable>true</IsTrimmable>
@@ -65,6 +65,7 @@
 	  --JUN-JUL 2026: Refactored HTTP event listeners, added HttpClientOptions, improved logging, and fixed service and HTTP regressions.
 	  --AUG 2026: Added FileHelper/DirectoryHelper IsFileOrFolder API, refactored TempFileManager to use ConcurrentDictionary, and updated HttpClientHelper metadata.
 	  --OCT 2026: Added IsFileOrFolder API to FileHelper and DirectoryHelper, refactored TempFileManager to use ConcurrentDictionary for improved thread safety, marked HttpClientHelper API as stable, and updated OpenTelemetry.Api dependency to 1.18.0.
+	  --JAN 2027: Added .NET 11 targeting and Native AOT support, hardened archive downloads and file handling, improved TempFileManager and FileProcessor behavior, refined HTTP and network helpers, removed obsolete APIs, and refreshed analyzer, package, benchmark, documentation, and unit-test coverage.
 	</PackageReleaseNotes>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

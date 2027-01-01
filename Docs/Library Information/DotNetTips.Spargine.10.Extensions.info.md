@@ -1,4 +1,4 @@
-# DotNetTips.Spargine.10.Extensions - 2026.10.12.23
+# DotNetTips.Spargine.10.Extensions - 2027.10.1.1
 
 ## DotNetTips.Spargine.Extensions.ArrayExtensions
 
@@ -202,6 +202,26 @@
 * **Description:** FastAverage
 * **Modified By:** David McCarter
 
+### System.Collections.Generic.IEnumerable<System.ReadOnlyMemory<T>> FastBatch(T[] array, System.Int32 batchSize)
+
+* **Status:** New
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastBatch
+* **Modified By:** David McCarter
+
+### System.Collections.Generic.IEnumerable<System.ReadOnlyMemory<T0>> FastBatch(System.Int32 batchSize)
+
+* **Status:** New
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastBatch
+* **Modified By:** David McCarter
+
 ### T[] FastClone(T[] array)
 
 * **Status:** Available
@@ -237,6 +257,26 @@
 * **BenchMarkStatus:** Check Performance
 * **Unit Test Status:** Completed
 * **Description:** FastConvertToBytes
+
+### System.Void FastCopy(T[] array, out T[] result)
+
+* **Status:** New
+* **Optimization Status:** Completed
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastCopy
+* **Modified By:** David McCarter
+
+### System.Void FastCopy(out T0[] result)
+
+* **Status:** New
+* **Optimization Status:** Completed
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastCopy
+* **Modified By:** David McCarter
 
 ### System.Int32 FastCount(T[] array, T value)
 
@@ -276,6 +316,26 @@
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastCountDifferences
+* **Modified By:** David McCarter
+
+### System.Void FastDistribute(T[] array, System.Collections.Generic.IReadOnlyList<System.Action<T>> consumers, System.Int32 maxDegreeOfParallelism, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastDistribute
+* **Modified By:** David McCarter
+
+### System.Void FastDistribute(System.Collections.Generic.IReadOnlyList<System.Action<T0>> consumers, System.Int32 maxDegreeOfParallelism, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastDistribute
 * **Modified By:** David McCarter
 
 ### System.Int64 FastDotProduct(System.Byte[] array, System.Byte[] other)
@@ -458,6 +518,26 @@
 * **Description:** FastProcessor
 * **Modified By:** David McCarter
 
+### System.Threading.Tasks.Task FastProcessorAsync(T[] array, System.Func<T, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask> action, System.Int32 maxDegreeOfParallelism, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastProcessorAsync
+* **Modified By:** David McCarter
+
+### System.Threading.Tasks.Task FastProcessorAsync(System.Func<T0, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask> action, System.Int32 maxDegreeOfParallelism, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastProcessorAsync
+* **Modified By:** David McCarter
+
 ### System.Void FastReplace(T[] array, T oldValue, T newValue)
 
 * **Status:** Available
@@ -596,6 +676,46 @@
 * **Unit Test Status:** Completed
 * **Author:** David McCarter
 * **Description:** FastSum
+* **Modified By:** David McCarter
+
+### TResult[] FastTransform(T[] array, System.Func<T, TResult> selector, System.Int32 maxDegreeOfParallelism, System.Int32 parallelThreshold, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastTransform
+* **Modified By:** David McCarter
+
+### TResult[] FastTransform(System.Func<T0, TResult> selector, System.Int32 maxDegreeOfParallelism, System.Int32 parallelThreshold, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastTransform
+* **Modified By:** David McCarter
+
+### System.Threading.Tasks.Task<TResult[]> FastTransformAsync(T[] array, System.Func<T, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<TResult>> selector, System.Int32 maxDegreeOfParallelism, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastTransformAsync
+* **Modified By:** David McCarter
+
+### System.Threading.Tasks.Task<TResult[]> FastTransformAsync(System.Func<T0, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<TResult>> selector, System.Int32 maxDegreeOfParallelism, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastTransformAsync
 * **Modified By:** David McCarter
 
 ### System.Int32 GenerateHashCode(T[] array)
@@ -1482,6 +1602,69 @@
 * **Author:** Copilot Agent
 * **Description:** UpsertCollectionAsync
 * **Modified By:** Copilot Agent
+
+*****
+## DotNetTips.Spargine.Extensions.DataflowExtensions
+
+### System.Threading.Tasks.Task CompleteAllAsync(System.Collections.Generic.IEnumerable<System.Threading.Tasks.Dataflow.IDataflowBlock> blocks, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Not Required
+* **BenchMarkStatus:** Not Required
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** CompleteAllAsync
+* **Modified By:** David McCarter
+
+### System.Threading.Tasks.Dataflow.ExecutionDataflowBlockOptions CreateBoundedOptions(System.Int32 boundedCapacity, System.Int32 maxDegreeOfParallelism, System.Boolean ensureOrdered, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Not Required
+* **BenchMarkStatus:** Not Required
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** CreateBoundedOptions
+* **Modified By:** David McCarter
+
+### System.Threading.Tasks.Task FastDistributeAsync(T[] source, System.Collections.Generic.IReadOnlyList<System.Threading.Tasks.Dataflow.ITargetBlock<System.ReadOnlyMemory<T>>> consumers, System.Int32 batchSize, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Optimize
+* **BenchMarkStatus:** Benchmark
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastDistributeAsync
+* **Modified By:** David McCarter
+
+### System.IDisposable LinkWithCompletion(System.Threading.Tasks.Dataflow.ISourceBlock<T> source, System.Threading.Tasks.Dataflow.ITargetBlock<T> target)
+
+* **Status:** New
+* **Optimization Status:** Not Required
+* **BenchMarkStatus:** Not Required
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** LinkWithCompletion
+* **Modified By:** David McCarter
+
+### System.Threading.Tasks.Task SendAllAsync(System.Threading.Tasks.Dataflow.ITargetBlock<T> target, System.Collections.Generic.IEnumerable<T> source, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Not Required
+* **BenchMarkStatus:** Not Required
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** SendAllAsync
+* **Modified By:** David McCarter
+
+### System.Threading.Tasks.Task SendBatchesAsync(System.Threading.Tasks.Dataflow.ITargetBlock<System.ReadOnlyMemory<T>> target, T[] source, System.Int32 batchSize, System.Threading.CancellationToken cancellationToken)
+
+* **Status:** New
+* **Optimization Status:** Not Required
+* **BenchMarkStatus:** Not Required
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** SendBatchesAsync
+* **Modified By:** David McCarter
 
 *****
 ## DotNetTips.Spargine.Extensions.DataReaderExtensions
@@ -6865,6 +7048,49 @@
 * **Modified By:** David McCarter
 
 *****
+## DotNetTips.Spargine.Extensions.SpanExtensions
+
+### System.Void FastReplace(System.Span<System.Single> span, System.Single oldValue, System.Single newValue)
+
+* **Status:** New
+* **Optimization Status:** None
+* **BenchMarkStatus:** None
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastReplace
+* **Modified By:** David McCarter
+
+### System.Void FastReplace(System.Span<System.Double> span, System.Double oldValue, System.Double newValue)
+
+* **Status:** New
+* **Optimization Status:** None
+* **BenchMarkStatus:** None
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastReplace
+* **Modified By:** David McCarter
+
+### System.Void FastReplace(System.Single oldValue, System.Single newValue)
+
+* **Status:** New
+* **Optimization Status:** None
+* **BenchMarkStatus:** None
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastReplace
+* **Modified By:** David McCarter
+
+### System.Void FastReplace(System.Double oldValue, System.Double newValue)
+
+* **Status:** New
+* **Optimization Status:** None
+* **BenchMarkStatus:** None
+* **Unit Test Status:** None
+* **Author:** David McCarter
+* **Description:** FastReplace
+* **Modified By:** David McCarter
+
+*****
 ## DotNetTips.Spargine.Extensions.StreamExtensions
 
 ### System.Threading.Tasks.Task<System.Int64> CopyToAsyncPooled(System.IO.Stream source, System.IO.Stream destination, System.Threading.CancellationToken cancellationToken)
@@ -8333,4 +8559,4 @@
 * **Modified By:** David McCarter
 
 *****
-**Generated by Spargine - dotNetTips.com on 12/24/2026 5:16:52 PM UTC**
+**Generated by Spargine - dotNetTips.com on 1/1/2027 12:29:30 PM UTC**

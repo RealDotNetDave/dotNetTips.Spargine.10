@@ -27,6 +27,13 @@ All of the assemblies listed below can be found on NuGet by [clicking here](http
 *  	**DotNetTips.Spargine:** Windows and File I/O Targeting Library.
     
     * **IO**
+        * **CopyFileMode**: Controls the copy behavior when copying files.
+        * **CopyProgressCallbackReason**: Describes why a file copy progress callback is invoked.
+        * **CopyProgressResult**: Contains the result of a file copy progress callback.
+        * **FileMoveOptions**: Specifies options for moving files.
+        * **FileProgressState**: Represents the progress state of a file operation.
+        * **FilePropertyReader**: Provides methods for reading file properties.
+        * **FilePropertyWriter**: Provides methods for writing file properties.
         * **DirectoryHelper**: Common methods for working with file directories.
         * **DriveHelper**: Common methods for working with disk drives.
         * **FileHelper**: Common methods for working with files.
@@ -34,6 +41,8 @@ All of the assemblies listed below can be found on NuGet by [clicking here](http
         * **PathHelper**: Common methods for path manipulation, encompassing handling invalid filter characters, invalid path names, and path separators.
         * **TempFileManager**: Creates and maintains a list of temporary files.
         * **OneDriveFolder**: Represents a OneDrive folder, providing details such as account name, account type, directory information, and user email.
+        * **OneDriveAccountType**: Identifies a OneDrive account type.
+        * **SpecialFolder**: Represents a special folder location.
     * **Net**
         * **Http**
             * **HttpClientHelper**: Utility methods for HttpClient.
@@ -42,8 +51,12 @@ All of the assemblies listed below can be found on NuGet by [clicking here](http
             * **SocketsHelper**: Helper methods for Socket operations.
     * **Win32**
         * **RegistryHelper**: Convenient methods for interacting with the Windows registration database, streamlining access and manipulation tasks.
+        * **RegistryExtensions**: Provides extension methods for registry operations.
+        * **ProgressEventArgs**: Provides event data for progress notifications.
     * **ServiceHelper**: Convenient helper methods for seamless management of Windows services, offering key features such as loading a service, checking its running status, starting and stopping services, and more.
     * **ServiceAction**: Represents a service action, encapsulating both the request and the result of the service action, along with the service name.
+    * **ServiceActionRequest**: Identifies the requested service action.
+    * **ServiceActionResult**: Represents the result of a service action.
 *   **DotNetTips.Spargine.Core:** Core library used by all of the other assemblies.
     * **Cache**
         * **InMemoryCache**: MemoryCache with a default duration of 20 minutes for storing objects in memory.
@@ -66,14 +79,17 @@ All of the assemblies listed below can be found on NuGet by [clicking here](http
         * **Clock**: Time Utility Class for common tasks related to clocks and time. It includes functionalities to retrieve the current time and tick count, along with a method to determine the number of days in the current month (DaysInCurrentMonth).
     * **Diagnostics**
         * **PerformanceStopwatch**: Enhances Stopwatch with helpful methods: StartNew() and StopReset(). Additionally, it possesses the ability to add messages that can be retrieved when the Stopwatch stops.
+        * **ElapsedEventArgs**: Provides event data containing elapsed time information.
+        * **ThreadPoolStatistics**: Represents managed thread pool statistics.
         * **StopwatchScope**: Measures elapsed time for a scoped operation and optionally reports the result on dispose.
         * **DiagnosticEntry**: Represents a single diagnostic message entry with elapsed timing information.
     * **Logging**
-        * **FastLoggerExtentions**: Extension methods for ILogger to simplify logging with enriched messages including the calling method's name.
+        * **FastLoggerExtensions**: Extension methods for ILogger to simplify logging with enriched messages including the calling method's name.
         * **LoggingHelper**: Utility methods designed for logging purposes. Includes functionality to log computer information and application details. Additionally, it can capture and log all domain exceptions, even if the exception originates from a different assembly, covering exceptions from the .NET framework.
     * **Network**
         * **HttpEventListener**: Listens and logs messages from HTTP events, capturing events such as request start and stop. This functionality facilitates comprehensive monitoring and logging of HTTP-related activities.
-        * **HttpEventListenerAsysncLocal**: Listens asynchronously and logs messages from HTTP events, including request start and stop. This functionality enables comprehensive monitoring and logging of asynchronous HTTP-related activities.
+        * **HttpEventListenerAsyncLocal**: Listens asynchronously and logs messages from HTTP events, including request start and stop. This functionality enables comprehensive monitoring and logging of asynchronous HTTP-related activities.
+        * **HttpRequestsObserver**: Observes HTTP requests and responses for diagnostic listeners.
         * **HttpHandlerDiagnosticListener**: Accesses the HttpRequestMessage/HttpResponseMessage instances, providing a useful means to retrieve information such as request headers or the response status code.
         * **HttpRequestObserver**: Observes the HttpRequestMessage/HttpResponseMessage instances, offering a valuable method to retrieve information such as request headers or the response status code.
         * **NetworkHelper**: Provides helper methods for network-related operations.
@@ -83,7 +99,9 @@ All of the assemblies listed below can be found on NuGet by [clicking here](http
         * **RegexProcessor**: Utility methods for common string regular expressions. Included methods: ContainsWord, IsCreditCardNumber, IsEmailAddress, IsUrl, IsISBN, and more.
     * **Security**
         * **BarCodeGenerator**: Provides HMAC-based barcode generation and validation using HMAC-SHA256 signatures with Crockford Base32 encoding. Supports key rotation, expiry checking, and clock skew tolerance.
-        * **Crokford32**: Provides encoding and decoding support for the Crockford Base32 encoding scheme.
+        * **Crockford32**: Provides encoding and decoding support for the Crockford Base32 encoding scheme.
+        * **HashAlgorithmType**: Specifies the supported password hashing algorithm.
+        * **PasswordVerificationResult**: Represents the result of a password verification operation.
         * **EncryptionHelper**: Provides secure encryption for strings using AES (Advanced Encryption Standard) and includes a method to validate encrypted strings. The AES encryption ensures the confidentiality and integrity of sensitive information, making it suitable for securely handling data.
         * **PasswordGenerator**: Provides functionality to generate random passwords with a mix of uppercase letters, lowercase letters, digits, and special characters.
         * **PasswordHasher**: Provides methods for hashing and verifying passwords using multiple algorithms.
@@ -114,7 +132,9 @@ All of the assemblies listed below can be found on NuGet by [clicking here](http
     * **EnumHelper**: Facilitates the usage of Enums by providing convenient methods such as AdjustCamelCase(), AdjustName(), GetNames(), and more.
     * **EnumValue**: Record holding an enum's name and associated value.
     * **EnvironmentKey**: Enumeration for common environment keys.
-    * **ExceptionExtentions**: Provides extension methods for working with exceptions. 
+    * **ConfigStorageLocation**: Specifies where configuration data is stored.
+    * **DisplayNameOptions**: Controls the formatting and display of names.
+    * **ExceptionExtensions**: Provides extension methods for working with exceptions.
     * **ExceptionThrower**: Inspired by the .NET ExceptionThrower, this tool streamlines the process of throwing exceptions effortlessly. All exceptions thrown utilize default messages, and if necessary, custom messages can also be provided.
     * **ExecutionHelper**: When making calls to code that might be interrupted by network issues, the ProgressiveRetry() method proves beneficial. It automatically retries the code multiple times (default is 3) when encountering connection problems or other internet-related interruptions.
     * **FastStringBuilder**: Enhances performance when using a StringBuilder by employing an ObjectPool.
@@ -122,9 +142,13 @@ All of the assemblies listed below can be found on NuGet by [clicking here](http
     * **ICloneable\<T\>**: Interface defining strongly-typed clone methods for types.
     * **IDataModel**: Interface designed for model classes, enforcing the implementation of the "Id" property, which is mandatory.
     * **IEventInformation**: Marker interface for event information types.
+    * **IEasyDisposable**: Defines a disposable type that exposes an easy disposal contract.
     * **InformationAttribute**: Attribute that enables the addition of informational data to methods. Properties include Author, BenchMarkStatus, CreatedOn, Description, Documentation, ModifiedBy, ModifiedOn, Status, UnitTestCoverage.
     * **InformationAttributeDocGenerator**: Generates documentation for a given type based on the InformationAttribute.
     * **InformationScanner**: Scans types for InformationAttribute metadata.
+    * **InformationMetadata**: Represents metadata captured from an InformationAttribute.
+    * **NotInFutureAttribute**: Validates that a date or date and time value is not in the future.
+    * **OptionalPhoneAttribute**: Validates optional phone number values.
     * **InvalidEnumTypeException**: Custom exception to be utilized when a value for an Enum is invalid.
     * **InvalidValueException**: Custom exception to be used when an invalid value is encountered.
     * **KeyGenerator**: Generates unique keys using a GUID without dashes.
@@ -132,17 +156,35 @@ All of the assemblies listed below can be found on NuGet by [clicking here](http
     * **LineSplitEnumerator**: Initializes a new instance of the LineSplitEnumerator struct for splitting a string into lines.
     * **MessageNotQueuedException**: Custom exception to be employed when a message could not be queued.
     * **NetworkConnectionException**: Custom exception to be used when there is a network connection error.
+    * **PostalCodeState**: Defines postal code state values.
     * **PreserveAttribute**: Attribute to make it easier to look at code and know that the code needs to be preserved due to one of the reasons in PreserveReason (None, ObjectInjected, MethodFromInterface, MethodOverride, Other).
+    * **ProcessorArchitecture**: Identifies the processor architecture.
     * **ProcessorInformation**: Utility to retrieve information about the computer processor.
     * **ResourceFormatCache**: Provides a thread-safe cache of pre-parsed CompositeFormat instances.
     * **SimpleResult**: Enables methods to return a value, a status, and exception information as needed. This comprehensive approach provides flexibility in handling various outcomes.
+    * **OptimizationStatus**: Defines optimization status values for InformationAttribute metadata.
+    * **ResultStatus**: Represents operation status values.
+    * **Status**: Represents the availability status of a type or member.
+    * **StringType**: Specifies string classification behavior.
+    * **UnitTestStatus**: Represents unit-test completion status values.
     * **Singleton<T>**: Enables easy creation of a singleton type by utilizing Lazy<T> to instantiate the type only when necessary.
     * **TaskHelper**: Synchronous execution methods for Tasks streamline the process of running asynchronous operations without requiring explicit asynchronous handling. This simplifies code readability and management.
     * **TypeHelper**: Provides valuable methods for type management, encompassing tasks such as loading derived types, creating new types, discovering derived types, converting JSON to objects, transforming JSON files into objects, generating instance hash codes, and listing built-in types. These functionalities empower developers to handle types effectively in diverse scenarios.
     * **Ulid**: Represents a Universally Unique Lexicographically Sortable Identifier (ULID).
     * **UnhandledExceptionEventInformation**: Contains information about an unhandled exception captured from an application domain.
     * **Validator**: Methods facilitating the validation of arguments and values, ensuring both simplicity and accuracy. In the event of encountering invalid data, an Exception will be thrown, accompanied by an appropriate error message, which can be either custom or default.
-*   **DotNetTips.Spargine.Extensions:** Library for common extension methods. Supported types are: Array, Assembly, Boolean, Character, Collection, Color, CompositeFormat ConcurrentBag, DataContext, DataReader, DataTable, DateTime, DbContext, Dictionary, ModleBuilder Enumerable, Enum, FileInfo, Guid, HashSet,  HttpClient, HttpContext, HttpRequest, HttpReponseHeader, ImmutableArray, LINQ, List, Math, MessagePack Numeric, Object, ObservableCollection, Process, ReadOnlyCollection, ReadOnlySpan, Socket, SortedDictionary, SortedSet, Stream, StringBuilder, String, Task, Thread, Type, WebClient
+*   **DotNetTips.Spargine.Extensions:** Library for common extension methods.
+    * **ArrayExtensions**, **AssemblyExtensions**, **BooleanExtensions**, **CharacterExtensions**, **CollectionExtensions**, **ColorExtensions**, **ConcurrentBagExtensions**: Provide extension methods for arrays, assemblies, booleans, characters, collections, colors, and concurrent bags.
+    * **DataContextExtensions**, **DataReaderExtensions**, **DataTableExtensions**, **DataflowExtensions**, **DbContextExtensions**, **EfCoreModelBuilderExtensions**: Provide extension methods for data contexts, data readers, tables, dataflow components, Entity Framework contexts, and model builders.
+    * **DateTimeExtensions**, **DictionaryExtensions**, **DirectoryInfoExtensions**, **EnumerableExtensions**, **EnumExtensions**, **FileInfoExtensions**: Provide extension methods for dates and times, dictionaries, directories, enumerable sequences, enums, and files.
+    * **GuidExtensions**, **HashSetExtensions**, **HttpClientExtensions**, **HttpContextExtensions**, **HttpRequestExtensions**, **HttpResponseHeaderExtensions**: Provide extension methods for GUIDs, hash sets, HTTP clients, HTTP contexts, requests, and response headers.
+    * **ImmutableArrayExtensions**, **LinqExtensions**, **ListExtensions**, **MathExtensions**, **MemoryExtensions**, **MessagePackExtensions**: Provide extension methods for immutable arrays, LINQ, lists, math operations, memory, and MessagePack.
+    * **NumericExtensions**, **ObjectExtensions**, **ObservableCollectionExtensions**, **OpenTelemetryExtensions**, **ProcessExtensions**, **ReadOnlyCollectionExtensions**: Provide extension methods for numeric values, objects, observable collections, OpenTelemetry, processes, and read-only collections.
+    * **ReadOnlyMemoryExtensions**, **ReadOnlySpanExtensions**, **SocketExtensions**, **SortedDictionaryExtensions**, **SortedSetExtensions**, **SpanExtensions**: Provide extension methods for read-only memory, spans, sockets, sorted dictionaries, sorted sets, and spans.
+    * **StreamExtensions**, **StringBuilderExtensions**, **StringExtensions**, **TaskExtensions**, **ThreadExtensions**, **TypeExtensions**: Provide extension methods for streams, string builders, strings, tasks, threads, and types.
+    * **EnumItem**: Represents an enum name and value pair.
+    * **HashType**: Specifies a supported hash algorithm.
+    * **NumericFormat**: Defines numeric formatting information.
 *   **DotNetTips.Spargine.Tester:** Library for creating dummy data for use in unit & benchmark tests.
     * **Data**:
         * **CountryRepository**: Provides static methods for retrieving comprehensive data about countries, including their regions, states, and cities. Utilizes resources and serialization to efficiently manage and access country data.
@@ -192,7 +234,20 @@ All of the assemblies listed below can be found on NuGet by [clicking here](http
     * **RandomCreditCardNumberGenerator**: Create random credit card numbers. It includes support for major credit card types such as Visa, MasterCard, American Express, and others.
     * **RandomData**: Create random data for unit and benchmark testing.
     * **UnitTester**: Provides utility methods for debugging and saving object properties. This class is intended to be used as a base class for unit testing scenarios.
-*   **DotNetTips.Spargine.Benchmarking:** Library for benchmarking code using BenchmarkDotNet. To read more about this project, [**click here**](source/Benchmarking/README.md).
+    * **AddressValidationExtensions**, **PersonValidationExtensions**: Provide validation extension methods for address and person types.
+    * **AddressValidator**, **PersonValidator**: Validate address and person values.
+    * **CountryName**: Represents country names.
+    * **DateOnlyConverter**, **TimeOnlyConverter**: Convert date-only and time-only values for data operations.
+    * **PersonCollection**: Provides a collection of Person reference types for test data.
+    * **PersonRefJsonSerializerContext**: Provides source-generated JSON serialization metadata for Person reference types.
+    * **ValueAddressOptions**, **ValuePersonOptions**: Configure address and person value-type test data.
+*   **DotNetTips.Spargine.Benchmarking:** Library for benchmarking code using BenchmarkDotNet.
+    * **Benchmark**: Abstract base class for Spargine BenchmarkDotNet benchmarks.
+    * **BenchmarkCounts**, **BenchmarkHelper**, **Categories**: Provide benchmark constants, helpers, and category metadata.
+    * **BoundaryCollectionBenchmark**, **BoundaryCountBenchmark**, **LargeCollectionBenchmark**, **LargeCountBenchmark**, **LargeObjectHeapCollectionBenchmark**, **LargeObjectHeapCountBenchmark**, **MemoryCollectionBenchmark**, **MemoryCountBenchmark**, **SmallCollectionBenchmark**, **SmallCountBenchmark**, **TinyCollectionBenchmark**, **TinyCountBenchmark**: Define benchmark base classes for collection, count, memory, and object-size scenarios.
+    * **CollectionBenchmark**: Provides shared collection benchmark data and setup.
+    * **ReturnValueColumn**, **ReturnValueColumnConfig**: Add BenchmarkDotNet return-value reporting and configuration.
+    * To read more about this project, [**click here**](source/Benchmarking/README.md).
 # Benchmark Tests
 Spargine undergoes performance testing through benchmark tests using **BenchmarkDotNet**.
 # Your Support Is Appreciated!
