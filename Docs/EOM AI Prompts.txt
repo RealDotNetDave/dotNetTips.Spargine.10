@@ -15,4 +15,4 @@ Spargine Benchmarking Project
 
 Update <PackageReleaseNotes> in DotNetTips.Spargine.10.Benchmarking.csproj  on what changes were done betweet October 1st 2026 to now? Make a new entry of "--JAN 2027.
 
-Update the list of classes in #README.md . Make sure all public and protected classes/ types are listed.
+Update the list of classes in #README.md . Make sure all public and protected classes/ types are listed in the NuGet section.

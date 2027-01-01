@@ -9,13 +9,25 @@ This repository is for the dotNetTips.Spargine code for .NET 10. Please support 
 All of the Spargine assemblies listed below can be found on NuGet by
 [**clicking here**](https://www.nuget.org/profiles/davidmccarter)
 
-* **Benchmark**: Abstract base class featuring common benchmarking methods, supplemented with default attributes.
-* **BenchmarkHelper**: BenchmarkHelper provides utility methods to run BenchmarkDotNet benchmarks with minimal boilerplate.
-* **CollectionBenchmark**: Base class for tests utilizing collections, with additional functionality to preload collections for enhanced benchmark test speed.
-* **CounterBenchmark**: Abstract class designed for benchmark tests that involve a counter.
-* **LargeCollectionBenchmark**: Class for performing benchmark tests on large collections with count values set to 64, 128, 256, 512, 1024, 2048, 4096, and 8192.
-* **SmallCollectionBenchmark**: Class for conducting benchmark tests on small collections with count values set to 16, 32, 64, 128, 256, 512, 1024, and 2048.
-* **TinyCollectionBenchmark**: Class for performing benchmark tests on very small collections with count values set to 2, 4, 8, 16, 32, 64, 128, and 256.
+* **Benchmark**: Abstract base class that provides common BenchmarkDotNet setup, cleanup, logging, fixture, async-enumeration, and temporary-directory helpers.
+* **BenchmarkCounts**: Provides reusable tiny, small, large, boundary, memory, collection-memory, and large-object-heap benchmark count sequences.
+* **BenchmarkHelper**: Provides utilities for discovering benchmark types, expanding generic benchmarks, and running BenchmarkDotNet benchmarks with command-line configuration and profiler support.
+* **BoundaryCollectionBenchmark**: Base class for collection benchmarks using element counts immediately below, at, and above selected powers of two.
+* **BoundaryCountBenchmark**: Base class for count benchmarks using element counts immediately below, at, and above selected powers of two.
+* **Categories**: Provides standard BenchmarkDotNet category names for classifying benchmark workloads.
+* **CollectionBenchmark**: Abstract base class for collection benchmarks that preloads coordinate and person fixtures and provides collection insertion helpers.
+* **LargeCollectionBenchmark**: Base class for collection benchmarks using counts of 64, 128, 256, 512, 1024, 2048, 4096, and 8192 elements.
+* **LargeCountBenchmark**: Base class for count benchmarks using counts of 64, 128, 256, 512, 1024, 2048, 4096, and 8192 elements.
+* **LargeObjectHeapCollectionBenchmark**: Base class for collection benchmarks that exercise data sizes near and above the large-object-heap threshold.
+* **LargeObjectHeapCountBenchmark**: Generic base class for count benchmarks that exercise array lengths near and above the large-object-heap threshold.
+* **MemoryCollectionBenchmark**: Base class for collection benchmarks using memory-oriented element counts.
+* **MemoryCountBenchmark**: Base class for count benchmarks using caller-supplied memory-oriented element counts.
+* **ReturnValueColumn**: Adds a BenchmarkDotNet custom column that attempts to display the benchmark workload return value.
+* **ReturnValueColumnConfig**: BenchmarkDotNet configuration that registers `ReturnValueColumn` for custom benchmark output.
+* **SmallCollectionBenchmark**: Base class for collection benchmarks using counts of 16, 32, 64, 128, 256, 512, 1024, and 2048 elements.
+* **SmallCountBenchmark**: Base class for count benchmarks using counts of 16, 32, 64, 128, 256, 512, 1024, and 2048 elements.
+* **TinyCollectionBenchmark**: Base class for collection benchmarks using counts of 2, 4, 8, 16, 32, 64, 128, and 256 elements.
+* **TinyCountBenchmark**: Base class for count benchmarks using counts of 2, 4, 8, 16, 32, 64, 128, and 256 elements.
 ## Benchmark fixture helpers
 
 - `DataSeed` defaults to `null`. Set it during setup to reproduce byte/string fixtures with the same arguments on the same runtime, independently of helper call order. It applies to `GetByteArray`, `GetByteArrayByLength`, `GetStringArray`, and the copy helpers, not person or other scalar fixtures. Seeded data is not suitable for cryptographic use, and runtime upgrades may change the generated sequence.
@@ -43,7 +55,7 @@ BenchmarkDotNet now calls `GlobalSetupAsync()` and `GlobalCleanupAsync()`. Their
 Use these directories only for disposable benchmark data. Do not move them or place data that must survive cleanup inside them. No arbitrary external path can be registered for deletion. Manually created benchmark instances must invoke a global cleanup entry point; calling only `Cleanup()` or `CleanupAsync()` does not perform tracked-directory cleanup.
 
 ## Unit tests
-**Unit test coverage: 63%**
+**Unit test coverage: 46.3%**
 
 The standalone `Source/Unit Tests/DotNetTips.Spargine.10.Benchmarking.Tests` MSTest project contains fixture, lifecycle, async-stream, and directory-ownership regression tests. Its library reference is supplied by a project-local `Directory.Build.targets`, leaving the project file unchanged. Run it with `dotnet test` using the project path; it is not included in the open benchmarking solution.
 

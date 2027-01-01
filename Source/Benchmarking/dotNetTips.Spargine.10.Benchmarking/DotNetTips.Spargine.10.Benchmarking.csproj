@@ -6,7 +6,7 @@
     <ApplicationIcon>SPARGINE-ICON-GRAPHIC-SMALL.ico</ApplicationIcon>
     <AssemblyName>$(MSBuildProjectName)</AssemblyName>
     <AssemblyTitle>DotNetTips.Spargine.10.Benchmarking</AssemblyTitle>
-    <AssemblyVersion>2026.10.12.27</AssemblyVersion>
+    <AssemblyVersion>2027.10.1.1</AssemblyVersion>
     <Authors>David McCarter</Authors>
     <AutoIncrementPackageRevision>true</AutoIncrementPackageRevision>
     <BaseOutputPath>..\..\..\AppBin\</BaseOutputPath>
@@ -22,7 +22,7 @@
     <EnablePackageValidation>false</EnablePackageValidation>
     <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
     <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
-    <FileVersion>2026.10.12.27</FileVersion>
+    <FileVersion>2027.10.1.1</FileVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -47,7 +47,7 @@
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Title>DotNetTips.Spargine.Benchmarking</Title>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <Version>2026.10.12.27</Version>
+    <Version>2027.10.1.1</Version>
   </PropertyGroup>
   <PropertyGroup>
     <NuGetAudit>true</NuGetAudit>
@@ -61,6 +61,7 @@
 	  --JUL 2026: Expanded benchmark coverage for all extension methods, added random data properties, and refactored platform attributes.
 	  --AUG 2026: Added comprehensive benchmarks (including ThreadPoolHelper), parameterized runs, diagnostics and metadata enhancements, and refactored TempFileManager to use ConcurrentDictionary.
 	  --OCT 2026: Updated OpenTelemetry.Api to 1.18.0, refreshed [Information] attributes and file headers, and fixed folder casing.
+	  --JAN 2027: Added .NET 11 targeting and centralized package references, enhanced BenchmarkHelper and benchmark runner failure diagnostics, added benchmark discovery and generic benchmark expansion, improved CLI/profiler/CI handling and ReturnValueColumn output, added reusable benchmark count and collection base types, and expanded benchmark coverage for arrays and TaskTracker APIs.
 	</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
